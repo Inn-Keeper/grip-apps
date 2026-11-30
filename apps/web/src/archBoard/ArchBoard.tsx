@@ -47,6 +47,7 @@ import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, grad
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
+import { clampGroupDelta, idsInRect, moveBy } from "./selection.js";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { WorkflowSteps, type RailAction } from "./WorkflowSteps";
 import { useBoardShortcuts } from "./useBoardShortcuts";
@@ -87,6 +88,8 @@ export default function ArchBoard() {
   // The selected node: its resize handles and the style panel follow it.
   // It survives blur so the panel's own buttons work.
   const [styleTargetId, setStyleTargetId] = useState<string | null>(null);
+  // Two or more selected elements move, nudge and delete together; one stays a plain styleTarget.
+  const [group, setGroup] = useState<string[]>([]);
   const [inspectingEdgeId, setInspectingEdgeId] = useState<string | null>(null);
   const [result, setResult] = useState<ReturnType<typeof evaluate> | null>(null);
   // The finished skeleton sprint, until the clock is reset.
@@ -141,7 +144,8 @@ export default function ArchBoard() {
   nodesRef.current = nodes;
   // The 0 key runs the same Fit as the button, set once fitDiagram exists below.
   const fitKeyRef = useRef<(() => void) | null>(null);
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan } = useBoardViewport(canvasRef, nodesRef, fitKeyRef);
+  const selectRectRef = useRef<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>(null);
+  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
@@ -150,6 +154,7 @@ export default function ArchBoard() {
     onMoved: board.recordNodes,
     autoPan,
     stopAutoPan,
+    groupOf: (id) => (group.includes(id) ? group : [id]),
   });
   const { connectFrom, connectDrag, cancelConnection } = pointer;
   // Entering or leaving full screen resizes the canvas; frame the board for the new size.
@@ -173,7 +178,7 @@ export default function ArchBoard() {
   useBoardShortcuts(
     board,
     isDirty,
-    () => { cancelConnection(); setTool(null); setStyleTargetId(null); },
+    () => { cancelConnection(); setTool(null); setStyleTargetId(null); setGroup([]); },
     (key) => {
       if (SHAPE_KEYS[key]) addShape(SHAPE_KEYS[key]);
       else if (TOOL_KEYS[key]) toggleTool(TOOL_KEYS[key]);
@@ -230,6 +235,7 @@ export default function ArchBoard() {
     setInspectingEdgeId(null);
     setInspectingId(null);
     setStyleTargetId(null);
+    setGroup([]);
     setActiveBoardId(active.id);
     setActiveBoardTitle(active.title);
   };
@@ -299,12 +305,14 @@ export default function ArchBoard() {
   // A new shape is selected, so its resize handles and the style panel show at once.
   const addShape = (shape: Shape) => {
     const { w, h } = SHAPE_SIZE[shape];
+    setGroup([]);
     setStyleTargetId(placeNode("box", { width: w, height: h }, { shape, w, h }));
   };
   // A line is an arrow without heads; the draw tools are one-shot, like Text.
   const addArrow = (points: { x: number; y: number; x2: number; y2: number }) => {
     const next = boardEdits.addNode({ nodes, edges }, "arrow", { x: points.x, y: points.y }, { x2: points.x2, y2: points.y2, ...(tool === "line" ? { style: { heads: "none" as const } } : {}) });
     edit(next);
+    setGroup([]);
     setStyleTargetId(next.nodes[next.nodes.length - 1]!.id);
     setTool(null);
   };
@@ -338,6 +346,7 @@ export default function ArchBoard() {
     if (connectFrom === id || connectDrag?.from === id) cancelConnection();
     if (inspectingId === id) setInspectingId(null);
     if (styleTargetId === id) setStyleTargetId(null);
+    setGroup((current) => current.filter((member) => member !== id));
   };
   const patchNode = (id: string, patch: Partial<BoardNode>) => edit(boardEdits.patchNode({ nodes, edges }, id, patch));
   const addEdge = (from: string, to: string) => edit(boardEdits.addEdge({ nodes, edges }, from, to));
@@ -549,6 +558,56 @@ export default function ArchBoard() {
   // any action that leads to them leaves it first. Adding and describing stay.
   const leaveThen = (run: () => void) => () => { if (document.fullscreenElement) void document.exitFullscreen(); run(); };
   const fullscreenAction = kind === "add" || kind === "describe" ? primaryAction : { ...primaryAction, onClick: leaveThen(primaryAction.onClick) };
+
+  // Selecting: several ids make a group; one id is the plain single selection with its style panel.
+  const select = (ids: string[]) => {
+    setGroup(ids.length > 1 ? ids : []);
+    setStyleTargetId(ids.length === 1 ? ids[0]! : null);
+  };
+  // Clicking or focusing a group member keeps the group, so it can be dragged as one.
+  const selectOne = (id: string) => { if (!group.includes(id)) select([id]); };
+  const isSelected = (id: string) => styleTargetId === id || group.includes(id);
+  selectRectRef.current = (rect) => select(idsInRect(nodes, rect, { width: NODE_W, height: NODE_H }));
+  // Right-click on an element selects only that element; left presses drag as before.
+  const dragFor = (n: BoardNode) => ({
+    down: (e: React.PointerEvent) => (e.button === 2 ? select([n.id]) : pointer.onNodePointerDown(e, n)),
+    move: pointer.onNodePointerMove,
+    up: pointer.onNodePointerUp,
+  });
+  // Group keys run in the capture phase so a focused member doesn't also move or delete itself.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
+      const mod = event.metaKey || event.ctrlKey;
+      if (mod && event.key.toLowerCase() === "a") {
+        if (!editorRef.current?.contains(target) && target !== document.body) return;
+        event.preventDefault();
+        select(nodes.map((n) => n.id));
+        return;
+      }
+      if (group.length < 2 || mod || event.altKey) return;
+      const members = nodes.filter((n) => group.includes(n.id));
+      if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        event.stopPropagation();
+        edit(group.reduce((board, id) => boardEdits.removeNode(board, id), { nodes, edges }));
+        setGroup([]);
+        return;
+      }
+      const step = event.shiftKey ? 1 : 10;
+      const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      const move = moves[event.key];
+      if (!move) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const { dx, dy } = clampGroupDelta(members, move[0], move[1], WORLD, { width: NODE_W, height: NODE_H });
+      const moved = new Map(members.map((m) => [m.id, moveBy(m, dx, dy)]));
+      edit({ nodes: nodes.map((n) => moved.get(n.id) ?? n), edges });
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  });
 
   // Fit centres the whole diagram. When it sits too close to the board's edge for that, the
   // diagram first moves inward as one undo step; automatic framing (load, full screen) never moves it.
@@ -775,6 +834,7 @@ export default function ArchBoard() {
                 onCanvasClick={(onSurface, e) => {
                   if (consumePan() || !onSurface) return;
                   setStyleTargetId(null);
+                  setGroup([]);
                   if (tool === "text") addText(e.clientX, e.clientY);
                   else cancelConnection();
                 }}
@@ -786,6 +846,12 @@ export default function ArchBoard() {
                   {(tool === "arrow" || tool === "line") && (
                     <DrawLayer toBoard={boardPoint} onDraft={(p) => setArrowDraft(p)} onDone={addArrow} />
                   )}
+                  {selectBox && <div className={styles.selectBox} style={{
+                    left: selectBox.x,
+                    top: selectBox.y,
+                    width: selectBox.width,
+                    height: selectBox.height,
+                  }} />}
                   {/* One top row: the tools on the left, the fullscreen strip on the right. */}
                   <div className={styles.canvasTop}>
                     <div className={styles.canvasTools}>
@@ -838,13 +904,15 @@ export default function ArchBoard() {
                 />
                 <BoardFreeArrows
                   arrows={nodes.filter((n) => n.type === "arrow")}
-                  selectedId={styleTargetId}
+                  isSelected={isSelected}
+                  groupDrag={{ ids: group, down: pointer.onNodePointerDown, move: pointer.onNodePointerMove, up: pointer.onNodePointerUp }}
+                  onPick={(id) => select([id])}
                   draft={arrowDraft && { ...arrowDraft, heads: tool === "line" ? "none" : "end" }}
                   size={WORLD}
                   toBoard={boardPoint}
                   autoPan={autoPan}
                   stopAutoPan={stopAutoPan}
-                  onSelect={setStyleTargetId}
+                  onSelect={selectOne}
                   onMove={(id, points) => patchNode(id, points)}
                   onRemove={removeNode}
                 />
@@ -852,19 +920,20 @@ export default function ArchBoard() {
                   <BoardTextNote
                     key={n.id}
                     node={n}
-                    drag={{ down: (e) => pointer.onNodePointerDown(e, n), move: pointer.onNodePointerMove, up: pointer.onNodePointerUp }}
+                    drag={dragFor(n)}
                     onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
                     onRemove={() => removeNode(n.id)}
                     onLabel={(label) => patchNode(n.id, { label })}
-                    onSelect={() => setStyleTargetId(n.id)}
+                    onSelect={() => selectOne(n.id)}
+                    selected={group.includes(n.id)}
                   />
                 ) : n.type === "box" ? (
                   <BoardShape
                     key={n.id}
                     node={n}
-                    selected={styleTargetId === n.id}
+                    selected={isSelected(n.id)}
                     isSource={connectFrom === n.id}
-                    drag={{ down: (e) => pointer.onNodePointerDown(e, n), move: pointer.onNodePointerMove, up: pointer.onNodePointerUp }}
+                    drag={dragFor(n)}
                     connect={{ start: (e) => pointer.startConnection(e, n), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
                     toBoard={boardPoint}
                     onActivate={() => pointer.onNodeClick(n)}
@@ -872,7 +941,7 @@ export default function ArchBoard() {
                     onRemove={() => removeNode(n.id)}
                     onLabel={(label) => patchNode(n.id, { label })}
                     onResize={(r) => patchNode(n.id, r)}
-                    onSelect={() => setStyleTargetId(n.id)}
+                    onSelect={() => selectOne(n.id)}
                   />
                 ) : (
                   <BoardNodeCard
@@ -881,16 +950,16 @@ export default function ArchBoard() {
                     isSource={connectFrom === n.id}
                     inspecting={inspectingId === n.id}
                     highlighted={feedbackTarget?.nodeIds.includes(n.id) ?? false}
-                    drag={{ down: (e) => pointer.onNodePointerDown(e, n), move: pointer.onNodePointerMove, up: pointer.onNodePointerUp }}
+                    drag={dragFor(n)}
                     connect={{ start: (e) => pointer.startConnection(e, n), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
                     onActivate={() => pointer.onNodeClick(n)}
                     onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
                     onRemove={() => removeNode(n.id)}
                     onToggleInspect={() => setInspectingId((current) => (current === n.id ? null : n.id))}
-                    selected={styleTargetId === n.id}
+                    selected={isSelected(n.id)}
                     toBoard={boardPoint}
                     onResize={(r) => patchNode(n.id, r)}
-                    onSelect={() => setStyleTargetId(n.id)}
+                    onSelect={() => selectOne(n.id)}
                   />
                 ))}
               </BoardSurface>

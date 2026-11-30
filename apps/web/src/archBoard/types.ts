@@ -24,7 +24,14 @@ export type BoardEdge = {
   protocol?: string;
 };
 export type ConnectDrag = { from: string; x: number; y: number; moved: boolean };
-export type DragRef = { id: string; dx: number; dy: number; moved: boolean };
+export type DragRef = {
+  id: string;
+  dx: number;
+  dy: number;
+  moved: boolean;
+  /** Set when the dragged node belongs to a multi-selection: the whole group moves from these starts. */
+  group?: { start: { x: number; y: number }; nodes: BoardNode[] };
+};
 
 export type ScenarioScale = {
   dau: number;

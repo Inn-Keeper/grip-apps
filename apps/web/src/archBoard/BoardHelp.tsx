@@ -14,6 +14,7 @@ const TIPS: { icon: string; key: Key; touchKey?: Key }[] = [
   { icon: "shapeRect", key: "board.help.draw" },
   { icon: "arrowRight", key: "board.help.connect" },
   { icon: "board", key: "board.help.pan", touchKey: "board.help.panTouch" },
+  { icon: "check", key: "board.help.select", touchKey: "board.help.selectTouch" },
   { icon: "search", key: "board.help.zoom", touchKey: "board.help.zoomTouch" },
   { icon: "text", key: "board.help.text", touchKey: "board.help.textTouch" },
   { icon: "trash", key: "board.help.delete" },

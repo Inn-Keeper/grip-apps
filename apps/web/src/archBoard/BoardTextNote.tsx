@@ -18,11 +18,13 @@ type Props = {
   onLabel: (label: string) => void;
   // Focus picks the note, so the style panel can follow it.
   onSelect: () => void;
+  /** Part of a multi-selection: outlined like a selected shape. */
+  selected?: boolean;
 };
 
 // Free text typed straight onto the board, whiteboard style: no box, grows with its lines.
 // Double click or Enter edits; finishing with nothing written removes it.
-export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSelect }: Props) {
+export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSelect, selected = false }: Props) {
   const style = styleOf(n);
   // Fresh from the Text tool: no label yet, so it opens for typing.
   const [editing, setEditing] = useState(n.label === undefined);
@@ -44,6 +46,7 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
     <div
       className={styles.textNote}
       data-editing={editing || undefined}
+      data-selected={selected || undefined}
       role="group"
       tabIndex={editing ? -1 : 0}
       aria-label={t("board.textNoteLabel", { text: n.label ?? "" })}

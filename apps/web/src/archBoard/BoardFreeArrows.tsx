@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { styleOf } from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
@@ -13,7 +13,11 @@ type Drag = { id: string; part: "start" | "end" | "line"; from: { x: number; y: 
 
 type Props = {
   arrows: BoardNode[];
-  selectedId: string | null;
+  isSelected: (id: string) => boolean;
+  /** The multi-selection: dragging a member line moves the whole group through the node drag. */
+  groupDrag: { ids: string[]; down: (e: React.PointerEvent, n: BoardNode) => void; move: (e: React.PointerEvent) => void; up: (e: React.PointerEvent) => void };
+  /** Right-click: select only this arrow. */
+  onPick: (id: string) => void;
   // The arrow being drawn with the Arrow or Line tool, before it is committed.
   draft: (Points & { heads: string }) | null;
   size: { width: number; height: number };
@@ -41,12 +45,19 @@ function Line({ p, color, dashed, heads }: { p: Points; color: string | undefine
 
 // Free arrows and lines: never graded, ends stay where they are dropped.
 // Drag the line to move it, drag an end to reshape it; arrows nudge, Delete removes.
-export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, autoPan, stopAutoPan, onSelect, onMove, onRemove }: Props) {
+export function BoardFreeArrows({ arrows, isSelected, groupDrag, onPick, draft, size, toBoard, autoPan, stopAutoPan, onSelect, onMove, onRemove }: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [live, setLive] = useState<Points | null>(null);
 
+  const grouping = useRef(false);
   const start = (n: BoardNode, part: Drag["part"]) => (ev: React.PointerEvent<SVGElement>) => {
     ev.stopPropagation();
+    if (ev.button === 2) return onPick(n.id);
+    if (part === "line" && groupDrag.ids.length > 1 && groupDrag.ids.includes(n.id)) {
+      grouping.current = true;
+      groupDrag.down(ev, n);
+      return;
+    }
     const from = toBoard(ev);
     if (!from) return;
     (ev.currentTarget.closest("g") as SVGGElement | null)?.focus();
@@ -70,12 +81,18 @@ export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, auto
     }
   };
   const move = (ev: React.PointerEvent) => {
+    if (grouping.current) return groupDrag.move(ev);
     if (!drag) return;
     const { clientX, clientY } = ev;
     moveTo(clientX, clientY);
     autoPan(clientX, clientY, () => moveTo(clientX, clientY));
   };
-  const end = () => {
+  const end = (ev: React.PointerEvent) => {
+    if (grouping.current) {
+      grouping.current = false;
+      groupDrag.up(ev);
+      return;
+    }
     stopAutoPan();
     if (drag && live) onMove(drag.id, live);
     setDrag(null);
@@ -94,7 +111,7 @@ export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, auto
       {arrows.map((n) => {
         const style = styleOf(n);
         const p = drag?.id === n.id && live ? live : pointsOf(n);
-        const selected = selectedId === n.id;
+        const selected = isSelected(n.id);
         const kind = style.heads === "none" ? ("board.lineLabel" as const) : ("board.arrowLabel" as const);
         return (
           <g

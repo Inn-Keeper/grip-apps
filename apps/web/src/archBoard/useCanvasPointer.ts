@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { activateConnection } from "./connectionState.js";
 import { NODE_H, NODE_W, SNAP_RADIUS, WORLD } from "./constants";
 import { nodeSize } from "@grip/core/arch";
+import { clampGroupDelta, moveBy } from "./selection.js";
 import type { BoardNode, ConnectDrag, DragRef } from "./types";
 
 type Options = {
@@ -12,6 +13,8 @@ type Options = {
   /** Scrolls the board while a drag nears a canvas edge, replaying the drag each frame. */
   autoPan: (clientX: number, clientY: number, replay: () => void) => void;
   stopAutoPan: () => void;
+  /** The ids that move together with this node: its multi-selection, or just itself. */
+  groupOf: (id: string) => string[];
   addEdge: (from: string, to: string) => void;
   // A finished drag becomes one undo step.
   onMoved: (nodes: BoardNode[]) => void;
@@ -19,7 +22,7 @@ type Options = {
 
 // Pointer work on the canvas: dragging nodes, dragging from a handle to connect.
 // Drag frames are batched per animation frame; only the drop is committed.
-export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan }: Options) {
+export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan, groupOf }: Options) {
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [connectDrag, setConnectDrag] = useState<ConnectDrag | null>(null);
   const connectDragRef = useRef<ConnectDrag | null>(null);
@@ -85,7 +88,15 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
   const onNodePointerDown = (e: React.PointerEvent, n: BoardNode) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     const point = canvasPoint(e);
-    if (point) dragRef.current = { id: n.id, dx: point.x - n.x, dy: point.y - n.y, moved: false };
+    if (!point) return;
+    const ids = groupOf(n.id);
+    dragRef.current = {
+      id: n.id,
+      dx: point.x - n.x,
+      dy: point.y - n.y,
+      moved: false,
+      group: ids.length > 1 ? { start: point, nodes: nodes.filter((node) => ids.includes(node.id)) } : undefined,
+    };
   };
 
   const onNodePointerMove = (e: React.PointerEvent) => {
@@ -101,6 +112,18 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     const d = dragRef.current;
     const point = d && canvasPoint({ clientX, clientY });
     if (!d || !point) return;
+    if (d.group) {
+      const { start, nodes: members } = d.group;
+      const { dx, dy } = clampGroupDelta(members, point.x - start.x, point.y - start.y, WORLD, { width: NODE_W, height: NODE_H });
+      const moved = new Map(members.map((m) => [m.id, moveBy(m, dx, dy)]));
+      d.moved = true;
+      pendingNodesRef.current = (pendingNodesRef.current ?? nodes).map((n) => moved.get(n.id) ?? n);
+      if (dragFrameRef.current === null) dragFrameRef.current = window.requestAnimationFrame(() => {
+        if (pendingNodesRef.current) setNodes(pendingNodesRef.current);
+        dragFrameRef.current = null;
+      });
+      return;
+    }
     const dragged = nodes.find((n) => n.id === d.id);
     const { width, height } = dragged ? nodeSize(dragged, { width: NODE_W, height: NODE_H }) : { width: NODE_W, height: NODE_H };
     const x = Math.max(0, Math.min(WORLD.width - width, point.x - d.dx));

@@ -494,6 +494,8 @@ export const en = {
   "board.help.connect": "Drag from a node's handle to another node to connect them",
   "board.help.pan": "Drag empty space or scroll to move around",
   "board.help.panTouch": "Drag empty space to move around",
+  "board.help.select": "Right-drag to select several, Ctrl/⌘ A for all; drag one to move them together",
+  "board.help.selectTouch": "With a keyboard, Ctrl/⌘ A selects everything to move it together",
   "board.help.zoom": "Ctrl/⌘ + scroll or pinch to zoom; 0 fits the diagram",
   "board.help.zoomTouch": "Pinch to zoom; Fit frames the diagram",
   "board.help.text": "Double-click empty space to write text",

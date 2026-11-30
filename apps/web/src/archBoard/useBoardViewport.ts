@@ -21,8 +21,16 @@ const isSurface = (target: EventTarget | null) =>
  * dragging empty space pan, two fingers pinch, and with the canvas focused arrows pan, +/- zoom and
  * 0 fits. Listeners are native (non-passive) so the page itself never zooms or scrolls underneath.
  */
-export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, nodesRef: RefObject<BoardNode[]>, fitKeyRef?: RefObject<(() => void) | null>) {
+export function useBoardViewport(
+  canvasRef: RefObject<HTMLDivElement | null>,
+  nodesRef: RefObject<BoardNode[]>,
+  fitKeyRef?: RefObject<(() => void) | null>,
+  // A right-drag on empty canvas ends here with the board-space rectangle it covered.
+  onSelectRectRef?: RefObject<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>,
+) {
   const [view, setViewState] = useState<View>({ scale: 1, x: 0, y: 0 });
+  // The selection rectangle being right-dragged, in canvas pixels, for drawing.
+  const [selectBox, setSelectBox] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const viewRef = useRef(view);
   // A pan just ended: the click that follows it is not a "click on empty canvas".
   const pannedRef = useRef(false);
@@ -124,6 +132,7 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
       setView({ ...v, x: v.x + dx, y: v.y + dy });
     };
 
+    let select: { id: number; start: { x: number; y: number } } | null = null;
     let pan: { id: number; start: { x: number; y: number }; last: { x: number; y: number }; moved: boolean } | null = null;
     const touches = new Map<number, { x: number; y: number }>();
     let pinch: { distance: number; mid: { x: number; y: number } } | null = null;
@@ -154,6 +163,13 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
           return;
         }
       }
+      if (isSurface(event.target) && event.button === 2) {
+        const point = local(event);
+        select = { id: event.pointerId, start: point };
+        setSelectBox({ x: point.x, y: point.y, width: 0, height: 0 });
+        try { el.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+        return;
+      }
       if (!isSurface(event.target) || (event.button !== 0 && event.button !== 1)) return;
       const point = local(event);
       pan = { id: event.pointerId, start: point, last: point, moved: false };
@@ -162,6 +178,12 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     };
 
     const pointerMove = (event: PointerEvent) => {
+      if (select && select.id === event.pointerId) {
+        const point = local(event);
+        const { start } = select;
+        setSelectBox({ x: Math.min(start.x, point.x), y: Math.min(start.y, point.y), width: Math.abs(point.x - start.x), height: Math.abs(point.y - start.y) });
+        return;
+      }
       if (event.pointerType === "touch" && touches.has(event.pointerId)) {
         touches.set(event.pointerId, local(event));
         if (pinch) {
@@ -185,6 +207,14 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     };
 
     const pointerUp = (event: PointerEvent) => {
+      if (select && select.id === event.pointerId) {
+        const a = screenToBoard(viewRef.current, select.start);
+        const b = screenToBoard(viewRef.current, local(event));
+        select = null;
+        setSelectBox(null);
+        onSelectRectRef?.current?.({ left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), right: Math.max(a.x, b.x), bottom: Math.max(a.y, b.y) });
+        return;
+      }
       touches.delete(event.pointerId);
       if (touches.size < 2) pinch = null;
       if (!pan || pan.id !== event.pointerId) return;
@@ -215,11 +245,15 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     el.addEventListener("pointerup", pointerUp);
     el.addEventListener("pointercancel", pointerUp);
     el.addEventListener("keydown", keydown);
+    // Right-drag selects on the canvas, so the browser's own menu stays out of the way there.
+    const noMenu = (event: Event) => event.preventDefault();
+    el.addEventListener("contextmenu", noMenu);
     // A resized canvas (window, fullscreen) could show past the board edge until the next pan.
     const resized = new ResizeObserver(() => setView(viewRef.current));
     resized.observe(el);
     return () => {
       resized.disconnect();
+      el.removeEventListener("contextmenu", noMenu);
       el.removeEventListener("wheel", wheel);
       el.removeEventListener("pointerdown", pointerDown);
       el.removeEventListener("pointermove", pointerMove);
@@ -227,7 +261,7 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
       el.removeEventListener("pointercancel", pointerUp);
       el.removeEventListener("keydown", keydown);
     };
-  }, [canvasRef, fit, fitKeyRef, nodesRef, setView, size, zoomStep]);
+  }, [canvasRef, fit, fitKeyRef, nodesRef, onSelectRectRef, setView, size, zoomStep]);
 
-  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, consumePan, autoPan, stopAutoPan };
+  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, consumePan, autoPan, stopAutoPan, selectBox };
 }
