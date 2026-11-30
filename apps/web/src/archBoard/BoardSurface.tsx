@@ -1,18 +1,14 @@
 import type React from "react";
 import type { ReactNode, RefObject } from "react";
 import { t } from "@grip/core/i18n";
-import { colors, font } from "../lib/tokens";
+import { colors } from "../lib/tokens";
 import { WORLD } from "./constants";
 import styles from "./ArchBoard.module.css";
-
-// Touch-first devices get pinch wording instead of Ctrl/⌘ + scroll.
-const coarsePointer = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
 type Props = {
   canvasRef: RefObject<HTMLDivElement | null>;
   view: { x: number; y: number; scale: number };
   fullscreen: boolean;
-  empty: boolean;
   onPointerMove: (e: React.PointerEvent) => void;
   onPointerUp: (e: React.PointerEvent) => void;
   onPointerCancel: () => void;
@@ -26,7 +22,7 @@ type Props = {
 };
 
 // The pannable, zoomable board: a plain sunken plane with the world layer inside it.
-export function BoardSurface({ canvasRef, view, fullscreen, empty, onPointerMove, onPointerUp, onPointerCancel, onCanvasClick, onCanvasDoubleClick, textTool, controls, children }: Props) {
+export function BoardSurface({ canvasRef, view, fullscreen, onPointerMove, onPointerUp, onPointerCancel, onCanvasClick, onCanvasDoubleClick, textTool, controls, children }: Props) {
   return (
     <div
       ref={canvasRef}
@@ -54,24 +50,6 @@ export function BoardSurface({ canvasRef, view, fullscreen, empty, onPointerMove
         touchAction: "none",
       }}
     >
-      {empty && (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: colors.textFaint,
-            fontSize: font.size.body,
-            pointerEvents: "none",
-            padding: "0 24px",
-            textAlign: "center",
-          }}
-        >
-          {t(coarsePointer ? "board.emptyCanvasHintTouch" : "board.emptyCanvasHint")}
-        </div>
-      )}
       <div
         data-board-surface="true"
         style={{

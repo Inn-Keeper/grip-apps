@@ -1,0 +1,56 @@
+import { useId, useState } from "react";
+import { t } from "@grip/core/i18n";
+import { BrandIcon } from "../components/BrandIcon";
+import styles from "./ArchBoard.module.css";
+
+type Key = Parameters<typeof t>[0];
+
+// Touch-first devices get pinch and tap wording instead of Ctrl/⌘ + scroll.
+const coarsePointer = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
+// One short line per gesture, each with an icon that names it at a glance.
+const TIPS: { icon: string; key: Key; touchKey?: Key }[] = [
+  { icon: "layers", key: "board.help.components" },
+  { icon: "shapeRect", key: "board.help.draw" },
+  { icon: "arrowRight", key: "board.help.connect" },
+  { icon: "board", key: "board.help.pan", touchKey: "board.help.panTouch" },
+  { icon: "search", key: "board.help.zoom", touchKey: "board.help.zoomTouch" },
+  { icon: "text", key: "board.help.text", touchKey: "board.help.textTouch" },
+  { icon: "trash", key: "board.help.delete" },
+];
+
+// How the canvas works, top right: open on an empty board, a "?" once closed or once the board has content.
+export function BoardHelp({ empty }: { empty: boolean }) {
+  const id = useId();
+  // null until the user chooses, so an empty board opens it and a loaded one keeps it small.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const open = choice ?? empty;
+  return (
+    <div className={styles.help}>
+      <button
+        type="button"
+        className={styles.helpToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={t(open ? "board.help.close" : "board.help.open")}
+        title={t(open ? "board.help.close" : "board.help.open")}
+        onClick={() => setChoice(!open)}
+      >
+        {open ? <BrandIcon name="close" color="currentColor" size={14} /> : "?"}
+      </button>
+      {open && (
+        <section id={id} className={styles.helpPanel} aria-label={t("board.help.title")}>
+          <h2 className={styles.helpTitle}>{t("board.help.title")}</h2>
+          <ul className={styles.helpList}>
+            {TIPS.map(({ icon, key, touchKey }) => (
+              <li key={key}>
+                <BrandIcon name={icon} color="currentColor" size={14} />
+                <span>{t(coarsePointer && touchKey ? touchKey : key)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

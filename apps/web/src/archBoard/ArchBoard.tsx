@@ -7,6 +7,7 @@ import { FollowupRound } from "./FollowupRound";
 import { SprintLog } from "./SprintLog";
 import { FullscreenBar } from "./FullscreenBar";
 import { FloatingPanel } from "./FloatingPanel";
+import { BoardHelp } from "./BoardHelp";
 import { buildGradeFacts } from "@grip/core/talkGrade";
 import { emptyTalkTrack, scoreTalkTrack, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import { colors, font } from "../lib/tokens";
@@ -767,7 +768,6 @@ export default function ArchBoard() {
                 canvasRef={canvasRef}
                 view={view}
                 fullscreen={isFullscreen}
-                empty={nodes.length === 0}
                 onPointerMove={pointer.moveConnectionIfActive}
                 onPointerUp={pointer.finishConnectionIfActive}
                 onPointerCancel={pointer.cancelPointer}
@@ -803,6 +803,7 @@ export default function ArchBoard() {
                         talk={{ open: talkOpen, onToggle: () => setTalkOpen((value) => !value) }}
                       />
                     )}
+                    <BoardHelp empty={nodes.length === 0} />
                   </div>
                   {isFullscreen && (
                     <>
