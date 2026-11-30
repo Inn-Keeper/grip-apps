@@ -32,18 +32,23 @@ export function TalkSummary({ answered, grade, rating, gradeDetail, onOpen }: Pr
         {tile(t("talk.tileSelf"), rating === null ? null : String(rating))}
       </dl>
       <div className={styles.segments}>
-        {TALK_TRACK_SECTIONS.map((section) => {
+        {TALK_TRACK_SECTIONS.map((section, index) => {
           const verdict = gradeDetail?.suggestion.sections.find((item) => item.section === section.id)?.verdict;
           const drafted = answered.includes(section.id);
           // Before grading a segment only says whether the section has text.
-          const color = verdict && verdict !== "missing" ? VERDICTS[verdict].color : !verdict && drafted ? colors.accent : colors.borderSoft;
+          const tealed = !verdict && drafted;
+          const color = verdict && verdict !== "missing" ? VERDICTS[verdict].color : tealed ? undefined : colors.borderSoft;
           const status = verdict ? t(VERDICTS[verdict].key) : t(drafted ? "talk.statusDrafted" : "talk.statusEmpty");
           return (
             <button
               key={section.id}
               type="button"
               className={styles.segment}
-              style={{ background: color }}
+              data-drafted={tealed || undefined}
+              style={{
+                background: color,
+                ["--i" as string]: index,
+              }}
               aria-label={t("talk.segment", { label: section.label, status })}
               title={`${section.label}: ${status}`}
               onClick={() => onOpen(section.id)}
