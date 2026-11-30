@@ -17,7 +17,9 @@ type Props = {
   // The arrow being drawn with the Arrow or Line tool, before it is committed.
   draft: (Points & { heads: string }) | null;
   size: { width: number; height: number };
-  toBoard: (e: React.PointerEvent) => { x: number; y: number } | null;
+  toBoard: (e: { clientX: number; clientY: number }) => { x: number; y: number } | null;
+  autoPan: (clientX: number, clientY: number, replay: () => void) => void;
+  stopAutoPan: () => void;
   onSelect: (id: string) => void;
   onMove: (id: string, points: Points) => void;
   onRemove: (id: string) => void;
@@ -39,7 +41,7 @@ function Line({ p, color, dashed, heads }: { p: Points; color: string | undefine
 
 // Free arrows and lines: never graded, ends stay where they are dropped.
 // Drag the line to move it, drag an end to reshape it; arrows nudge, Delete removes.
-export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, onSelect, onMove, onRemove }: Props) {
+export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, autoPan, stopAutoPan, onSelect, onMove, onRemove }: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [live, setLive] = useState<Points | null>(null);
 
@@ -51,17 +53,30 @@ export function BoardFreeArrows({ arrows, selectedId, draft, size, toBoard, onSe
     ev.currentTarget.setPointerCapture(ev.pointerId);
     setDrag({ id: n.id, part, from, points: pointsOf(n) });
   };
-  const move = (ev: React.PointerEvent) => {
-    const point = drag && toBoard(ev);
+  // Every point stays on the board, as shapes do; a whole line stops when either end reaches an edge.
+  const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+  const moveTo = (clientX: number, clientY: number) => {
+    const point = drag && toBoard({ clientX, clientY });
     if (!drag || !point) return;
-    const dx = point.x - drag.from.x;
-    const dy = point.y - drag.from.y;
     const p = drag.points;
-    if (drag.part === "start") setLive({ ...p, x: p.x + dx, y: p.y + dy });
-    else if (drag.part === "end") setLive({ ...p, x2: p.x2 + dx, y2: p.y2 + dy });
-    else setLive({ x: p.x + dx, y: p.y + dy, x2: p.x2 + dx, y2: p.y2 + dy });
+    let dx = point.x - drag.from.x;
+    let dy = point.y - drag.from.y;
+    if (drag.part === "start") setLive({ ...p, x: clamp(p.x + dx, 0, size.width), y: clamp(p.y + dy, 0, size.height) });
+    else if (drag.part === "end") setLive({ ...p, x2: clamp(p.x2 + dx, 0, size.width), y2: clamp(p.y2 + dy, 0, size.height) });
+    else {
+      dx = clamp(dx, -Math.min(p.x, p.x2), size.width - Math.max(p.x, p.x2));
+      dy = clamp(dy, -Math.min(p.y, p.y2), size.height - Math.max(p.y, p.y2));
+      setLive({ x: p.x + dx, y: p.y + dy, x2: p.x2 + dx, y2: p.y2 + dy });
+    }
+  };
+  const move = (ev: React.PointerEvent) => {
+    if (!drag) return;
+    const { clientX, clientY } = ev;
+    moveTo(clientX, clientY);
+    autoPan(clientX, clientY, () => moveTo(clientX, clientY));
   };
   const end = () => {
+    stopAutoPan();
     if (drag && live) onMove(drag.id, live);
     setDrag(null);
     setLive(null);

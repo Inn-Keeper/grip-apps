@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MAX_SCALE, clampView, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import { MAX_SCALE, clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
 
 test("zooming keeps the board point under the anchor fixed", () => {
   const view = { scale: 1, x: 30, y: -20 };
@@ -50,4 +50,13 @@ test("the board always covers the canvas: no pan past its edges, no zoom below f
   assert.deepEqual(clampView({ scale: 1, x: -5000, y: -5000 }, size, world), { scale: 1, x: -3200, y: -2400 });
   assert.deepEqual(clampView({ scale: 0.25, x: -50, y: 0 }, { width: 1400, height: 900 }, world), { scale: 0.35, x: 0, y: 0 });
   assert.deepEqual(clampView({ scale: 1, x: -300, y: -200 }, size, world), { scale: 1, x: -300, y: -200 });
+});
+
+test("a drag near or past an edge pans that way, faster the deeper it goes", () => {
+  const size = { width: 800, height: 600 };
+  assert.deepEqual(edgeVelocity({ x: 400, y: 300 }, size), { dx: 0, dy: 0 });
+  const near = edgeVelocity({ x: 780, y: 300 }, size);
+  assert.ok(near.dx > 0 && near.dy === 0);
+  assert.ok(edgeVelocity({ x: 790, y: 300 }, size).dx > near.dx);
+  assert.deepEqual(edgeVelocity({ x: -500, y: 900 }, size), { dx: -16, dy: 16 });
 });

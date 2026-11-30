@@ -8,7 +8,10 @@ import type { BoardNode, ConnectDrag, DragRef } from "./types";
 type Options = {
   nodes: BoardNode[];
   setNodes: (nodes: BoardNode[]) => void;
-  canvasPoint: (e: React.PointerEvent) => { x: number; y: number } | null;
+  canvasPoint: (e: { clientX: number; clientY: number }) => { x: number; y: number } | null;
+  /** Scrolls the board while a drag nears a canvas edge, replaying the drag each frame. */
+  autoPan: (clientX: number, clientY: number, replay: () => void) => void;
+  stopAutoPan: () => void;
   addEdge: (from: string, to: string) => void;
   // A finished drag becomes one undo step.
   onMoved: (nodes: BoardNode[]) => void;
@@ -16,7 +19,7 @@ type Options = {
 
 // Pointer work on the canvas: dragging nodes, dragging from a handle to connect.
 // Drag frames are batched per animation frame; only the drop is committed.
-export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved }: Options) {
+export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan }: Options) {
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [connectDrag, setConnectDrag] = useState<ConnectDrag | null>(null);
   const connectDragRef = useRef<ConnectDrag | null>(null);
@@ -72,6 +75,7 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
   };
 
   const resetDrag = () => {
+    stopAutoPan();
     if (dragFrameRef.current !== null) window.cancelAnimationFrame(dragFrameRef.current);
     dragFrameRef.current = null;
     pendingNodesRef.current = null;
@@ -86,8 +90,16 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
 
   const onNodePointerMove = (e: React.PointerEvent) => {
     if (connectDragRef.current) return moveConnection(e);
+    if (!dragRef.current) return;
+    const { clientX, clientY } = e;
+    dragTo(clientX, clientY);
+    autoPan(clientX, clientY, () => dragTo(clientX, clientY));
+  };
+
+  // The board point under the pointer moves as the view auto-pans, so this reruns per frame.
+  const dragTo = (clientX: number, clientY: number) => {
     const d = dragRef.current;
-    const point = d && canvasPoint(e);
+    const point = d && canvasPoint({ clientX, clientY });
     if (!d || !point) return;
     const dragged = nodes.find((n) => n.id === d.id);
     const { width, height } = dragged ? nodeSize(dragged, { width: NODE_W, height: NODE_H }) : { width: NODE_W, height: NODE_H };

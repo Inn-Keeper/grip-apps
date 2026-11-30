@@ -20,6 +20,22 @@ export function clampView(view, size, world) {
   return { scale, x: clamp(view.x, size.width, world.width), y: clamp(view.y, size.height, world.height) };
 }
 
+// Dragging within this many pixels of a canvas edge (or past it) scrolls the board that way.
+const EDGE_ZONE = 48;
+const EDGE_MAX_SPEED = 16;
+
+/**
+ * Pixels per frame to pan while a drag sits near or past the canvas edges; zero far from them.
+ * Positive dx/dy move the view right/down (toward higher board coordinates).
+ */
+export function edgeVelocity(point, size) {
+  const axis = (at, length) => {
+    const depth = at < EDGE_ZONE ? at - EDGE_ZONE : at > length - EDGE_ZONE ? at - (length - EDGE_ZONE) : 0;
+    return Math.max(-EDGE_MAX_SPEED, Math.min(EDGE_MAX_SPEED, (depth / EDGE_ZONE) * EDGE_MAX_SPEED));
+  };
+  return { dx: axis(point.x, size.width), dy: axis(point.y, size.height) };
+}
+
 /** Board point under a screen point (both relative to the canvas top-left). */
 export function screenToBoard(view, point) {
   return { x: (point.x - view.x) / view.scale, y: (point.y - view.y) / view.scale };

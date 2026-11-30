@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import type { BoardNode } from "./types";
 import { NODE_H, NODE_W, WORLD } from "./constants";
 import { nodeSize } from "@grip/core/arch";
-import { clampView, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import { clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
 
 export type View = { scale: number; x: number; y: number };
 
@@ -63,6 +63,35 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
   const fit = useCallback((nodes: BoardNode[]) => {
     setView(fitView(nodes, size(), (n: BoardNode) => nodeSize(n, NODE_SIZE)));
   }, [setView, size]);
+
+  // Edge auto-pan while dragging: each frame scrolls toward the edge the pointer is near, then
+  // replays the drag so the element stays under the pointer. Stops at the board limits.
+  const autoPanRef = useRef<{ x: number; y: number; replay: () => void; frame: number | null } | null>(null);
+  const stopAutoPan = useCallback(() => {
+    const current = autoPanRef.current;
+    if (current?.frame != null) window.cancelAnimationFrame(current.frame);
+    autoPanRef.current = null;
+  }, []);
+  const autoPan = useCallback((clientX: number, clientY: number, replay: () => void) => {
+    const current = autoPanRef.current ?? { x: 0, y: 0, replay, frame: null };
+    Object.assign(current, { x: clientX, y: clientY, replay });
+    autoPanRef.current = current;
+    if (current.frame != null) return;
+    const step = () => {
+      const pan = autoPanRef.current;
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (!pan || !rect) return;
+      const { dx, dy } = edgeVelocity({ x: pan.x - rect.left, y: pan.y - rect.top }, size());
+      const before = viewRef.current;
+      if (dx || dy) setView({ ...before, x: before.x - dx, y: before.y - dy });
+      const after = viewRef.current;
+      // Nothing moved: either away from the edges or already at the board's limit.
+      if (after.x === before.x && after.y === before.y) { pan.frame = null; return; }
+      pan.replay();
+      pan.frame = window.requestAnimationFrame(step);
+    };
+    current.frame = window.requestAnimationFrame(step);
+  }, [canvasRef, setView, size]);
 
   /** True once, right after a pan, so the canvas click handler can ignore it. */
   const consumePan = useCallback(() => {
@@ -188,5 +217,5 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     };
   }, [canvasRef, fit, nodesRef, setView, size, zoomStep]);
 
-  return { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan };
+  return { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan, autoPan, stopAutoPan };
 }

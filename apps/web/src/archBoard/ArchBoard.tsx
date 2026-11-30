@@ -134,16 +134,18 @@ export default function ArchBoard() {
   // A free board has no checklist: no steps, no Evaluate, no design score.
   const free = isFreeScenario(scenarioId);
 
-  const boardPoint = (e: React.PointerEvent) => (canvasRef.current ? toBoard(e.clientX, e.clientY) : null);
+  const boardPoint = (e: { clientX: number; clientY: number }) => (canvasRef.current ? toBoard(e.clientX, e.clientY) : null);
   const nodesRef = useRef<BoardNode[]>([]);
   nodesRef.current = nodes;
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan } = useBoardViewport(canvasRef, nodesRef);
+  const { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan, autoPan, stopAutoPan } = useBoardViewport(canvasRef, nodesRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
     canvasPoint: (e) => boardPoint(e),
     addEdge: (from, to) => addEdge(from, to),
     onMoved: board.recordNodes,
+    autoPan,
+    stopAutoPan,
   });
   const { connectFrom, connectDrag, cancelConnection } = pointer;
   // Entering or leaving full screen resizes the canvas; frame the board for the new size.
@@ -818,6 +820,8 @@ export default function ArchBoard() {
                   draft={arrowDraft && { ...arrowDraft, heads: tool === "line" ? "none" : "end" }}
                   size={WORLD}
                   toBoard={boardPoint}
+                  autoPan={autoPan}
+                  stopAutoPan={stopAutoPan}
                   onSelect={setStyleTargetId}
                   onMove={(id, points) => patchNode(id, points)}
                   onRemove={removeNode}
