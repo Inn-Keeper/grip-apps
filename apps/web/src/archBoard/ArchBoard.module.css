@@ -42,7 +42,7 @@
 .handle::after {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: var(--dot-inset, 7px);
   border: 2px solid var(--arch-canvas);
   border-radius: 50%;
   background: var(--node-color);

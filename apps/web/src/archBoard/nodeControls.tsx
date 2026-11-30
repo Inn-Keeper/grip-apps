@@ -22,6 +22,14 @@ type HandleProps = {
 // A side circle: drag from it to draw a graded arrow; Enter or Space connects from the keyboard.
 // Only the left and right circles are tab stops: four per node would bury the board in Tab presses,
 // and they all start the same connection.
+// Mouse: a small target that barely reaches into the node, so grabbing near the edge moves the node.
+// Touch keeps a finger-sized target centred on the edge.
+const coarsePointer = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+const HIT = coarsePointer ? 32 : 22;
+// How far the target sits outside the node's edge (the rest of it overlaps the node).
+const OUTSIDE = coarsePointer ? 16 : 15;
+const DOT = coarsePointer ? 18 : 10;
+
 export function ConnectHandle({ side, size, color, name, isSource, connect, onActivate }: HandleProps) {
   const vertical = side === "top" || side === "bottom";
   return (
@@ -37,10 +45,11 @@ export function ConnectHandle({ side, size, color, name, isSource, connect, onAc
       tabIndex={vertical ? -1 : undefined}
       style={{
         position: "absolute",
-        [side]: -16,
-        ...(vertical ? { left: size.w / 2 - 16 } : { top: size.h / 2 - 16 }),
-        width: 32,
-        height: 32,
+        [side]: -OUTSIDE,
+        ...(vertical ? { left: size.w / 2 - HIT / 2 } : { top: size.h / 2 - HIT / 2 }),
+        width: HIT,
+        height: HIT,
+        ["--dot-inset" as string]: `${(HIT - DOT) / 2}px`,
         borderRadius: "50%",
         border: "none",
         background: "transparent",

@@ -19,6 +19,7 @@ because they have to be applied by hand.
 - Arch Board: Fit, selection rectangles and the group outline measure free text at its real size, so long text is no longer cropped by Fit or missed by a selection.
 - Arch Board: when the browser refuses full screen, a short note above the zoom controls says so instead of the button silently doing nothing.
 - Arch Board connections are softer: thinner, slightly transparent lines so the components lead; a selected or highlighted connection still comes forward, and async ones stay dashed.
+- Arch Board connection handles are smaller with a mouse (a 10px dot, a 22px target that barely reaches into the node), so grabbing a node near its edge moves it instead of starting a connection. Touch keeps the larger target.
 
 - Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
 
