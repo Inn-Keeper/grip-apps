@@ -36,6 +36,9 @@ export function BoardSurface({ canvasRef, view, fullscreen, onPointerMove, onPoi
       data-tool={textTool ? "text" : undefined}
       onClick={(e) => onCanvasClick((e.target as HTMLElement).dataset.boardSurface === "true", e)}
       onDoubleClick={(e) => onCanvasDoubleClick((e.target as HTMLElement).dataset.boardSurface === "true", e)}
+      // The canvas clips but can still be scrolled by the browser to reveal focused or typed text,
+      // which shifts the board and its toolbars; panning is the view's job, so pin it.
+      onScroll={(e) => { e.currentTarget.scrollLeft = 0; e.currentTarget.scrollTop = 0; }}
       style={{
         position: "relative",
         minWidth: 0,
