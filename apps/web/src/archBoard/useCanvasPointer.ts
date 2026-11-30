@@ -29,6 +29,10 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
   const dragRef = useRef<DragRef | null>(null);
   const dragFrameRef = useRef<number | null>(null);
   const pendingNodesRef = useRef<BoardNode[] | null>(null);
+  // A group drag started on empty canvas inside the selection, not on a member: the canvas forwards its moves.
+  const canvasGrabRef = useRef(false);
+  // That drag moved, so the click the browser sends after it must not clear the selection.
+  const grabbedRef = useRef(false);
 
   const setDrag = (next: ConnectDrag | null) => {
     connectDragRef.current = next;
@@ -136,7 +140,18 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     });
   };
 
+  /** Starts moving the given group from a press on empty canvas inside its outline. */
+  const startGroupDrag = (clientX: number, clientY: number, ids: string[]) => {
+    const point = canvasPoint({ clientX, clientY });
+    const members = nodes.filter((node) => ids.includes(node.id));
+    if (!point || members.length === 0) return;
+    canvasGrabRef.current = true;
+    dragRef.current = { id: members[0]!.id, dx: 0, dy: 0, moved: false, group: { start: point, nodes: members } };
+  };
+
   const onNodePointerUp = (e: React.PointerEvent) => {
+    if (canvasGrabRef.current) grabbedRef.current = dragRef.current?.moved ?? false;
+    canvasGrabRef.current = false;
     if (connectDragRef.current) return finishConnection(e);
     if (dragRef.current?.moved) {
       const finalNodes = pendingNodesRef.current ?? nodes;
@@ -160,9 +175,22 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     cancelConnection,
     startConnection,
     // Canvas-level handlers only act while a connection line is being dragged.
-    moveConnectionIfActive: (e: React.PointerEvent) => { if (connectDragRef.current) moveConnection(e); },
-    finishConnectionIfActive: (e: React.PointerEvent) => { if (connectDragRef.current) finishConnection(e); },
-    cancelPointer: () => { resetDrag(); cancelConnection(); },
+    moveConnectionIfActive: (e: React.PointerEvent) => {
+      if (connectDragRef.current) moveConnection(e);
+      else if (canvasGrabRef.current) onNodePointerMove(e);
+    },
+    finishConnectionIfActive: (e: React.PointerEvent) => {
+      if (connectDragRef.current) finishConnection(e);
+      else if (canvasGrabRef.current) onNodePointerUp(e);
+    },
+    startGroupDrag,
+    /** True once, right after a group was moved from empty canvas, so its click is ignored. */
+    consumeGroupGrab: () => {
+      const grabbed = grabbedRef.current;
+      grabbedRef.current = false;
+      return grabbed;
+    },
+    cancelPointer: () => { canvasGrabRef.current = false; resetDrag(); cancelConnection(); },
     onNodePointerDown,
     onNodePointerMove,
     onNodePointerUp,

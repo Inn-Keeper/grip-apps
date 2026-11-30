@@ -135,6 +135,8 @@
 .textNote { border: 1px dashed transparent; border-radius: 6px; }
 .textNote:hover, .textNote:focus-visible, .textNote[data-editing] { border-color: var(--arch-border); }
 .textNote[data-selected] { border-color: var(--arch-accent); border-style: solid; }
+/* The outline of a multi-selection; dragging inside it moves the group. */
+.groupBox { position: absolute; z-index: 1; pointer-events: none; border: 1px dashed var(--arch-accent); border-radius: 6px; }
 /* The right-drag selection rectangle. */
 .selectBox { position: absolute; z-index: 2; pointer-events: none; border: 1px solid var(--arch-accent); border-radius: 2px; background: color-mix(in srgb, var(--arch-accent) 12%, transparent); }
 .textNote:focus-visible { outline: 3px solid var(--arch-accent); outline-offset: 3px; }

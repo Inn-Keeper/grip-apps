@@ -494,7 +494,7 @@ export const pt = {
   "board.help.connect": "Arraste do conector de um nó até outro nó para ligá-los",
   "board.help.pan": "Arraste o espaço vazio ou role para se mover",
   "board.help.panTouch": "Arraste o espaço vazio para se mover",
-  "board.help.select": "Arraste com o botão direito para selecionar vários, Ctrl/⌘ A para todos; arraste um para mover juntos",
+  "board.help.select": "Arraste com o botão direito para selecionar vários, Ctrl/⌘ A para todos; arraste dentro da seleção para movê-la",
   "board.help.selectTouch": "Com teclado, Ctrl/⌘ A seleciona tudo para mover junto",
   "board.help.zoom": "Ctrl/⌘ + rolagem ou pinça para zoom; 0 enquadra o diagrama",
   "board.help.zoomTouch": "Pinça para zoom; Encaixe enquadra o diagrama",

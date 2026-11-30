@@ -47,7 +47,7 @@ import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, grad
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
-import { clampGroupDelta, idsInRect, moveBy } from "./selection.js";
+import { boundsOf, clampGroupDelta, idsInRect, moveBy } from "./selection.js";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { WorkflowSteps, type RailAction } from "./WorkflowSteps";
 import { useBoardShortcuts } from "./useBoardShortcuts";
@@ -145,7 +145,8 @@ export default function ArchBoard() {
   // The 0 key runs the same Fit as the button, set once fitDiagram exists below.
   const fitKeyRef = useRef<(() => void) | null>(null);
   const selectRectRef = useRef<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>(null);
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef);
+  const grabRef = useRef<((event: PointerEvent) => boolean) | null>(null);
+  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef, grabRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
@@ -568,6 +569,26 @@ export default function ArchBoard() {
   const selectOne = (id: string) => { if (!group.includes(id)) select([id]); };
   const isSelected = (id: string) => styleTargetId === id || group.includes(id);
   selectRectRef.current = (rect) => select(idsInRect(nodes, rect, { width: NODE_W, height: NODE_H }));
+  // The group's outline on the board, padded a little so its gaps are easy to grab.
+  const groupBounds = (() => {
+    const members = nodes.filter((n) => group.includes(n.id));
+    if (members.length < 2) return null;
+    const boxes = members.map((n) => boundsOf(n, { width: NODE_W, height: NODE_H }));
+    const pad = 12;
+    return {
+      left: Math.min(...boxes.map((b) => b.left)) - pad,
+      top: Math.min(...boxes.map((b) => b.top)) - pad,
+      right: Math.max(...boxes.map((b) => b.right)) + pad,
+      bottom: Math.max(...boxes.map((b) => b.bottom)) + pad,
+    };
+  })();
+  // Like Miro and Figma: a press anywhere inside the selection's outline moves the group instead of panning.
+  grabRef.current = (event) => {
+    const point = toBoard(event.clientX, event.clientY);
+    if (!groupBounds || point.x < groupBounds.left || point.x > groupBounds.right || point.y < groupBounds.top || point.y > groupBounds.bottom) return false;
+    pointer.startGroupDrag(event.clientX, event.clientY, group);
+    return true;
+  };
   // Right-click on an element selects only that element; left presses drag as before.
   const dragFor = (n: BoardNode) => ({
     down: (e: React.PointerEvent) => (e.button === 2 ? select([n.id]) : pointer.onNodePointerDown(e, n)),
@@ -832,7 +853,7 @@ export default function ArchBoard() {
                 onPointerCancel={pointer.cancelPointer}
                 // A click that ends a pan is not a click on the board.
                 onCanvasClick={(onSurface, e) => {
-                  if (consumePan() || !onSurface) return;
+                  if (pointer.consumeGroupGrab() || consumePan() || !onSurface) return;
                   setStyleTargetId(null);
                   setGroup([]);
                   if (tool === "text") addText(e.clientX, e.clientY);
@@ -846,6 +867,12 @@ export default function ArchBoard() {
                   {(tool === "arrow" || tool === "line") && (
                     <DrawLayer toBoard={boardPoint} onDraft={(p) => setArrowDraft(p)} onDone={addArrow} />
                   )}
+                  {groupBounds && <div className={styles.groupBox} style={{
+                    left: groupBounds.left * view.scale + view.x,
+                    top: groupBounds.top * view.scale + view.y,
+                    width: (groupBounds.right - groupBounds.left) * view.scale,
+                    height: (groupBounds.bottom - groupBounds.top) * view.scale,
+                  }} />}
                   {selectBox && <div className={styles.selectBox} style={{
                     left: selectBox.x,
                     top: selectBox.y,

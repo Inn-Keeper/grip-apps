@@ -27,6 +27,8 @@ export function useBoardViewport(
   fitKeyRef?: RefObject<(() => void) | null>,
   // A right-drag on empty canvas ends here with the board-space rectangle it covered.
   onSelectRectRef?: RefObject<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>,
+  // A left press on empty canvas is offered here first; true means it moves a selection instead of panning.
+  grabRef?: RefObject<((event: PointerEvent) => boolean) | null>,
 ) {
   const [view, setViewState] = useState<View>({ scale: 1, x: 0, y: 0 });
   // The selection rectangle being right-dragged, in canvas pixels, for drawing.
@@ -171,6 +173,10 @@ export function useBoardViewport(
         return;
       }
       if (!isSurface(event.target) || (event.button !== 0 && event.button !== 1)) return;
+      if (event.button === 0 && grabRef?.current?.(event)) {
+        try { el.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+        return;
+      }
       const point = local(event);
       pan = { id: event.pointerId, start: point, last: point, moved: false };
       // Capture keeps the pan going if the pointer leaves the canvas; a pointer that is already gone can't be captured.
@@ -261,7 +267,7 @@ export function useBoardViewport(
       el.removeEventListener("pointercancel", pointerUp);
       el.removeEventListener("keydown", keydown);
     };
-  }, [canvasRef, fit, fitKeyRef, nodesRef, onSelectRectRef, setView, size, zoomStep]);
+  }, [canvasRef, fit, fitKeyRef, grabRef, nodesRef, onSelectRectRef, setView, size, zoomStep]);
 
   return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, consumePan, autoPan, stopAutoPan, selectBox };
 }

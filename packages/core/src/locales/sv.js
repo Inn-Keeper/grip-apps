@@ -494,7 +494,7 @@ export const sv = {
   "board.help.connect": "Dra från en nods handtag till en annan nod för att koppla ihop dem",
   "board.help.pan": "Dra i tom yta eller scrolla för att flytta runt",
   "board.help.panTouch": "Dra i tom yta för att flytta runt",
-  "board.help.select": "Högerdra för att markera flera, Ctrl/⌘ A för alla; dra en för att flytta dem tillsammans",
+  "board.help.select": "Högerdra för att markera flera, Ctrl/⌘ A för alla; dra var som helst i markeringen för att flytta den",
   "board.help.selectTouch": "Med tangentbord markerar Ctrl/⌘ A allt så att det flyttas tillsammans",
   "board.help.zoom": "Ctrl/⌘ + scroll eller nyp för att zooma; 0 anpassar diagrammet",
   "board.help.zoomTouch": "Nyp för att zooma; Passar ramar in diagrammet",
