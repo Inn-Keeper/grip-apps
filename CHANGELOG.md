@@ -16,6 +16,7 @@ because they have to be applied by hand.
 
 - Arch Board: panning, zooming and Fit can no longer show empty canvas past the board's top-left corner, where nothing could be placed. The board always fills the canvas, as on mobile, and a resized window re-clamps it.
 - Arch Board: dragging a component, shape, text or free arrow near or past the canvas edge now scrolls the board that way, faster the deeper you go, so anything can be carried to any part of the board. It stops at the board's edges, and free arrows are now kept on the board like everything else.
+- Arch Board: Fit (button or 0) centres the whole diagram on its middle point. When the diagram sits too close to the board's edge for that, Fit first moves it inward as one undo step. Loading a board or entering full screen never moves it.
 
 ### Changed
 

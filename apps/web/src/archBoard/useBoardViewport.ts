@@ -21,7 +21,7 @@ const isSurface = (target: EventTarget | null) =>
  * dragging empty space pan, two fingers pinch, and with the canvas focused arrows pan, +/- zoom and
  * 0 fits. Listeners are native (non-passive) so the page itself never zooms or scrolls underneath.
  */
-export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, nodesRef: RefObject<BoardNode[]>) {
+export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, nodesRef: RefObject<BoardNode[]>, fitKeyRef?: RefObject<(() => void) | null>) {
   const [view, setViewState] = useState<View>({ scale: 1, x: 0, y: 0 });
   const viewRef = useRef(view);
   // A pan just ended: the click that follows it is not a "click on empty canvas".
@@ -60,9 +60,21 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     setView(zoomAt(viewRef.current, center(), 1 / viewRef.current.scale));
   }, [center, setView]);
 
+  // Frames the nodes with their middle at the canvas centre. The clamp may zoom in further
+  // (so the board covers the canvas), so recentre at the final scale.
   const fit = useCallback((nodes: BoardNode[]) => {
-    setView(fitView(nodes, size(), (n: BoardNode) => nodeSize(n, NODE_SIZE)));
+    const canvas = size();
+    const framed = fitView(nodes, canvas, (n: BoardNode) => nodeSize(n, NODE_SIZE));
+    const middle = screenToBoard(framed, { x: canvas.width / 2, y: canvas.height / 2 });
+    const scale = clampView(framed, canvas, WORLD).scale;
+    setView({ scale, x: canvas.width / 2 - middle.x * scale, y: canvas.height / 2 - middle.y * scale });
   }, [setView, size]);
+
+  /** The scale Fit would land on for these nodes, after the board-covering clamp. */
+  const fitScale = useCallback((nodes: BoardNode[]) => {
+    const canvas = size();
+    return clampView(fitView(nodes, canvas, (n: BoardNode) => nodeSize(n, NODE_SIZE)), canvas, WORLD).scale;
+  }, [size]);
 
   // Edge auto-pan while dragging: each frame scrolls toward the edge the pointer is near, then
   // replays the drag so the element stays under the pointer. Stops at the board limits.
@@ -192,7 +204,7 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
       if (panKey) panBy(panKey[0], panKey[1]);
       else if (event.key === "+" || event.key === "=") zoomStep(1);
       else if (event.key === "-") zoomStep(-1);
-      else if (event.key === "0") fit(nodesRef.current ?? []);
+      else if (event.key === "0") (fitKeyRef?.current ?? (() => fit(nodesRef.current ?? [])))();
       else return;
       event.preventDefault();
     };
@@ -215,7 +227,7 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
       el.removeEventListener("pointercancel", pointerUp);
       el.removeEventListener("keydown", keydown);
     };
-  }, [canvasRef, fit, nodesRef, setView, size, zoomStep]);
+  }, [canvasRef, fit, fitKeyRef, nodesRef, setView, size, zoomStep]);
 
-  return { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan, autoPan, stopAutoPan };
+  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, consumePan, autoPan, stopAutoPan };
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MAX_SCALE, clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import { MAX_SCALE, centeringShift, clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
 
 test("zooming keeps the board point under the anchor fixed", () => {
   const view = { scale: 1, x: 30, y: -20 };
@@ -59,4 +59,14 @@ test("a drag near or past an edge pans that way, faster the deeper it goes", () 
   assert.ok(near.dx > 0 && near.dy === 0);
   assert.ok(edgeVelocity({ x: 790, y: 300 }, size).dx > near.dx);
   assert.deepEqual(edgeVelocity({ x: -500, y: 900 }, size), { dx: -16, dy: 16 });
+});
+
+test("a diagram too close to the board's edge moves inward just enough to be centred", () => {
+  const world = { width: 4000, height: 3000 };
+  const size = { width: 800, height: 600 };
+  const box = { width: 100, height: 50 };
+  // Middle at (50, 25); centring at scale 1 needs it at least (400, 300) from the corner.
+  assert.deepEqual(centeringShift([{ x: 0, y: 0 }], size, box, world, 1), { dx: 350, dy: 275 });
+  assert.deepEqual(centeringShift([{ x: 1000, y: 1000 }], size, box, world, 1), { dx: 0, dy: 0 });
+  assert.deepEqual(centeringShift([{ x: 3900, y: 2950 }], size, box, world, 1), { dx: -350, dy: -275 });
 });

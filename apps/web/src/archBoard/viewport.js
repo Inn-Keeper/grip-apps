@@ -20,6 +20,24 @@ export function clampView(view, size, world) {
   return { scale, x: clamp(view.x, size.width, world.width), y: clamp(view.y, size.height, world.height) };
 }
 
+/**
+ * How far to move a whole diagram so its middle can sit at the canvas centre at `scale`
+ * without the view passing the board's edges (see clampView). Zero when it already can.
+ */
+export function centeringShift(nodes, size, nodeSize, world, scale) {
+  if (nodes.length === 0 || !size.width || !size.height) return { dx: 0, dy: 0 };
+  const sizeOf = typeof nodeSize === "function" ? nodeSize : () => nodeSize;
+  const axis = (starts, ends, screen, length) => {
+    const mid = (Math.min(...starts) + Math.max(...ends)) / 2;
+    const half = screen / (2 * scale);
+    return Math.round(Math.max(0, half - mid) - Math.max(0, mid - (length - half)));
+  };
+  return {
+    dx: axis(nodes.map((n) => n.x), nodes.map((n) => n.x + sizeOf(n).width), size.width, world.width),
+    dy: axis(nodes.map((n) => n.y), nodes.map((n) => n.y + sizeOf(n).height), size.height, world.height),
+  };
+}
+
 // Dragging within this many pixels of a canvas edge (or past it) scrolls the board that way.
 const EDGE_ZONE = 48;
 const EDGE_MAX_SPEED = 16;

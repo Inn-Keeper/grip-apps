@@ -45,6 +45,7 @@ import { useBoardDocument, type BoardDoc } from "./useBoardDocument";
 import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, gradeVerdict, topologyChanged } from "@grip/core/gradeState";
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
+import { centeringShift } from "./viewport.js";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { WorkflowSteps, type RailAction } from "./WorkflowSteps";
 import { useBoardShortcuts } from "./useBoardShortcuts";
@@ -137,7 +138,9 @@ export default function ArchBoard() {
   const boardPoint = (e: { clientX: number; clientY: number }) => (canvasRef.current ? toBoard(e.clientX, e.clientY) : null);
   const nodesRef = useRef<BoardNode[]>([]);
   nodesRef.current = nodes;
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, consumePan, autoPan, stopAutoPan } = useBoardViewport(canvasRef, nodesRef);
+  // The 0 key runs the same Fit as the button, set once fitDiagram exists below.
+  const fitKeyRef = useRef<(() => void) | null>(null);
+  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan } = useBoardViewport(canvasRef, nodesRef, fitKeyRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
@@ -546,6 +549,24 @@ export default function ArchBoard() {
   const leaveThen = (run: () => void) => () => { if (document.fullscreenElement) void document.exitFullscreen(); run(); };
   const fullscreenAction = kind === "add" || kind === "describe" ? primaryAction : { ...primaryAction, onClick: leaveThen(primaryAction.onClick) };
 
+  // Fit centres the whole diagram. When it sits too close to the board's edge for that, the
+  // diagram first moves inward as one undo step; automatic framing (load, full screen) never moves it.
+  const fitDiagram = () => {
+    const shift = centeringShift(nodes, canvasSize(), (n: BoardNode) => nodeSize(n, { width: NODE_W, height: NODE_H }), WORLD, fitScale(nodes));
+    if (!shift.dx && !shift.dy) return fit(nodes);
+    const moved = nodes.map((n) => ({
+      ...n,
+      x: n.x + shift.dx,
+      y: n.y + shift.dy,
+      ...(n.x2 === undefined ? {} : { x2: n.x2 + shift.dx }),
+      ...(n.y2 === undefined ? {} : { y2: n.y2 + shift.dy }),
+    }));
+    board.setNodes(moved);
+    board.recordNodes(moved);
+    fit(moved);
+  };
+  fitKeyRef.current = fitDiagram;
+
   const talkTrack = (
     <TalkTrack
       sections={talkSections}
@@ -798,7 +819,7 @@ export default function ArchBoard() {
                     onZoomIn={() => zoomStep(1)}
                     onZoomOut={() => zoomStep(-1)}
                     onReset={resetZoom}
-                    onFit={() => fit(nodes)}
+                    onFit={fitDiagram}
                     isFullscreen={isFullscreen}
                     onToggleFullscreen={canFullscreen ? toggleFullscreen : null}
                   />
