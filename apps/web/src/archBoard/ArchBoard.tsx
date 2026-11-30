@@ -8,6 +8,7 @@ import { SprintLog } from "./SprintLog";
 import { FullscreenBar } from "./FullscreenBar";
 import { FloatingPanel } from "./FloatingPanel";
 import { BoardHelp } from "./BoardHelp";
+import { BoardPorts } from "./BoardPorts";
 import { buildGradeFacts } from "@grip/core/talkGrade";
 import { emptyTalkTrack, scoreTalkTrack, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import { colors, font } from "../lib/tokens";
@@ -48,6 +49,7 @@ import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } 
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
 import { connectedSides } from "./boardGeometry.js";
+import { pickPorts } from "./ports.js";
 import { boundsOf, clampGroupDelta, idsInRect, moveBy } from "./selection.js";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { WorkflowSteps, type RailAction } from "./WorkflowSteps";
@@ -70,7 +72,7 @@ import {
   useSaveScenarioMutation,
   talkGradeEnabled,
 } from "./queries";
-import type { AugmentedScenario, BoardEdge, BoardNode, BoardSummary, SavedBoard, SprintResult } from "./types";
+import type { AugmentedScenario, BoardEdge, BoardNode, BoardSummary, Port, SavedBoard, SprintResult } from "./types";
 import { ROUND_MINUTES, formatClock } from "@grip/core/designTimer";
 import { ErrorText } from "../components/ErrorText";
 
@@ -152,7 +154,7 @@ export default function ArchBoard() {
     nodes,
     setNodes: board.setNodes,
     canvasPoint: (e) => boardPoint(e),
-    addEdge: (from, to) => addEdge(from, to),
+    addEdge: (from, to, how) => addEdge(from, to, how),
     onMoved: board.recordNodes,
     autoPan,
     stopAutoPan,
@@ -378,7 +380,12 @@ export default function ArchBoard() {
     setGroup((current) => current.filter((member) => member !== id));
   };
   const patchNode = (id: string, patch: Partial<BoardNode>) => edit(boardEdits.patchNode({ nodes, edges }, id, patch));
-  const addEdge = (from: string, to: string) => edit(boardEdits.addEdge({ nodes, edges }, from, to));
+  // New connections save their ports: the ring dragged from, and a free ring or the drop point where they land.
+  const addEdge = (from: string, to: string, how?: { fromSide?: Port["side"]; drop?: { x: number; y: number } }) => {
+    if (!nodeById[from] || !nodeById[to]) return;
+    const ports = pickPorts({ from, to, fromSide: how?.fromSide, drop: how?.drop }, edges, nodeById, sizeOf);
+    edit(boardEdits.addEdge({ nodes, edges }, from, to, ports));
+  };
   const removeEdge = (id: string) => {
     edit(boardEdits.removeEdge({ nodes, edges }, id));
     if (inspectingEdgeId === id) setInspectingEdgeId(null);
@@ -993,7 +1000,7 @@ export default function ArchBoard() {
                     connectedSides={wiredSides.get(n.id)}
                     isSource={connectFrom === n.id}
                     drag={dragFor(n)}
-                    connect={{ start: (e) => pointer.startConnection(e, n), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
+                    connect={{ start: (e, side) => pointer.startConnection(e, n, side), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
                     toBoard={boardPoint}
                     onActivate={() => pointer.onNodeClick(n)}
                     onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
@@ -1010,7 +1017,7 @@ export default function ArchBoard() {
                     inspecting={inspectingId === n.id}
                     highlighted={feedbackTarget?.nodeIds.includes(n.id) ?? false}
                     drag={dragFor(n)}
-                    connect={{ start: (e) => pointer.startConnection(e, n), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
+                    connect={{ start: (e, side) => pointer.startConnection(e, n, side), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
                     onActivate={() => pointer.onNodeClick(n)}
                     onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
                     onRemove={() => removeNode(n.id)}
@@ -1022,6 +1029,7 @@ export default function ArchBoard() {
                     onSelect={() => selectOne(n.id)}
                   />
                 ))}
+                <BoardPorts edges={edges} nodeById={nodeById} size={WORLD} />
               </BoardSurface>
             </div>
 

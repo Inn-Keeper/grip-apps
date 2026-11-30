@@ -6,7 +6,7 @@ import styles from "./ArchBoard.module.css";
 import { cornerButton, type ConnectSide } from "./boardControls";
 
 type PointerHandler = (e: React.PointerEvent) => void;
-export type ConnectHandlers = { start: PointerHandler; move: PointerHandler; finish: PointerHandler };
+export type ConnectHandlers = { start: (e: React.PointerEvent, side: ConnectSide) => void; move: PointerHandler; finish: PointerHandler };
 
 type HandleProps = {
   side: ConnectSide;
@@ -42,7 +42,7 @@ export function ConnectHandle({ side, size, color, name, isSource, connected = f
     <button
       className={styles.handle}
       data-connected={connected || undefined}
-      onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev); }}
+      onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev, side); }}
       onPointerMove={(ev) => { ev.stopPropagation(); connect.move(ev); }}
       onPointerUp={(ev) => { ev.stopPropagation(); connect.finish(ev); }}
       // detail 0: a keyboard press; mouse and touch connect by dragging.

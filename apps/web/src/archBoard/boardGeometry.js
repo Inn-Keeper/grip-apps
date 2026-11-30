@@ -1,4 +1,4 @@
-import { edgeGeometry } from "@grip/core/edgeGeometry";
+import { STANDARD, takenPorts } from "./ports.js";
 
 // Where a drag-to-connect line leaves its source: the middle of the side facing the pointer,
 // top or bottom when the pointer is more above or below than beside (as the drawn arrow does).
@@ -15,8 +15,8 @@ export function nodeAxisPoint(node, target, nodeSize) {
 }
 
 /**
- * The sides each connection uses, per node id, decided by the same geometry that draws it,
- * so a filled ring always sits where a line lands.
+ * The standard rings in use, per node id: a side whose middle ring carries a connection.
+ * Read from the same ports the edges are drawn from, so a filled ring always sits under a line.
  * @param {{ from: string, to: string }[]} edges
  * @param {Record<string, { x: number, y: number }>} nodeById
  * @param {(node: any) => { width: number, height: number }} sizeOf
@@ -24,16 +24,10 @@ export function nodeAxisPoint(node, target, nodeSize) {
  */
 export function connectedSides(edges, nodeById, sizeOf) {
   const sides = new Map();
-  const add = (id, side) => sides.set(id, (sides.get(id) ?? new Set()).add(side));
-  for (const e of edges) {
-    const a = nodeById[e.from];
-    const b = nodeById[e.to];
-    if (!a || !b) continue;
-    const g = edgeGeometry(a, b, sizeOf(a), sizeOf(b));
-    const out = g.vertical ? (g.dir > 0 ? "bottom" : "top") : (g.dir > 0 ? "right" : "left");
-    const back = { bottom: "top", top: "bottom", right: "left", left: "right" }[out];
-    add(e.from, out);
-    add(e.to, back);
+  for (const [key, ts] of takenPorts(edges, nodeById, sizeOf)) {
+    if (!ts.includes(STANDARD)) continue;
+    const [id, side] = key.split(":");
+    sides.set(id, (sides.get(id) ?? new Set()).add(side));
   }
   return sides;
 }

@@ -16,14 +16,19 @@ export type BoardNode = {
   y2?: number;
   style?: FreeStyle;
 };
+/** Where a connection meets a node: a side, and how far along it (0..1; 0.5 is the side's standard ring). */
+export type Port = { side: "top" | "right" | "bottom" | "left"; t: number };
 export type BoardEdge = {
   id: string;
   from: string;
   to: string;
   mode?: "sync" | "async";
   protocol?: string;
+  /** Saved ends of connections drawn since ports existed; older ones use the facing standard rings. */
+  fromPort?: Port;
+  toPort?: Port;
 };
-export type ConnectDrag = { from: string; x: number; y: number; moved: boolean };
+export type ConnectDrag = { from: string; x: number; y: number; moved: boolean; fromSide?: Port["side"] };
 export type DragRef = {
   id: string;
   dx: number;

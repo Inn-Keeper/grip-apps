@@ -17,7 +17,8 @@ type Options = {
   groupOf: (id: string) => string[];
   /** Any node's size, with free text measured, so a group stops exactly at the board's edge. */
   sizeOf: (node: BoardNode) => { width: number; height: number };
-  addEdge: (from: string, to: string) => void;
+  /** `how` carries the drag's start ring and drop point; keyboard connects pass none. */
+  addEdge: (from: string, to: string, how?: { fromSide?: ConnectDrag["fromSide"]; drop?: { x: number; y: number } }) => void;
   // A finished drag becomes one undo step.
   onMoved: (nodes: BoardNode[]) => void;
 };
@@ -59,12 +60,19 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     return target;
   };
 
-  const startConnection = (e: React.PointerEvent, n: BoardNode) => {
+  const DROP_MARGIN = 16;
+  const nodeAt = (x: number, y: number, sourceId: string) => nodes.find((node) => {
+    if (node.id === sourceId || node.type === "text" || node.type === "arrow") return false;
+    const { width, height } = nodeSize(node, { width: NODE_W, height: NODE_H });
+    return x >= node.x - DROP_MARGIN && x <= node.x + width + DROP_MARGIN && y >= node.y - DROP_MARGIN && y <= node.y + height + DROP_MARGIN;
+  }) ?? null;
+
+  const startConnection = (e: React.PointerEvent, n: BoardNode, fromSide?: ConnectDrag["fromSide"]) => {
     const point = canvasPoint(e);
     if (!point) return;
     e.currentTarget.setPointerCapture?.(e.pointerId);
     setConnectFrom(n.id);
-    setDrag({ from: n.id, x: point.x, y: point.y, moved: false });
+    setDrag({ from: n.id, x: point.x, y: point.y, moved: false, fromSide });
   };
 
   const moveConnection = (e: React.PointerEvent) => {
@@ -77,8 +85,9 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     const current = connectDragRef.current;
     const point = canvasPoint(e);
     if (current && point) {
-      const target = nearestNode(point.x, point.y, current.from);
-      if (target) addEdge(current.from, target.id);
+      // The node the drop lands on (or just beside), else the nearest by centre.
+      const target = nodeAt(point.x, point.y, current.from) ?? nearestNode(point.x, point.y, current.from);
+      if (target) addEdge(current.from, target.id, { fromSide: current.fromSide, drop: point });
     }
     cancelConnection();
   };

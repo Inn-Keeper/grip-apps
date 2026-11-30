@@ -1,20 +1,21 @@
 import { t } from "@grip/core/i18n";
 import { colors, font } from "../lib/tokens";
-import { bezierPath, edgeGeometry } from "@grip/core/edgeGeometry";
 import { NODE_H, NODE_W } from "./constants";
 import { nodeSize } from "@grip/core/arch";
 import { nodeAxisPoint } from "./boardGeometry.js";
 import type { BoardEdge, BoardNode, ConnectDrag } from "./types";
 import { RING_RADIUS } from "./nodeControls";
-import type { EdgeGeometry } from "@grip/core/edgeGeometry";
+import { outward, portPath, portPoint, resolveEnds } from "./ports.js";
 
 const NODE_SIZE = { width: NODE_W, height: NODE_H };
 
-// The geometry runs centre to centre of the border rings; pull both ends out to the rings' rims
-// so a line visibly leaves one ring and its arrowhead lands on the other.
-const toRings = (g: EdgeGeometry): EdgeGeometry => {
-  const out = g.dir * RING_RADIUS;
-  return g.vertical ? { ...g, sy: g.sy + out, ty: g.ty - out } : { ...g, sx: g.sx + out, tx: g.tx - out };
+const sizeOf = (n: BoardNode) => nodeSize(n, NODE_SIZE);
+
+// A port's point pulled out to its ring's rim, so a line visibly leaves one ring and lands on another.
+const rimPoint = (node: BoardNode, port: { side: "top" | "right" | "bottom" | "left"; t: number }) => {
+  const p = portPoint(node, sizeOf(node), port);
+  const n = outward(port.side);
+  return { x: p.x + n.x * RING_RADIUS, y: p.y + n.y * RING_RADIUS };
 };
 
 type Props = {
@@ -47,9 +48,10 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
         const a = nodeById[e.from];
         const b = nodeById[e.to];
         if (!a || !b) return null;
-        const g = toRings(edgeGeometry(a, b, nodeSize(a, NODE_SIZE), nodeSize(b, NODE_SIZE)));
-        const { mx, sy, ty } = g;
-        const d = bezierPath(g);
+        const ends = resolveEnds(e, nodeById, sizeOf);
+        if (!ends) return null;
+        const { d, mid } = portPath(rimPoint(a, ends.from), ends.from.side, rimPoint(b, ends.to), ends.to.side);
+        const mx = mid.x;
         const selected = selectedId === e.id || highlightedIds.includes(e.id);
         const modeLabel = e.mode === "sync" ? t("edge.sync") : e.mode === "async" ? t("edge.async") : null;
         const label = [e.protocol === "Unspecified" ? t("edge.unspecified") : e.protocol, modeLabel].filter(Boolean).join(" · ");
@@ -69,11 +71,11 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
             />
             {label && (
               <g>
-              <rect x={mx - (label.length * 6.5 + 16) / 2} y={(sy + ty) / 2 - 21} width={label.length * 6.5 + 16} height={22} rx={6} style={{
+              <rect x={mx - (label.length * 6.5 + 16) / 2} y={mid.y - 21} width={label.length * 6.5 + 16} height={22} rx={6} style={{
                   fill: colors.bgDeep,
                   stroke: selected ? colors.accent : colors.borderSoft
                 }} />
-              <text x={mx} y={(sy + ty) / 2 - 6} textAnchor="middle" style={{
+              <text x={mx} y={mid.y - 6} textAnchor="middle" style={{
                   fontSize: font.size.small,
                   fontWeight: 600,
                   fill: selected ? colors.accentBright : colors.textDim,

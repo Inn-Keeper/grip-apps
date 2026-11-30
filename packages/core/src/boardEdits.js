@@ -29,10 +29,11 @@ const connectable = (board, id) => {
 };
 
 /** Returns the same board when the arrow would loop, already exists, or touches free text. @param {Board} board @param {string} from @param {string} to @returns {Board} */
-export const addEdge = (board, from, to) =>
+/** `ports` places the ends (fromPort, toPort); without them the edge uses the facing sides. */
+export const addEdge = (board, from, to, ports = {}) =>
   from === to || !connectable(board, from) || !connectable(board, to) || board.edges.some((e) => e.from === from && e.to === to)
     ? board
-    : { ...board, edges: [...board.edges, { id: newId(), from, to }] };
+    : { ...board, edges: [...board.edges, { id: newId(), from, to, ...ports }] };
 
 /** @param {Board} board @param {string} id @returns {Board} */
 export const removeEdge = (board, id) => ({ ...board, edges: board.edges.filter((e) => e.id !== id) });

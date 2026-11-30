@@ -58,6 +58,8 @@ import { deriveScale } from "./estimation.js";
  * @property {string} to
  * @property {"sync" | "async"} [mode]
  * @property {string} [protocol]
+ * @property {{ side: "top" | "right" | "bottom" | "left", t: number }} [fromPort] where it leaves its node (newer edges)
+ * @property {{ side: "top" | "right" | "bottom" | "left", t: number }} [toPort] where it lands; older edges use the facing sides
  */
 
 /**
