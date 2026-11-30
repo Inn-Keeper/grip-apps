@@ -30,8 +30,8 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
         pointerEvents: "none"
       }}>
       <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" style={{ fill: colors.textDim }} />
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fillOpacity={0.8} style={{ fill: colors.textDim }} />
         </marker>
       </defs>
       {edges.map((e) => {
@@ -49,7 +49,9 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
             <path
               d={d}
               fill="none"
-              strokeWidth={selected ? 3 : 2}
+              // Soft by default so the components lead; a selected or highlighted arrow comes forward.
+              strokeWidth={selected ? 2.5 : 1.5}
+              strokeOpacity={selected ? 1 : 0.65}
               strokeLinecap="round"
               strokeLinejoin="round"
               // Async hops are dashed: the whiteboard convention for "this one doesn't block".
