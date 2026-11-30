@@ -642,6 +642,7 @@ export const sv = {
   "board.fullscreen": "Helskärm",
   "board.exitFullscreen": "Avsluta (Esc)",
   "board.fullscreenBar": "Tavlans kontroller",
+  "board.fullscreenBlocked": "Webbläsaren tillät inte helskärm. Försök igen eller använd webbläsarens egen helskärm.",
   "board.floatingMove": "Flytta {label}",
   "board.floatingMoveHint": "Dra, eller använd piltangenterna",
   "board.floatingClose": "Stäng {label}",

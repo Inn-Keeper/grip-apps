@@ -17,6 +17,7 @@ because they have to be applied by hand.
 - Arch Board: coloured fills on shapes and components rendered solid black on the web (a hex opacity was appended to a CSS variable); they show their soft tint again.
 - Talk track: a failed grade now says what happened in plain words (service unreachable, signed out, or try again) right under the Grade button and scrolls into view, instead of an internal message at the bottom of the panel.
 - Arch Board: Fit, selection rectangles and the group outline measure free text at its real size, so long text is no longer cropped by Fit or missed by a selection.
+- Arch Board: when the browser refuses full screen, a short note above the zoom controls says so instead of the button silently doing nothing.
 
 - Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
 

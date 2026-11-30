@@ -11,10 +11,12 @@ type Props = {
   isFullscreen: boolean;
   /** Null where the browser has no Fullscreen API, which hides the button. */
   onToggleFullscreen: (() => void) | null;
+  /** Shown above the controls, e.g. when the browser refused full screen. */
+  notice?: string | null;
 };
 
 // Always-visible zoom controls, so zooming is discoverable without knowing the gestures.
-export function ViewportControls({ scale, onZoomIn, onZoomOut, onReset, onFit, isFullscreen, onToggleFullscreen }: Props) {
+export function ViewportControls({ scale, onZoomIn, onZoomOut, onReset, onFit, isFullscreen, onToggleFullscreen, notice = null }: Props) {
   const percent = Math.round(scale * 100);
   return (
     <div className={styles.zoomControls} role="toolbar" aria-label={t("board.zoomControls")}>
@@ -35,6 +37,8 @@ export function ViewportControls({ scale, onZoomIn, onZoomOut, onReset, onFit, i
           {isFullscreen ? t("board.exitFullscreen") : t("board.fullscreen")}
         </button>
       )}
+      {/* Always mounted so screen readers announce the notice when it appears. */}
+      <p role="status" className={styles.zoomNotice}>{notice}</p>
     </div>
   );
 }

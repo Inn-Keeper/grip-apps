@@ -642,6 +642,7 @@ export const pt = {
   "board.fullscreen": "Tela cheia",
   "board.exitFullscreen": "Sair (Esc)",
   "board.fullscreenBar": "Controles do quadro",
+  "board.fullscreenBlocked": "O navegador não permitiu a tela cheia. Tente de novo ou use a tela cheia do próprio navegador.",
   "board.floatingMove": "Mover {label}",
   "board.floatingMoveHint": "Arraste ou use as setas do teclado",
   "board.floatingClose": "Fechar {label}",

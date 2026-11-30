@@ -104,7 +104,7 @@ export default function ArchBoard() {
   const editorRef = useRef<HTMLDivElement>(null);
   // The whole editor goes fullscreen, palette included: a board you cannot add
   // to is a picture, not a workspace.
-  const { isFullscreen, canFullscreen, toggleFullscreen } = useFullscreen(editorRef);
+  const { isFullscreen, canFullscreen, toggleFullscreen, fullscreenBlocked } = useFullscreen(editorRef);
   // The section the verdict card sends you to; cleared once the cursor lands.
   const [focusSection, setFocusSection] = useState<string | null>(null);
   const round = useDesignRound();
@@ -943,6 +943,7 @@ export default function ArchBoard() {
                     onFit={fitDiagram}
                     isFullscreen={isFullscreen}
                     onToggleFullscreen={canFullscreen ? toggleFullscreen : null}
+                    notice={fullscreenBlocked ? t("board.fullscreenBlocked") : null}
                   />
                   </>
                 }

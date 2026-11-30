@@ -642,6 +642,7 @@ export const en = {
   "board.fullscreen": "Full screen",
   "board.exitFullscreen": "Exit (Esc)",
   "board.fullscreenBar": "Board controls",
+  "board.fullscreenBlocked": "The browser didn't allow full screen. Try again, or use your browser's own full screen.",
   "board.floatingMove": "Move {label}",
   "board.floatingMoveHint": "Drag, or use the arrow keys",
   "board.floatingClose": "Close {label}",
