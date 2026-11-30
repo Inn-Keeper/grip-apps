@@ -62,7 +62,7 @@ export function BoardShape({ node: n, selected, isSource, drag, connect, toBoard
   const [draft, setDraft] = useState<Rect | null>(null);
   const rect = draft ?? { x: n.x, y: n.y, w: size.width, h: size.height };
   const stroke = isSource ? colors.textBright : selected ? colors.accent : alpha(colors.textDim, 0.6);
-  const fill = style.fill === "none" ? colors.surface : `${colors[style.fill]}${FILL_ALPHA}`;
+  const fill = style.fill === "none" ? colors.surface : alpha(colors[style.fill], parseInt(FILL_ALPHA, 16) / 255);
   const labelStyle: React.CSSProperties = {
     fontSize: font.size[TEXT_FONT_TOKEN.card[style.size] as keyof typeof font.size],
     fontWeight: style.bold ? 700 : 600,

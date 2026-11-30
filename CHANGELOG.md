@@ -14,6 +14,7 @@ because they have to be applied by hand.
 - Arch Board: edge scrolling while dragging is calmer: it eases in over a moment and runs at the same speed on any screen, so a short pause at the edge no longer flings an element across the board. Undo and Redo scroll the elements they restore back into view.
 - Arch Board: typing text near the canvas edge no longer shifts the board and its toolbars sideways.
 - Arch Board help panel: Escape closes it, and it is narrower and tighter so it covers less of the board.
+- Arch Board: coloured fills on shapes and components rendered solid black on the web (a hex opacity was appended to a CSS variable); they show their soft tint again.
 
 - Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
 

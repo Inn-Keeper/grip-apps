@@ -74,7 +74,7 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
         width: rect.w,
         height: rect.h,
         boxSizing: "border-box",
-        background: style.fill === "none" ? `color-mix(in srgb, ${color} 7%, ${colors.surface})` : `${colors[style.fill]}${FILL_ALPHA}`,
+        background: style.fill === "none" ? `color-mix(in srgb, ${color} 7%, ${colors.surface})` : alpha(colors[style.fill], parseInt(FILL_ALPHA, 16) / 255),
         border: `1px solid ${isSource ? colors.textBright : (selected || highlighted ? colors.accentBright : alpha(color, 0.45))}`,
         borderRadius: 10,
         cursor: "grab",
