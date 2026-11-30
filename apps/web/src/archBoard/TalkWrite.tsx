@@ -1,4 +1,5 @@
 import type React from "react";
+import { useEffect, useRef } from "react";
 import { SELF_RATING_MAX, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
@@ -13,7 +14,7 @@ import { TalkRows } from "./TalkRows";
 export type GradeControls = {
   grade: number | null;
   grading: boolean;
-  error: (Error & { status?: number }) | null;
+  error: (Error & { status?: number; code?: string }) | null;
   /** Localized reason grading is unavailable right now, or null when it is ready. */
   blocked: string | null;
   /** Null when VITE_AI_URL is unset, which hides the action entirely. */
@@ -82,7 +83,14 @@ export function TalkWrite({ sections, answered, rating, onChangeSection, onChang
   );
 }
 
+// Plain words for what went wrong; the service's own message stays out of the UI.
+const errorKey = (error: { code?: string }) =>
+  error.code === "provider_unavailable" ? "talk.gradeUnreachable" : error.code === "authentication_required" ? "talk.gradeSignIn" : "talk.gradeRetry";
+
 function GradeAction({ grade, grading, error, blocked, onGrade }: GradeControls & { onGrade: () => void }) {
+  const errorRef = useRef<HTMLDivElement>(null);
+  // The panel can be taller than the screen; bring a new error into view next to the button.
+  useEffect(() => { if (error) errorRef.current?.scrollIntoView({ block: "nearest" }); }, [error]);
   return (
     <div className={styles.grade}>
       {/* The step this panel exists for: it shines until the reasoning has a grade. */}
@@ -114,14 +122,14 @@ function GradeAction({ grade, grading, error, blocked, onGrade }: GradeControls 
           : <BrandIcon name="spark" color={blocked ? colors.textDim : colors.onAccent} size={16} />}
         {grading ? t("talk.grading") : t("talk.gradeAction")}
       </button>
+      {/* Right under the button that was clicked; a 429 is already explained by the blocked line. */}
+      <div ref={errorRef}>
+        {error && error.status !== 429 && <ErrorText margin="0">{t(errorKey(error))}</ErrorText>}
+      </div>
       {/* Rule 13: the reason sits next to the button that was clicked. */}
       <span aria-live="polite" className={styles.hint}>
         {blocked ?? (grade === null ? t("talk.gradeHint") : t("talk.gradeScore"))}
       </span>
-      {/* A 429 is already explained by the blocked line above. */}
-      {error && error.status !== 429 && (
-        <ErrorText margin="0">{`${t("talk.gradeFailed")}: ${error.message}`}</ErrorText>
-      )}
     </div>
   );
 }

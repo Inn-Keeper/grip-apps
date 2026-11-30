@@ -32,7 +32,7 @@ export function TalkTrack({
   rating: number | null;
   grade: number | null;
   grading: boolean;
-  gradeError: (Error & { status?: number }) | null;
+  gradeError: (Error & { status?: number; code?: string }) | null;
   /** Localized reason grading is unavailable right now, or null when it is ready. */
   gradeBlocked: string | null;
   /** Already filtered by gradeState: null once the grade it belongs to is gone. */
