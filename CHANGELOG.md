@@ -24,6 +24,8 @@ because they have to be applied by hand.
 
 - Arch Board full screen: a "Talk track" toggle in the board controls opens the talk track as a floating panel over the canvas. Drag it by its header or move it with the arrow keys; it stays on the canvas and scrolls on its own without panning the board.
 
+- Poe chat: drag the round Poe bubble to move the chat anywhere on screen. The open panel follows it, above the bubble or below it near the top, both stay inside the window, and a plain click still opens and closes the chat.
+
 ### Fixed
 
 - Arch Board: panning, zooming and Fit can no longer show empty canvas past the board's top-left corner, where nothing could be placed. The board always fills the canvas, as on mobile, and a resized window re-clamps it.

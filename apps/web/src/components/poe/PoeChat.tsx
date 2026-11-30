@@ -1,12 +1,18 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { getLocale, t } from "@grip/core/i18n";
 import { POE_LIMITS } from "@grip/core/poeChat";
 import { poeChat } from "../../lib/api";
 import { canSend, isUnavailable } from "./poeChatState.js";
 import { PoeChatContext, poeHistoryKey, usePoeChat, type Turn } from "./poeChatContext";
 import { useChatViewport, useFooterLift } from "./usePoeHooks";
+import { EDGE, clampOffset } from "./chatViewport.js";
 import styles from "./PoeChat.module.css";
 import mascotStyles from "./PoeAssistant.module.css";
+
+// Pointer travel before a press on the bubble counts as a drag instead of a click.
+const DRAG_THRESHOLD = 4;
+type Offset = { x: number; y: number };
+const PANEL_GAP = 12;
 
 function loadHistory(key: string): Turn[] {
   try {
@@ -82,6 +88,11 @@ export function PoeChat({ showBubble }: { showBubble: boolean }) {
   const chat = usePoeChat();
   const lift = useFooterLift();
   const viewport = useChatViewport(!!chat?.open);
+  // ponytail: drag position lives for the page load only; persist it if people ask.
+  const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
+  const drag = useRef<{ x: number; y: number; from: Offset; base: Omit<DOMRect, "toJSON"> } | null>(null);
+  const dragged = useRef(false);
+  const bubble = useRef<HTMLButtonElement>(null);
   if (!chat || !poeChat || chat.unavailable) return null;
   const position = {
     "--poe-lift": `${lift}px`,
@@ -91,12 +102,61 @@ export function PoeChat({ showBubble }: { showBubble: boolean }) {
 
   return (
     <>
-      {chat.open && <PoeChatPanel style={position} besideMascot={!showBubble} />}
+      {chat.open && (
+        <PoeChatPanel
+          style={position}
+          bubble={bubble}
+          besideMascot={!showBubble}
+        />
+      )}
       <button
+        ref={bubble}
         type="button"
         className={`${styles.bubble}${showBubble ? "" : ` ${mascotStyles.chatAlternative}`}`}
-        style={position}
-        onClick={() => chat.setOpen(!chat.open)}
+        style={{
+          ...position,
+          translate: `${offset.x}px ${offset.y}px`,
+        }}
+        onPointerDown={(event) => {
+          if (event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          const rect = event.currentTarget.getBoundingClientRect();
+          const base = {
+            ...rect.toJSON(),
+            left: rect.left - offset.x,
+            right: rect.right - offset.x,
+            top: rect.top - offset.y,
+            bottom: rect.bottom - offset.y,
+          };
+          drag.current = { x: event.clientX, y: event.clientY, from: offset, base };
+          dragged.current = false;
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current;
+          if (!start) return;
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          if (!dragged.current && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+          dragged.current = true;
+          setOffset(
+            clampOffset(
+              { x: start.from.x + dx, y: start.from.y + dy },
+              start.base,
+              window.innerWidth,
+              window.innerHeight,
+            ),
+          );
+        }}
+        onPointerUp={() => (drag.current = null)}
+        onPointerCancel={() => (drag.current = null)}
+        onClick={() => {
+          // The click that ends a drag must not toggle the panel.
+          if (dragged.current) {
+            dragged.current = false;
+            return;
+          }
+          chat.setOpen(!chat.open);
+        }}
         aria-label={t("poe.chat.label")}
         aria-expanded={chat.open}
         title={t("poe.chat.label")}
@@ -111,8 +171,33 @@ export function PoeChat({ showBubble }: { showBubble: boolean }) {
   );
 }
 
-function PoeChatPanel({ style, besideMascot }: { style: React.CSSProperties; besideMascot: boolean }) {
+function PoeChatPanel({
+  style,
+  bubble,
+  besideMascot,
+}: {
+  style: React.CSSProperties;
+  bubble: React.RefObject<HTMLButtonElement | null>;
+  besideMascot: boolean;
+}) {
   const chat = usePoeChat()!;
+  const panel = useRef<HTMLDivElement>(null);
+  // Follow the dragged bubble: above it, or below when it sits too high, and never covering it.
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    el.style.translate = "";
+    const box = el.getBoundingClientRect();
+    const anchor = bubble.current?.getBoundingClientRect();
+    let wanted = { x: 0, y: 0 };
+    // A hidden bubble (desktop, opened from the Prep mascot) has no box; the stylesheet places the panel.
+    if (anchor?.width) {
+      const above = anchor.top - PANEL_GAP - box.height;
+      wanted = { x: anchor.right - box.right, y: (above >= EDGE ? above : anchor.bottom + PANEL_GAP) - box.top };
+    }
+    const next = clampOffset(wanted, box, window.innerWidth, window.innerHeight);
+    el.style.translate = `${next.x}px ${next.y}px`;
+  });
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -132,6 +217,7 @@ function PoeChatPanel({ style, besideMascot }: { style: React.CSSProperties; bes
 
   return (
     <div
+      ref={panel}
       role="dialog"
       aria-label={t("poe.chat.label")}
       className={`${styles.panel}${besideMascot ? ` ${styles.panelBesideMascot}` : ""}`}

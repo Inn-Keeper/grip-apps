@@ -17,8 +17,14 @@
   border-radius: 50%;
   background: var(--c-surface);
   box-shadow: var(--shadow-floating);
-  cursor: pointer;
+  cursor: grab;
+  /* Touch drags move the bubble instead of scrolling the page. */
+  touch-action: none;
   transition: transform 160ms ease;
+}
+
+.bubble:active {
+  cursor: grabbing;
 }
 
 .bubble:hover {
