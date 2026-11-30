@@ -1,14 +1,17 @@
 // Multi-selection on the Arch Board: what a selection rectangle catches, and moving a group as one block.
 import { nodeSize } from "@grip/core/arch";
 
-/** Board-space box of a node; a free arrow spans both of its ends, whichever way it points. */
+/**
+ * Board-space box of a node; a free arrow spans both of its ends, whichever way it points.
+ * `base` is the default node size, or a function giving any node's size (e.g. measured text).
+ */
 export function boundsOf(node, base) {
   if (node.type === "arrow") {
     const x2 = node.x2 ?? node.x;
     const y2 = node.y2 ?? node.y;
     return { left: Math.min(node.x, x2), top: Math.min(node.y, y2), right: Math.max(node.x, x2), bottom: Math.max(node.y, y2) };
   }
-  const { width, height } = nodeSize(node, base);
+  const { width, height } = typeof base === "function" ? base(node) : nodeSize(node, base);
   return { left: node.x, top: node.y, right: node.x + width, bottom: node.y + height };
 }
 

@@ -146,7 +146,7 @@ export default function ArchBoard() {
   const fitKeyRef = useRef<(() => void) | null>(null);
   const selectRectRef = useRef<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>(null);
   const grabRef = useRef<((event: PointerEvent) => boolean) | null>(null);
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef, grabRef);
+  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, sizeOf, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef, grabRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
@@ -156,6 +156,7 @@ export default function ArchBoard() {
     autoPan,
     stopAutoPan,
     groupOf: (id) => (group.includes(id) ? group : [id]),
+    sizeOf,
   });
   const { connectFrom, connectDrag, cancelConnection } = pointer;
   // Entering or leaving full screen resizes the canvas; frame the board for the new size.
@@ -191,7 +192,7 @@ export default function ArchBoard() {
       return !o || o.x !== n.x || o.y !== n.y || o.x2 !== n.x2 || o.y2 !== n.y2;
     });
     if (changed.length === 0) return;
-    const boxes = changed.map((n) => boundsOf(n, { width: NODE_W, height: NODE_H }));
+    const boxes = changed.map((n) => boundsOf(n, sizeOf));
     const left = Math.min(...boxes.map((b) => b.left));
     const top = Math.min(...boxes.map((b) => b.top));
     const right = Math.max(...boxes.map((b) => b.right));
@@ -594,12 +595,12 @@ export default function ArchBoard() {
   // Clicking or focusing a group member keeps the group, so it can be dragged as one.
   const selectOne = (id: string) => { if (!group.includes(id)) select([id]); };
   const isSelected = (id: string) => styleTargetId === id || group.includes(id);
-  selectRectRef.current = (rect) => select(idsInRect(nodes, rect, { width: NODE_W, height: NODE_H }));
+  selectRectRef.current = (rect) => select(idsInRect(nodes, rect, sizeOf));
   // The group's outline on the board, padded a little so its gaps are easy to grab.
   const groupBounds = (() => {
     const members = nodes.filter((n) => group.includes(n.id));
     if (members.length < 2) return null;
-    const boxes = members.map((n) => boundsOf(n, { width: NODE_W, height: NODE_H }));
+    const boxes = members.map((n) => boundsOf(n, sizeOf));
     const pad = 12;
     return {
       left: Math.min(...boxes.map((b) => b.left)) - pad,
@@ -648,7 +649,7 @@ export default function ArchBoard() {
       if (!move) return;
       event.preventDefault();
       event.stopPropagation();
-      const { dx, dy } = clampGroupDelta(members, move[0], move[1], WORLD, { width: NODE_W, height: NODE_H });
+      const { dx, dy } = clampGroupDelta(members, move[0], move[1], WORLD, sizeOf);
       const moved = new Map(members.map((m) => [m.id, moveBy(m, dx, dy)]));
       edit({ nodes: nodes.map((n) => moved.get(n.id) ?? n), edges });
     };
@@ -659,7 +660,7 @@ export default function ArchBoard() {
   // Fit centres the whole diagram. When it sits too close to the board's edge for that, the
   // diagram first moves inward as one undo step; automatic framing (load, full screen) never moves it.
   const fitDiagram = () => {
-    const shift = centeringShift(nodes, canvasSize(), (n: BoardNode) => nodeSize(n, { width: NODE_W, height: NODE_H }), WORLD, fitScale(nodes));
+    const shift = centeringShift(nodes, canvasSize(), sizeOf, WORLD, fitScale(nodes));
     if (!shift.dx && !shift.dy) return fit(nodes);
     const moved = nodes.map((n) => ({
       ...n,

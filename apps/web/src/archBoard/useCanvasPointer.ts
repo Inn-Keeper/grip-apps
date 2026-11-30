@@ -15,6 +15,8 @@ type Options = {
   stopAutoPan: () => void;
   /** The ids that move together with this node: its multi-selection, or just itself. */
   groupOf: (id: string) => string[];
+  /** Any node's size, with free text measured, so a group stops exactly at the board's edge. */
+  sizeOf: (node: BoardNode) => { width: number; height: number };
   addEdge: (from: string, to: string) => void;
   // A finished drag becomes one undo step.
   onMoved: (nodes: BoardNode[]) => void;
@@ -22,7 +24,7 @@ type Options = {
 
 // Pointer work on the canvas: dragging nodes, dragging from a handle to connect.
 // Drag frames are batched per animation frame; only the drop is committed.
-export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan, groupOf }: Options) {
+export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan, groupOf, sizeOf }: Options) {
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [connectDrag, setConnectDrag] = useState<ConnectDrag | null>(null);
   const connectDragRef = useRef<ConnectDrag | null>(null);
@@ -118,7 +120,7 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
     if (!d || !point) return;
     if (d.group) {
       const { start, nodes: members } = d.group;
-      const { dx, dy } = clampGroupDelta(members, point.x - start.x, point.y - start.y, WORLD, { width: NODE_W, height: NODE_H });
+      const { dx, dy } = clampGroupDelta(members, point.x - start.x, point.y - start.y, WORLD, sizeOf);
       const moved = new Map(members.map((m) => [m.id, moveBy(m, dx, dy)]));
       d.moved = true;
       pendingNodesRef.current = (pendingNodesRef.current ?? nodes).map((n) => moved.get(n.id) ?? n);

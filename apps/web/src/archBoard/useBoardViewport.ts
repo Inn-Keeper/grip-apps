@@ -72,21 +72,29 @@ export function useBoardViewport(
     setView(zoomAt(viewRef.current, center(), 1 / viewRef.current.scale));
   }, [center, setView]);
 
+  // Free text has no stored size (it grows with its lines), so measure it where it is drawn;
+  // offset sizes are in board units because the zoom is a transform on the layer above.
+  const sizeOf = useCallback((n: BoardNode) => {
+    if (n.type !== "text") return nodeSize(n, NODE_SIZE);
+    const el = canvasRef.current?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(n.id)}"]`);
+    return el ? { width: el.offsetWidth, height: el.offsetHeight } : nodeSize(n, NODE_SIZE);
+  }, [canvasRef]);
+
   // Frames the nodes with their middle at the canvas centre. The clamp may zoom in further
   // (so the board covers the canvas), so recentre at the final scale.
   const fit = useCallback((nodes: BoardNode[]) => {
     const canvas = size();
-    const framed = fitView(nodes, canvas, (n: BoardNode) => nodeSize(n, NODE_SIZE));
+    const framed = fitView(nodes, canvas, sizeOf);
     const middle = screenToBoard(framed, { x: canvas.width / 2, y: canvas.height / 2 });
     const scale = clampView(framed, canvas, WORLD).scale;
     setView({ scale, x: canvas.width / 2 - middle.x * scale, y: canvas.height / 2 - middle.y * scale });
-  }, [setView, size]);
+  }, [setView, size, sizeOf]);
 
   /** The scale Fit would land on for these nodes, after the board-covering clamp. */
   const fitScale = useCallback((nodes: BoardNode[]) => {
     const canvas = size();
-    return clampView(fitView(nodes, canvas, (n: BoardNode) => nodeSize(n, NODE_SIZE)), canvas, WORLD).scale;
-  }, [size]);
+    return clampView(fitView(nodes, canvas, sizeOf), canvas, WORLD).scale;
+  }, [size, sizeOf]);
 
   // Edge auto-pan while dragging: each frame scrolls toward the edge the pointer is near, then
   // replays the drag so the element stays under the pointer. Stops at the board limits.
@@ -280,5 +288,5 @@ export function useBoardViewport(
     };
   }, [canvasRef, fit, fitKeyRef, grabRef, nodesRef, onSelectRectRef, setView, size, zoomStep]);
 
-  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, consumePan, autoPan, stopAutoPan, selectBox };
+  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, sizeOf, consumePan, autoPan, stopAutoPan, selectBox };
 }

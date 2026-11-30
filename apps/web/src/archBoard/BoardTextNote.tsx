@@ -45,6 +45,7 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
   return (
     <div
       className={styles.textNote}
+      data-node-id={n.id}
       data-editing={editing || undefined}
       data-selected={selected || undefined}
       role="group"
