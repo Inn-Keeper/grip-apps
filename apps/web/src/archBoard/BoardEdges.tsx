@@ -5,8 +5,17 @@ import { NODE_H, NODE_W } from "./constants";
 import { nodeSize } from "@grip/core/arch";
 import { nodeAxisPoint } from "./boardGeometry.js";
 import type { BoardEdge, BoardNode, ConnectDrag } from "./types";
+import { RING_RADIUS } from "./nodeControls";
+import type { EdgeGeometry } from "@grip/core/edgeGeometry";
 
 const NODE_SIZE = { width: NODE_W, height: NODE_H };
+
+// The geometry runs centre to centre of the border rings; pull both ends out to the rings' rims
+// so a line visibly leaves one ring and its arrowhead lands on the other.
+const toRings = (g: EdgeGeometry): EdgeGeometry => {
+  const out = g.dir * RING_RADIUS;
+  return g.vertical ? { ...g, sy: g.sy + out, ty: g.ty - out } : { ...g, sx: g.sx + out, tx: g.tx - out };
+};
 
 type Props = {
   edges: BoardEdge[];
@@ -38,7 +47,7 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
         const a = nodeById[e.from];
         const b = nodeById[e.to];
         if (!a || !b) return null;
-        const g = edgeGeometry(a, b, nodeSize(a, NODE_SIZE), nodeSize(b, NODE_SIZE));
+        const g = toRings(edgeGeometry(a, b, nodeSize(a, NODE_SIZE), nodeSize(b, NODE_SIZE)));
         const { mx, sy, ty } = g;
         const d = bezierPath(g);
         const selected = selectedId === e.id || highlightedIds.includes(e.id);

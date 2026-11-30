@@ -29,6 +29,8 @@ const HIT = coarsePointer ? 32 : 22;
 // How far the target sits outside the node's edge (the rest of it overlaps the node).
 const OUTSIDE = coarsePointer ? 16 : 16;
 const DOT = coarsePointer ? 16 : 10;
+/** The ring's outer radius on the board: connections start and end here so they meet the ring. */
+export const RING_RADIUS = DOT / 2;
 // Where the border (the ring's centre) falls inside the target, measured from the node side.
 const EDGE_IN_TARGET = HIT - OUTSIDE;
 
