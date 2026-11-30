@@ -359,7 +359,7 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     if (!source) return null;
     const sx = source.x + sizeOf(source).width;
     const sy = source.y + sizeOf(source).height / 2;
-    return { sx, sy, tx: pending.x, ty: pending.y, mx: (sx + pending.x) / 2, vertical: false };
+    return { sx, sy, tx: pending.x, ty: pending.y, mx: (sx + pending.x) / 2, vertical: false, dir: 1 };
   })();
 
   return (

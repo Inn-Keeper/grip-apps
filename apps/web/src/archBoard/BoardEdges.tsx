@@ -21,7 +21,7 @@ type Props = {
 // The arrows between nodes, plus the live line while dragging a new one.
 export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], connectDrag, onToggle, size }: Props) {
   return (
-    <svg style={{
+    <svg shapeRendering="geometricPrecision" style={{
         position: "absolute",
         left: 0,
         top: 0,
@@ -50,6 +50,8 @@ export function BoardEdges({ edges, nodeById, selectedId, highlightedIds = [], c
               d={d}
               fill="none"
               strokeWidth={selected ? 3 : 2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
               // Async hops are dashed: the whiteboard convention for "this one doesn't block".
               strokeDasharray={e.mode === "async" ? "6 4" : undefined}
               markerEnd="url(#arrow)" style={{ stroke: selected ? colors.accentBright : colors.textDim }}

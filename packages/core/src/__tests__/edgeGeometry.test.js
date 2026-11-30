@@ -20,6 +20,13 @@ describe("edge geometry", () => {
     expect(arrowheadPath(down)).toBe("M 70 300 L 65 291 L 75 291 Z");
   });
 
+  it("bends gently: long arrows cap their handles, short hops still curve", () => {
+    // Far apart: handles stop at 160 instead of reaching the middle, so the ends don't flatten out.
+    expect(bezierPath(edgeGeometry({ x: 0, y: 0 }, { x: 1000, y: 0 }, size))).toBe("M 100 20 C 260 20 840 20 1000 20");
+    // A 10px hop still leaves each node with a 24px handle.
+    expect(bezierPath(edgeGeometry({ x: 0, y: 0 }, { x: 110, y: 0 }, size))).toBe("M 100 20 C 124 20 86 20 110 20");
+  });
+
   it("keeps side to side when the nodes overlap vertically", () => {
     expect(edgeGeometry({ x: 0, y: 0 }, { x: 300, y: 30 }, size).vertical).toBe(false);
   });

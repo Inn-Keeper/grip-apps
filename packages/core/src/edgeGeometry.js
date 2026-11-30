@@ -2,7 +2,7 @@
 // of two nodes that face each other. Side by side, it leaves a left or right side;
 // one above the other, it leaves the top or bottom and bends vertically.
 
-/** @typedef {{ sx: number, sy: number, tx: number, ty: number, mx: number, vertical: boolean }} EdgeGeometry */
+/** @typedef {{ sx: number, sy: number, tx: number, ty: number, mx: number, vertical: boolean, dir: 1 | -1 }} EdgeGeometry `dir`: +1 when the arrow leaves rightwards (or downwards when vertical). */
 
 /**
  * @param {{ x: number, y: number }} a @param {{ x: number, y: number }} b
@@ -21,19 +21,29 @@ export function edgeGeometry(a, b, size, sizeB = size) {
     const sy = a.y + (dy >= 0 ? size.height : 0);
     const tx = b.x + sizeB.width / 2;
     const ty = b.y + (dy >= 0 ? 0 : sizeB.height);
-    return { sx, sy, tx, ty, mx: (sx + tx) / 2, vertical: true };
+    return { sx, sy, tx, ty, mx: (sx + tx) / 2, vertical: true, dir: dy >= 0 ? 1 : -1 };
   }
   const sx = a.x + (b.x >= a.x ? size.width : 0);
   const sy = a.y + size.height / 2;
   const tx = b.x + (b.x >= a.x ? 0 : sizeB.width);
   const ty = b.y + sizeB.height / 2;
-  return { sx, sy, tx, ty, mx: (sx + tx) / 2, vertical: false };
+  return { sx, sy, tx, ty, mx: (sx + tx) / 2, vertical: false, dir: b.x >= a.x ? 1 : -1 };
 }
 
-/** The curve's two control points: halfway across for a side-by-side arrow, halfway down for a vertical one. @param {EdgeGeometry} g */
-function controls({ sx, sy, tx, ty, mx, vertical }) {
-  const my = (sy + ty) / 2;
-  return vertical ? [sx, my, tx, my] : [mx, sy, mx, ty];
+// Handle length bounds: short hops still curve, long or steep ones bend gently instead of in one sharp S.
+const MIN_HANDLE = 24;
+const MAX_HANDLE = 160;
+
+/**
+ * The curve's two control points: each end leaves its node straight out, by a handle that grows with
+ * the distance along that direction and, for steep arrows, with the distance across it.
+ * @param {EdgeGeometry} g
+ */
+function controls({ sx, sy, tx, ty, vertical, dir = 1 }) {
+  const along = Math.abs(vertical ? ty - sy : tx - sx);
+  const across = Math.abs(vertical ? tx - sx : ty - sy);
+  const handle = dir * Math.min(MAX_HANDLE, Math.max(MIN_HANDLE, along / 2, across / 4));
+  return vertical ? [sx, sy + handle, tx, ty - handle] : [sx + handle, sy, tx - handle, ty];
 }
 
 /** @param {EdgeGeometry} g */

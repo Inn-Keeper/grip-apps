@@ -10,6 +10,7 @@ because they have to be applied by hand.
 
 - Arch Board multi-select: right-drag on empty canvas draws a selection rectangle, and Ctrl/⌘ A selects the whole diagram. Dragging any selected element moves the group as one block (connections follow, the board scrolls at the edges, the group stops at the board's edges); arrow keys nudge it and Delete removes it, each one undo step. Right-click on an element selects only that element, and the browser's right-click menu is off on the canvas. The help panel lists the new gestures.
 - Arch Board multi-select: a dashed outline marks the selection, and dragging anywhere inside it, gaps included, moves the group instead of panning the board.
+- Arch Board connections curve more smoothly: each end leaves its node straight out with a handle sized to the distance, so long or steep arrows bend gently instead of in one sharp S. Shared with mobile.
 
 - Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
 
