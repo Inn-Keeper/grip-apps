@@ -13,6 +13,7 @@ because they have to be applied by hand.
 ### Changed
 
 - Arch Board talk track: a compact panel with a status header (drafted, reasoning grade, self-rating and a verdict segment per section) and Write and Review tabs. Each section is a collapsible row, one open at a time, with an "Expand all" toggle. Write holds your text, the self-rating and the grade action. Review holds each section's verdict, evidence and gap, then the interviewer follow-ups in a disclosure. A new grade opens Review, and "Edit this section" jumps back to the field. Drafted segments step from deep to bright teal left to right, with a light wave running the same way (off with reduced motion).
+- Arch Board canvas: the tools and the style panel sit on one line. Size, text colour and fill are now one button each that opens its options, and Components is icon only. In full screen the tools share the top row with the board controls and wrap only when they would overlap.
 
 ## 2026-11-26
 

@@ -763,12 +763,13 @@ export default function ArchBoard() {
                   {(tool === "arrow" || tool === "line") && (
                     <DrawLayer toBoard={boardPoint} onDraft={(p) => setArrowDraft(p)} onDone={addArrow} />
                   )}
-                  <div className={styles.canvasTools}>
-                    <CanvasTools onAddNode={addNode} onAddShape={addShape} tool={tool} onTool={toggleTool} openRequest={componentsRequest} />
-                    {styleTarget && <StylePanel node={styleTarget} onChange={setStyle} onDelete={() => removeNode(styleTarget.id)} />}
-                  </div>
-                  {isFullscreen && (
-                    <>
+                  {/* One top row: the tools on the left, the fullscreen strip on the right. */}
+                  <div className={styles.canvasTop}>
+                    <div className={styles.canvasTools}>
+                      <CanvasTools onAddNode={addNode} onAddShape={addShape} tool={tool} onTool={toggleTool} openRequest={componentsRequest} />
+                      {styleTarget && <StylePanel node={styleTarget} onChange={setStyle} onDelete={() => removeNode(styleTarget.id)} />}
+                    </div>
+                    {isFullscreen && (
                       <FullscreenBar
                         status={{ text: statusText, dirty: isDirty }}
                         save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
@@ -778,6 +779,10 @@ export default function ArchBoard() {
                         action={fullscreenAction}
                         talk={{ open: talkOpen, onToggle: () => setTalkOpen((value) => !value) }}
                       />
+                    )}
+                  </div>
+                  {isFullscreen && (
+                    <>
                       {talkOpen && (
                         <FloatingPanel label={t("talk.title")} onClose={() => setTalkOpen(false)}>
                           {talkTrack}

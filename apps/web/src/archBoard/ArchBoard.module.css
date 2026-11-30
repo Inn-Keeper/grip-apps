@@ -52,9 +52,16 @@
 .canvas[data-panning="true"] { cursor: grabbing; }
 .canvas[data-tool="text"], .canvas[data-tool="text"] .node { cursor: text; }
 /* Tools and the style panel float top left on the canvas, Excalidraw style. */
+/* Top of the canvas: tools left, fullscreen strip right. Its empty middle lets the board take the pointer. */
+.canvasTop {
+  position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3;
+  display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
+}
+.canvasTop > * { pointer-events: auto; }
+/* The tools and the style panel share one line, wrapping only when the row runs out of room. */
 .canvasTools {
-  position: absolute; top: 12px; left: 12px; z-index: 3; max-width: calc(100% - 24px);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; cursor: default;
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; cursor: default;
 }
 .toolBar, .stylePanel {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px;
@@ -63,7 +70,9 @@
 }
 .toolBar .zoomButton { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 600; }
 .componentsPopover {
-  width: min(420px, 100%); max-height: min(50vh, 320px); overflow: auto; padding: 6px; box-sizing: border-box;
+  /* Drops under the row instead of taking a slot in it. */
+  position: absolute; top: calc(100% + 8px); left: 0;
+  width: min(420px, calc(100vw - 48px)); max-height: min(50vh, 320px); overflow: auto; padding: 6px; box-sizing: border-box;
   border: 1px solid var(--arch-border); border-radius: 12px;
   background: var(--arch-surface); box-shadow: var(--shadow-floating);
 }
@@ -78,6 +87,10 @@
 .styleButton[aria-pressed="true"] { background: color-mix(in srgb, var(--arch-accent) 24%, transparent); color: var(--arch-text); }
 .deleteButton:hover { background: color-mix(in srgb, var(--arch-danger) 18%, transparent); color: var(--arch-danger); }
 .styleButton:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 1px; }
+.colorMenu { position: relative; }
+.colorMenu > .styleButton { gap: 3px; }
+/* Opens under its button, over the canvas. */
+.colorMenuList { position: absolute; top: calc(100% + 8px); left: -4px; z-index: 4; flex-wrap: nowrap; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--arch-border); }
 .zoomButton[data-active] { background: color-mix(in srgb, var(--arch-accent) 22%, transparent); color: var(--arch-text); }
 /* Free shapes: the outline is SVG; resize handles show on the selected one. */
@@ -269,10 +282,7 @@
 }
 
 /* Fullscreen strip, top right: the tools own the top left. */
-.fullscreenBar {
-  position: absolute; top: 12px; right: 12px; z-index: 3; max-width: calc(100% - 24px);
-  gap: 4px; cursor: default;
-}
+.fullscreenBar { flex: none; max-width: 100%; margin-left: auto; gap: 4px; cursor: default; }
 .fullscreenBar .zoomButton { font-size: var(--fs-small); font-weight: 600; }
 .fullscreenStatus { padding: 0 8px; font-size: var(--fs-small); font-weight: 600; }
 .fullscreenClock {

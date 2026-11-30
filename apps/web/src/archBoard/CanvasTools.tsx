@@ -58,10 +58,11 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="board-components"
+          aria-label={t("board.components")}
+          title={t("board.components")}
           onClick={() => setOpen((value) => !value)}
         >
           <BrandIcon name="layers" color="currentColor" size={15} />
-          {t("board.components")}
           <BrandIcon name="arrowDown" color="currentColor" size={12} />
         </button>
         <span className={styles.toolDivider} aria-hidden="true" />

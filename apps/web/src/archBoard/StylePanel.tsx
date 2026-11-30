@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { ARROW_HEADS, FILL_COLORS, TEXT_ALIGNS, TEXT_COLORS, TEXT_SIZES, styleOf, type FreeStyle } from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
@@ -39,12 +40,63 @@ function Swatch({ color }: { color: string | null | undefined }) {
   return <span className={styles.swatch} style={{ background: color ?? "transparent" }} />;
 }
 
+type Choice = { key: string; label: string; content: React.ReactNode };
+
+// One button showing the current choice; the rest open in a popover, so the panel fits beside the tools.
+function ChoiceMenu({ label, value, choices, onPick }: { label: string; value: string; choices: Choice[]; onPick: (key: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const current = choices.find((choice) => choice.key === value) ?? { key: value, label: value, content: value };
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event: PointerEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false); };
+    window.addEventListener("pointerdown", closeOutside);
+    return () => window.removeEventListener("pointerdown", closeOutside);
+  }, [open]);
+  return (
+    <div
+      ref={ref}
+      className={styles.colorMenu}
+      onKeyDown={(event) => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(false); } }}
+    >
+      <button
+        type="button"
+        className={styles.styleButton}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label={`${label}: ${current.label}`}
+        title={`${label}: ${current.label}`}
+        onClick={() => setOpen(!open)}
+      >
+        {current.content}
+        <BrandIcon name="arrowDown" color="currentColor" size={10} />
+      </button>
+      {open && (
+        <div role="group" aria-label={label} className={`${styles.stylePanel} ${styles.colorMenuList}`}>
+          {choices.map((choice) => (
+            <Option key={choice.key} pressed={choice.key === current.key} label={choice.label} onClick={() => { onPick(choice.key); setOpen(false); }}>
+              {choice.content}
+            </Option>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Style for the selected item. Text, shapes and components: size, colour, alignment, bold, plus fill
 // on shapes and components. Arrows and lines: colour, dashed, arrowheads.
 // Mouse down never takes focus, so a text being typed stays in edit mode.
 export function StylePanel({ node, onChange, onDelete }: Props) {
   const style = styleOf(node);
   const arrow = node.type === "arrow";
+  const colorChoices = TEXT_COLORS.map((color) => ({ key: color, label: t(`board.style.color.${color}` as Key), content: <Swatch color={colors[color as keyof typeof colors]} /> }));
+  const sizeChoices = TEXT_SIZES.map((size) => ({ key: size, label: SIZE_LABELS[size] ?? size, content: SIZE_LABELS[size] ?? size }));
+  const fillChoices = FILL_COLORS.map((fill) => ({
+    key: fill,
+    label: fill === "none" ? t("board.style.fill.none") : t(`board.style.color.${fill}` as Key),
+    content: <Swatch color={fill === "none" ? null : alpha(colors[fill as keyof typeof colors], 0.4)} />,
+  }));
   return (
     <div
       role="toolbar"
@@ -54,33 +106,16 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
       onMouseDown={(event) => event.preventDefault()}
     >
       {!arrow && (
-        <div role="group" aria-label={t("board.style.size")} title={t("board.style.sizeHint")} className={styles.styleGroup}>
-          {TEXT_SIZES.map((size) => (
-            <Option key={size} pressed={style.size === size} label={t("board.style.sizeOption", { size: SIZE_LABELS[size] ?? size })} shortcut={`${STYLE_SHORTCUTS.bigger} ${STYLE_SHORTCUTS.smaller}`} onClick={() => onChange({ size: size as FreeStyle["size"] })}>
-              {SIZE_LABELS[size]}
-            </Option>
-          ))}
+        <div className={styles.styleGroup} title={t("board.style.sizeHint")}>
+          <ChoiceMenu label={t("board.style.size")} value={style.size} choices={sizeChoices} onPick={(size) => onChange({ size: size as FreeStyle["size"] })} />
         </div>
       )}
-      <div role="group" aria-label={t("board.style.color")} className={styles.styleGroup}>
-        {TEXT_COLORS.map((color) => (
-          <Option key={color} pressed={style.color === color} label={t(`board.style.color.${color}` as Key)} onClick={() => onChange({ color: color as FreeStyle["color"] })}>
-            <Swatch color={colors[color as keyof typeof colors]} />
-          </Option>
-        ))}
+      <div className={styles.styleGroup}>
+        <ChoiceMenu label={t("board.style.color")} value={style.color} choices={colorChoices} onPick={(color) => onChange({ color: color as FreeStyle["color"] })} />
+        {!arrow && node.type !== "text" && (
+          <ChoiceMenu label={t("board.style.fill")} value={style.fill} choices={fillChoices} onPick={(fill) => onChange({ fill: fill as FreeStyle["fill"] })} />
+        )}
       </div>
-      {!arrow && node.type !== "text" && (
-        <div role="group" aria-label={t("board.style.fill")} className={styles.styleGroup}>
-          {FILL_COLORS.map((fill) => {
-            const name = fill === "none" ? t("board.style.fill.none") : t(`board.style.color.${fill}` as Key);
-            return (
-              <Option key={fill} pressed={style.fill === fill} label={t("board.style.fillOption", { color: name })} onClick={() => onChange({ fill: fill as FreeStyle["fill"] })}>
-                <Swatch color={fill === "none" ? null : alpha(colors[fill as keyof typeof colors], 0.4)} />
-              </Option>
-            );
-          })}
-        </div>
-      )}
       {!arrow && (
         <div role="group" aria-label={t("board.style.align")} className={styles.styleGroup}>
           {TEXT_ALIGNS.map((align) => {
