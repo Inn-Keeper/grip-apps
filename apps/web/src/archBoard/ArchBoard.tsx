@@ -6,6 +6,7 @@ import { buildPushback } from "@grip/core/pushback";
 import { FollowupRound } from "./FollowupRound";
 import { SprintLog } from "./SprintLog";
 import { FullscreenBar } from "./FullscreenBar";
+import { FloatingPanel } from "./FloatingPanel";
 import { buildGradeFacts } from "@grip/core/talkGrade";
 import { emptyTalkTrack, scoreTalkTrack, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import { colors, font } from "../lib/tokens";
@@ -543,6 +544,41 @@ export default function ArchBoard() {
   const leaveThen = (run: () => void) => () => { if (document.fullscreenElement) void document.exitFullscreen(); run(); };
   const fullscreenAction = kind === "add" || kind === "describe" ? primaryAction : { ...primaryAction, onClick: leaveThen(primaryAction.onClick) };
 
+  const talkTrack = (
+    <TalkTrack
+      sections={talkSections}
+      rating={talkRating}
+      grade={talkGrade}
+      gradeDetail={talkDetail}
+      grading={gradeMutation.isPending}
+      gradeError={gradeMutation.error}
+      gradeBlocked={blockedKey === "talk.gradeLimited"
+        ? t(limit?.retryAt ? (limit.code === "provider_quota_exhausted" ? "talk.gradeLimited" : "talk.gradeRateLimited") : "talk.gradeUnavailable", { time: limit?.retryAt ? new Date(gradingResumeAt!).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "" })
+        : blockedKey ? t(blockedKey) : null}
+      onGrade={talkGradeEnabled ? gradeTalkTrack : null}
+      onChangeSection={(id, value) => {
+        commit({ talkSections: { ...talkSections, [id]: value } });
+      }}
+      onChangeRating={(value) => {
+        commit({ talkRating: value });
+      }}
+      focusSection={focusSection}
+      onFocused={clearFocusSection}
+      free={free}
+      followups={talkDetail && talkGradeEnabled && (
+        // Its hardest follow-up first, then the board's own.
+        <FollowupRound
+          key={`${activeBoardId}:${gradeInputsKey(doc)}`}
+          questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(0, 6)}
+          saved={doc.talkAssessment?.followups}
+          grading={followupMutation.isPending}
+          error={followupMutation.error}
+          onGrade={gradeFollowups}
+        />
+      )}
+    />
+  );
+
   return (
     <WorkspaceLayout
       mainLabel={t("board.title")}
@@ -611,40 +647,8 @@ export default function ArchBoard() {
           {/* In fullscreen the rail is off screen, so the editors float inside the canvas instead. */}
           {!isFullscreen && inspectors}
 
-          {talkOpen && (
-            <TalkTrack
-              sections={talkSections}
-              rating={talkRating}
-              grade={talkGrade}
-              gradeDetail={talkDetail}
-              grading={gradeMutation.isPending}
-              gradeError={gradeMutation.error}
-              gradeBlocked={blockedKey === "talk.gradeLimited"
-                ? t(limit?.retryAt ? (limit.code === "provider_quota_exhausted" ? "talk.gradeLimited" : "talk.gradeRateLimited") : "talk.gradeUnavailable", { time: limit?.retryAt ? new Date(gradingResumeAt!).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "" })
-                : blockedKey ? t(blockedKey) : null}
-              onGrade={talkGradeEnabled ? gradeTalkTrack : null}
-              onChangeSection={(id, value) => {
-                commit({ talkSections: { ...talkSections, [id]: value } });
-              }}
-              onChangeRating={(value) => {
-                commit({ talkRating: value });
-              }}
-              focusSection={focusSection}
-              onFocused={clearFocusSection}
-              free={free}
-              followups={talkDetail && talkGradeEnabled && (
-                // Its hardest follow-up first, then the board's own.
-                <FollowupRound
-                  key={`${activeBoardId}:${gradeInputsKey(doc)}`}
-                  questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(0, 6)}
-                  saved={doc.talkAssessment?.followups}
-                  grading={followupMutation.isPending}
-                  error={followupMutation.error}
-                  onGrade={gradeFollowups}
-                />
-              )}
-            />
-          )}
+          {/* In fullscreen the rail is off screen, so the talk track floats over the canvas. */}
+          {talkOpen && !isFullscreen && talkTrack}
         </>
       }
     >
@@ -772,7 +776,13 @@ export default function ArchBoard() {
                         round={round.started ? round : null}
                         onFinishSprint={sprinting ? leaveThen(() => finishSprint(false)) : null}
                         action={fullscreenAction}
+                        talk={{ open: talkOpen, onToggle: () => setTalkOpen((value) => !value) }}
                       />
+                      {talkOpen && (
+                        <FloatingPanel label={t("talk.title")} onClose={() => setTalkOpen(false)}>
+                          {talkTrack}
+                        </FloatingPanel>
+                      )}
                       <div className={styles.fullscreenInspector}>{inspectors}</div>
                     </>
                   )}

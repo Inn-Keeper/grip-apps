@@ -6,6 +6,10 @@ because they have to be applied by hand.
 
 ## 2026-11-30
 
+### Added
+
+- Arch Board full screen: a "Talk track" toggle in the board controls opens the talk track as a floating panel over the canvas. Drag it by its header or move it with the arrow keys; it stays on the canvas and scrolls on its own without panning the board.
+
 ### Changed
 
 - Arch Board talk track: a compact panel with a status header (drafted, reasoning grade, self-rating and a verdict segment per section) and Write and Review tabs. Each section is a collapsible row, one open at a time, with an "Expand all" toggle. Write holds your text, the self-rating and the grade action. Review holds each section's verdict, evidence and gap, then the interviewer follow-ups in a disclosure. A new grade opens Review, and "Edit this section" jumps back to the field.

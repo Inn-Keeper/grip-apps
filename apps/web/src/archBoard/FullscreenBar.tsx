@@ -15,11 +15,13 @@ type Props = {
   /** Ends a running sprint; null when there is none to end. */
   onFinishSprint: (() => void) | null;
   action: RailAction;
+  /** Shows or hides the floating talk track. */
+  talk: { open: boolean; onToggle: () => void };
 };
 
 // Fullscreen is for drawing: this strip carries only what drawing needs from the page
 // outside it (save, undo, the clock and the step's action).
-export function FullscreenBar({ status, save, history, round, onFinishSprint, action }: Props) {
+export function FullscreenBar({ status, save, history, round, onFinishSprint, action, talk }: Props) {
   return (
     <div className={`${styles.toolBar} ${styles.fullscreenBar}`} role="toolbar" aria-label={t("board.fullscreenBar")}>
       <span className={styles.fullscreenStatus} aria-live="polite" style={{ color: status.dirty ? colors.warningBright : colors.textDim }}>
@@ -39,6 +41,10 @@ export function FullscreenBar({ status, save, history, round, onFinishSprint, ac
       {onFinishSprint && (
         <button type="button" className={styles.zoomButton} onClick={onFinishSprint}>{t("sprint.finish")}</button>
       )}
+      <button type="button" className={styles.zoomButton} onClick={talk.onToggle} aria-pressed={talk.open}>
+        <BrandIcon name="spark" color={talk.open ? colors.accentBright : colors.textDim} size={13} />
+        {t("talk.title")}
+      </button>
       <button type="button" className={styles.fullscreenAction} onClick={action.onClick} disabled={action.disabled} style={{
           background: colors.accent,
           color: colors.onAccent
