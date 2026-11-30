@@ -42,17 +42,19 @@
 .handle::after {
   content: "";
   position: absolute;
-  inset: var(--dot-inset, 7px);
-  border: 1px solid var(--arch-canvas);
+  left: calc(var(--ring-x, 50%) - var(--dot, 10px) / 2);
+  top: calc(var(--ring-y, 50%) - var(--dot, 10px) / 2);
+  width: var(--dot, 10px);
+  height: var(--dot, 10px);
+  box-sizing: border-box;
+  border: 1.5px solid var(--node-color);
   border-radius: 50%;
-  background: var(--node-color);
+  background: var(--arch-canvas);
+  transition: background 120ms, transform 120ms;
 }
-/* A short stem ties each connection dot to its node's edge. */
-.handle::before { content: ""; position: absolute; background: var(--node-color); }
-.handle[data-side="right"]::before { right: 50%; top: calc(50% - 0.75px); width: var(--stem); height: 1.5px; }
-.handle[data-side="left"]::before { left: 50%; top: calc(50% - 0.75px); width: var(--stem); height: 1.5px; }
-.handle[data-side="bottom"]::before { bottom: 50%; left: calc(50% - 0.75px); height: var(--stem); width: 1.5px; }
-.handle[data-side="top"]::before { top: 50%; left: calc(50% - 0.75px); height: var(--stem); width: 1.5px; }
+/* Fills in when it is the one you're about to drag from. */
+.handle:hover::after, .handle:focus-visible::after, .handle:active::after { background: var(--node-color); transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .handle::after { transition: none; } }
 /* Empty canvas reads as draggable; nodes keep their own grab cursor. */
 .canvas { cursor: grab; }
 .canvas[data-panning="true"] { cursor: grabbing; }

@@ -22,20 +22,21 @@ type HandleProps = {
 // A side circle: drag from it to draw a graded arrow; Enter or Space connects from the keyboard.
 // Only the left and right circles are tab stops: four per node would bury the board in Tab presses,
 // and they all start the same connection.
-// Mouse: a small target that barely reaches into the node, so grabbing near the edge moves the node.
-// Touch keeps a finger-sized target centred on the edge.
+// A hollow ring centred on the node's border. With a mouse the press target leans outward, so grabbing
+// near the edge moves the node; touch keeps a finger-sized target centred on the edge.
 const coarsePointer = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 const HIT = coarsePointer ? 32 : 22;
 // How far the target sits outside the node's edge (the rest of it overlaps the node).
-const OUTSIDE = coarsePointer ? 16 : 18;
-const DOT = coarsePointer ? 18 : 10;
+const OUTSIDE = coarsePointer ? 16 : 16;
+const DOT = coarsePointer ? 16 : 10;
+// Where the border (the ring's centre) falls inside the target, measured from the node side.
+const EDGE_IN_TARGET = HIT - OUTSIDE;
 
 export function ConnectHandle({ side, size, color, name, isSource, connect, onActivate }: HandleProps) {
   const vertical = side === "top" || side === "bottom";
   return (
     <button
       className={styles.handle}
-      data-side={side}
       onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev); }}
       onPointerMove={(ev) => { ev.stopPropagation(); connect.move(ev); }}
       onPointerUp={(ev) => { ev.stopPropagation(); connect.finish(ev); }}
@@ -50,9 +51,9 @@ export function ConnectHandle({ side, size, color, name, isSource, connect, onAc
         ...(vertical ? { left: size.w / 2 - HIT / 2 } : { top: size.h / 2 - HIT / 2 }),
         width: HIT,
         height: HIT,
-        ["--dot-inset" as string]: `${(HIT - DOT) / 2}px`,
-        // The stem runs from the dot's centre back to the node's edge.
-        ["--stem" as string]: `${OUTSIDE - HIT / 2 + 1}px`,
+        ["--dot" as string]: `${DOT}px`,
+        ["--ring-x" as string]: `${side === "right" ? EDGE_IN_TARGET : side === "left" ? OUTSIDE : HIT / 2}px`,
+        ["--ring-y" as string]: `${side === "bottom" ? EDGE_IN_TARGET : side === "top" ? OUTSIDE : HIT / 2}px`,
         borderRadius: "50%",
         border: "none",
         background: "transparent",
