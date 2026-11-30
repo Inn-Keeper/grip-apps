@@ -27,7 +27,7 @@ type HandleProps = {
 const coarsePointer = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 const HIT = coarsePointer ? 32 : 22;
 // How far the target sits outside the node's edge (the rest of it overlaps the node).
-const OUTSIDE = coarsePointer ? 16 : 15;
+const OUTSIDE = coarsePointer ? 16 : 18;
 const DOT = coarsePointer ? 18 : 10;
 
 export function ConnectHandle({ side, size, color, name, isSource, connect, onActivate }: HandleProps) {
@@ -35,6 +35,7 @@ export function ConnectHandle({ side, size, color, name, isSource, connect, onAc
   return (
     <button
       className={styles.handle}
+      data-side={side}
       onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev); }}
       onPointerMove={(ev) => { ev.stopPropagation(); connect.move(ev); }}
       onPointerUp={(ev) => { ev.stopPropagation(); connect.finish(ev); }}
@@ -50,6 +51,8 @@ export function ConnectHandle({ side, size, color, name, isSource, connect, onAc
         width: HIT,
         height: HIT,
         ["--dot-inset" as string]: `${(HIT - DOT) / 2}px`,
+        // The stem runs from the dot's centre back to the node's edge.
+        ["--stem" as string]: `${OUTSIDE - HIT / 2 + 1}px`,
         borderRadius: "50%",
         border: "none",
         background: "transparent",

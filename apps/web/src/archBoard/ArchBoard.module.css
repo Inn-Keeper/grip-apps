@@ -43,10 +43,16 @@
   content: "";
   position: absolute;
   inset: var(--dot-inset, 7px);
-  border: 2px solid var(--arch-canvas);
+  border: 1px solid var(--arch-canvas);
   border-radius: 50%;
   background: var(--node-color);
 }
+/* A short stem ties each connection dot to its node's edge. */
+.handle::before { content: ""; position: absolute; background: var(--node-color); }
+.handle[data-side="right"]::before { right: 50%; top: calc(50% - 0.75px); width: var(--stem); height: 1.5px; }
+.handle[data-side="left"]::before { left: 50%; top: calc(50% - 0.75px); width: var(--stem); height: 1.5px; }
+.handle[data-side="bottom"]::before { bottom: 50%; left: calc(50% - 0.75px); height: var(--stem); width: 1.5px; }
+.handle[data-side="top"]::before { top: 50%; left: calc(50% - 0.75px); height: var(--stem); width: 1.5px; }
 /* Empty canvas reads as draggable; nodes keep their own grab cursor. */
 .canvas { cursor: grab; }
 .canvas[data-panning="true"] { cursor: grabbing; }
@@ -119,8 +125,8 @@
   display: flex; align-items: center; justify-content: center;
 }
 .resizeHandle::after {
-  content: ""; width: 8px; height: 8px; border-radius: 2px;
-  background: var(--arch-surface); border: 2px solid var(--arch-accent);
+  content: ""; width: 7px; height: 7px; border-radius: 2px;
+  background: var(--arch-surface); border: 1px solid var(--arch-accent);
 }
 .resizeHandle[data-dir="nw"] { left: 0; top: 0; cursor: nwse-resize; }
 .resizeHandle[data-dir="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
