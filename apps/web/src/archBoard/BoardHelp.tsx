@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { t } from "@grip/core/i18n";
 import { BrandIcon } from "../components/BrandIcon";
 import styles from "./ArchBoard.module.css";
@@ -26,6 +26,13 @@ export function BoardHelp({ empty }: { empty: boolean }) {
   // null until the user chooses, so an empty board opens it and a loaded one keeps it small.
   const [choice, setChoice] = useState<boolean | null>(null);
   const open = choice ?? empty;
+  // Escape closes it from anywhere, like the board's other floating panels.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setChoice(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <div className={styles.help}>
       <button
