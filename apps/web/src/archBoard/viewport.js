@@ -40,7 +40,7 @@ export function centeringShift(nodes, size, nodeSize, world, scale) {
 
 // Dragging within this many pixels of a canvas edge (or past it) scrolls the board that way.
 const EDGE_ZONE = 48;
-const EDGE_MAX_SPEED = 16;
+const EDGE_MAX_SPEED = 10;
 
 /**
  * Pixels per frame to pan while a drag sits near or past the canvas edges; zero far from them.

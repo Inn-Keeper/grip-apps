@@ -11,6 +11,8 @@ const DRAG_SLOP_PX = 4;
 const KEY_PAN_PX = 60;
 const SHIFT_KEY_PAN_PX = 220;
 const NODE_SIZE = { width: NODE_W, height: NODE_H };
+// How long edge scrolling takes to reach full speed.
+const AUTO_PAN_EASE_MS = 800;
 
 /** Empty canvas (the frame or the board layer) — where a press pans instead of hitting a node. */
 const isSurface = (target: EventTarget | null) =>
@@ -88,14 +90,14 @@ export function useBoardViewport(
 
   // Edge auto-pan while dragging: each frame scrolls toward the edge the pointer is near, then
   // replays the drag so the element stays under the pointer. Stops at the board limits.
-  const autoPanRef = useRef<{ x: number; y: number; replay: () => void; frame: number | null } | null>(null);
+  const autoPanRef = useRef<{ x: number; y: number; replay: () => void; frame: number | null; since: number | null; last: number | null } | null>(null);
   const stopAutoPan = useCallback(() => {
     const current = autoPanRef.current;
     if (current?.frame != null) window.cancelAnimationFrame(current.frame);
     autoPanRef.current = null;
   }, []);
   const autoPan = useCallback((clientX: number, clientY: number, replay: () => void) => {
-    const current = autoPanRef.current ?? { x: 0, y: 0, replay, frame: null };
+    const current = autoPanRef.current ?? { x: 0, y: 0, replay, frame: null, since: null, last: null };
     Object.assign(current, { x: clientX, y: clientY, replay });
     autoPanRef.current = current;
     if (current.frame != null) return;
@@ -103,12 +105,21 @@ export function useBoardViewport(
       const pan = autoPanRef.current;
       const rect = canvasRef.current?.getBoundingClientRect();
       if (!pan || !rect) return;
-      const { dx, dy } = edgeVelocity({ x: pan.x - rect.left, y: pan.y - rect.top }, size());
+      const edge = edgeVelocity({ x: pan.x - rect.left, y: pan.y - rect.top }, size());
+      // Eases in: slow for the first moments at an edge, so a short pause there doesn't fling the drag.
+      const now = performance.now();
+      pan.since ??= now;
+      const ease = 0.15 + 0.85 * Math.min(1, (now - pan.since) / AUTO_PAN_EASE_MS);
+      // Speeds are per 60fps frame; scale by the real frame time so fast screens don't scroll faster.
+      const frames = Math.min(3, (now - (pan.last ?? now - 1000 / 60)) / (1000 / 60));
+      pan.last = now;
+      const dx = edge.dx * ease * frames;
+      const dy = edge.dy * ease * frames;
       const before = viewRef.current;
       if (dx || dy) setView({ ...before, x: before.x - dx, y: before.y - dy });
       const after = viewRef.current;
       // Nothing moved: either away from the edges or already at the board's limit.
-      if (after.x === before.x && after.y === before.y) { pan.frame = null; return; }
+      if (after.x === before.x && after.y === before.y) { pan.frame = null; pan.since = null; pan.last = null; return; }
       pan.replay();
       pan.frame = window.requestAnimationFrame(step);
     };

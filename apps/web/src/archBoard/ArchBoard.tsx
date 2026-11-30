@@ -176,8 +176,34 @@ export default function ArchBoard() {
   const activeWorkflowStep = workflowStep(design.nodes.length, design.edges.length, result !== null, talkDetail !== null);
 
   const toggleTool = (name: Tool) => setTool((current) => (current === name ? null : name));
+  // Undo and redo can restore elements far off-screen (after a long drag): scroll them back into view.
+  const revealRef = useRef<BoardNode[] | null>(null);
+  const undo = () => { revealRef.current = nodes; board.undo(); };
+  const redo = () => { revealRef.current = nodes; board.redo(); };
+  useEffect(() => {
+    const before = revealRef.current;
+    revealRef.current = null;
+    const el = canvasRef.current;
+    if (!before || !el) return;
+    const old = new Map(before.map((n) => [n.id, n]));
+    const changed = nodes.filter((n) => {
+      const o = old.get(n.id);
+      return !o || o.x !== n.x || o.y !== n.y || o.x2 !== n.x2 || o.y2 !== n.y2;
+    });
+    if (changed.length === 0) return;
+    const boxes = changed.map((n) => boundsOf(n, { width: NODE_W, height: NODE_H }));
+    const left = Math.min(...boxes.map((b) => b.left));
+    const top = Math.min(...boxes.map((b) => b.top));
+    const right = Math.max(...boxes.map((b) => b.right));
+    const bottom = Math.max(...boxes.map((b) => b.bottom));
+    const onScreen = right * view.scale + view.x > 0 && left * view.scale + view.x < el.clientWidth
+      && bottom * view.scale + view.y > 0 && top * view.scale + view.y < el.clientHeight;
+    if (onScreen) return;
+    setView({ ...view, x: el.clientWidth / 2 - ((left + right) / 2) * view.scale, y: el.clientHeight / 2 - ((top + bottom) / 2) * view.scale });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the history step that set revealRef
+  }, [nodes]);
   useBoardShortcuts(
-    board,
+    { undo, redo },
     isDirty,
     () => { cancelConnection(); setTool(null); setStyleTargetId(null); setGroup([]); },
     (key) => {
@@ -816,8 +842,8 @@ export default function ArchBoard() {
               history={{
                 canUndo: board.canUndo,
                 canRedo: board.canRedo,
-                onUndo: board.undo,
-                onRedo: board.redo,
+                onUndo: undo,
+                onRedo: redo,
               }}
               talk={{ open: talkOpen, answered: talkAnswered, onToggle: () => setTalkOpen((value) => !value) }}
               save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
@@ -889,7 +915,7 @@ export default function ArchBoard() {
                       <FullscreenBar
                         status={{ text: statusText, dirty: isDirty }}
                         save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
-                        history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: board.undo, onRedo: board.redo }}
+                        history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
                         round={round.started ? round : null}
                         onFinishSprint={sprinting ? leaveThen(() => finishSprint(false)) : null}
                         action={fullscreenAction}

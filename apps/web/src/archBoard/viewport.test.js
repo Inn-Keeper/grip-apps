@@ -58,7 +58,7 @@ test("a drag near or past an edge pans that way, faster the deeper it goes", () 
   const near = edgeVelocity({ x: 780, y: 300 }, size);
   assert.ok(near.dx > 0 && near.dy === 0);
   assert.ok(edgeVelocity({ x: 790, y: 300 }, size).dx > near.dx);
-  assert.deepEqual(edgeVelocity({ x: -500, y: 900 }, size), { dx: -16, dy: 16 });
+  assert.deepEqual(edgeVelocity({ x: -500, y: 900 }, size), { dx: -10, dy: 10 });
 });
 
 test("a diagram too close to the board's edge moves inward just enough to be centred", () => {
