@@ -6,13 +6,7 @@ import { miniBtn } from "../components/fieldStyles";
 import { ErrorText } from "../components/ErrorText";
 import styles from "./FollowupRound.module.css";
 import spinner from "../components/Spinner.module.css";
-
-// Same wording and colours as the talk-track verdicts.
-const VERDICTS = {
-  covered: { color: colors.successBright, key: "talk.verdictCovered" },
-  thin: { color: colors.warningBright, key: "talk.verdictThin" },
-  missing: { color: colors.textFaint, key: "talk.verdictMissing" },
-} as const;
+import { VERDICTS } from "./talkVerdicts";
 
 // The defence round: written answers to the interviewer's follow-ups, graded in one call.
 export function FollowupRound({ questions, saved, grading, error, onGrade }: {

@@ -4,6 +4,12 @@ Notable changes to Grip (web, mobile and the Supabase schema), newest first.
 Dates are the day the work landed on `main`. Database migrations are listed
 because they have to be applied by hand.
 
+## 2026-11-30
+
+### Changed
+
+- Arch Board talk track: a compact panel with a status header (drafted, reasoning grade, self-rating and a verdict segment per section) and Write and Review tabs. Each section is a collapsible row, one open at a time, with an "Expand all" toggle. Write holds your text, the self-rating and the grade action. Review holds each section's verdict, evidence and gap, then the interviewer follow-ups in a disclosure. A new grade opens Review, and "Edit this section" jumps back to the field.
+
 ## 2026-11-26
 
 ### Database

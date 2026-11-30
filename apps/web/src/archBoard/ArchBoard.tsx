@@ -612,7 +612,6 @@ export default function ArchBoard() {
           {!isFullscreen && inspectors}
 
           {talkOpen && (
-            <div>
             <TalkTrack
               sections={talkSections}
               rating={talkRating}
@@ -633,19 +632,18 @@ export default function ArchBoard() {
               focusSection={focusSection}
               onFocused={clearFocusSection}
               free={free}
+              followups={talkDetail && talkGradeEnabled && (
+                // Its hardest follow-up first, then the board's own.
+                <FollowupRound
+                  key={`${activeBoardId}:${gradeInputsKey(doc)}`}
+                  questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(0, 6)}
+                  saved={doc.talkAssessment?.followups}
+                  grading={followupMutation.isPending}
+                  error={followupMutation.error}
+                  onGrade={gradeFollowups}
+                />
+              )}
             />
-            {/* Offered once the reasoning is graded: its hardest follow-up, then the board's own. */}
-            {talkDetail && talkGradeEnabled && (
-              <FollowupRound
-                key={`${activeBoardId}:${gradeInputsKey(doc)}`}
-                questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(0, 6)}
-                saved={doc.talkAssessment?.followups}
-                grading={followupMutation.isPending}
-                error={followupMutation.error}
-                onGrade={gradeFollowups}
-              />
-            )}
-            </div>
           )}
         </>
       }
