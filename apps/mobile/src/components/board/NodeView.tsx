@@ -9,7 +9,7 @@ import Animated, {
   withSpring,
   type SharedValue,
 } from "react-native-reanimated";
-import { FILL_ALPHA, MIN_CARD, MIN_SHAPE, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf } from "@grip/core/arch";
+import { FILL_ALPHA, MIN_CARD, MIN_SHAPE, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf, textDecorationOf } from "@grip/core/arch";
 import type { BoardNode } from "@grip/core/arch";
 import { alpha, font, useTheme } from "@/theme";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -258,6 +258,8 @@ export function NodeView({
               textAlign: style.align,
               fontSize,
               fontWeight: style.bold ? "700" : isText ? "400" : "600",
+              fontStyle: style.italic ? "italic" : "normal",
+              textDecorationLine: textDecorationOf(style),
               color: colors[style.color],
               lineHeight: Math.round(fontSize * 1.3)
             }}>

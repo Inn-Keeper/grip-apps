@@ -63,7 +63,6 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
           onClick={() => setOpen((value) => !value)}
         >
           <BrandIcon name="layers" color="currentColor" size={15} />
-          <BrandIcon name="arrowDown" color="currentColor" size={12} />
         </button>
         <span className={styles.toolDivider} aria-hidden="true" />
         {(Object.keys(SHAPE_ICONS) as Shape[]).map((shape) => {

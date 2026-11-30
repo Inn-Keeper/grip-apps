@@ -1,4 +1,4 @@
-import { SCENARIOS, evaluate, meta, nodeLabel, nodeSize, resizeRect, styleOf } from "../arch.js";
+import { SCENARIOS, evaluate, meta, nodeLabel, nodeSize, resizeRect, styleOf, textDecorationOf } from "../arch.js";
 
 const payment = SCENARIOS.find((s) => s.id === "payment");
 
@@ -223,12 +223,19 @@ describe("free nodes", () => {
   });
 
   it("fill style defaults per kind: text at M, a shape at S, a note on amber, a line in muted", () => {
-    expect(styleOf(node("text"))).toEqual({ size: "m", color: "text", fill: "none", align: "left", bold: false, dashed: false, heads: "end" });
+    expect(styleOf(node("text"))).toEqual({ size: "m", color: "text", fill: "none", align: "left", bold: false, italic: false, underline: false, strike: false, dashed: false, heads: "end" });
     expect(styleOf(node("box"))).toMatchObject({ size: "s", align: "center" });
     expect(styleOf({ ...node("box"), shape: "note" })).toMatchObject({ size: "m", fill: "warning", align: "left" });
     expect(styleOf(node("arrow")).color).toBe("textDim");
     expect(styleOf(node("sql"))).toMatchObject({ size: "s", color: "text", fill: "none", align: "center" });
     expect(styleOf({ ...node("text"), style: { bold: true, color: "accent" } })).toMatchObject({ size: "m", bold: true, color: "accent" });
+  });
+
+  it("combine underline and strikethrough into one text decoration", () => {
+    expect(textDecorationOf({ underline: false, strike: false })).toBe("none");
+    expect(textDecorationOf({ underline: true, strike: false })).toBe("underline");
+    expect(textDecorationOf({ underline: false, strike: true })).toBe("line-through");
+    expect(textDecorationOf({ underline: true, strike: true })).toBe("underline line-through");
   });
 
   it("read as their typed label, falling back to the type name", () => {

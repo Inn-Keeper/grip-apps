@@ -39,6 +39,9 @@ import { deriveScale } from "./estimation.js";
  * @property {"none" | "text" | "textDim" | "accent" | "warning" | "danger"} [fill] shape fill as a soft tint; "none" is the card surface
  * @property {"left" | "center" | "right"} [align]
  * @property {boolean} [bold]
+ * @property {boolean} [italic]
+ * @property {boolean} [underline]
+ * @property {boolean} [strike] strikethrough
  * @property {boolean} [dashed] arrows and lines
  * @property {"end" | "both" | "none"} [heads] arrows and lines; a line is an arrow with "none"
  */
@@ -246,10 +249,21 @@ export function styleOf(node) {
     fill: style.fill ?? (note ? "warning" : "none"),
     align: style.align ?? (node.type === "text" || note ? "left" : "center"),
     bold: style.bold ?? false,
+    italic: style.italic ?? false,
+    underline: style.underline ?? false,
+    strike: style.strike ?? false,
     dashed: style.dashed ?? false,
     heads: style.heads ?? "end",
   };
 }
+
+/**
+ * The CSS / React Native text decoration for a style's underline and strikethrough.
+ * @param {{ underline: boolean, strike: boolean }} style
+ * @returns {"none" | "underline" | "line-through" | "underline line-through"}
+ */
+export const textDecorationOf = ({ underline, strike }) =>
+  underline && strike ? "underline line-through" : underline ? "underline" : strike ? "line-through" : "none";
 
 /** @param {string} type */
 export const isFreeType = (type) => FREE_TYPES.some((t) => t.type === type);

@@ -1,6 +1,6 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { TEXT_FONT_TOKEN, styleOf } from "@grip/core/arch";
+import { TEXT_FONT_TOKEN, styleOf, textDecorationOf } from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { colors, font } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
@@ -69,6 +69,8 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
         color: colors[style.color],
         fontSize: font.size[TEXT_FONT_TOKEN.text[style.size] as keyof typeof font.size],
         fontWeight: style.bold ? 700 : 400,
+        fontStyle: style.italic ? "italic" : undefined,
+        textDecoration: textDecorationOf(style),
         textAlign: style.align,
         lineHeight: 1.45,
         whiteSpace: "pre",

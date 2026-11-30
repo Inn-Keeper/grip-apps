@@ -15,6 +15,14 @@ const SIZE_LABELS: Record<string, string> = { s: "S", m: "M", l: "L", xl: "XL" }
 const ALIGN_ICONS = { left: "alignLeft", center: "alignCenter", right: "alignRight" } as const;
 const HEAD_GLYPHS: Record<string, string> = { end: "→", both: "↔", none: "—" };
 
+// Bold, italic, underline and strikethrough: one toggle each, drawn in their own style.
+const TEXT_TOGGLES = [
+  { key: "bold", glyph: "B", css: { fontWeight: 800 }, shortcut: "Ctrl/⌘ B" },
+  { key: "italic", glyph: "I", css: { fontStyle: "italic", fontFamily: "Georgia, serif" }, shortcut: "Ctrl/⌘ I" },
+  { key: "underline", glyph: "U", css: { textDecoration: "underline" }, shortcut: "Ctrl/⌘ U" },
+  { key: "strike", glyph: "S", css: { textDecoration: "line-through" }, shortcut: "Ctrl/⌘ Shift X" },
+] as const;
+
 // Arrow keys walk the buttons (toolbar pattern); Tab still reaches each one.
 function moveFocus(event: React.KeyboardEvent<HTMLDivElement>) {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -91,6 +99,10 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
   const style = styleOf(node);
   const arrow = node.type === "arrow";
   const colorChoices = TEXT_COLORS.map((color) => ({ key: color, label: t(`board.style.color.${color}` as Key), content: <Swatch color={colors[color as keyof typeof colors]} /> }));
+  const alignChoices = TEXT_ALIGNS.map((align) => {
+    const a = align as keyof typeof ALIGN_ICONS;
+    return { key: align, label: t(`board.style.align.${align}` as Key), content: <BrandIcon name={ALIGN_ICONS[a]} color="currentColor" size={16} /> };
+  });
   const sizeChoices = TEXT_SIZES.map((size) => ({ key: size, label: SIZE_LABELS[size] ?? size, content: SIZE_LABELS[size] ?? size }));
   const fillChoices = FILL_COLORS.map((fill) => ({
     key: fill,
@@ -117,23 +129,20 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
         )}
       </div>
       {!arrow && (
-        <div role="group" aria-label={t("board.style.align")} className={styles.styleGroup}>
-          {TEXT_ALIGNS.map((align) => {
-            const a = align as keyof typeof ALIGN_ICONS;
-            const label = t(`board.style.align.${align}` as Key);
-            return (
-              <Option key={align} pressed={style.align === align} label={label} title={`${label} (${STYLE_SHORTCUTS[a]})`} shortcut={STYLE_SHORTCUTS[a]} onClick={() => onChange({ align: a })}>
-                <BrandIcon name={ALIGN_ICONS[a]} color="currentColor" size={16} />
-              </Option>
-            );
-          })}
+        <div className={styles.styleGroup}>
+          <ChoiceMenu label={t("board.style.align")} value={style.align} choices={alignChoices} onPick={(align) => onChange({ align: align as FreeStyle["align"] })} />
         </div>
       )}
       {!arrow && (
-        <div className={styles.styleGroup}>
-          <Option pressed={style.bold} label={t("board.style.bold")} title={`${t("board.style.bold")} (Ctrl/⌘ B)`} shortcut={STYLE_SHORTCUTS.bold} onClick={() => onChange({ bold: !style.bold })} style={{ fontWeight: 800 }}>
-            B
-          </Option>
+        <div role="group" aria-label={t("board.style.text")} className={styles.styleGroup}>
+          {TEXT_TOGGLES.map(({ key, glyph, css, shortcut }) => {
+            const label = t(`board.style.${key}`);
+            return (
+              <Option key={key} pressed={style[key]} label={label} title={`${label} (${shortcut})`} shortcut={STYLE_SHORTCUTS[key]} onClick={() => onChange({ [key]: !style[key] })} style={css}>
+                {glyph}
+              </Option>
+            );
+          })}
         </div>
       )}
       {arrow && (

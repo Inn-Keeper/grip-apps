@@ -6,6 +6,9 @@ export const STYLE_SHORTCUTS = {
   bigger: "Control+Shift+Period Meta+Shift+Period",
   smaller: "Control+Shift+Comma Meta+Shift+Comma",
   bold: "Control+B Meta+B",
+  italic: "Control+I Meta+I",
+  underline: "Control+U Meta+U",
+  strike: "Control+Shift+X Meta+Shift+X",
   left: "Alt+Shift+L",
   center: "Alt+Shift+C",
   right: "Alt+Shift+R",
@@ -27,6 +30,9 @@ export function styleShortcut(event, style) {
   if (mod && event.shiftKey && event.code === "Period") return step < TEXT_SIZES.length - 1 ? { size: TEXT_SIZES[step + 1] } : {};
   if (mod && event.shiftKey && event.code === "Comma") return step > 0 ? { size: TEXT_SIZES[step - 1] } : {};
   if (mod && !event.shiftKey && !event.altKey && event.code === "KeyB") return { bold: !style.bold };
+  if (mod && !event.shiftKey && !event.altKey && event.code === "KeyI") return { italic: !style.italic };
+  if (mod && !event.shiftKey && !event.altKey && event.code === "KeyU") return { underline: !style.underline };
+  if (mod && event.shiftKey && !event.altKey && event.code === "KeyX") return { strike: !style.strike };
   if (event.altKey && event.shiftKey && !mod && ALIGN_CODES[event.code]) return { align: ALIGN_CODES[event.code] };
   return null;
 }

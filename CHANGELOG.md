@@ -8,6 +8,8 @@ because they have to be applied by hand.
 
 ### Added
 
+- Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
+
 - Arch Board full screen: a "Talk track" toggle in the board controls opens the talk track as a floating panel over the canvas. Drag it by its header or move it with the arrow keys; it stays on the canvas and scrolls on its own without panning the board.
 
 ### Changed

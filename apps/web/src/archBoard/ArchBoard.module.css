@@ -54,14 +54,14 @@
 /* Tools and the style panel float top left on the canvas, Excalidraw style. */
 /* Top of the canvas: tools left, fullscreen strip right. Its empty middle lets the board take the pointer. */
 .canvasTop {
-  position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3;
-  display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
+  position: absolute; top: 12px; left: 8px; right: 8px; z-index: 3;
+  display: flex; align-items: flex-start; gap: 6px; pointer-events: none;
 }
 .canvasTop > * { pointer-events: auto; }
 /* The tools and the style panel share one line, wrapping only when the row runs out of room. */
 .canvasTools {
   position: relative;
-  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; cursor: default;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; cursor: default;
 }
 .toolBar, .stylePanel {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px;
@@ -76,7 +76,7 @@
   border: 1px solid var(--arch-border); border-radius: 12px;
   background: var(--arch-surface); box-shadow: var(--shadow-floating);
 }
-.styleGroup { display: flex; gap: 2px; padding: 0 4px; }
+.styleGroup { display: flex; gap: 2px; padding: 0 2px; }
 .styleGroup + .styleGroup { border-left: 1px solid var(--arch-border); }
 .styleButton {
   min-width: 28px; height: 28px; padding: 0 6px; border: none; border-radius: 7px;

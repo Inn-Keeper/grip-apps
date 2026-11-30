@@ -1,6 +1,6 @@
 import type React from "react";
 import { useState } from "react";
-import { FILL_ALPHA, MIN_CARD, STATEFUL_TYPES, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf } from "@grip/core/arch";
+import { FILL_ALPHA, MIN_CARD, STATEFUL_TYPES, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf, textDecorationOf } from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { alpha, colors, font, shadow } from "../lib/tokens";
 import { nodeIconName } from "../components/brandIconNames";
@@ -99,6 +99,8 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
         <span style={{
             fontSize: font.size[TEXT_FONT_TOKEN.card[style.size] as keyof typeof font.size],
             fontWeight: style.bold ? 700 : 600,
+            fontStyle: style.italic ? "italic" : undefined,
+            textDecoration: textDecorationOf(style),
             color: colors[style.color],
             lineHeight: 1.3,
             overflowWrap: "anywhere"
