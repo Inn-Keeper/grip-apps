@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { BoardNode } from "./types";
-import { NODE_H, NODE_W } from "./constants";
+import { NODE_H, NODE_W, WORLD } from "./constants";
 import { nodeSize } from "@grip/core/arch";
-import { fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import { clampView, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
 
 export type View = { scale: number; x: number; y: number };
 
@@ -27,15 +27,17 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
   // A pan just ended: the click that follows it is not a "click on empty canvas".
   const pannedRef = useRef(false);
 
-  const setView = useCallback((next: View) => {
-    viewRef.current = next;
-    setViewState(next);
-  }, []);
-
   const size = useCallback(() => {
     const el = canvasRef.current;
     return { width: el?.clientWidth ?? 0, height: el?.clientHeight ?? 0 };
   }, [canvasRef]);
+
+  // Every pan, zoom and fit lands here, so none can show canvas beyond the board's edges.
+  const setView = useCallback((next: View) => {
+    const clamped = clampView(next, size(), WORLD);
+    viewRef.current = clamped;
+    setViewState(clamped);
+  }, [size]);
 
   const center = useCallback(() => {
     const { width, height } = size();
@@ -172,7 +174,11 @@ export function useBoardViewport(canvasRef: RefObject<HTMLDivElement | null>, no
     el.addEventListener("pointerup", pointerUp);
     el.addEventListener("pointercancel", pointerUp);
     el.addEventListener("keydown", keydown);
+    // A resized canvas (window, fullscreen) could show past the board edge until the next pan.
+    const resized = new ResizeObserver(() => setView(viewRef.current));
+    resized.observe(el);
     return () => {
+      resized.disconnect();
       el.removeEventListener("wheel", wheel);
       el.removeEventListener("pointerdown", pointerDown);
       el.removeEventListener("pointermove", pointerMove);

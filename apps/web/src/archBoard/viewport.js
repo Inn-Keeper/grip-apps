@@ -10,6 +10,16 @@ const PIXELS_PER_LINE = 16;
 
 export const clampScale = (scale) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 
+/**
+ * Keep the board covering the whole canvas, so every visible point can take a shape:
+ * zoom out no further than the board fills it, and pan no further than its edges.
+ */
+export function clampView(view, size, world) {
+  const scale = Math.max(view.scale, size.width / world.width, size.height / world.height);
+  const clamp = (offset, screen, length) => Math.min(0, Math.max(screen - length * scale, offset));
+  return { scale, x: clamp(view.x, size.width, world.width), y: clamp(view.y, size.height, world.height) };
+}
+
 /** Board point under a screen point (both relative to the canvas top-left). */
 export function screenToBoard(view, point) {
   return { x: (point.x - view.x) / view.scale, y: (point.y - view.y) / view.scale };
