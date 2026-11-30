@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { findPlacement } from "@grip/core/arch";
-import { nodeAxisPoint } from "./boardGeometry.js";
+import { connectedSides, nodeAxisPoint } from "./boardGeometry.js";
 
 const size = { width: 132, height: 54 };
 
@@ -28,4 +28,13 @@ test("a drag leaves from the side facing the pointer, top and bottom included", 
   assert.deepEqual(nodeAxisPoint(node, { x: -200, y: 20 }, card), { x: 0, y: 20 });
   assert.deepEqual(nodeAxisPoint(node, { x: 50, y: 200 }, card), { x: 50, y: 40 });
   assert.deepEqual(nodeAxisPoint(node, { x: 60, y: -150 }, card), { x: 50, y: 0 });
+});
+
+test("each connection fills the side it leaves from and the side it lands on", () => {
+  const nodeById = { a: { x: 0, y: 0 }, b: { x: 400, y: 0 }, c: { x: 0, y: 400 } };
+  const sides = connectedSides([{ from: "a", to: "b" }, { from: "c", to: "a" }, { from: "a", to: "gone" }], nodeById, () => size);
+  // c sits below a, so that line leaves c from its top and lands on a's bottom; a missing node is skipped.
+  assert.deepEqual([...sides.get("a")].sort(), ["bottom", "right"]);
+  assert.deepEqual([...sides.get("b")], ["left"]);
+  assert.deepEqual([...sides.get("c")], ["top"]);
 });

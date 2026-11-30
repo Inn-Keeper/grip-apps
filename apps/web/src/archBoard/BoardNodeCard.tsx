@@ -12,6 +12,8 @@ import { ResizeHandles } from "./ResizeHandles";
 import { ConnectHandle, RemoveButton, type ConnectHandlers } from "./nodeControls";
 import type { BoardNode } from "./types";
 
+const NO_SIDES: ReadonlySet<string> = new Set();
+
 type PointerHandler = (e: React.PointerEvent) => void;
 
 type Props = {
@@ -31,13 +33,15 @@ type Props = {
   onResize: (rect: Rect) => void;
   // Focus picks the node, which shows its resize handles.
   onSelect: () => void;
+  /** Sides that already carry a connection; their rings stay filled. */
+  connectedSides?: ReadonlySet<string>;
 };
 
 // One built-in component on the canvas: drag to move, drag a handle or press Enter to connect, arrows to nudge,
 // and drag a corner handle or Alt+arrows to resize. The border, icon and faint tint keep the type colour (node identity);
 // fill and label follow the style panel. Neither size nor style changes the grade.
 // Free shapes are BoardShape, free text is BoardTextNote.
-export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlighted = false, drag, connect, onActivate, onNudge, onRemove, onToggleInspect, toBoard, onResize, onSelect }: Props) {
+export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlighted = false, drag, connect, onActivate, onNudge, onRemove, onToggleInspect, toBoard, onResize, onSelect, connectedSides = NO_SIDES }: Props) {
   const name = nodeLabel(n);
   const color = TYPE_COLORS[n.type] ?? colors.textDim;
   const size = nodeSize(n, { width: NODE_W, height: NODE_H });
@@ -137,7 +141,7 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
       )}
       {/* Selected, the style panel's trash bin takes over, and the corner is a resize handle. */}
       {!selected && <RemoveButton onRemove={onRemove} />}
-      {CONNECT_SIDES.map((side) => <ConnectHandle key={side} side={side} {...handle} />)}
+      {CONNECT_SIDES.map((side) => <ConnectHandle key={side} side={side} connected={connectedSides.has(side)} {...handle} />)}
       {selected && <ResizeHandles rect={rect} min={MIN_CARD} toBoard={toBoard} onDraft={setDraft} onResize={onResize} />}
     </div>
   );

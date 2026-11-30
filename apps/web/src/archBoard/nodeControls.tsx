@@ -15,6 +15,8 @@ type HandleProps = {
   color: string | undefined;
   name: string;
   isSource: boolean;
+  /** A connection already uses this side: the ring stays filled. */
+  connected?: boolean;
   connect: ConnectHandlers;
   onActivate: () => void;
 };
@@ -34,11 +36,12 @@ export const RING_RADIUS = DOT / 2;
 // Where the border (the ring's centre) falls inside the target, measured from the node side.
 const EDGE_IN_TARGET = HIT - OUTSIDE;
 
-export function ConnectHandle({ side, size, color, name, isSource, connect, onActivate }: HandleProps) {
+export function ConnectHandle({ side, size, color, name, isSource, connected = false, connect, onActivate }: HandleProps) {
   const vertical = side === "top" || side === "bottom";
   return (
     <button
       className={styles.handle}
+      data-connected={connected || undefined}
       onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev); }}
       onPointerMove={(ev) => { ev.stopPropagation(); connect.move(ev); }}
       onPointerUp={(ev) => { ev.stopPropagation(); connect.finish(ev); }}

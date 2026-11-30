@@ -10,6 +10,8 @@ import { CONNECT_SIDES, focusAtEnd, nudgeFromKey, resizeFromKey, type Rect } fro
 import { ConnectHandle, RemoveButton, type ConnectHandlers } from "./nodeControls";
 import type { BoardNode } from "./types";
 
+const NO_SIDES: ReadonlySet<string> = new Set();
+
 type PointerHandler = (e: React.PointerEvent) => void;
 
 type Props = {
@@ -25,6 +27,8 @@ type Props = {
   onLabel: (label: string) => void;
   onResize: (rect: Rect) => void;
   onSelect: () => void;
+  /** Sides that already carry a connection; their rings stay filled. */
+  connectedSides?: ReadonlySet<string>;
 };
 
 
@@ -47,7 +51,7 @@ function Outline({ shape, w, h, fill, stroke }: { shape: string; w: number; h: n
 
 // A free shape: rectangle, diamond, ellipse or sticky note. Drag to move, drag a side
 // circle to connect, double click or F2 to name it, and drag a handle or Alt+arrows to resize.
-export function BoardShape({ node: n, selected, isSource, drag, connect, toBoard, onActivate, onNudge, onRemove, onLabel, onResize, onSelect }: Props) {
+export function BoardShape({ node: n, selected, isSource, drag, connect, toBoard, onActivate, onNudge, onRemove, onLabel, onResize, onSelect, connectedSides = NO_SIDES }: Props) {
   const shape = n.shape ?? "rect";
   const note = shape === "note";
   const style = styleOf(n);
@@ -169,7 +173,7 @@ export function BoardShape({ node: n, selected, isSource, drag, connect, toBoard
       {/* Selected, the style panel's trash bin takes over, and the corner is a resize handle. */}
       {!selected && <RemoveButton onRemove={onRemove} />}
       {CONNECT_SIDES.map((side) => (
-        <ConnectHandle key={side} side={side} size={{ w: rect.w, h: rect.h }} color={colors.textDim} name={name} isSource={isSource} connect={connect} onActivate={onActivate} />
+        <ConnectHandle key={side} side={side} size={{ w: rect.w, h: rect.h }} color={colors.textDim} name={name} isSource={isSource} connected={connectedSides.has(side)} connect={connect} onActivate={onActivate} />
       ))}
       {selected && !editing && <ResizeHandles rect={rect} min={MIN_SHAPE} toBoard={toBoard} onDraft={setDraft} onResize={onResize} />}
     </div>

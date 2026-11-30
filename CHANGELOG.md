@@ -22,6 +22,7 @@ because they have to be applied by hand.
 - Arch Board connection handles are smaller with a mouse (a 10px dot, a 22px target that barely reaches into the node), so grabbing a node near its edge moves it instead of starting a connection. Touch keeps the larger target.
 - Arch Board handles are lighter: resize corners and connection dots have 1px borders, and each connection point is a hollow ring centred on the node's border that fills with the node's colour on hover or while dragging; its press target still leans outward so grabbing near the edge moves the node.
 - Arch Board connections start and end on the rims of the border rings, so each line visibly leaves one ring and its arrowhead lands on the other instead of hiding under it.
+- Arch Board rings that already carry a connection stay filled, so you can see at a glance which sides of each node are wired.
 
 - Arch Board text styles: italic (Ctrl/⌘ I), underline (Ctrl/⌘ U) and strikethrough (Ctrl/⌘ Shift X) join bold in the style panel, for text, shapes and components. Mobile draws them on saved boards; its style bar still offers bold only. Alignment is now one button that opens its three options.
 

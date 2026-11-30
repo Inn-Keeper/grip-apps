@@ -47,6 +47,7 @@ import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, grad
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
+import { connectedSides } from "./boardGeometry.js";
 import { boundsOf, clampGroupDelta, idsInRect, moveBy } from "./selection.js";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { WorkflowSteps, type RailAction } from "./WorkflowSteps";
@@ -587,6 +588,8 @@ export default function ArchBoard() {
   const leaveThen = (run: () => void) => () => { if (document.fullscreenElement) void document.exitFullscreen(); run(); };
   const fullscreenAction = kind === "add" || kind === "describe" ? primaryAction : { ...primaryAction, onClick: leaveThen(primaryAction.onClick) };
 
+  // Which ring on each node already carries a connection, so it can stay filled.
+  const wiredSides = connectedSides(edges, nodeById, sizeOf);
   // Selecting: several ids make a group; one id is the plain single selection with its style panel.
   const select = (ids: string[]) => {
     setGroup(ids.length > 1 ? ids : []);
@@ -987,6 +990,7 @@ export default function ArchBoard() {
                     key={n.id}
                     node={n}
                     selected={isSelected(n.id)}
+                    connectedSides={wiredSides.get(n.id)}
                     isSource={connectFrom === n.id}
                     drag={dragFor(n)}
                     connect={{ start: (e) => pointer.startConnection(e, n), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
@@ -1012,6 +1016,7 @@ export default function ArchBoard() {
                     onRemove={() => removeNode(n.id)}
                     onToggleInspect={() => setInspectingId((current) => (current === n.id ? null : n.id))}
                     selected={isSelected(n.id)}
+                    connectedSides={wiredSides.get(n.id)}
                     toBoard={boardPoint}
                     onResize={(r) => patchNode(n.id, r)}
                     onSelect={() => selectOne(n.id)}

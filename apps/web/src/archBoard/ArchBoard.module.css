@@ -53,6 +53,7 @@
   transition: background 120ms, transform 120ms;
 }
 /* Fills in when it is the one you're about to drag from. */
+.handle[data-connected]::after { background: var(--node-color); }
 .handle:hover::after, .handle:focus-visible::after, .handle:active::after { background: var(--node-color); transform: scale(1.15); }
 @media (prefers-reduced-motion: reduce) { .handle::after { transition: none; } }
 /* Empty canvas reads as draggable; nodes keep their own grab cursor. */
