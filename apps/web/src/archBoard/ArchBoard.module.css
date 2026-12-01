@@ -78,14 +78,15 @@
 .helpToggle:hover, .helpToggle[aria-expanded="true"] { color: var(--arch-text); }
 .helpToggle:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 2px; }
 .helpPanel {
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 4; width: min(248px, calc(100vw - 48px));
-  padding: 8px 10px; border: 1px solid var(--arch-border); border-radius: 12px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating); cursor: default;
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 4; width: min(292px, calc(100vw - 48px));
+  padding: 10px 12px; border: 1px solid var(--arch-border); border-radius: 12px;
+  background: color-mix(in srgb, var(--arch-surface) 74%, transparent);
+  backdrop-filter: blur(8px); box-shadow: var(--shadow-floating); cursor: default;
 }
-.helpTitle { margin: 0 0 6px; font-size: var(--fs-small); font-weight: 700; color: var(--arch-text); }
-.helpList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.helpList li { display: flex; align-items: flex-start; gap: 7px; font-size: var(--fs-label-lg); line-height: 1.35; color: var(--arch-text-dim); }
-.helpList li > :first-child { flex: none; margin-top: 2px; color: var(--arch-accent); }
+.helpTitle { margin: 0 0 8px; font-size: var(--fs-small); font-weight: 700; color: var(--arch-text); }
+.helpList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.helpList li { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-label-lg); line-height: 1.5; color: var(--arch-text-dim); }
+.helpList li > :first-child { flex: none; align-self: center; color: var(--arch-accent); }
 /* The tools and the style panel share one line, wrapping only when the row runs out of room. */
 .canvasTools {
   position: relative;
