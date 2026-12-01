@@ -17,6 +17,8 @@ type Props = {
   onCanvasDoubleClick: (onSurface: boolean, e: React.MouseEvent) => void;
   // The Text tool is armed: the board shows a text cursor.
   textTool: boolean;
+  // Painted under the board, so elements dragged over it cover it.
+  backdrop?: ReactNode;
   controls: ReactNode;
   children: ReactNode;
 };
@@ -34,6 +36,7 @@ export function BoardSurface({
   textTool,
   controls,
   children,
+  backdrop,
 }: Props) {
   return (
     <div
@@ -68,6 +71,7 @@ export function BoardSurface({
         touchAction: "none",
       }}
     >
+      {backdrop}
       <div
         data-board-surface="true"
         style={{

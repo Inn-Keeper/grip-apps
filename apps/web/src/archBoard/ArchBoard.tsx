@@ -21,6 +21,7 @@ import { SprintLog } from "./SprintLog";
 import { FullscreenBar } from "./FullscreenBar";
 import { FloatingPanel } from "./FloatingPanel";
 import { BoardHelp } from "./BoardHelp";
+import { BoardHint } from "./BoardHint";
 import { BoardPorts } from "./BoardPorts";
 import { buildGradeFacts } from "@grip/core/talkGrade";
 import { emptyTalkTrack, scoreTalkTrack, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
@@ -1438,6 +1439,15 @@ export default function ArchBoard() {
                 canvasRef={canvasRef}
                 view={view}
                 fullscreen={isFullscreen}
+                backdrop={
+                  <BoardHint
+                    connectFromName={connectFrom ? nodeName(connectFrom) : null}
+                    tool={tool}
+                    groupSize={group.length}
+                    selected={!!styleTarget}
+                    empty={nodes.length === 0}
+                  />
+                }
                 onPointerMove={pointer.moveConnectionIfActive}
                 onPointerUp={pointer.finishConnectionIfActive}
                 onPointerCancel={pointer.cancelPointer}
