@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { t } from "@grip/core/i18n";
 import { BrandIcon } from "../components/BrandIcon";
 import styles from "./ArchBoard.module.css";
+import { SlidingPill } from "./SlidingPill";
 import { NodePalette } from "./NodePalette";
 import { SHAPE_KEYS, TOOL_KEYS, type Shape, type Tool } from "./boardControls";
 type Key = Parameters<typeof t>[0];
@@ -63,6 +64,7 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
         aria-label={t("board.tools")}
         className={styles.toolBar}
       >
+        <SlidingPill />
         <button
           ref={buttonRef}
           type="button"

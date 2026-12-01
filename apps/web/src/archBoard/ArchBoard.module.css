@@ -314,6 +314,34 @@
   background: var(--arch-surface);
   box-shadow: var(--shadow-floating);
 }
+.toolBar {
+  position: relative;
+}
+/* Hover glides one pill between the bar's buttons (same easing as the main nav). */
+.slidingPill {
+  position: absolute;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--arch-accent) 14%, transparent);
+  pointer-events: none;
+  transition:
+    left 320ms cubic-bezier(0.2, 0.72, 0.26, 1),
+    top 320ms cubic-bezier(0.2, 0.72, 0.26, 1),
+    width 320ms cubic-bezier(0.2, 0.72, 0.26, 1),
+    opacity 200ms ease;
+}
+.toolBar .zoomButton,
+.zoomControls .zoomButton {
+  position: relative;
+}
+.toolBar .zoomButton:hover:not(:disabled),
+.zoomControls .zoomButton:hover:not(:disabled) {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slidingPill {
+    transition: opacity 200ms ease;
+  }
+}
 .toolBar .zoomButton {
   display: inline-flex;
   align-items: center;
@@ -766,6 +794,7 @@
 
 /* Document controls stay quiet; the Next up action carries the accent. */
 .documentToolbar {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -774,13 +803,20 @@
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--c-border-soft);
 }
-.documentStatus {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 1 1 10rem;
+.saveLabel {
+  display: inline-grid;
+}
+.saveLabel > * {
+  grid-area: 1 / 1;
+}
+.saveLabel > [aria-hidden] {
+  visibility: hidden;
 }
 .documentToolbar .toolbarButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   min-height: 36px;
 }
 .documentToolbar .connectionRow {
@@ -927,11 +963,6 @@
   flex-basis: 100%;
   padding: 4px 8px;
   overflow-wrap: anywhere;
-}
-.fullscreenStatus {
-  padding: 0 8px;
-  font-size: var(--fs-small);
-  font-weight: 600;
 }
 .fullscreenClock {
   display: inline-flex;

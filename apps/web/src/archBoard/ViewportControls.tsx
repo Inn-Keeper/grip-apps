@@ -1,5 +1,6 @@
 import { t } from "@grip/core/i18n";
 import styles from "./ArchBoard.module.css";
+import { SlidingPill } from "./SlidingPill";
 import { MAX_SCALE, MIN_SCALE } from "./viewport.js";
 
 type Props = {
@@ -33,6 +34,7 @@ export function ViewportControls({
       role="toolbar"
       aria-label={t("board.zoomControls")}
     >
+      <SlidingPill />
       <button
         type="button"
         className={styles.zoomButton}
