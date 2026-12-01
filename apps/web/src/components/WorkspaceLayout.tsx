@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import { colors, font, layout, shadow } from "../lib/tokens";
 import styles from "./WorkspaceLayout.module.css";
 
@@ -16,6 +16,7 @@ type WorkspaceLayoutProps = {
   fullWidth?: boolean;
   // Phones show the left rail above the content, for a brief the content depends on.
   leftFirstOnPhone?: boolean;
+  desktopMainScrollRef?: Ref<HTMLElement>;
 };
 
 // Main workspace layout with 3 columns: left rail, main content, right rail. The rails can be locked (inert) with a hint.
@@ -29,12 +30,13 @@ export function WorkspaceLayout({
   lockedHint,
   fullWidth,
   leftFirstOnPhone,
+  desktopMainScrollRef,
 }: WorkspaceLayoutProps) {
   const compact = density === "compact";
 
   return (
     <main
-      className={`${styles.shell}${leftFirstOnPhone ? ` ${styles.leftFirst}` : ""}`}
+      className={`${styles.shell}${leftFirstOnPhone ? ` ${styles.leftFirst}` : ""}${desktopMainScrollRef ? ` ${styles.mainScroll}` : ""}`}
       style={
         {
           background: colors.bg,
@@ -69,6 +71,7 @@ export function WorkspaceLayout({
         <RailContent locked={!!lockedHint}>{left}</RailContent>
       </aside>
       <section
+        ref={desktopMainScrollRef}
         aria-label={mainLabel}
         className={styles.main}
       >

@@ -106,6 +106,7 @@ export default function ArchBoard() {
   const [savedOpen, setSavedOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
   const [evaluationOpen, setEvaluationOpen] = useState(false);
+  const workspaceMainRef = useRef<HTMLElement>(null);
   const evaluationRef = useRef<HTMLDivElement>(null);
   const restoreTalkRef = useRef<HTMLButtonElement>(null);
   const diagramDocument = useRef(0);
@@ -489,6 +490,19 @@ export default function ArchBoard() {
   useEffect(() => {
     if (!round.started) setSprintResult(null);
   }, [round.started]);
+  const scrollInWorkspace = (target: HTMLElement | null, block: "start" | "center" = "start") => {
+    if (!target) return;
+    const main = workspaceMainRef.current;
+    const mainStyle = main && getComputedStyle(main);
+    if (!main || mainStyle?.overflowY !== "auto" || isFullscreen) {
+      target.scrollIntoView({ behavior: "auto", block });
+      return;
+    }
+    const targetBounds = target.getBoundingClientRect();
+    const inset = Number.parseFloat(mainStyle.scrollPaddingTop) || 0;
+    const centerOffset = block === "center" ? Math.max(0, (main.clientHeight - inset - targetBounds.height) / 2) : 0;
+    main.scrollTo({ top: main.scrollTop + targetBounds.top - main.getBoundingClientRect().top - inset - centerOffset, behavior: "auto" });
+  };
   const inspectEdge = (id: string) => {
     const edge = edges.find((item) => item.id === id);
     if (!edge) return;
@@ -499,7 +513,7 @@ export default function ArchBoard() {
     setInspectingEdgeId(id);
     setTool(null);
     fit(nodes.filter((node) => node.id === edge.from || node.id === edge.to));
-    canvasRef.current?.scrollIntoView({ behavior: "auto", block: "center" });
+    scrollInWorkspace(canvasRef.current, "center");
   };
   const inspectCheck = (check: ReturnType<typeof evaluate>["checks"][number]) => {
     cancelConnection();
@@ -513,7 +527,7 @@ export default function ArchBoard() {
     if (check.kind === "prop" && target.nodeIds[0]) setInspectingId(target.nodeIds[0]);
     else if (target.edgeIds[0]) setInspectingEdgeId(target.edgeIds[0]);
     if (target.missing) setComponentsRequest((value) => value + 1);
-    editorRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+    scrollInWorkspace(editorRef.current);
     canvasRef.current?.focus({ preventScroll: true });
     // Flips between two identical animations so locating the same check again replays the pulse.
     if (canvasRef.current) canvasRef.current.dataset.locate = canvasRef.current.dataset.locate === "a" ? "b" : "a";
@@ -635,7 +649,7 @@ export default function ArchBoard() {
   };
   const showEvaluation = () => {
     evaluationRef.current?.focus({ preventScroll: true });
-    evaluationRef.current?.scrollIntoView({ block: "start" });
+    scrollInWorkspace(evaluationRef.current);
   };
 
   const viewAction = { label: t("board.viewEvaluation"), icon: "evaluate", disabled: false };
@@ -803,7 +817,7 @@ export default function ArchBoard() {
       setInspectingEdgeId(null);
       setInspectingId(node.id);
       fit([node]);
-      editorRef.current?.scrollIntoView({ block: "start" });
+      scrollInWorkspace(editorRef.current);
     }
     canvasRef.current?.focus({ preventScroll: true });
   };
@@ -877,6 +891,7 @@ export default function ArchBoard() {
       mainLabel={t("board.title")}
       fullWidth
       leftFirstOnPhone
+      desktopMainScrollRef={workspaceMainRef}
       lockedHint={creatorOpen ? t("board.lockedHint") : null}
       left={
         <>
@@ -1185,7 +1200,7 @@ export default function ArchBoard() {
 
             {/* Once the written round is on offer, the out-loud list would only repeat it. */}
             {!isFullscreen && evaluationResults && (
-              <div ref={evaluationRef} className={styles.evaluationTarget} tabIndex={-1} aria-label={t("board.eval.title")}>
+              <div ref={evaluationRef} tabIndex={-1} aria-label={t("board.eval.title")}>
                 {evaluationResults}
               </div>
             )}

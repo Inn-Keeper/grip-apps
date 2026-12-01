@@ -958,7 +958,3 @@
 .diagramReview p {
   margin: 6px 0;
 }
-
-.evaluationTarget {
-  scroll-margin-block-start: calc(var(--header-h, 0px) + var(--rail-h, 0px) + 12px);
-}

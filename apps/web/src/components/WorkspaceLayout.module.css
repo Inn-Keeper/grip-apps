@@ -32,6 +32,27 @@
   min-width: 0;
 }
 
+/* Keep the rails in view while the Arch Board moves between its canvas and evaluation. */
+@media (width > 1180px) and (height > 500px) and (hover: hover) and (pointer: fine) {
+  .mainScroll {
+    height: calc(100svh - var(--header-h, var(--workspace-top)));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .mainScroll .rail {
+    max-height: 100%;
+    overscroll-behavior-y: contain;
+  }
+
+  .mainScroll .main {
+    --workspace-main-sticky-top: 0px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: calc(var(--rail-h, 0px) + 12px);
+  }
+}
+
 /* Tablets: navigation beside the content (rule 4), progress and settings under it. The
    left rail keeps its sticky behavior; the right rail flows with the main column. */
 @media (max-width: 1180px) {

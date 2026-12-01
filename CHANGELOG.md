@@ -21,6 +21,10 @@ because they have to be applied by hand.
 - Arch Board keeps Evaluate Design at the right edge of the steps bar while describing connections or writing the Talk Track. Load is available on each entry in Saved boards.
 - Arch Board shows the Talk Track action beside the Explain instructions and tells learners to start with requirements.
 
+### Fixed
+
+- Arch Board keeps both side panels anchored while the desktop center column scrolls to the evaluation.
+
 ## 2026-11-30
 
 ### Added

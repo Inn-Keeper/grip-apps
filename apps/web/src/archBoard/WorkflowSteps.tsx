@@ -59,7 +59,7 @@ export function WorkflowSteps({
         // the sense of progress off screen with it. --rail-h in index.html keeps
         // scroll targets clear of it, so it hides nothing (rule 7).
         position: "sticky",
-        top: "var(--header-h, 0px)",
+        top: "var(--workspace-main-sticky-top, var(--header-h, 0px))",
         // Above .zoomControls (z-index 2): that control belongs to the canvas,
         // and once the canvas has scrolled past there is nothing to zoom.
         zIndex: 3,
