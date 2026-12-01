@@ -11,6 +11,7 @@ import type { RailAction } from "./WorkflowSteps";
 type Props = {
   status: { text: string; dirty: boolean };
   save: { pending: boolean; onSave: () => void; error: string | null };
+  load: { open: boolean; onToggle: () => void; triggerRef: RefObject<HTMLButtonElement | null> };
   history: { canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void };
   /** The running round or sprint, or null when no clock was started. */
   round: DesignRound | null;
@@ -24,7 +25,7 @@ type Props = {
 
 // Fullscreen is for drawing: this strip carries only what drawing needs from the page
 // outside it (save, undo, the clock and the step's action).
-export function FullscreenBar({ status, save, history, round, onFinishSprint, action, primary, talk }: Props) {
+export function FullscreenBar({ status, save, load, history, round, onFinishSprint, action, primary, talk }: Props) {
   return (
     <div
       className={`${styles.toolBar} ${styles.fullscreenBar}`}
@@ -46,6 +47,16 @@ export function FullscreenBar({ status, save, history, round, onFinishSprint, ac
         aria-busy={save.pending}
       >
         {save.pending ? t("common.saving") : t("common.save")}
+      </button>
+      <button
+        type="button"
+        className={styles.zoomButton}
+        ref={load.triggerRef}
+        onClick={load.onToggle}
+        aria-expanded={load.open}
+        aria-haspopup="dialog"
+      >
+        {t("board.loadBoard")}
       </button>
       <button
         type="button"

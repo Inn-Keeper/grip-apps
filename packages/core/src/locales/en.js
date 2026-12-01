@@ -680,6 +680,8 @@ export const en = {
   "board.fullscreenHint": "Fill the screen with the board",
   "board.exitFullscreenHint": "Leave full screen (Esc)",
   "board.fit": "Fit",
+  "board.loadBoard": "Load Board",
+  "board.loadBoardError": "Couldn’t load the board: {message}",
   "board.savedBoards": "Saved boards",
   "board.savedTotal": "{count} total",
   "board.savedEmpty": "Save a board to reuse or refine it later.",

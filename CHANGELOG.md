@@ -8,6 +8,7 @@ because they have to be applied by hand.
 
 ### Added
 
+- Arch Board can load a saved diagram from the fullscreen toolbar.
 - Arch Board can review a diagram with AI after evaluation and surface up to three actionable findings linked to the canvas.
 
 ### Changed

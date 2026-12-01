@@ -688,6 +688,8 @@ export const sv = {
   "board.fullscreenHint": "Fyll skärmen med tavlan",
   "board.exitFullscreenHint": "Lämna helskärm (Esc)",
   "board.fit": "Passar",
+  "board.loadBoard": "Ladda tavla",
+  "board.loadBoardError": "Det gick inte att ladda tavlan: {message}",
   "board.savedBoards": "Sparade boards",
   "board.savedTotal": "{count} totalt",
   "board.savedEmpty": "Spara en board för att återanvända eller förfina den senare.",

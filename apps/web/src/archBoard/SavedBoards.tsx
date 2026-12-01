@@ -17,12 +17,14 @@ export function SavedBoards({
   boards,
   onDelete,
   onLoad,
+  loadingBoardId = null,
 }: {
   activeBoardId: string | null;
   allScenarios: AugmentedScenario[];
   boards: BoardSummary[];
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
   onLoad: (board: BoardSummary) => void;
+  loadingBoardId?: string | null;
 }) {
   const shareMutation = useShareBoardMutation();
   const { data: stories = [] } = useStoriesQuery();
@@ -48,6 +50,7 @@ export function SavedBoards({
       style={{
         display: "flex",
         gap: 10,
+        flexDirection: onDelete ? "row" : "column",
         overflowX: "auto",
         paddingBottom: 12,
       }}
@@ -71,7 +74,7 @@ export function SavedBoards({
             <div
               key={board.id}
               style={{
-                minWidth: 220,
+                minWidth: onDelete ? 220 : 0,
                 padding: "10px 12px",
                 background: colors.surface,
                 border: `1px solid ${active ? colors.accent : colors.borderSoft}`,
@@ -132,25 +135,54 @@ export function SavedBoards({
                   flexWrap: "wrap",
                 }}
               >
-                {board.shareToken ? (
-                  <>
-                    <button
-                      onClick={() => copyLink(board)}
+                {onDelete &&
+                  (board.shareToken ? (
+                    <>
+                      <button
+                        onClick={() => copyLink(board)}
+                        style={{
+                          padding: "3px 10px",
+                          background: "transparent",
+                          border: `1px solid ${alpha(colors.success, 0.38)}`,
+                          borderRadius: 6,
+                          color: colors.successBright,
+                          fontSize: font.size.label,
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {copiedId === board.id ? t("board.linkCopied") : t("board.copyLink")}
+                      </button>
+                      <button
+                        onClick={() => board.id && shareMutation.mutate({ id: board.id, enable: false })}
+                        style={{
+                          padding: "3px 10px",
+                          background: "transparent",
+                          border: `1px solid ${colors.borderSoft}`,
+                          borderRadius: 6,
+                          color: colors.textDim,
+                          fontSize: font.size.label,
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {t("board.unshare")}
+                      </button>
+                    </>
+                  ) : isDemo ? (
+                    <span
                       style={{
-                        padding: "3px 10px",
-                        background: "transparent",
-                        border: `1px solid ${alpha(colors.success, 0.38)}`,
-                        borderRadius: 6,
-                        color: colors.successBright,
+                        padding: "3px 4px",
+                        color: colors.textFaint,
                         fontSize: font.size.label,
-                        fontWeight: 600,
-                        cursor: "pointer",
                       }}
                     >
-                      {copiedId === board.id ? t("board.linkCopied") : t("board.copyLink")}
-                    </button>
+                      {t("demo.signInToShare")}
+                    </span>
+                  ) : (
                     <button
-                      onClick={() => board.id && shareMutation.mutate({ id: board.id, enable: false })}
+                      onClick={() => board.id && shareMutation.mutate({ id: board.id, enable: true })}
+                      disabled={shareMutation.isPending}
                       style={{
                         padding: "3px 10px",
                         background: "transparent",
@@ -162,39 +194,13 @@ export function SavedBoards({
                         cursor: "pointer",
                       }}
                     >
-                      {t("board.unshare")}
+                      {t("board.share")}
                     </button>
-                  </>
-                ) : isDemo ? (
-                  <span
-                    style={{
-                      padding: "3px 4px",
-                      color: colors.textFaint,
-                      fontSize: font.size.label,
-                    }}
-                  >
-                    {t("demo.signInToShare")}
-                  </span>
-                ) : (
-                  <button
-                    onClick={() => board.id && shareMutation.mutate({ id: board.id, enable: true })}
-                    disabled={shareMutation.isPending}
-                    style={{
-                      padding: "3px 10px",
-                      background: "transparent",
-                      border: `1px solid ${colors.borderSoft}`,
-                      borderRadius: 6,
-                      color: colors.textDim,
-                      fontSize: font.size.label,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                  >
-                    {t("board.share")}
-                  </button>
-                )}
+                  ))}
                 <button
                   onClick={() => onLoad(board)}
+                  disabled={loadingBoardId !== null}
+                  aria-busy={loadingBoardId === board.id}
                   style={{
                     padding: "3px 10px",
                     background: "transparent",
@@ -206,25 +212,27 @@ export function SavedBoards({
                     cursor: "pointer",
                   }}
                 >
-                  {t("common.load")}
+                  {t(loadingBoardId === board.id ? "common.loading" : "common.load")}
                 </button>
-                <button
-                  onClick={() =>
-                    board.id && window.confirm(t("board.deleteMessage", { title: board.title })) && onDelete(board.id)
-                  }
-                  style={{
-                    padding: "3px 10px",
-                    background: "transparent",
-                    border: `1px solid ${alpha(colors.danger, 0.31)}`,
-                    borderRadius: 6,
-                    color: colors.dangerBright,
-                    fontSize: font.size.label,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
-                >
-                  {t("common.delete")}
-                </button>
+                {onDelete && (
+                  <button
+                    onClick={() =>
+                      board.id && window.confirm(t("board.deleteMessage", { title: board.title })) && onDelete(board.id)
+                    }
+                    style={{
+                      padding: "3px 10px",
+                      background: "transparent",
+                      border: `1px solid ${alpha(colors.danger, 0.31)}`,
+                      borderRadius: 6,
+                      color: colors.dangerBright,
+                      fontSize: font.size.label,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {t("common.delete")}
+                  </button>
+                )}
               </div>
             </div>
           );

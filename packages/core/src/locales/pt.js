@@ -690,6 +690,8 @@ export const pt = {
   "board.fullscreenHint": "Preencher a tela com o board",
   "board.exitFullscreenHint": "Sair da tela cheia (Esc)",
   "board.fit": "Encaixe",
+  "board.loadBoard": "Carregar board",
+  "board.loadBoardError": "Não foi possível carregar o board: {message}",
   "board.savedBoards": "Boards salvos",
   "board.savedTotal": "{count} total",
   "board.savedEmpty": "Salve um board para reutilizá-lo ou refiná-lo depois.",

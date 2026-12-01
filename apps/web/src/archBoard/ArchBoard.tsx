@@ -43,7 +43,7 @@ import { DIAGRAM_REVIEW_BRIEF_LIMIT, diagramSnapshot, reviewBriefTooLong, review
 import { useDiagramReview } from "./useDiagramReview";
 import { EvalResults } from "./EvalResults";
 import { NodeInspector } from "./NodeInspector";
-import { SavedBoardsPanel } from "./SavedBoardsPanel";
+import { SavedBoardsContent, SavedBoardsPanel } from "./SavedBoardsPanel";
 import { ScenarioPanel } from "./ScenarioPanel";
 import { ScorePanel } from "./ScorePanel";
 import { TimerOffer } from "./TimerOffer";
@@ -121,6 +121,10 @@ export default function ArchBoard() {
     missing: boolean;
   } | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
+  const [fullscreenBoardsOpen, setFullscreenBoardsOpen] = useState(false);
+  const [loadingBoardId, setLoadingBoardId] = useState<string | null>(null);
+  const [boardLoadError, setBoardLoadError] = useState<string | null>(null);
+  const loadBoardTrigger = useRef<HTMLButtonElement>(null);
   const [talkOpen, setTalkOpen] = useState(false);
   const [evaluationOpen, setEvaluationOpen] = useState(false);
   const workspaceMainRef = useRef<HTMLElement>(null);
@@ -220,6 +224,7 @@ export default function ArchBoard() {
   useEffect(() => {
     if (wasFullscreen.current === isFullscreen) return;
     wasFullscreen.current = isFullscreen;
+    if (!isFullscreen) setFullscreenBoardsOpen(false);
     const frame = window.requestAnimationFrame(() => fit(nodesRef.current));
     return () => window.cancelAnimationFrame(frame);
   }, [isFullscreen, fit]);
@@ -346,6 +351,8 @@ export default function ArchBoard() {
     setSaveGradeError(null);
     review.reset();
     setEvaluationOpen(false);
+    setFullscreenBoardsOpen(false);
+    setBoardLoadError(null);
     board.reset(next);
     cancelConnection();
     setResult(null);
@@ -380,15 +387,29 @@ export default function ArchBoard() {
       saved,
     );
     setSavedOpen(false);
+    if (fullscreenBoardsOpen) loadBoardTrigger.current?.focus();
     // Frame the loaded board once the canvas has laid out.
     window.requestAnimationFrame(() => fit(saved.nodes));
   };
   const requestBoard = async (summary: BoardSummary) => {
-    if (!mayDiscard()) return;
+    if (loadingBoardId || !mayDiscard()) return;
+    const generation = diagramDocument.current;
+    const original = liveDoc.current;
+    setBoardLoadError(null);
+    setLoadingBoardId(summary.id);
     try {
-      loadBoard(await fetchBoard(summary.id), true);
+      await pendingSave.current;
+      if (generation !== diagramDocument.current) return;
+      const saved = await fetchBoard(summary.id);
+      if (generation !== diagramDocument.current) return;
+      if (liveDoc.current !== original && !board.isSaved(liveDoc.current) && !window.confirm(t("board.discardConfirm")))
+        return;
+      loadBoard(saved, true);
     } catch (error) {
-      window.alert((error as Error).message);
+      if (generation === diagramDocument.current)
+        setBoardLoadError(t("board.loadBoardError", { message: (error as Error).message }));
+    } finally {
+      setLoadingBoardId(null);
     }
   };
   // A saved board handed over from a story loads once the custom scenarios are in, since
@@ -586,7 +607,10 @@ export default function ArchBoard() {
     setFeedbackTarget(null);
     setResult(next);
     if (!free) setEvaluationOpen(true);
-    if (isFullscreen) setTalkOpen(false);
+    if (isFullscreen) {
+      setTalkOpen(false);
+      setFullscreenBoardsOpen(false);
+    }
     return next;
   };
   // A sprint ends by evaluating: the clock stops and the checks are revealed.
@@ -827,6 +851,7 @@ export default function ArchBoard() {
   };
 
   const showFullscreenEvaluation = () => {
+    setFullscreenBoardsOpen(false);
     setTalkOpen(false);
     setEvaluationOpen(true);
   };
@@ -902,11 +927,24 @@ export default function ArchBoard() {
       )}
     </>
   );
+  const closeFullscreenBoards = () => {
+    setFullscreenBoardsOpen(false);
+    loadBoardTrigger.current?.focus();
+  };
+  const toggleFullscreenBoards = () => {
+    if (fullscreenBoardsOpen) closeFullscreenBoards();
+    else {
+      setTalkOpen(false);
+      setEvaluationOpen(false);
+      setFullscreenBoardsOpen(true);
+    }
+  };
   const minimizeTalk = () => {
     setTalkOpen(false);
     restoreTalkRef.current?.focus();
   };
   const toggleFullscreenTalk = () => {
+    setFullscreenBoardsOpen(false);
     if (talkOpen) minimizeTalk();
     else {
       setEvaluationOpen(false);
@@ -918,6 +956,7 @@ export default function ArchBoard() {
       ? {
           ...primaryAction,
           onClick: () => {
+            setFullscreenBoardsOpen(false);
             setEvaluationOpen(false);
             primaryAction.onClick();
           },
@@ -1172,6 +1211,18 @@ export default function ArchBoard() {
     />
   );
 
+  const savedBoardList = {
+    boards: savedBoards,
+    loading: boardsLoading,
+    loadingBoardId,
+    loadError: boardLoadError,
+    error: boardsError,
+    onRetry: () => retryBoards(),
+    activeBoardId,
+    allScenarios,
+    onLoad: requestBoard,
+  };
+
   return (
     <WorkspaceLayout
       mainLabel={t("board.title")}
@@ -1205,13 +1256,7 @@ export default function ArchBoard() {
           <SavedBoardsPanel
             open={savedOpen}
             onToggle={setSavedOpen}
-            boards={savedBoards}
-            loading={boardsLoading}
-            error={boardsError as Error | null}
-            onRetry={() => retryBoards()}
-            activeBoardId={activeBoardId}
-            allScenarios={allScenarios}
-            onLoad={requestBoard}
+            {...savedBoardList}
             onDelete={(id) => deleteBoardMutation.mutate(id)}
             deleteError={deleteBoardMutation.error}
           />
@@ -1458,6 +1503,11 @@ export default function ArchBoard() {
                         <FullscreenBar
                           status={{ text: statusText, dirty: isDirty }}
                           save={{ pending: saveBoardMutation.isPending, onSave: saveBoard, error: saveErrorMessage }}
+                          load={{
+                            open: fullscreenBoardsOpen,
+                            onToggle: toggleFullscreenBoards,
+                            triggerRef: loadBoardTrigger,
+                          }}
                           history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
                           round={round.started ? round : null}
                           onFinishSprint={sprinting ? () => finishSprint(false) : null}
@@ -1481,6 +1531,15 @@ export default function ArchBoard() {
                     </div>
                     {isFullscreen && (
                       <>
+                        {fullscreenBoardsOpen && (
+                          <FloatingPanel
+                            label={t("board.savedBoards")}
+                            onClose={closeFullscreenBoards}
+                            focusOnOpen
+                          >
+                            <SavedBoardsContent {...savedBoardList} />
+                          </FloatingPanel>
+                        )}
                         <FloatingPanel
                           key={diagramDocument.current}
                           label={t("talk.title")}
