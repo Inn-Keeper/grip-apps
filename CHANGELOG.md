@@ -8,7 +8,7 @@ because they have to be applied by hand.
 
 ### Added
 
-- Arch Board left panel starts collapsed to a 20px strip with a toggle to open it, so the board takes the room.
+- Arch Board scenario panel can collapse to a 20px strip with a toggle, so the board takes the room.
 - Arch Board shows one muted hint under the tools row that follows what you are doing: an empty board, a drawing tool, a selection, a group or a connection in progress. Text and free arrows, which have no rings, get their own hint.
 - Arch Board help opens Poe from its header with a question ready to send.
 - Arch Board can load a saved diagram from the fullscreen toolbar.

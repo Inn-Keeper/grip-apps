@@ -38,7 +38,7 @@ export function WorkspaceLayout({
   desktopMainScrollRef,
   collapsibleLeft,
 }: WorkspaceLayoutProps) {
-  const [leftCollapsed, setLeftCollapsed] = useState(!!collapsibleLeft);
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
   const compact = density === "compact";
 
   return (
