@@ -1,5 +1,8 @@
 /* Palette strip above the canvas, so the canvas keeps the main column's full width. */
-.editor { display: grid; gap: 10px; }
+.editor {
+  display: grid;
+  gap: 10px;
+}
 .toolbarButton {
   padding: 7px 14px;
   border: 1px solid var(--arch-border);
@@ -11,7 +14,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.toolbarButton:disabled { cursor: not-allowed; opacity: .45; }
+.toolbarButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
 .connectionSelect {
   min-height: 32px;
   padding: 5px 30px 5px 9px;
@@ -25,7 +31,16 @@
 }
 /* Room above and below: this row wraps under the toolbar buttons at almost
    every width, and sat flush against them and the palette. */
-.connectionRow { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; align-items: center; gap: 6px; font-size: var(--fs-small); margin-block: 12px 6px; }
+.connectionRow {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  margin-block: 12px 6px;
+}
 /* Saved boards: a native disclosure dressed as a rail panel; the list loads when opened. */
 .savedBoards {
   background: var(--card-bg, var(--c-surface));
@@ -34,11 +49,24 @@
   box-shadow: var(--shadow-card);
 }
 .savedSummary {
-  display: flex; align-items: center; gap: 10px; padding: 14px;
-  list-style: none; cursor: pointer; color: var(--c-text-bright); font-size: var(--fs-body); font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--c-text-bright);
+  font-size: var(--fs-body);
+  font-weight: 700;
 }
-.savedSummary::-webkit-details-marker { display: none; }
-.savedSummary:focus-visible { outline: 2px solid var(--c-accent-bright); outline-offset: 2px; border-radius: 8px; }
+.savedSummary::-webkit-details-marker {
+  display: none;
+}
+.savedSummary:focus-visible {
+  outline: 2px solid var(--c-accent-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
 .handle::after {
   content: "";
   position: absolute;
@@ -50,143 +78,452 @@
   border: 1.5px solid var(--node-color);
   border-radius: 50%;
   background: var(--arch-canvas);
-  transition: background 120ms, transform 120ms;
+  transition:
+    background 120ms,
+    transform 120ms;
 }
 /* Fills in when it is the one you're about to drag from. */
-.handle[data-connected]::after { background: var(--node-color); }
-.handle:hover::after, .handle:focus-visible::after, .handle:active::after { background: var(--node-color); transform: scale(1.15); }
-@media (prefers-reduced-motion: reduce) { .handle::after { transition: none; } }
+.handle[data-connected]::after {
+  background: var(--node-color);
+}
+.handle:hover::after,
+.handle:focus-visible::after,
+.handle:active::after {
+  background: var(--node-color);
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .handle::after {
+    transition: none;
+  }
+}
 /* Empty canvas reads as draggable; nodes keep their own grab cursor. */
-.canvas { cursor: grab; }
-.canvas[data-panning="true"] { cursor: grabbing; }
-.canvas[data-tool="text"], .canvas[data-tool="text"] .node { cursor: text; }
+.canvas {
+  cursor: grab;
+}
+.canvas[data-panning="true"] {
+  cursor: grabbing;
+}
+.canvas[data-tool="text"],
+.canvas[data-tool="text"] .node {
+  cursor: text;
+}
 /* Tools and the style panel float top left on the canvas, Excalidraw style. */
 /* Top of the canvas: tools left, fullscreen strip right. Its empty middle lets the board take the pointer. */
 .canvasTop {
-  position: absolute; top: 12px; left: 8px; right: 8px; z-index: 3;
-  display: flex; align-items: flex-start; gap: 6px; pointer-events: none;
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
 }
-.canvasTop > * { pointer-events: auto; }
+.canvasTop > * {
+  pointer-events: auto;
+}
 /* Canvas help, top right: a "?" whose panel drops down under it. */
-.help { position: relative; margin-left: auto; flex: none; }
-.fullscreenBar + .help { margin-left: 0; }
+.help {
+  position: relative;
+  margin-left: auto;
+  flex: none;
+}
+.fullscreenBar + .help {
+  margin-left: 0;
+}
 .helpToggle {
-  width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--arch-border); border-radius: 50%; background: var(--arch-surface); box-shadow: var(--shadow-floating);
-  color: var(--arch-text-dim); font: inherit; font-size: var(--fs-body); font-weight: 800; cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--arch-border);
+  border-radius: 50%;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
+  color: var(--arch-text-dim);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  cursor: pointer;
 }
-.helpToggle:hover, .helpToggle[aria-expanded="true"] { color: var(--arch-text); }
-.helpToggle:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 2px; }
+.helpToggle:hover,
+.helpToggle[aria-expanded="true"] {
+  color: var(--arch-text);
+}
+.helpToggle:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: 2px;
+}
 .helpPanel {
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 4; width: min(292px, calc(100vw - 48px));
-  padding: 10px 12px; border: 1px solid var(--arch-border); border-radius: 12px;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 4;
+  width: min(292px, calc(100vw - 48px));
+  padding: 10px 12px;
+  border: 1px solid var(--arch-border);
+  border-radius: 12px;
   background: color-mix(in srgb, var(--arch-surface) 74%, transparent);
-  backdrop-filter: blur(8px); box-shadow: var(--shadow-floating); cursor: default;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-floating);
+  cursor: default;
 }
-.helpTitle { margin: 0 0 8px; font-size: var(--fs-small); font-weight: 700; color: var(--arch-text); }
-.helpList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.helpList li { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-label-lg); line-height: 1.5; color: var(--arch-text-dim); }
-.helpList li > :first-child { flex: none; align-self: center; color: var(--arch-accent); }
+.helpTitle {
+  margin: 0 0 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--arch-text);
+}
+.helpList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.helpList li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-label-lg);
+  line-height: 1.5;
+  color: var(--arch-text-dim);
+}
+.helpList li > :first-child {
+  flex: none;
+  align-self: center;
+  color: var(--arch-accent);
+}
 /* The tools and the style panel share one line, wrapping only when the row runs out of room. */
 .canvasTools {
   position: relative;
-  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; cursor: default;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: default;
 }
-.toolBar, .stylePanel {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px;
-  border: 1px solid var(--arch-border); border-radius: 10px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating);
+.toolBar,
+.stylePanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--arch-border);
+  border-radius: 10px;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
 }
-.toolBar .zoomButton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 28px; padding: 0 5px; font-size: var(--fs-small); font-weight: 600; }
+.toolBar .zoomButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 28px;
+  padding: 0 5px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
 .componentsPopover {
   /* Drops under the row instead of taking a slot in it. */
-  position: absolute; top: calc(100% + 8px); left: 0;
-  width: min(420px, calc(100vw - 48px)); max-height: min(50vh, 320px); overflow: auto; padding: 6px; box-sizing: border-box;
-  border: 1px solid var(--arch-border); border-radius: 12px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(420px, calc(100vw - 48px));
+  max-height: min(50vh, 320px);
+  overflow: auto;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--arch-border);
+  border-radius: 12px;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
 }
-.styleGroup { display: flex; gap: 2px; padding: 0 2px; }
-.styleGroup + .styleGroup { border-left: 1px solid var(--arch-border); }
+.styleGroup {
+  display: flex;
+  gap: 2px;
+  padding: 0 2px;
+}
+.styleGroup + .styleGroup {
+  border-left: 1px solid var(--arch-border);
+}
 .styleButton {
-  min-width: 26px; height: 28px; padding: 0 4px; border: none; border-radius: 7px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; color: var(--arch-text-dim); font: inherit; font-size: var(--fs-small); font-weight: 600; cursor: pointer;
+  min-width: 26px;
+  height: 28px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--arch-text-dim);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
 }
-.styleButton:hover { background: color-mix(in srgb, var(--arch-accent) 14%, transparent); color: var(--arch-text); }
-.styleButton[aria-pressed="true"] { background: color-mix(in srgb, var(--arch-accent) 24%, transparent); color: var(--arch-text); }
-.deleteButton:hover { background: color-mix(in srgb, var(--arch-danger) 18%, transparent); color: var(--arch-danger); }
-.styleButton:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 1px; }
-.colorMenu { position: relative; }
-.colorMenu > .styleButton { gap: 3px; }
+.styleButton:hover {
+  background: color-mix(in srgb, var(--arch-accent) 14%, transparent);
+  color: var(--arch-text);
+}
+.styleButton[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--arch-accent) 24%, transparent);
+  color: var(--arch-text);
+}
+.deleteButton:hover {
+  background: color-mix(in srgb, var(--arch-danger) 18%, transparent);
+  color: var(--arch-danger);
+}
+.styleButton:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: 1px;
+}
+.colorMenu {
+  position: relative;
+}
+.colorMenu > .styleButton {
+  gap: 3px;
+}
 /* Opens under its button, over the canvas. */
-.colorMenuList { position: absolute; top: calc(100% + 8px); left: -4px; z-index: 4; flex-wrap: nowrap; }
-.swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--arch-border); }
-.zoomButton[data-active] { background: color-mix(in srgb, var(--arch-accent) 22%, transparent); color: var(--arch-text); }
+.colorMenuList {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -4px;
+  z-index: 4;
+  flex-wrap: nowrap;
+}
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--arch-border);
+}
+.zoomButton[data-active] {
+  background: color-mix(in srgb, var(--arch-accent) 22%, transparent);
+  color: var(--arch-text);
+}
 /* Free shapes: the outline is SVG; resize handles show on the selected one. */
-.shape:focus-visible { outline: 3px solid var(--arch-accent); outline-offset: 4px; }
+.shape:focus-visible {
+  outline: 3px solid var(--arch-accent);
+  outline-offset: 4px;
+}
 .resizeHandle {
-  position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; z-index: 1;
-  display: flex; align-items: center; justify-content: center;
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .resizeHandle::after {
-  content: ""; width: 7px; height: 7px; border-radius: 2px;
-  background: var(--arch-surface); border: 1px solid var(--arch-accent);
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--arch-surface);
+  border: 1px solid var(--arch-accent);
 }
-.resizeHandle[data-dir="nw"] { left: 0; top: 0; cursor: nwse-resize; }
-.resizeHandle[data-dir="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
-.resizeHandle[data-dir="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
-.resizeHandle[data-dir="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+.resizeHandle[data-dir="nw"] {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+.resizeHandle[data-dir="se"] {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.resizeHandle[data-dir="ne"] {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+.resizeHandle[data-dir="sw"] {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
 /* Arrow and Line tools: a layer over the board, so a press draws instead of panning. */
-.drawLayer { position: absolute; inset: 0; z-index: 2; cursor: crosshair; touch-action: none; }
-.freeArrow { outline: none; }
-.freeArrow:focus-visible line:first-child { stroke: var(--arch-accent); stroke-opacity: .6; }
-.toolDivider { width: 1px; align-self: stretch; margin: 4px 3px; background: var(--arch-border); }
+.drawLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: crosshair;
+  touch-action: none;
+}
+.freeArrow {
+  outline: none;
+}
+.freeArrow:focus-visible line:first-child {
+  stroke: var(--arch-accent);
+  stroke-opacity: 0.6;
+}
+.toolDivider {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 3px;
+  background: var(--arch-border);
+}
 /* Free text: no box, just a faint outline while hovered, focused or edited. */
-.textNote { border: 1px dashed transparent; border-radius: 6px; }
-.textNote:hover, .textNote:focus-visible, .textNote[data-editing] { border-color: var(--arch-border); }
-.textNote[data-selected] { border-color: var(--arch-accent); border-style: solid; }
+.textNote {
+  border: 1px dashed transparent;
+  border-radius: 6px;
+}
+.textNote:hover,
+.textNote:focus-visible,
+.textNote[data-editing] {
+  border-color: var(--arch-border);
+}
+.textNote[data-selected] {
+  border-color: var(--arch-accent);
+  border-style: solid;
+}
 /* The outline of a multi-selection; dragging inside it moves the group. */
-.groupBox { position: absolute; z-index: 1; pointer-events: none; border: 1px dashed var(--arch-accent); border-radius: 6px; }
+.groupBox {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px dashed var(--arch-accent);
+  border-radius: 6px;
+}
 /* The right-drag selection rectangle. */
-.selectBox { position: absolute; z-index: 2; pointer-events: none; border: 1px solid var(--arch-accent); border-radius: 2px; background: color-mix(in srgb, var(--arch-accent) 12%, transparent); }
-.textNote:focus-visible { outline: 3px solid var(--arch-accent); outline-offset: 3px; }
-.textEditor { outline: none; min-width: 24px; }
-.textEditor:empty::before { content: attr(data-placeholder); color: var(--arch-text-dim); opacity: .6; }
+.selectBox {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--arch-accent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--arch-accent) 12%, transparent);
+}
+.textNote:focus-visible {
+  outline: 3px solid var(--arch-accent);
+  outline-offset: 3px;
+}
+.textEditor {
+  outline: none;
+  min-width: 24px;
+}
+.textEditor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--arch-text-dim);
+  opacity: 0.6;
+}
 .textRemove {
-  position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; padding: 0;
-  border: none; border-radius: 50%; background: var(--arch-border); cursor: pointer;
-  display: flex; align-items: center; justify-content: center; opacity: 0;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--arch-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
 }
-.textNote:hover .textRemove, .textNote:focus-within .textRemove { opacity: 1; }
-.canvas:focus-visible { outline: 3px solid var(--arch-accent); outline-offset: 2px; }
+.textNote:hover .textRemove,
+.textNote:focus-within .textRemove {
+  opacity: 1;
+}
+.canvas:focus-visible {
+  outline: 3px solid var(--arch-accent);
+  outline-offset: 2px;
+}
 .zoomNotice {
-  position: absolute; right: 0; bottom: calc(100% + 8px); width: max-content; max-width: min(320px, 80vw); margin: 0;
-  padding: 6px 10px; border: 1px solid var(--arch-border); border-radius: 8px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating);
-  font-size: var(--fs-small); line-height: 1.4; color: var(--arch-text);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(320px, 80vw);
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--arch-border);
+  border-radius: 8px;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--arch-text);
 }
-.zoomNotice:empty { display: none; }
+.zoomNotice:empty {
+  display: none;
+}
 .zoomControls {
-  position: absolute; right: 12px; bottom: 12px; z-index: 2;
-  display: flex; align-items: center; gap: 2px; padding: 3px;
-  border: 1px solid var(--arch-border); border-radius: 10px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating); cursor: default;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--arch-border);
+  border-radius: 10px;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
+  cursor: default;
 }
 .zoomButton {
-  min-width: 30px; height: 30px; padding: 0 8px; border: none; border-radius: 7px;
-  background: transparent; color: var(--arch-text-dim); font: inherit; font-size: var(--fs-body); font-weight: 700; cursor: pointer;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--arch-text-dim);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  cursor: pointer;
 }
-.zoomButton:hover:not(:disabled) { background: color-mix(in srgb, var(--arch-accent) 14%, transparent); color: var(--arch-text); }
-.zoomButton:disabled { opacity: .4; cursor: default; }
-.zoomButton:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 1px; }
-.zoomPercent { min-width: 52px; font-variant-numeric: tabular-nums; font-size: var(--fs-small); }
+.zoomButton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--arch-accent) 14%, transparent);
+  color: var(--arch-text);
+}
+.zoomButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.zoomButton:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: 1px;
+}
+.zoomPercent {
+  min-width: 52px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+}
 /* Corner buttons wait for hover or focus; touch has no hover, so they stay visible there. */
 @media (hover: hover) {
-  .corner { opacity: 0; }
-  .node:hover .corner, .node:focus-within .corner, .shape:hover .corner, .shape:focus-within .corner, .corner[data-on] { opacity: 1; }
+  .corner {
+    opacity: 0;
+  }
+  .node:hover .corner,
+  .node:focus-within .corner,
+  .shape:hover .corner,
+  .shape:focus-within .corner,
+  .corner[data-on] {
+    opacity: 1;
+  }
 }
-.toolbarButton:focus-visible, .connectionSelect:focus-visible,
-.node:focus-visible, .handle:focus-visible { outline: 3px solid var(--arch-accent); outline-offset: 3px; }
+.toolbarButton:focus-visible,
+.connectionSelect:focus-visible,
+.node:focus-visible,
+.handle:focus-visible {
+  outline: 3px solid var(--arch-accent);
+  outline-offset: 3px;
+}
 
 /* Fullscreen paints the element on a black backdrop by default, which would
    leave the board floating on an unbranded void. */
@@ -234,8 +571,14 @@
 }
 
 @keyframes railActionIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* A slow twinkle that keeps going, so the one button you should press next
@@ -244,7 +587,9 @@
    overflow, and scaling it even 4% made the rail wider than itself and put a
    horizontal scrollbar under it. A box-shadow ring costs no layout. */
 .railActionShine {
-  animation: railActionIn 220ms ease-out, railActionTwinkle 2600ms ease-out 220ms infinite;
+  animation:
+    railActionIn 220ms ease-out,
+    railActionTwinkle 2600ms ease-out 220ms infinite;
 }
 
 @keyframes railActionTwinkle {
@@ -256,10 +601,14 @@
      also renders in the right rail, which is outside that wrapper, and one
      unresolvable var voids the whole box-shadow and the twinkle silently
      vanishes. */
-  0% { box-shadow: 0 0 0 0 var(--twinkle-color, var(--c-accent-bright)); }
-  35%, 100% { box-shadow: 0 0 0 7px transparent; }
+  0% {
+    box-shadow: 0 0 0 0 var(--twinkle-color, var(--c-accent-bright));
+  }
+  35%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
 }
-
 
 /* And the sweep across it every 10s. Both stop once the action has been taken;
    rule 34 covers the pair. */
@@ -267,22 +616,31 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 25%, #FFFFFF38 50%, transparent 75%);
+  background: linear-gradient(105deg, transparent 25%, #ffffff38 50%, transparent 75%);
   transform: translateX(-100%);
   animation: railActionShine 10s ease-in-out 2s infinite;
   pointer-events: none;
 }
 
 @keyframes railActionShine {
-  0% { transform: translateX(-100%); }
-  8%, 100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  8%,
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* Rule 35: every effect skipped when the system asks for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .railAction,
-  .railActionShine { animation: none; }
-  .railActionShine::after { content: none; }
+  .railActionShine {
+    animation: none;
+  }
+  .railActionShine::after {
+    content: none;
+  }
 }
 
 /* One-time note when first-run setup lands on the board. */
@@ -312,82 +670,275 @@
 }
 
 /* Document controls stay quiet; the Next up action carries the accent. */
-.documentToolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; padding-block: .75rem; border-bottom: 1px solid var(--c-border-soft); }
-.documentStatus { display: inline-flex; align-items: center; gap: .5rem; flex: 1 1 10rem; }
-.documentToolbar .toolbarButton { min-height: 36px; }
-.documentToolbar .connectionRow { margin-block: .25rem; }
-.progressHint { margin-top: .75rem; font-size: var(--fs-small); line-height: 1.5; color: var(--c-text-faint); }
-.progressSignals { margin-top: 1rem; border-top: 1px solid var(--c-border-soft); font-size: var(--fs-small); }
-.progressSignals > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-top: .75rem; }
-.progressSignals dt { color: var(--c-text-dim); }
-.progressSignals dd { margin: 0; color: var(--c-text-bright); font-weight: 600; }
-.feedbackFocus { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem; margin-bottom: .75rem; border: 1px solid var(--c-accent); border-radius: 8px; background: var(--tint-accent-soft); color: var(--c-text); font-size: var(--fs-body); line-height: 1.5; }
-.feedbackFocus p { margin-top: .25rem; color: var(--c-text-dim); font-size: var(--fs-small); }
-.feedbackFocus button { flex: none; min-height: 44px; min-width: 44px; border: 0; background: transparent; color: var(--c-text-dim); cursor: pointer; font-size: var(--fs-heading); }
-.feedbackFocus button:focus-visible { outline: 2px solid var(--c-accent-bright); border-radius: 8px; }
-@media (hover: none), (pointer: coarse) { .documentToolbar .toolbarButton { min-height: 44px; } }
-@media (prefers-reduced-motion: no-preference) { .node { transition: border-color 150ms ease, box-shadow 150ms ease; } }
+.documentToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--c-border-soft);
+}
+.documentStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 10rem;
+}
+.documentToolbar .toolbarButton {
+  min-height: 36px;
+}
+.documentToolbar .connectionRow {
+  margin-block: 0.25rem;
+}
+.progressHint {
+  margin-top: 0.75rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-text-faint);
+}
+.progressSignals {
+  margin-top: 1rem;
+  border-top: 1px solid var(--c-border-soft);
+  font-size: var(--fs-small);
+}
+.progressSignals > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+.progressSignals dt {
+  color: var(--c-text-dim);
+}
+.progressSignals dd {
+  margin: 0;
+  color: var(--c-text-bright);
+  font-weight: 600;
+}
+.feedbackFocus {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--c-accent);
+  border-radius: 8px;
+  background: var(--tint-accent-soft);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.feedbackFocus p {
+  margin-top: 0.25rem;
+  color: var(--c-text-dim);
+  font-size: var(--fs-small);
+}
+.feedbackFocus button {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-dim);
+  cursor: pointer;
+  font-size: var(--fs-heading);
+}
+.feedbackFocus button:focus-visible {
+  outline: 2px solid var(--c-accent-bright);
+  border-radius: 8px;
+}
+@media (hover: none), (pointer: coarse) {
+  .documentToolbar .toolbarButton {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .node {
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+}
 
 /* Locate: the found parts pulse for a couple of seconds so the eye lands on them.
    Two identical keyframes (a/b) let a repeat press restart the animation. */
-.canvas[data-locate="a"] .node[data-feedback] { animation: locateNodeA 0.6s ease-in-out 4; }
-.canvas[data-locate="b"] .node[data-feedback] { animation: locateNodeB 0.6s ease-in-out 4; }
-.canvas[data-locate="a"] g[data-feedback] > path { animation: locateEdgeA 0.6s ease-in-out 4; }
-.canvas[data-locate="b"] g[data-feedback] > path { animation: locateEdgeB 0.6s ease-in-out 4; }
+.canvas[data-locate="a"] .node[data-feedback] {
+  animation: locateNodeA 0.6s ease-in-out 4;
+}
+.canvas[data-locate="b"] .node[data-feedback] {
+  animation: locateNodeB 0.6s ease-in-out 4;
+}
+.canvas[data-locate="a"] g[data-feedback] > path {
+  animation: locateEdgeA 0.6s ease-in-out 4;
+}
+.canvas[data-locate="b"] g[data-feedback] > path {
+  animation: locateEdgeB 0.6s ease-in-out 4;
+}
 
-@keyframes locateNodeA { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--arch-accent) 45%, transparent); } }
-@keyframes locateNodeB { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--arch-accent) 45%, transparent); } }
-@keyframes locateEdgeA { 50% { stroke-width: 7; } }
-@keyframes locateEdgeB { 50% { stroke-width: 7; } }
+@keyframes locateNodeA {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--arch-accent) 45%, transparent);
+  }
+}
+@keyframes locateNodeB {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--arch-accent) 45%, transparent);
+  }
+}
+@keyframes locateEdgeA {
+  50% {
+    stroke-width: 7;
+  }
+}
+@keyframes locateEdgeB {
+  50% {
+    stroke-width: 7;
+  }
+}
 
 /* Rule 35: the steady highlight stays, the pulse goes. */
 @media (prefers-reduced-motion: reduce) {
   .canvas[data-locate] .node[data-feedback],
-  .canvas[data-locate] g[data-feedback] > path { animation: none; }
+  .canvas[data-locate] g[data-feedback] > path {
+    animation: none;
+  }
 }
 
 /* Fullscreen strip, top right: the tools own the top left. */
-.editor:fullscreen .canvasTop { flex-wrap: wrap; z-index: 5; }
-.fullscreenBar { flex: 0 1 auto; max-width: 100%; margin-left: auto; gap: 4px; cursor: default; }
-.fullscreenBar .zoomButton { font-size: var(--fs-small); font-weight: 600; }
-.fullscreenStatus { padding: 0 8px; font-size: var(--fs-small); font-weight: 600; }
+.editor:fullscreen .canvasTop {
+  flex-wrap: wrap;
+  z-index: 5;
+}
+.fullscreenBar {
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin-left: auto;
+  gap: 4px;
+  cursor: default;
+}
+.fullscreenBar .zoomButton {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.fullscreenStatus {
+  padding: 0 8px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
 .fullscreenClock {
-  display: inline-flex; align-items: baseline; gap: 6px; padding: 0 8px;
-  font-size: var(--fs-body); font-weight: 800; font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 8px;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
-.fullscreenPhase { font-size: var(--fs-label); font-weight: 600; color: var(--c-text-faint); }
+.fullscreenPhase {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--c-text-faint);
+}
 .fullscreenAction {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
-  border: none; border-radius: 7px;
-  font: inherit; font-size: var(--fs-small); font-weight: 700; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
 }
-.fullscreenAction:disabled { opacity: .6; cursor: default; }
-.fullscreenAction:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: 2px; }
+.fullscreenAction:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.fullscreenAction:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: 2px;
+}
 /* The talk track over the fullscreen canvas; FloatingPanel sets left, top and max height. */
 .floatingPanel {
-  position: absolute; z-index: 4; width: min(360px, calc(100% - 24px));
-  display: flex; flex-direction: column; cursor: default;
-  border: 1px solid var(--arch-border); border-radius: 14px;
-  background: var(--arch-surface); box-shadow: var(--shadow-floating);
+  position: absolute;
+  z-index: 4;
+  width: min(360px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  border: 1px solid var(--arch-border);
+  border-radius: 14px;
+  background: var(--arch-surface);
+  box-shadow: var(--shadow-floating);
 }
-.floatingPanel[hidden] { display: none; }
-.floatingHeader { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 0; border-bottom: 1px solid var(--arch-border); }
+.floatingPanel[hidden] {
+  display: none;
+}
+.floatingHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 0;
+  border-bottom: 1px solid var(--arch-border);
+}
 .floatingGrip {
-  flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
-  border: none; background: none; color: var(--arch-text-dim); font: inherit; font-size: var(--fs-small); font-weight: 700;
-  text-align: left; cursor: grab; touch-action: none;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  background: none;
+  color: var(--arch-text-dim);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
 }
-.floatingGrip:active { cursor: grabbing; }
-.floatingGrip:focus-visible { outline: 2px solid var(--arch-accent); outline-offset: -2px; border-radius: 8px; }
-.floatingBody { overflow: auto; overscroll-behavior: contain; }
+.floatingGrip:active {
+  cursor: grabbing;
+}
+.floatingGrip:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.floatingBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 /* The panel brings its own frame and title. */
-.floatingBody > section { margin-top: 0; border: none; box-shadow: none; border-radius: 0 0 14px 14px; }
-.floatingBody > section > h2 { display: none; }
+.floatingBody > section {
+  margin-top: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: 0 0 14px 14px;
+}
+.floatingBody > section > h2 {
+  display: none;
+}
 /* The arrow and component editors, under the strip. Empty when nothing is selected. */
 .fullscreenInspector {
-  position: absolute; top: 60px; right: 12px; z-index: 3;
-  width: min(340px, calc(100% - 24px)); max-height: calc(100% - 130px); overflow: auto;
-  display: flex; flex-direction: column; gap: 10px; cursor: default;
+  position: absolute;
+  top: 60px;
+  right: 12px;
+  z-index: 3;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 130px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
 }
 
 .diagramReview {
