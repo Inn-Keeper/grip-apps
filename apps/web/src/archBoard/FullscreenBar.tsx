@@ -3,13 +3,14 @@ import { formatClock } from "@grip/core/designTimer";
 import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
+import { ErrorText } from "../components/ErrorText";
 import styles from "./ArchBoard.module.css";
 import type { DesignRound } from "./useDesignRound";
 import type { RailAction } from "./WorkflowSteps";
 
 type Props = {
   status: { text: string; dirty: boolean };
-  save: { pending: boolean; onSave: () => void };
+  save: { pending: boolean; onSave: () => void; error: string | null };
   history: { canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void };
   /** The running round or sprint, or null when no clock was started. */
   round: DesignRound | null;
@@ -29,7 +30,7 @@ export function FullscreenBar({ status, save, history, round, onFinishSprint, ac
       <span className={styles.fullscreenStatus} aria-live="polite" style={{ color: status.dirty ? colors.warningBright : colors.textDim }}>
         {status.text}
       </span>
-      <button type="button" className={styles.zoomButton} onClick={save.onSave} disabled={save.pending}>
+      <button type="button" className={styles.zoomButton} onClick={save.onSave} disabled={save.pending} aria-busy={save.pending}>
         {save.pending ? t("common.saving") : t("common.save")}
       </button>
       <button type="button" className={styles.zoomButton} onClick={history.onUndo} disabled={!history.canUndo}>{t("board.undo")}</button>
@@ -62,6 +63,7 @@ export function FullscreenBar({ status, save, history, round, onFinishSprint, ac
           {primary.label}
         </button>
       )}
+      {save.error && <div className={styles.fullscreenSaveError}><ErrorText>{save.error}</ErrorText></div>}
     </div>
   );
 }

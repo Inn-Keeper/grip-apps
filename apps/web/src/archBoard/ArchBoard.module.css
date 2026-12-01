@@ -824,6 +824,11 @@
   font-size: var(--fs-small);
   font-weight: 600;
 }
+.fullscreenSaveError {
+  flex-basis: 100%;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
 .fullscreenStatus {
   padding: 0 8px;
   font-size: var(--fs-small);

@@ -1041,7 +1041,7 @@ export default function ArchBoard() {
                 onSelect: (id) => id ? inspectEdge(id) : setInspectingEdgeId(null),
               }}
             />
-            {saveErrorMessage && <ErrorText margin="0 0 10px">{saveErrorMessage}</ErrorText>}
+            {saveErrorMessage && !isFullscreen && <ErrorText margin="0 0 10px">{saveErrorMessage}</ErrorText>}
 
             {feedbackTarget && <div role="status" className={styles.feedbackFocus}>
               <div><strong>{feedbackTarget.label}</strong><p>{t(feedbackTarget.missing ? "board.feedbackMissing" : "board.feedbackLocated", { nodes: feedbackTarget.nodeIds.length, edges: feedbackTarget.edgeIds.length })}</p></div>
@@ -1092,7 +1092,7 @@ export default function ArchBoard() {
                     {isFullscreen && (
                       <FullscreenBar
                         status={{ text: statusText, dirty: isDirty }}
-                        save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
+                        save={{ pending: saveBoardMutation.isPending, onSave: saveBoard, error: saveErrorMessage }}
                         history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
                         round={round.started ? round : null}
                         onFinishSprint={sprinting ? () => finishSprint(false) : null}
