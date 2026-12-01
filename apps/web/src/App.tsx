@@ -48,6 +48,9 @@ export default function App() {
   const queryClient = useQueryClient();
   const { page, pathname, selectPage, navigatePath, resetToDefault } = usePageRoute();
   const locale = useLocale();
+  useEffect(() => {
+    document.documentElement.lang = locale === "pt" ? "pt-BR" : locale;
+  }, [locale]);
   const [githubLinked, setGithubLinked] = useState(() => {
     if (typeof window === "undefined") return false;
     return new URLSearchParams(window.location.search).get("linked") === "github" || window.localStorage.getItem(GITHUB_LINKED_KEY) === "1";
