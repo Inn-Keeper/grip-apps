@@ -7,7 +7,15 @@ import type { Story } from "./types";
 export type StoryMode = "stories" | "drill";
 
 // Left rail = navigate (rule 4): your stories or the prompt drill. The main action lives in Next Up.
-export function StoryLeftRail({ mode, setMode, stories }: { mode: StoryMode; setMode: (m: StoryMode) => void; stories: Story[] }) {
+export function StoryLeftRail({
+  mode,
+  setMode,
+  stories,
+}: {
+  mode: StoryMode;
+  setMode: (m: StoryMode) => void;
+  stories: Story[];
+}) {
   const items: { id: StoryMode; icon: string; label: string }[] = [
     { id: "stories", icon: "story", label: t("stories.myStories") },
     { id: "drill", icon: "prompt", label: t("stories.drillPrompts") },
@@ -15,16 +23,25 @@ export function StoryLeftRail({ mode, setMode, stories }: { mode: StoryMode; set
   return (
     <WorkspacePanel>
       <WorkspaceTitle
-        icon={<BrandIcon name="story" color={colors.accentBright} size={17} />}
+        icon={
+          <BrandIcon
+            name="story"
+            color={colors.accentBright}
+            size={17}
+          />
+        }
         title={t("stories.behavioralPrep")}
         subtitle={t("stories.count", { count: stories.length })}
       />
-      <nav aria-label={t("stories.title")} style={{
+      <nav
+        aria-label={t("stories.title")}
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 6,
-          marginTop: 14
-        }}>
+          marginTop: 14,
+        }}
+      >
         {items.map((item) => {
           const active = mode === item.id;
           return (
@@ -48,7 +65,11 @@ export function StoryLeftRail({ mode, setMode, stories }: { mode: StoryMode; set
                 textAlign: "left",
               }}
             >
-              <BrandIcon name={item.icon} color={active ? colors.accentBright : colors.textFaint} size={14} />
+              <BrandIcon
+                name={item.icon}
+                color={active ? colors.accentBright : colors.textFaint}
+                size={14}
+              />
               {item.label}
             </button>
           );

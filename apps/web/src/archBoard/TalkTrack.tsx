@@ -97,9 +97,19 @@ export function TalkTrack({
   };
 
   return (
-    <section className={styles.panel} aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className={styles.head}>
-        <BrandIcon name="spark" color={colors.accentBright} size={16} />
+    <section
+      className={styles.panel}
+      aria-labelledby={`${id}-title`}
+    >
+      <h2
+        id={`${id}-title`}
+        className={styles.head}
+      >
+        <BrandIcon
+          name="spark"
+          color={colors.accentBright}
+          size={16}
+        />
         {t("talk.title")}
       </h2>
       <TalkSummary
@@ -110,7 +120,12 @@ export function TalkTrack({
         onOpen={(section) => setTarget({ tab: gradeDetail ? "review" : "write", id: section })}
       />
 
-      <div className={styles.tabs} role="tablist" aria-label={t("talk.tabsLabel")} onKeyDown={onTabKey}>
+      <div
+        className={styles.tabs}
+        role="tablist"
+        aria-label={t("talk.tabsLabel")}
+        onKeyDown={onTabKey}
+      >
         {TABS.map((name) => (
           <button
             key={name}
@@ -123,14 +138,25 @@ export function TalkTrack({
             tabIndex={tab === name ? 0 : -1}
             onClick={() => setTab(name)}
           >
-            {name === "write" ? t("talk.tabWrite") : grade === null ? t("talk.tabReview") : `${t("talk.tabReview")} · ${grade}%`}
+            {name === "write"
+              ? t("talk.tabWrite")
+              : grade === null
+                ? t("talk.tabReview")
+                : `${t("talk.tabReview")} · ${grade}%`}
           </button>
         ))}
       </div>
 
       {/* Both panels stay mounted so the rows keep their open state across tab switches. */}
-      <div id={`${id}-write`} role="tabpanel" aria-labelledby={`${id}-write-tab`} hidden={tab !== "write"}>
-        <p className={styles.hint}>{t(free ? "talk.introFree" : "talk.intro")} {t("talk.draftHint")}</p>
+      <div
+        id={`${id}-write`}
+        role="tabpanel"
+        aria-labelledby={`${id}-write-tab`}
+        hidden={tab !== "write"}
+      >
+        <p className={styles.hint}>
+          {t(free ? "talk.introFree" : "talk.intro")} {t("talk.draftHint")}
+        </p>
         <TalkWrite
           sections={sections}
           answered={answered}
@@ -142,7 +168,12 @@ export function TalkTrack({
           fieldRefs={fields.current}
         />
       </div>
-      <div id={`${id}-review`} role="tabpanel" aria-labelledby={`${id}-review-tab`} hidden={tab !== "review"}>
+      <div
+        id={`${id}-review`}
+        role="tabpanel"
+        aria-labelledby={`${id}-review-tab`}
+        hidden={tab !== "review"}
+      >
         <TalkReview
           sections={sections}
           grade={grade}

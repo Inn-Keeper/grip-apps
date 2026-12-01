@@ -17,7 +17,9 @@ describe("currentStoryGrade", () => {
 });
 
 describe("createStoryGradeApi", () => {
-  afterEach(() => { delete global.fetch; });
+  afterEach(() => {
+    delete global.fetch;
+  });
 
   it("sends the four sections and surfaces the service error code", async () => {
     global.fetch = jest.fn().mockResolvedValue({

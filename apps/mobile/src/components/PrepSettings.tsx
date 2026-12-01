@@ -43,42 +43,70 @@ export function PrepSettings({ level, onLevel, quizSize, poolSize, onQuizSize, a
           backgroundColor: colors.surface,
         }}
       >
-        {tier && <DifficultyIcon tier={tier} size={15} />}
-        <Text style={{
+        {tier && (
+          <DifficultyIcon
+            tier={tier}
+            size={15}
+          />
+        )}
+        <Text
+          style={{
             flex: 1,
             fontSize: font.size.smallLg,
             fontWeight: "700",
-            color: colors.text
-          }}>
+            color: colors.text,
+          }}
+        >
           {t("prep.settingsSummary", { level: tier?.label ?? level, size: quizSize ?? "All" })}
           {autoNext ? ` · ${t("prep.autoNext")}` : ""}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.small,
-            color: colors.textFaint
-          }}>{open ? "▴" : "▾"}</Text>
+            color: colors.textFaint,
+          }}
+        >
+          {open ? "▴" : "▾"}
+        </Text>
       </TouchableOpacity>
       {open && (
         <>
-          <DifficultyPicker level={level} onLevel={onLevel} />
-          <QuizSizePicker quizSize={quizSize} poolSize={poolSize} onQuizSize={onQuizSize} />
-          <View style={{
+          <DifficultyPicker
+            level={level}
+            onLevel={onLevel}
+          />
+          <QuizSizePicker
+            quizSize={quizSize}
+            poolSize={poolSize}
+            onQuizSize={onQuizSize}
+          />
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
               gap: 12,
-              paddingHorizontal: 4
-            }}>
+              paddingHorizontal: 4,
+            }}
+          >
             <View style={{ flex: 1 }}>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.smallLg,
                   fontWeight: "700",
-                  color: colors.text
-                }}>{t("prep.autoNext")}</Text>
-              <Text style={{
+                  color: colors.text,
+                }}
+              >
+                {t("prep.autoNext")}
+              </Text>
+              <Text
+                style={{
                   fontSize: font.size.label,
                   color: colors.textFaint,
-                  marginTop: 2
-                }}>{t("prep.autoNextHint", { seconds: AUTO_NEXT_MS / 1000 })}</Text>
+                  marginTop: 2,
+                }}
+              >
+                {t("prep.autoNextHint", { seconds: AUTO_NEXT_MS / 1000 })}
+              </Text>
             </View>
             <Switch
               value={autoNext}

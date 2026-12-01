@@ -9,20 +9,25 @@ export function FirstRunTags({ story }: { story: Story }) {
   return (
     <>
       {story.isSample && (
-        <span title={t("firstRun.stories.sampleHint")} style={{
+        <span
+          title={t("firstRun.stories.sampleHint")}
+          style={{
             ...tag,
             background: tints.warningSoft,
-            color: colors.warningBright
-          }}>
+            color: colors.warningBright,
+          }}
+        >
           {t("firstRun.stories.sample")}
         </span>
       )}
       {story.playbook && (
-        <span style={{
+        <span
+          style={{
             ...tag,
             background: colors.surfaceHi,
-            color: colors.textDim
-          }}>
+            color: colors.textDim,
+          }}
+        >
           {t("firstRun.stories.playbook", { name: story.playbook })}
         </span>
       )}

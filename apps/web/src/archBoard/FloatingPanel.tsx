@@ -10,10 +10,26 @@ const SHIFT_KEY_STEP = 80;
 
 // A panel over the fullscreen canvas, moved by its grip with a pointer or the arrow keys.
 // ponytail: position lives in memory and resets each fullscreen; persist it if people miss it.
-export function FloatingPanel({ label, onClose, children, minimize = false, focusOnOpen = false, hidden = false }: { label: string; onClose: () => void; children: ReactNode; minimize?: boolean; focusOnOpen?: boolean; hidden?: boolean }) {
+export function FloatingPanel({
+  label,
+  onClose,
+  children,
+  minimize = false,
+  focusOnOpen = false,
+  hidden = false,
+}: {
+  label: string;
+  onClose: () => void;
+  children: ReactNode;
+  minimize?: boolean;
+  focusOnOpen?: boolean;
+  hidden?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const gripRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (focusOnOpen && !hidden) gripRef.current?.focus(); }, [focusOnOpen, hidden]);
+  useEffect(() => {
+    if (focusOnOpen && !hidden) gripRef.current?.focus();
+  }, [focusOnOpen, hidden]);
   const [pos, setPos] = useState({ x: MARGIN, y: 64 });
   const drag = useRef<{ dx: number; dy: number } | null>(null);
 
@@ -42,10 +58,17 @@ export function FloatingPanel({ label, onClose, children, minimize = false, focu
   const onPointerMove = (event: PointerEvent) => {
     if (drag.current) moveTo(event.clientX - drag.current.dx, event.clientY - drag.current.dy);
   };
-  const onPointerEnd = () => { drag.current = null; };
+  const onPointerEnd = () => {
+    drag.current = null;
+  };
   const onKeyDown = (event: KeyboardEvent) => {
     const step = event.shiftKey ? SHIFT_KEY_STEP : KEY_STEP;
-    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    };
     const move = moves[event.key];
     if (!move) return;
     event.preventDefault();
@@ -53,11 +76,18 @@ export function FloatingPanel({ label, onClose, children, minimize = false, focu
   };
 
   return (
-    <div ref={ref} hidden={hidden} className={styles.floatingPanel} role="dialog" aria-label={label} style={{
+    <div
+      ref={ref}
+      hidden={hidden}
+      className={styles.floatingPanel}
+      role="dialog"
+      aria-label={label}
+      style={{
         left: pos.x,
         top: pos.y,
         maxHeight: `calc(100% - ${pos.y + MARGIN}px)`,
-      }}>
+      }}
+    >
       <div className={styles.floatingHeader}>
         <button
           type="button"
@@ -74,7 +104,14 @@ export function FloatingPanel({ label, onClose, children, minimize = false, focu
           <span aria-hidden="true">⠿</span>
           {label}
         </button>
-        <button type="button" className={styles.zoomButton} onClick={onClose} aria-label={t(minimize ? "board.floatingMinimize" : "board.floatingClose", { label })}>{minimize ? "−" : "×"}</button>
+        <button
+          type="button"
+          className={styles.zoomButton}
+          onClick={onClose}
+          aria-label={t(minimize ? "board.floatingMinimize" : "board.floatingClose", { label })}
+        >
+          {minimize ? "−" : "×"}
+        </button>
       </div>
       <div className={styles.floatingBody}>{children}</div>
     </div>

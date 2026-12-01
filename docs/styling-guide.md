@@ -37,8 +37,12 @@ src/
 
 ```css
 @keyframes slideIn {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .card {
@@ -51,7 +55,9 @@ src/
 }
 
 @media (max-width: 768px) {
-  .card { width: 100%; }
+  .card {
+    width: 100%;
+  }
 }
 ```
 
@@ -194,7 +200,7 @@ import { font } from "./lib/tokens";
 import { radius } from "@grip/core/tokens";
 
 // Correct
-<div style={{ borderRadius: radius.md }}>Card</div>
+<div style={{ borderRadius: radius.md }}>Card</div>;
 
 // Scale: sm: 8, md: 12, lg: 16, pill: 999
 ```
@@ -219,11 +225,15 @@ Define breakpoints in your `.module.css`:
 
 ```css
 @media (max-width: 1024px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
-  .layout { padding: 8px; }
+  .layout {
+    padding: 8px;
+  }
 }
 ```
 
@@ -250,7 +260,10 @@ Example:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .card { animation: none; transition: none; }
+  .card {
+    animation: none;
+    transition: none;
+  }
 }
 ```
 

@@ -21,7 +21,10 @@ test("undo restores nodes and incident edges together", () => {
 });
 
 test("a new edit after undo discards redo", () => {
-  const history = commitSnapshot(commitSnapshot(createHistory(snapshot()), snapshot([{ id: "a" }])), snapshot([{ id: "b" }]));
+  const history = commitSnapshot(
+    commitSnapshot(createHistory(snapshot()), snapshot([{ id: "a" }])),
+    snapshot([{ id: "b" }]),
+  );
   const edited = commitSnapshot(undo(history), snapshot([{ id: "c" }]));
   assert.equal(edited.future.length, 0);
 });
@@ -36,4 +39,3 @@ test("equal snapshots ignore object identity", () => {
   assert.equal(sameSnapshot(snapshot([{ id: "a" }]), snapshot([{ id: "a" }])), true);
   assert.equal(sameSnapshot(snapshot(), snapshot([{ id: "a" }])), false);
 });
-

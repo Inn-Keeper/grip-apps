@@ -206,7 +206,7 @@ export function ImportModal({
                   <textarea
                     style={{
                       ...textareaFieldStyle,
-                      minHeight: 180
+                      minHeight: 180,
                     }}
                     value={text}
                     onChange={(e) => setText(e.target.value)}
@@ -217,7 +217,7 @@ export function ImportModal({
                   className={styles.fileChoice}
                   style={{
                     background: colors.well,
-                    borderRadius: radius.sm
+                    borderRadius: radius.sm,
                   }}
                 >
                   <input
@@ -310,10 +310,12 @@ export function ImportModal({
           )}
           {step === "confirm" && (
             <>
-              <p style={{
+              <p
+                style={{
                   fontSize: font.size.title,
-                  color: colors.textBright
-                }}>
+                  color: colors.textBright,
+                }}
+              >
                 {t("quest.importConfirmNew", { count: summary.importing })}
               </p>
               <ul className={styles.summary}>

@@ -23,7 +23,6 @@ test("a diagram with nodes keeps the evaluation path", () => {
   assert.equal(primaryActionKind({ hasWeakest: false, explaining: false, empty: false }), "evaluate");
 });
 
-
 test("an incomplete connection offers description before evaluation, but never interrupts explanation", () => {
   assert.equal(primaryActionKind({ hasUndescribed: true }), "describe");
   assert.equal(primaryActionKind({ hasUndescribed: true, explaining: true }), "explain");

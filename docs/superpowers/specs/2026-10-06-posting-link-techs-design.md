@@ -9,10 +9,10 @@ import so imported contacts get a real prep plan.
 
 ## Projects touched
 
-| Part | grip-apps | grip-ai-api |
-| --- | --- | --- |
-| Fetch posting text | | new `POST /api/v1/ai/import/postings` |
-| Detect techs, merge, review | core helper + import modal | |
+| Part                        | grip-apps                  | grip-ai-api                           |
+| --------------------------- | -------------------------- | ------------------------------------- |
+| Fetch posting text          |                            | new `POST /api/v1/ai/import/postings` |
+| Detect techs, merge, review | core helper + import modal |                                       |
 
 No database change: techs are saved through the existing `posting_techs` column.
 
@@ -79,11 +79,13 @@ weakest 5.
 ## Safety guards (grip-ai-api)
 
 **Who can call it**
+
 - Requires a valid Supabase session, like parse.
 - Per user limit, in memory like the quota memory: 30 URLs per 10 minutes.
   Over it returns 429 `rate_limited`.
 
 **Which URLs**
+
 - `https` only, default port only, no userinfo (`user:pass@`).
 - Resolve the host and reject unless every address is public
   (`is_global`, plus explicit rejection of multicast, which `is_global`
@@ -97,6 +99,7 @@ weakest 5.
 - Redirects followed by hand, max 3, and every hop goes through the same checks.
 
 **What the request looks like**
+
 - `GET` only, no cookies (the client's jar is cleared before every hop, since
   httpx keeps `Set-Cookie` from a redirect), no `Referer`, no auth headers, a
   plain `GripPostingReader` user agent. The user's token is never forwarded.
@@ -104,6 +107,7 @@ weakest 5.
   (`asyncio.timeout`), 3 at a time, 20 s overall for the request.
 
 **What it accepts back**
+
 - `Content-Type` must be `text/html` or `text/plain`, else `not_html`.
 - Body read raw from the stream and cut at 1 MB, else `too_large`. Only
   `gzip` and `deflate` are accepted as encodings and are inflated by hand with
@@ -125,15 +129,15 @@ weakest 5.
 
 ## Failure modes
 
-| Case | Result |
-| --- | --- |
-| Login or bot wall (LinkedIn, often Indeed) | `ok` with little text, or `unreachable`; row keeps model techs |
-| Page rendered by JavaScript | `empty`; row keeps model techs |
-| Posting closed, 404 | `unreachable` |
-| Link to a private or internal address | `blocked`, no request made |
-| Slow site | `unreachable` after 5 s, other links unaffected |
-| API older than the web app | endpoint missing, checkbox shows an error, import still works |
-| Techs outside the Prep catalog (AWS, GraphQL, Go) | dropped, as in the contact form |
+| Case                                              | Result                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------- |
+| Login or bot wall (LinkedIn, often Indeed)        | `ok` with little text, or `unreachable`; row keeps model techs |
+| Page rendered by JavaScript                       | `empty`; row keeps model techs                                 |
+| Posting closed, 404                               | `unreachable`                                                  |
+| Link to a private or internal address             | `blocked`, no request made                                     |
+| Slow site                                         | `unreachable` after 5 s, other links unaffected                |
+| API older than the web app                        | endpoint missing, checkbox shows an error, import still works  |
+| Techs outside the Prep catalog (AWS, GraphQL, Go) | dropped, as in the contact form                                |
 
 ## Testing
 

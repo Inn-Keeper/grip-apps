@@ -36,7 +36,7 @@ export function StatsBar({ scores }: Props) {
 
   const totals = Object.values(scores.answers).reduce(
     (acc, s) => ({ correct: acc.correct + s.correct, wrong: acc.wrong + s.wrong }),
-    { correct: 0, wrong: 0 }
+    { correct: 0, wrong: 0 },
   );
   const attempts = totals.correct + totals.wrong;
   const accuracy = attempts ? Math.round((totals.correct / attempts) * 100) : null;
@@ -53,51 +53,78 @@ export function StatsBar({ scores }: Props) {
         gap: 8,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
           gap: 10,
-          flexWrap: "wrap"
-        }}>
-        <View style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 5
-          }}><BrandIcon name="rank" color={colors.accentBright} size={16} /><Text style={{
-            fontSize: font.size.bodyMd,
-            fontWeight: "700",
-            color: colors.textBright
-          }}>{t(`enum.rank.${rank.name}` as Parameters<typeof t>[0])}</Text></View>
-        <Text style={{
+            gap: 5,
+          }}
+        >
+          <BrandIcon
+            name="rank"
+            color={colors.accentBright}
+            size={16}
+          />
+          <Text
+            style={{
+              fontSize: font.size.bodyMd,
+              fontWeight: "700",
+              color: colors.textBright,
+            }}
+          >
+            {t(`enum.rank.${rank.name}` as Parameters<typeof t>[0])}
+          </Text>
+        </View>
+        <Text
+          style={{
             fontSize: font.size.small,
             fontWeight: "600",
-            color: colors.textDim
-          }}>{scores.xp} XP</Text>
+            color: colors.textDim,
+          }}
+        >
+          {scores.xp} XP
+        </Text>
         {accuracy !== null && (
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.small,
               fontWeight: "600",
-              color: accuracy >= 70 ? colors.success : colors.warning
-            }}>
+              color: accuracy >= 70 ? colors.success : colors.warning,
+            }}
+          >
             {t("prep.accuracySummary", { pct: accuracy, count: attempts })}
           </Text>
         )}
       </View>
 
-      <View style={{
+      <View
+        style={{
           height: 6,
           backgroundColor: colors.well,
           borderRadius: 3,
-          overflow: "hidden"
-        }}>
+          overflow: "hidden",
+        }}
+      >
         <Animated.View style={[{ height: "100%", backgroundColor: colors.accent, borderRadius: 3 }, fillStyle]} />
       </View>
 
-      <Text style={{
+      <Text
+        style={{
           fontSize: font.size.captionLg,
-          color: colors.textFaint
-        }}>
-        {next ? `${t("prep.xpToNext", { xp: next.min - scores.xp, rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]) })} · ` : ""}
+          color: colors.textFaint,
+        }}
+      >
+        {next
+          ? `${t("prep.xpToNext", { xp: next.min - scores.xp, rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]) })} · `
+          : ""}
         {t("prep.xpRules", { correct: CORRECT_XP, bonus: PERFECT_QUIZ_BONUS })}
       </Text>
     </View>

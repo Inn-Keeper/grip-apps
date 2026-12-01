@@ -22,7 +22,9 @@ const mockNativeAnimatedModule = {
   stopListeningToAnimatedNodeValue: jest.fn(),
   connectAnimatedNodes: jest.fn(),
   disconnectAnimatedNodes: jest.fn(),
-  startAnimatingNode: jest.fn((animationId, nodeTag, config, endCallback) => endCallback && endCallback({ finished: true })),
+  startAnimatingNode: jest.fn(
+    (animationId, nodeTag, config, endCallback) => endCallback && endCallback({ finished: true }),
+  ),
   stopAnimation: jest.fn(),
   setAnimatedNodeValue: jest.fn(),
   setAnimatedNodeOffset: jest.fn(),
@@ -40,14 +42,14 @@ const mockNativeAnimatedModule = {
   queueAndExecuteBatchedOperations: jest.fn(),
 };
 
-
-
 // RN 0.86 loads its app bootstrap (timers, error handling, DevTools) on import; tests need none of it.
 jest.mock("react-native/Libraries/Core/InitializeCore", () => ({}));
 
 jest.mock("react-native/Libraries/EventEmitter/NativeEventEmitter", () => {
   return class NativeEventEmitter {
-    addListener() { return { remove: jest.fn() }; }
+    addListener() {
+      return { remove: jest.fn() };
+    }
     removeListener() {}
     removeAllListeners() {}
     removeSubscription() {}
@@ -84,7 +86,7 @@ jest.mock("react-native/Libraries/TurboModule/TurboModuleRegistry", () => {
 require("react-native-gesture-handler/jestSetup");
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock")
+  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("react-native-reanimated", () => {

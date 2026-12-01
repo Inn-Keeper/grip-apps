@@ -14,7 +14,10 @@ describe("mergeTechs", () => {
   const row = (over) => ({ id: "a", link: "https://x/1", postingTechs: ["React"], ...over });
 
   test("page techs first, then model techs, deduped and capped", () => {
-    const [merged] = mergeTechs([row()], [{ url: "https://x/1", status: "ok", text: "TypeScript Docker React Kotlin Python Java" }]);
+    const [merged] = mergeTechs(
+      [row()],
+      [{ url: "https://x/1", status: "ok", text: "TypeScript Docker React Kotlin Python Java" }],
+    );
     // One mention each, so page techs keep page order; React is not repeated.
     expect(merged.postingTechs).toEqual(["TypeScript", "Docker", "React", "Kotlin", "Python"]);
     expect(merged.linkStatus).toBe("ok");

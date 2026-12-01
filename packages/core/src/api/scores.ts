@@ -19,10 +19,7 @@ export function scoresApi(supabase: Db) {
   }
 
   async function getScores(): Promise<Scores> {
-    const [profile, stats] = await Promise.all([
-      supabase.from("profiles").select("xp").maybeSingle(),
-      techStats(),
-    ]);
+    const [profile, stats] = await Promise.all([supabase.from("profiles").select("xp").maybeSingle(), techStats()]);
     if (profile.error) fail(profile.error);
 
     const answers: Scores["answers"] = {};
@@ -52,7 +49,15 @@ export function scoresApi(supabase: Db) {
    * call and could starve some of the requested techs; randomizing client-side
    * keeps drills varied and spread across all techs.
    */
-  async function getQuestions({ techs, difficulty, limit = 10 }: { techs: string[]; difficulty: string; limit?: number }): Promise<Question[]> {
+  async function getQuestions({
+    techs,
+    difficulty,
+    limit = 10,
+  }: {
+    techs: string[];
+    difficulty: string;
+    limit?: number;
+  }): Promise<Question[]> {
     if (!techs?.length) return [];
     const { data, error } = await supabase
       .from("questions")
@@ -62,7 +67,9 @@ export function scoresApi(supabase: Db) {
       .limit(QUESTION_FETCH_CAP);
     if (error) fail(error);
     // options is jsonb; the seed always writes a string array.
-    return shuffle(data).slice(0, limit).map((q) => ({ ...q, options: q.options as string[] }));
+    return shuffle(data)
+      .slice(0, limit)
+      .map((q) => ({ ...q, options: q.options as string[] }));
   }
 
   async function recordAnswer(
@@ -70,7 +77,7 @@ export function scoresApi(supabase: Db) {
     correct: boolean,
     source = "card",
     difficulty: string | null = null,
-    requestId: string
+    requestId: string,
   ): Promise<void> {
     const { error } = await supabase.rpc("record_answer", {
       p_request_id: requestId,

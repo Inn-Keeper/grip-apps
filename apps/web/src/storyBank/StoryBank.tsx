@@ -24,7 +24,10 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
   const [mode, setMode] = useState<StoryMode>("stories");
   const [focus, setFocusState] = useState<Focus>(null);
   // Keep rehearsal position while its matching story is written or edited.
-  const [drill, setDrill] = useState(() => ({ promptIdx: Math.floor(Math.random() * PROMPTS.length), revealed: false }));
+  const [drill, setDrill] = useState(() => ({
+    promptIdx: Math.floor(Math.random() * PROMPTS.length),
+    revealed: false,
+  }));
   // Confirmation after a change (rule 14); the story a failed save belongs to (rule 13).
   const [notice, setNotice] = useState<{ id: number; text: string } | null>(null);
   const [touched, setTouched] = useState<string | null>(null);
@@ -38,7 +41,8 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
     setFocusState(next);
   };
   const mutationError = saveMutation.error || deleteMutation.error;
-  const errorFor = (id: string | undefined) => (mutationError && touched === id ? t("stories.saveError", { message: mutationError.message }) : null);
+  const errorFor = (id: string | undefined) =>
+    mutationError && touched === id ? t("stories.saveError", { message: mutationError.message }) : null;
 
   useEffect(() => {
     if (!notice) return;
@@ -58,12 +62,15 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
     setTouched(id ?? "new");
     // The form stays open until the save lands, so a failure keeps the draft.
     // Any saved edit makes a generated sample the user's own; the playbook label stays.
-    saveMutation.mutate({ ...form, id, isSample: false }, {
-      onSuccess: () => {
-        announce(t("stories.saved", { title: form.title }));
-        setFocus(id ? { mode: "detail", id } : null);
+    saveMutation.mutate(
+      { ...form, id, isSample: false },
+      {
+        onSuccess: () => {
+          announce(t("stories.saved", { title: form.title }));
+          setFocus(id ? { mode: "detail", id } : null);
+        },
       },
-    });
+    );
   };
 
   const handleDelete = (story: Story) => {
@@ -75,8 +82,11 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
   };
 
   const storyList = stories ?? [];
-  const focused = focus && focus.mode !== "new" ? storyList.find((s) => s.id === focus.id) ?? null : null;
-  const switchMode = (next: StoryMode) => { setFocus(null); setMode(next); };
+  const focused = focus && focus.mode !== "new" ? (storyList.find((s) => s.id === focus.id) ?? null) : null;
+  const switchMode = (next: StoryMode) => {
+    setFocus(null);
+    setMode(next);
+  };
 
   // Next Up (rule 1): a first story → the first uncovered competency → rehearsal.
   const gap = COMPETENCIES.find((competency) => !storyList.some((s) => s.competency === competency));
@@ -84,7 +94,14 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
   const competencyName = (key: string) => t(`enum.competency.${key}` as Parameters<typeof t>[0]);
   const nextUp =
     storyList.length === 0
-      ? { title: t("stories.nextFirstTitle"), sub: t("stories.nextFirstSub"), action: t("stories.addStoryPlain"), icon: "story", onAction: () => setFocus({ mode: "new" }), links: null }
+      ? {
+          title: t("stories.nextFirstTitle"),
+          sub: t("stories.nextFirstSub"),
+          action: t("stories.addStoryPlain"),
+          icon: "story",
+          onAction: () => setFocus({ mode: "new" }),
+          links: null,
+        }
       : gap
         ? {
             title: t("stories.nextGapTitle", { competency: competencyName(gap) }),
@@ -92,78 +109,135 @@ export default function StoryBank({ onOpenSetup }: { onOpenSetup?: () => void } 
             action: t("stories.nextGapAction"),
             icon: "story",
             onAction: () => setFocus({ mode: "new", competency: gap }),
-            links: <NextUpLink label={t("stories.orAdd")} onClick={() => setFocus({ mode: "new" })} />,
+            links: (
+              <NextUpLink
+                label={t("stories.orAdd")}
+                onClick={() => setFocus({ mode: "new" })}
+              />
+            ),
           }
-        : { title: t("stories.nextDrillTitle"), sub: t("stories.nextDrillSub"), action: t("stories.nextDrillAction"), icon: "prompt", onAction: () => switchMode("drill"), links: <NextUpLink label={t("stories.orAdd")} onClick={() => setFocus({ mode: "new" })} /> };
+        : {
+            title: t("stories.nextDrillTitle"),
+            sub: t("stories.nextDrillSub"),
+            action: t("stories.nextDrillAction"),
+            icon: "prompt",
+            onAction: () => switchMode("drill"),
+            links: (
+              <NextUpLink
+                label={t("stories.orAdd")}
+                onClick={() => setFocus({ mode: "new" })}
+              />
+            ),
+          };
 
   const noticeLine = notice && (
-    <p key={notice.id} role="status" className={styles.notice}>{notice.text}</p>
+    <p
+      key={notice.id}
+      role="status"
+      className={styles.notice}
+    >
+      {notice.text}
+    </p>
   );
 
   return (
     <WorkspaceLayout
       mainLabel={t("stories.title")}
       lockedHint={focus ? t("stories.lockedHint") : null}
-      left={<StoryLeftRail mode={mode} setMode={switchMode} stories={storyList} />}
+      left={
+        <StoryLeftRail
+          mode={mode}
+          setMode={switchMode}
+          stories={storyList}
+        />
+      }
       right={<StoryCoverage stories={storyList} />}
     >
-      {loadError && (
-        <ErrorBanner>
-          {t("stories.loadError", { message: loadError.message })}
-        </ErrorBanner>
-      )}
+      {loadError && <ErrorBanner>{t("stories.loadError", { message: loadError.message })}</ErrorBanner>}
 
       {focus ? (
         <div className={styles.focused}>
-          <button type="button" onClick={() => mayLeave() && setFocus(null)} className={styles.back}>
+          <button
+            type="button"
+            onClick={() => mayLeave() && setFocus(null)}
+            className={styles.back}
+          >
             {t(mode === "drill" ? "stories.backToPrompt" : "stories.back")}
           </button>
           {noticeLine}
           {focus.mode === "new" && (
             <>
-              <StoryForm initial={{ ...EMPTY_FORM, competency: focus.competency ?? EMPTY_FORM.competency }} saving={saveMutation.isPending} error={errorFor("new")} onSave={handleSave} onCancel={() => setFocus(null)} />
+              <StoryForm
+                initial={{ ...EMPTY_FORM, competency: focus.competency ?? EMPTY_FORM.competency }}
+                saving={saveMutation.isPending}
+                error={errorFor("new")}
+                onSave={handleSave}
+                onCancel={() => setFocus(null)}
+              />
             </>
           )}
-          {focused && focus.mode === "edit" && <StoryForm initial={focused} saving={saveMutation.isPending} error={errorFor(focused.id)} onSave={handleSave} onCancel={() => setFocus({ mode: "detail", id: focus.id })} />}
+          {focused && focus.mode === "edit" && (
+            <StoryForm
+              initial={focused}
+              saving={saveMutation.isPending}
+              error={errorFor(focused.id)}
+              onSave={handleSave}
+              onCancel={() => setFocus({ mode: "detail", id: focus.id })}
+            />
+          )}
           {focused && focus.mode === "detail" && (
-            <StoryDetail story={focused} error={errorFor(focused.id)} onEdit={() => setFocus({ mode: "edit", id: focus.id })} onDelete={() => handleDelete(focused)} />
+            <StoryDetail
+              story={focused}
+              error={errorFor(focused.id)}
+              onEdit={() => setFocus({ mode: "edit", id: focus.id })}
+              onDelete={() => handleDelete(focused)}
+            />
           )}
         </div>
       ) : (
         <>
           {mode === "stories" && stories && (
-            <NextUpShell title={nextUp.title} sub={nextUp.sub} tone={colors.accent ?? ""} actionLabel={nextUp.action} actionIcon={nextUp.icon} onAction={nextUp.onAction} links={nextUp.links} />
+            <NextUpShell
+              title={nextUp.title}
+              sub={nextUp.sub}
+              tone={colors.accent ?? ""}
+              actionLabel={nextUp.action}
+              actionIcon={nextUp.icon}
+              onAction={nextUp.onAction}
+              links={nextUp.links}
+            />
           )}
 
           <div className={styles.header}>
-            <h1 className={styles.title}>
-              {mode === "drill" ? t("stories.drillPrompts") : t("stories.title")}
-            </h1>
+            <h1 className={styles.title}>{mode === "drill" ? t("stories.drillPrompts") : t("stories.title")}</h1>
             <span className={styles.count}>
               {stories ? t("stories.count", { count: stories.length }) : t("common.loading")}
             </span>
             {onOpenSetup && stories && !stories.some((s) => s.playbook) && (
-              <button type="button" onClick={onOpenSetup} className={`${styles.generate} tap`}>
+              <button
+                type="button"
+                onClick={onOpenSetup}
+                className={`${styles.generate} tap`}
+              >
                 {t("firstRun.stories.generate")}
               </button>
             )}
           </div>
           {/* The list explains itself (coverage and Next Up sit beside it); drill mode keeps its one-line how-to. */}
-          {noticeLine ?? (mode === "drill" && (
-            <p className={styles.subtitle}>
-              {t("stories.drillSubtitle")}
-            </p>
-          ))}
+          {noticeLine ?? (mode === "drill" && <p className={styles.subtitle}>{t("stories.drillSubtitle")}</p>)}
 
           {mode === "drill" ? (
-            <PromptDrill stories={storyList} state={drill} onChange={setDrill} onAddStory={(competency) => setFocus({ mode: "new", competency })} />
+            <PromptDrill
+              stories={storyList}
+              state={drill}
+              onChange={setDrill}
+              onAddStory={(competency) => setFocus({ mode: "new", competency })}
+            />
           ) : (
             <div className={styles.list}>
               {/* The Sample tag's hint is a hover tooltip; this keeps its meaning visible on touch too. */}
               {stories?.some((s) => s.isSample) && <p className={styles.subtitle}>{t("stories.sampleNote")}</p>}
-              {stories?.length === 0 && (
-                <p className={styles.empty}>{t("stories.empty")}</p>
-              )}
+              {stories?.length === 0 && <p className={styles.empty}>{t("stories.empty")}</p>}
               {stories?.map((s) => (
                 <StoryCard
                   key={s.id}

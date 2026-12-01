@@ -59,10 +59,19 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
       onDoubleClick={() => setEditing(true)}
       onKeyDown={(event) => {
         if (editing) return;
-        if (event.key === "Enter" || event.key === "F2") { event.preventDefault(); setEditing(true); }
+        if (event.key === "Enter" || event.key === "F2") {
+          event.preventDefault();
+          setEditing(true);
+        }
         const nudge = nudgeFromKey(event);
-        if (nudge) { event.preventDefault(); onNudge(...nudge); }
-        if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); onRemove(); }
+        if (nudge) {
+          event.preventDefault();
+          onNudge(...nudge);
+        }
+        if (event.key === "Delete" || event.key === "Backspace") {
+          event.preventDefault();
+          onRemove();
+        }
       }}
       style={{
         position: "absolute",
@@ -98,7 +107,10 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
           onKeyDown={(ev) => {
             // Kept from the note and the board: Backspace and arrows belong to the text here.
             ev.stopPropagation();
-            if (ev.key === "Escape" || (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey))) { ev.preventDefault(); ev.currentTarget.blur(); }
+            if (ev.key === "Escape" || (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey))) {
+              ev.preventDefault();
+              ev.currentTarget.blur();
+            }
           }}
         >
           {n.label ?? ""}
@@ -111,11 +123,18 @@ export function BoardTextNote({ node: n, drag, onNudge, onRemove, onLabel, onSel
           type="button"
           className={styles.textRemove}
           onPointerDown={(ev) => ev.stopPropagation()}
-          onClick={(ev) => { ev.stopPropagation(); onRemove(); }}
+          onClick={(ev) => {
+            ev.stopPropagation();
+            onRemove();
+          }}
           title={t("board.remove")}
           aria-label={t("board.remove")}
         >
-          <BrandIcon name="close" color={colors.textDim} size={10} />
+          <BrandIcon
+            name="close"
+            color={colors.textDim}
+            size={10}
+          />
         </button>
       )}
     </div>

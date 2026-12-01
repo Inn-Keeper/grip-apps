@@ -7,6 +7,9 @@
 export function signalGroups(ranked, goodPct) {
   return {
     strongest: ranked.filter((item) => item.acc >= goodPct).slice(0, 4),
-    weakest: ranked.filter((item) => item.acc < goodPct).reverse().slice(0, 4),
+    weakest: ranked
+      .filter((item) => item.acc < goodPct)
+      .reverse()
+      .slice(0, 4),
   };
 }

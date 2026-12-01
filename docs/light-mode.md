@@ -5,12 +5,12 @@ theme on web and mobile without changing the default.
 
 ## Decisions
 
-| Question | Decision |
-| --- | --- |
-| Default theme | Dark. Nothing changes for anyone who never opens the setting. |
-| Setting | Profile offers Dark, Light and System, on web and mobile. System follows the OS. |
+| Question               | Decision                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| Default theme          | Dark. Nothing changes for anyone who never opens the setting.                                |
+| Setting                | Profile offers Dark, Light and System, on web and mobile. System follows the OS.             |
 | Where the choice lives | On the device: `localStorage` on web, AsyncStorage on mobile. No account sync, no migration. |
-| Order | Web first (phases 1 to 3), then mobile (phases 4 and 5). |
+| Order                  | Web first (phases 1 to 3), then mobile (phases 4 and 5).                                     |
 
 ## Starting point
 
@@ -49,13 +49,13 @@ theme on web and mobile without changing the default.
 
 ## Phases
 
-| Phase | Scope | Visible change |
-| --- | --- | --- |
-| 1. Palette | `palettes.light`, `alpha()`, tests, DESIGN.md, SCREEN-GUIDELINES.md, BRAND.md | None |
-| 2. Web plumbing | Variable-backed `colors`, alpha sweep, SVG attributes, raw colors, lint rule | None. Check with before and after screenshots. |
-| 3. Web switch | Pre-paint script, Profile setting, screen-by-screen light review with tuning | Light available on web |
-| 4. Mobile plumbing | `ThemeProvider`, `useColors()`, migrate 60 files, module-level styles | None |
-| 5. Mobile switch | `"automatic"`, native chrome, Profile setting, visual review | Light available on mobile |
+| Phase              | Scope                                                                         | Visible change                                 |
+| ------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------- |
+| 1. Palette         | `palettes.light`, `alpha()`, tests, DESIGN.md, SCREEN-GUIDELINES.md, BRAND.md | None                                           |
+| 2. Web plumbing    | Variable-backed `colors`, alpha sweep, SVG attributes, raw colors, lint rule  | None. Check with before and after screenshots. |
+| 3. Web switch      | Pre-paint script, Profile setting, screen-by-screen light review with tuning  | Light available on web                         |
+| 4. Mobile plumbing | `ThemeProvider`, `useColors()`, migrate 60 files, module-level styles         | None                                           |
+| 5. Mobile switch   | `"automatic"`, native chrome, Profile setting, visual review                  | Light available on mobile                      |
 
 Plan each phase before starting it.
 
@@ -76,21 +76,21 @@ Plan each phase before starting it.
 
 A starting point, tuned during phase 3.
 
-| Token | Dark | Light |
-| --- | --- | --- |
-| `bgVoid` / `bgDeep` / `bg` | `#07090D` / `#10131A` / `#14171F` | `#E4E8EF` / `#EEF1F5` / `#F5F7FA` |
-| `well` / `surface` / `surfaceHi` | `#191D27` / `#1E222D` / `#272C3A` | `#EDF0F5` / `#FFFFFF` / `#F1F4F8` |
-| `borderSoft` / `border` / `borderStrong` / `borderDeep` | `#262A36` / `#353C4D` / `#4A5268` / `#141926` | `#D5DBE4` / `#C3CAD6` / `#A9B2C2` / `#E2E6ED` |
-| `textBright` / `text` | `#F4F7FC` / `#E8ECF4` | `#0B0F17` / `#1C2230` |
-| `textDim` / `textFaint` | `#9AA5BC` / `#8B96AC` | `#4B5568` / `#5D6779` |
-| `textHighlight` / `textHighlightDim` | `#0de6c9` / `#7cb1ab` | `#0F766E` / `#115E59` |
-| `accent` / `onAccent` | `#14B8A6` / `#0F141C` | Same. Brand teal fill with dark text. |
-| `accentBright` / `accentDeep` | `#2DD4BF` / `#0F766E` | `#0F766E` / `#0D9488` |
-| `successBright` / `dangerBright` / `warningBright` | `#86EFAC` / `#FCA5A5` / `#FBBF24` | `#15803D` / `#B91C1C` / `#B45309` |
-| `success` / `danger` / `warning` | 500 weights | 600 weights: `#16A34A` / `#DC2626` / `#D97706` |
-| `deco1` to `deco7` | 400 weights | 600 weights, starting with teal `#0D9488` |
-| `tints.modalScrim` | `#00000090` | `#0F172A66` |
-| `shadow.card` | Inset top highlight plus deep drop | Soft drop only, no inset highlight |
+| Token                                                   | Dark                                          | Light                                          |
+| ------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| `bgVoid` / `bgDeep` / `bg`                              | `#07090D` / `#10131A` / `#14171F`             | `#E4E8EF` / `#EEF1F5` / `#F5F7FA`              |
+| `well` / `surface` / `surfaceHi`                        | `#191D27` / `#1E222D` / `#272C3A`             | `#EDF0F5` / `#FFFFFF` / `#F1F4F8`              |
+| `borderSoft` / `border` / `borderStrong` / `borderDeep` | `#262A36` / `#353C4D` / `#4A5268` / `#141926` | `#D5DBE4` / `#C3CAD6` / `#A9B2C2` / `#E2E6ED`  |
+| `textBright` / `text`                                   | `#F4F7FC` / `#E8ECF4`                         | `#0B0F17` / `#1C2230`                          |
+| `textDim` / `textFaint`                                 | `#9AA5BC` / `#8B96AC`                         | `#4B5568` / `#5D6779`                          |
+| `textHighlight` / `textHighlightDim`                    | `#0de6c9` / `#7cb1ab`                         | `#0F766E` / `#115E59`                          |
+| `accent` / `onAccent`                                   | `#14B8A6` / `#0F141C`                         | Same. Brand teal fill with dark text.          |
+| `accentBright` / `accentDeep`                           | `#2DD4BF` / `#0F766E`                         | `#0F766E` / `#0D9488`                          |
+| `successBright` / `dangerBright` / `warningBright`      | `#86EFAC` / `#FCA5A5` / `#FBBF24`             | `#15803D` / `#B91C1C` / `#B45309`              |
+| `success` / `danger` / `warning`                        | 500 weights                                   | 600 weights: `#16A34A` / `#DC2626` / `#D97706` |
+| `deco1` to `deco7`                                      | 400 weights                                   | 600 weights, starting with teal `#0D9488`      |
+| `tints.modalScrim`                                      | `#00000090`                                   | `#0F172A66`                                    |
+| `shadow.card`                                           | Inset top highlight plus deep drop            | Soft drop only, no inset highlight             |
 
 ## Out of scope
 

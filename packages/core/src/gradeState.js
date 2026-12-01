@@ -13,13 +13,7 @@ import { TALK_TRACK_SECTIONS } from "./talkTrack.js";
  * message saying nothing had been written.
  */
 export const gradeBlockedKey = (boardId, writtenCount, limited = false) =>
-  limited
-    ? "talk.gradeLimited"
-    : !boardId
-      ? "talk.gradeNeedsSave"
-      : writtenCount === 0
-        ? "talk.gradeNeedsText"
-        : null;
+  limited ? "talk.gradeLimited" : !boardId ? "talk.gradeNeedsSave" : writtenCount === 0 ? "talk.gradeNeedsText" : null;
 
 /** Local clock time a provider limit lapses, for "grading returns at 3:07 PM". */
 export const resumeTime = (seconds, now = Date.now()) =>
@@ -45,9 +39,7 @@ export const gradeVerdict = (detail, sectionIds) => {
     covered: graded.filter((item) => item.verdict === "covered").length,
     total: sectionIds.length,
     weakest:
-      graded.find((item) => item.verdict === "missing") ??
-      graded.find((item) => item.verdict === "thin") ??
-      null,
+      graded.find((item) => item.verdict === "missing") ?? graded.find((item) => item.verdict === "thin") ?? null,
   };
 };
 
@@ -62,7 +54,11 @@ const stable = (value) =>
   Array.isArray(value)
     ? `[${value.map(stable).join(",")}]`
     : value && typeof value === "object"
-      ? `{${Object.keys(value).filter((k) => value[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${stable(value[k])}`).join(",")}}`
+      ? `{${Object.keys(value)
+          .filter((k) => value[k] !== undefined)
+          .sort()
+          .map((k) => `${JSON.stringify(k)}:${stable(value[k])}`)
+          .join(",")}}`
       : JSON.stringify(value ?? null);
 const meaning = (node) => Object.fromEntries(Object.entries(node).filter(([key]) => !GEOMETRY.has(key)));
 
@@ -91,26 +87,42 @@ const SECTION_IDS = new Set(TALK_TRACK_SECTIONS.map((section) => section.id));
 const VERDICTS = new Set(["covered", "thin", "missing"]);
 const nonblank = (value) => typeof value === "string" && value.trim().length > 0;
 const isSection = (section) =>
-  !!section && SECTION_IDS.has(section.section) && VERDICTS.has(section.verdict) &&
-  typeof section.evidence === "string" && nonblank(section.gap) &&
+  !!section &&
+  SECTION_IDS.has(section.section) &&
+  VERDICTS.has(section.verdict) &&
+  typeof section.evidence === "string" &&
+  nonblank(section.gap) &&
   (section.verdict === "missing" ? section.evidence.trim() === "" : nonblank(section.evidence));
 const isResult = (r) =>
-  !!r && nonblank(r.board_id) && Number.isInteger(r.score) && r.score >= 0 && r.score <= 100 &&
+  !!r &&
+  nonblank(r.board_id) &&
+  Number.isInteger(r.score) &&
+  r.score >= 0 &&
+  r.score <= 100 &&
   (r.divergence === null || (Number.isInteger(r.divergence) && Math.abs(r.divergence) <= 100)) &&
-  Array.isArray(r.suggestion?.sections) && r.suggestion.sections.length === SECTION_IDS.size &&
-  r.suggestion.sections.every(isSection) && new Set(r.suggestion.sections.map((s) => s.section)).size === SECTION_IDS.size &&
+  Array.isArray(r.suggestion?.sections) &&
+  r.suggestion.sections.length === SECTION_IDS.size &&
+  r.suggestion.sections.every(isSection) &&
+  new Set(r.suggestion.sections.map((s) => s.section)).size === SECTION_IDS.size &&
   nonblank(r.suggestion.hardest_followup);
 
 /** A stored payload, or null when legacy, malformed or from an unknown version. */
 export const parseAssessment = (json) =>
-  json && typeof json === "object" && json.version === ASSESSMENT_VERSION && typeof json.inputs === "string" && isResult(json.result)
+  json &&
+  typeof json === "object" &&
+  json.version === ASSESSMENT_VERSION &&
+  typeof json.inputs === "string" &&
+  isResult(json.result)
     ? json
     : null;
 
 /** The grading detail to render: only while the document still matches what was graded. */
 export const assessmentFor = (doc, boardId = doc.id) => {
   const assessment = parseAssessment(doc.talkAssessment);
-  return assessment && assessment.result.score === doc.talkGrade &&
+  return assessment &&
+    assessment.result.score === doc.talkGrade &&
     (boardId === undefined || assessment.result.board_id === boardId) &&
-    assessment.inputs === gradeInputsKey(doc) ? assessment.result : null;
+    assessment.inputs === gradeInputsKey(doc)
+    ? assessment.result
+    : null;
 };

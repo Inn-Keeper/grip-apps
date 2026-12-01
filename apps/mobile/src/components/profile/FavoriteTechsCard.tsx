@@ -22,21 +22,31 @@ export function FavoriteTechsCard({ profile }: { profile: User | null }) {
 
   return (
     <Card>
-      <Text style={{
+      <Text
+        style={{
           color: colors.textBright,
           fontSize: font.size.title,
-          fontWeight: "700"
-        }}>{t("profile.favoriteTechs")}</Text>
-      <Text style={{
+          fontWeight: "700",
+        }}
+      >
+        {t("profile.favoriteTechs")}
+      </Text>
+      <Text
+        style={{
           color: colors.textFaint,
           fontSize: font.size.small,
-          lineHeight: 18
-        }}>{t("profile.favoriteTechsBlurb")}</Text>
-      <View style={{
+          lineHeight: 18,
+        }}
+      >
+        {t("profile.favoriteTechsBlurb")}
+      </Text>
+      <View
+        style={{
           flexDirection: "row",
           flexWrap: "wrap",
-          gap: space.sm
-        }}>
+          gap: space.sm,
+        }}
+      >
         {TECHS.map((tech) => {
           const selected = favorites.includes(tech);
           return (
@@ -57,20 +67,28 @@ export function FavoriteTechsCard({ profile }: { profile: User | null }) {
                 borderColor: selected ? colors.accent : colors.border,
               }}
             >
-              <Text style={{
+              <Text
+                style={{
                   color: selected ? colors.accentBright : colors.textDim,
                   fontSize: font.size.small,
-                  fontWeight: selected ? "700" : "400"
-                }}>{tech}</Text>
+                  fontWeight: selected ? "700" : "400",
+                }}
+              >
+                {tech}
+              </Text>
             </TouchableOpacity>
           );
         })}
       </View>
       {mutation.error && (
-        <Text style={{
+        <Text
+          style={{
             color: colors.dangerBright,
-            fontSize: font.size.small
-          }}>{mutation.error.message}</Text>
+            fontSize: font.size.small,
+          }}
+        >
+          {mutation.error.message}
+        </Text>
       )}
     </Card>
   );

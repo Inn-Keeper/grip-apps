@@ -42,7 +42,11 @@
   text-align: left;
   border-radius: 9px;
   cursor: pointer;
-  transition: transform 120ms ease, background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition:
+    transform 120ms ease,
+    background 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
 }
 
 .option:disabled {
@@ -170,8 +174,12 @@
 }
 
 @keyframes autoNextFill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes pop {
@@ -181,15 +189,35 @@
 }
 
 @keyframes shake {
-  20% { transform: translateX(-6px); }
-  45% { transform: translateX(6px); }
-  70% { transform: translateX(-4px); }
-  100% { transform: translateX(0); }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes xpFloat {
-  0% { opacity: 0; transform: translateY(-50%) scale(0.6); }
-  18% { opacity: 1; transform: translateY(-50%) scale(1.12); }
-  45% { opacity: 1; transform: translateY(-80%) scale(1); }
-  100% { opacity: 0; transform: translateY(-190%) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.12);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-80%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-190%) scale(1);
+  }
 }

@@ -24,9 +24,7 @@ export function t(key, vars) {
   const template = (vars?.count === 1 && active[`${key}_one`]) || active[key];
   if (typeof template !== "string") return key;
   if (!vars) return template;
-  return template.replace(/\{(\w+)\}/g, (match, name) =>
-    name in vars ? String(vars[name]) : match
-  );
+  return template.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
 }
 
 /** @returns {string} */

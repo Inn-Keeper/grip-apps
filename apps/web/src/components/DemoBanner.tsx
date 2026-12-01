@@ -27,7 +27,14 @@ export function DemoBanner({ anonymous }: { anonymous: boolean }) {
       }}
     >
       <span>{t("demo.bar")}</span>
-      {anonymous && <NextUpLink label={t("auth.github")} onClick={() => link.mutate()} disabled={link.isPending} withOr={false} />}
+      {anonymous && (
+        <NextUpLink
+          label={t("auth.github")}
+          onClick={() => link.mutate()}
+          disabled={link.isPending}
+          withOr={false}
+        />
+      )}
       {link.error && <span style={{ color: colors.dangerBright }}>{link.error.message}</span>}
     </div>
   );

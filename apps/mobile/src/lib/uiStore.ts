@@ -21,7 +21,7 @@ export function useTabBarHidden(): boolean {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    () => tabBarHidden
+    () => tabBarHidden,
   );
 }
 
@@ -44,6 +44,6 @@ export function usePrepPlan(): PrepPlan | null {
       planListeners.add(listener);
       return () => planListeners.delete(listener);
     },
-    () => prepPlan
+    () => prepPlan,
   );
 }

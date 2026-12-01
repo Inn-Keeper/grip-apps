@@ -11,7 +11,11 @@ type Props = {
   talk: { open: boolean; answered: number; onToggle: () => void };
   save: { pending: boolean; onSave: () => void };
   onClear: () => void;
-  arrows: { options: { label: string; value: string }[]; selectedId: string | null; onSelect: (id: string | null) => void };
+  arrows: {
+    options: { label: string; value: string }[];
+    selectedId: string | null;
+    onSelect: (id: string | null) => void;
+  };
 };
 
 // Slim toolbar: editing controls for the canvas right under it.
@@ -19,17 +23,41 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
   const empty = arrows.options.length === 0;
   return (
     <div className={styles.documentToolbar}>
-      <span className={styles.documentStatus} aria-live="polite" style={{
+      <span
+        className={styles.documentStatus}
+        aria-live="polite"
+        style={{
           fontSize: font.size.small,
           fontWeight: 600,
           color: status.dirty ? colors.warningBright : colors.textDim,
-          marginRight: 4
-        }}>
-        {status.saved && <BrandIcon name="check" size={14} color={colors.successBright} />}
+          marginRight: 4,
+        }}
+      >
+        {status.saved && (
+          <BrandIcon
+            name="check"
+            size={14}
+            color={colors.successBright}
+          />
+        )}
         {status.saved ? t("board.savedHere") : status.text}
       </span>
-      <button type="button" className={styles.toolbarButton} onClick={history.onUndo} disabled={!history.canUndo}>{t("board.undo")}</button>
-      <button type="button" className={styles.toolbarButton} onClick={history.onRedo} disabled={!history.canRedo}>{t("board.redo")}</button>
+      <button
+        type="button"
+        className={styles.toolbarButton}
+        onClick={history.onUndo}
+        disabled={!history.canUndo}
+      >
+        {t("board.undo")}
+      </button>
+      <button
+        type="button"
+        className={styles.toolbarButton}
+        onClick={history.onRedo}
+        disabled={!history.canRedo}
+      >
+        {t("board.redo")}
+      </button>
       <button
         type="button"
         className={styles.toolbarButton}
@@ -40,22 +68,41 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
           alignItems: "center",
           gap: 5,
           color: talk.open ? colors.accentBright : undefined,
-          borderColor: talk.open ? colors.accent : undefined
+          borderColor: talk.open ? colors.accent : undefined,
         }}
       >
-        <BrandIcon name="spark" color={talk.open ? colors.accentBright : colors.textDim} size={13} />
+        <BrandIcon
+          name="spark"
+          color={talk.open ? colors.accentBright : colors.textDim}
+          size={13}
+        />
         {t("talk.title")} · {t("talk.drafted", { answered: talk.answered, total: TALK_TRACK_SECTIONS.length })}
       </button>
-      <button type="button" className={styles.toolbarButton} onClick={save.onSave} disabled={save.pending} aria-busy={save.pending} >
+      <button
+        type="button"
+        className={styles.toolbarButton}
+        onClick={save.onSave}
+        disabled={save.pending}
+        aria-busy={save.pending}
+      >
         {save.pending ? t("common.saving") : t("common.save")}
       </button>
-      <button type="button" className={styles.toolbarButton} onClick={onClear}>{t("board.clear")}</button>
+      <button
+        type="button"
+        className={styles.toolbarButton}
+        onClick={onClear}
+      >
+        {t("board.clear")}
+      </button>
       {/* Combobox, not a native select: the OS dropdown ignores the app's
           palette, so this one control rendered light on a dark board. */}
-      <div className={styles.connectionRow} style={{
+      <div
+        className={styles.connectionRow}
+        style={{
           marginLeft: "auto",
-          color: colors.textDim
-        }}>
+          color: colors.textDim,
+        }}
+      >
         <span>{t("board.editArrow")}</span>
         <Combobox
           value={arrows.selectedId ?? ""}
@@ -65,7 +112,7 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
           options={[{ label: empty ? t("board.edgeNone") : t("board.edgeSelect"), value: "" }, ...arrows.options]}
           style={{
             width: 240,
-            maxWidth: "100%"
+            maxWidth: "100%",
           }}
           triggerStyle={{ minHeight: 32, padding: "5px 9px", fontSize: font.size.small }}
         />

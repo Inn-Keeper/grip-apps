@@ -101,7 +101,7 @@ describe("scenario library", () => {
     for (const id of ["clickstream", "log-pipeline", "game-telemetry"]) {
       const scenario = SCENARIOS.find((s) => s.id === id);
       const accepts = scenario.checks.some((c) =>
-        (c.kind === "node" ? c.type : [...c.from, ...c.to]).includes("stream")
+        (c.kind === "node" ? c.type : [...c.from, ...c.to]).includes("stream"),
       );
       if (!accepts) throw new Error(`Scenario "${id}" still refuses an event stream`);
     }

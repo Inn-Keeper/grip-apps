@@ -2,8 +2,16 @@ import { useEffect } from "react";
 import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Scores } from "@grip/core/api";
 import {
-  EMPTY_SCORES, freshUnsaved, SCORES_KEY, UNSAVED_KEY, WRITE_KEY,
-  newRequestId, scoreMutations, watchScoreWrites, type SaveStatus, type Unsaved,
+  EMPTY_SCORES,
+  freshUnsaved,
+  SCORES_KEY,
+  UNSAVED_KEY,
+  WRITE_KEY,
+  newRequestId,
+  scoreMutations,
+  watchScoreWrites,
+  type SaveStatus,
+  type Unsaved,
 } from "@grip/core/scoreStore";
 import { api } from "./api";
 
@@ -13,7 +21,13 @@ export type { SaveStatus, Scores };
 export function useScores() {
   const queryClient = useQueryClient();
   const { data, isError } = useQuery<Scores>({ queryKey: SCORES_KEY, queryFn: api.getScores });
-  const { data: unsaved } = useQuery<Unsaved>({ queryKey: UNSAVED_KEY, queryFn: freshUnsaved, initialData: freshUnsaved, staleTime: Infinity, gcTime: Infinity });
+  const { data: unsaved } = useQuery<Unsaved>({
+    queryKey: UNSAVED_KEY,
+    queryFn: freshUnsaved,
+    initialData: freshUnsaved,
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
   const pending = useIsMutating({ mutationKey: WRITE_KEY });
   useEffect(() => watchScoreWrites(queryClient), [queryClient]);
 

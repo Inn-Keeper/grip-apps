@@ -10,16 +10,39 @@ const sectionLabels = (ids: string[]) =>
   ids.map((id) => TALK_TRACK_SECTIONS.find((s) => s.id === id)?.label ?? id).join(" · ");
 
 /** The round's own panel. State lives in useDesignRound, shared with the rail. */
-export function DesignTimer({ round, onFinishSprint, summary }: {
+export function DesignTimer({
+  round,
+  onFinishSprint,
+  summary,
+}: {
   round: DesignRound;
   /** Ends a running sprint: stops the clock and evaluates the board. */
   onFinishSprint?: () => void;
   /** The finished sprint's result line, once there is one. */
   summary?: string | null;
 }) {
-  const { running, started, phase, index, phaseRemainingMs, overrun, remainingMs, overrunMs, phases, minutes, sprint, start, pause, reset } = round;
+  const {
+    running,
+    started,
+    phase,
+    index,
+    phaseRemainingMs,
+    overrun,
+    remainingMs,
+    overrunMs,
+    phases,
+    minutes,
+    sprint,
+    start,
+    pause,
+    reset,
+  } = round;
 
-  const clockColor = overrun ? colors.danger : phaseRemainingMs <= 60_000 && started ? colors.warning : colors.textBright;
+  const clockColor = overrun
+    ? colors.danger
+    : phaseRemainingMs <= 60_000 && started
+      ? colors.warning
+      : colors.textBright;
 
   // A rail panel: the rails are sticky, so the clock stays in view without pinning itself.
   return (
@@ -37,52 +60,72 @@ export function DesignTimer({ round, onFinishSprint, summary }: {
     >
       {/* Live signal: only while the clock is actually ticking. */}
       {running && (
-        <div aria-hidden className={styles.sweep} style={{ ["--timer-sweep-color" as string]: overrun ? colors.dangerBright : colors.warningBright }} />
+        <div
+          aria-hidden
+          className={styles.sweep}
+          style={{ ["--timer-sweep-color" as string]: overrun ? colors.dangerBright : colors.warningBright }}
+        />
       )}
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
-          gap: 12
-        }}>
-        <span style={{
+          gap: 12,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.display,
             fontWeight: 800,
             color: clockColor,
             fontVariantNumeric: "tabular-nums",
-            lineHeight: 1
-          }}>
+            lineHeight: 1,
+          }}
+        >
           {overrun ? formatClock(-overrunMs) : formatClock(remainingMs)}
         </span>
-        <div style={{
+        <div
+          style={{
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            minWidth: 0
-          }}>
-          <span style={{
+            minWidth: 0,
+          }}
+        >
+          <span
+            style={{
               fontSize: font.size.small,
               fontWeight: 700,
-              color: overrun ? colors.dangerBright : colors.accentBright
-            }}>
+              color: overrun ? colors.dangerBright : colors.accentBright,
+            }}
+          >
             {overrun ? t("timer.overtime") : started ? phase.label : t("timer.round", { minutes })}
           </span>
-          <span style={{
+          <span
+            style={{
               fontSize: font.size.label,
-              color: colors.textFaint
-            }}>
-            {!started ? t("timer.idleHint") : phase.sectionIds.length ? sectionLabels(phase.sectionIds) : t("sprint.hint")}
+              color: colors.textFaint,
+            }}
+          >
+            {!started
+              ? t("timer.idleHint")
+              : phase.sectionIds.length
+                ? sectionLabels(phase.sectionIds)
+                : t("sprint.hint")}
           </span>
         </div>
       </div>
 
       {/* Phase strip: each segment is proportional to its minutes. */}
-      <div style={{
+      <div
+        style={{
           display: "flex",
           gap: 3,
           height: 8,
-          marginTop: 12
-        }}>
+          marginTop: 12,
+        }}
+      >
         {phases.map((p, i) => (
           <div
             key={p.id}
@@ -97,11 +140,13 @@ export function DesignTimer({ round, onFinishSprint, summary }: {
         ))}
       </div>
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           gap: 8,
-          marginTop: 12
-        }}>
+          marginTop: 12,
+        }}
+      >
         <button
           type="button"
           onClick={running ? pause : start}
@@ -122,7 +167,11 @@ export function DesignTimer({ round, onFinishSprint, summary }: {
             cursor: "pointer",
           }}
         >
-          <BrandIcon name={running ? "close" : "spark"} color={running ? colors.textDim : colors.accentBright} size={13} />
+          <BrandIcon
+            name={running ? "close" : "spark"}
+            color={running ? colors.textDim : colors.accentBright}
+            size={13}
+          />
           {running ? t("timer.pause") : started ? t("timer.resume") : t("timer.start")}
         </button>
         {started && (
@@ -137,7 +186,7 @@ export function DesignTimer({ round, onFinishSprint, summary }: {
               color: colors.textDim,
               fontSize: font.size.small,
               fontWeight: 700,
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             {t("timer.reset")}
@@ -147,11 +196,20 @@ export function DesignTimer({ round, onFinishSprint, summary }: {
 
       {/* A sprint ends when the whole diagram is up, not when the clock says so. */}
       {sprint && started && !summary && onFinishSprint && (
-        <button type="button" onClick={onFinishSprint} className={styles.finish}>
+        <button
+          type="button"
+          onClick={onFinishSprint}
+          className={styles.finish}
+        >
           {t("sprint.finish")}
         </button>
       )}
-      <p role="status" className={styles.summary}>{summary ?? ""}</p>
+      <p
+        role="status"
+        className={styles.summary}
+      >
+        {summary ?? ""}
+      </p>
     </div>
   );
 }

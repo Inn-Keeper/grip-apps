@@ -8,7 +8,9 @@ export function useDiagramReview() {
   return useMutation({
     mutationFn: async ({ snapshot }: { snapshot: object; document: number; signature: string }) => {
       if (!talkGrade) throw new Error("AI is unavailable.");
-      return await talkGrade.reviewDiagram({ snapshot, signal: AbortSignal.timeout(190_000) }) as { findings: DiagramFinding[] };
+      return (await talkGrade.reviewDiagram({ snapshot, signal: AbortSignal.timeout(190_000) })) as {
+        findings: DiagramFinding[];
+      };
     },
     onError: (error: Error & { status?: number; retryAt?: number }) => {
       if (error.status === 429) void cache.invalidateQueries({ queryKey: archBoardQueryKeys.gradingStatus });

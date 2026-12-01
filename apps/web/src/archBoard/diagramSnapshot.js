@@ -7,10 +7,15 @@ export function reviewBriefTooLong(brief) {
 
 export function diagramSnapshot(brief, nodes, edges) {
   const components = nodes.map(({ id, type, label, partitionKey, replicas }) => ({
-    id, type, label, partition_key: partitionKey, replicas,
+    id,
+    type,
+    label,
+    partition_key: partitionKey,
+    replicas,
   }));
   const ids = new Set(components.map(({ id }) => id));
-  const connections = edges.filter(({ from, to }) => ids.has(from) && ids.has(to))
+  const connections = edges
+    .filter(({ from, to }) => ids.has(from) && ids.has(to))
     .map(({ id, from, to, mode, protocol }) => ({ id, from, to, mode, protocol }));
   return {
     brief,

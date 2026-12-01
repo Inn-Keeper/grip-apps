@@ -43,7 +43,6 @@ const LOCALE_STORAGE_KEY = "grip.locale";
 const savedLocale = typeof window !== "undefined" ? window.localStorage.getItem(LOCALE_STORAGE_KEY) : null;
 if (savedLocale) setLocale(savedLocale);
 
-
 export default function App() {
   const queryClient = useQueryClient();
   const { page, pathname, selectPage, navigatePath, resetToDefault } = usePageRoute();
@@ -53,7 +52,10 @@ export default function App() {
   }, [locale]);
   const [githubLinked, setGithubLinked] = useState(() => {
     if (typeof window === "undefined") return false;
-    return new URLSearchParams(window.location.search).get("linked") === "github" || window.localStorage.getItem(GITHUB_LINKED_KEY) === "1";
+    return (
+      new URLSearchParams(window.location.search).get("linked") === "github" ||
+      window.localStorage.getItem(GITHUB_LINKED_KEY) === "1"
+    );
   });
   // undefined = loading, null = signed out, Session = signed in
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -63,14 +65,18 @@ export default function App() {
   // "auto" follows the profile flag; "open" is a manual rerun; "closed" hides it for this visit.
   // ?setup=1 (the mobile Next Up link) opens it directly.
   const [setup, setSetup] = useState<"auto" | "open" | "closed">(() =>
-    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("setup") === "1" ? "open" : "auto"
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("setup") === "1" ? "open" : "auto",
   );
   useEffect(() => {
     // Read once; drop it so a reload doesn't reopen the wizard.
     const params = new URLSearchParams(window.location.search);
     if (!params.has("setup")) return;
     params.delete("setup");
-    window.history.replaceState({}, "", `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`);
+    window.history.replaceState(
+      {},
+      "",
+      `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`,
+    );
   }, []);
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -94,14 +100,14 @@ export default function App() {
       setSession(nextSession);
     };
     supabase.auth.getSession().then(({ data }) => applySession(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) =>
-      applySession(nextSession)
-    );
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => applySession(nextSession));
     return () => sub.subscription.unsubscribe();
   }, [queryClient, resetToDefault]);
 
   useEffect(() => {
-    navRef.current?.querySelector<HTMLElement>("[aria-current='page']")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    navRef.current
+      ?.querySelector<HTMLElement>("[aria-current='page']")
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [locale, page, session]);
 
   const navPill = useNavPill(navRef, [locale, page, session]);
@@ -140,10 +146,12 @@ export default function App() {
   const mascotVisible = usePoeMascotVisible();
   const onPrepWithMascot = page === "prep" && mascotVisible;
   const saveProfile = useSaveProfileMutation();
-  const gateArgs = { session, profile: profileQuery.isSuccess ? profileQuery.data : undefined, openedManually: setup === "open" };
-  const showWizard =
-    setup !== "closed" &&
-    shouldShowWizard(gateArgs);
+  const gateArgs = {
+    session,
+    profile: profileQuery.isSuccess ? profileQuery.data : undefined,
+    openedManually: setup === "open",
+  };
+  const showWizard = setup !== "closed" && shouldShowWizard(gateArgs);
   // Until the profile says whether onboarding is done, show neither pages nor tabs (no Prep flash).
   const undecided = setup === "auto" && !profileQuery.isError && wizardUndecided(gateArgs);
   const showPages = !showWizard && !undecided;
@@ -185,7 +193,8 @@ export default function App() {
     saveProfile.mutate({ onboardingCompleted: true });
     setSetup("closed");
     // The starter board opens saved, so the user starts from its components.
-    if (target === "board" && scenarioId) openInBoard(boardId ? { scenarioId, boardId, fromSetup: true } : { scenarioId, fromSetup: true });
+    if (target === "board" && scenarioId)
+      openInBoard(boardId ? { scenarioId, boardId, fromSetup: true } : { scenarioId, fromSetup: true });
     else selectPage(target);
   };
   const exploreFirst = () => {
@@ -195,16 +204,29 @@ export default function App() {
 
   // Public read-only share links (/share/:token) render standalone — no session.
   const shareToken = window.location.pathname.startsWith("/share/")
-    ? window.location.pathname.split("/")[2] ?? ""
+    ? (window.location.pathname.split("/")[2] ?? "")
     : "";
   if (shareToken) return <SharedBoardPage token={shareToken} />;
 
   return (
     <div className={styles.app}>
-      <div aria-hidden="true" className={styles.noise} />
-      <header ref={headerRef} className={styles.header} style={{ minHeight: layout.webHeaderHeight }}>
-        <div aria-hidden="true" className={styles.headerGlow} />
-        <div className={styles.headerInner} style={{ minHeight: layout.webHeaderHeight }}>
+      <div
+        aria-hidden="true"
+        className={styles.noise}
+      />
+      <header
+        ref={headerRef}
+        className={styles.header}
+        style={{ minHeight: layout.webHeaderHeight }}
+      >
+        <div
+          aria-hidden="true"
+          className={styles.headerGlow}
+        />
+        <div
+          className={styles.headerInner}
+          style={{ minHeight: layout.webHeaderHeight }}
+        >
           {/* Signed in, the logo links home; cmd/ctrl-click still opens a new tab. */}
           <a
             href={session ? `/${DEFAULT_PAGE}` : undefined}
@@ -214,8 +236,12 @@ export default function App() {
               e.preventDefault();
               selectPage(DEFAULT_PAGE);
             }}
-            className={styles.brandLink}>
-            <BrandMark size={36} className={styles.brandMark} />
+            className={styles.brandLink}
+          >
+            <BrandMark
+              size={36}
+              className={styles.brandMark}
+            />
             <span className={styles.brandText}>
               <span className={styles.productName}>{brand.productName}</span>
               <span className={styles.tagline}>{brand.tagline}</span>
@@ -247,7 +273,11 @@ export default function App() {
                     data-tour={`nav-${p.id}`}
                     className={styles.tab}
                   >
-                    <BrandIcon name={p.icon} color={page === p.id ? colors.accentBright : colors.textDim} size={16} />
+                    <BrandIcon
+                      name={p.icon}
+                      color={page === p.id ? colors.accentBright : colors.textDim}
+                      size={16}
+                    />
                     {p.label}
                   </button>
                 ))}
@@ -265,9 +295,18 @@ export default function App() {
         {session === null &&
           (recovery === "expired" ? (
             // Keyed so the card mounts in reset mode instead of reusing the sign-in instance.
-            <SignIn key="reset-expired" locale={locale} onLocaleChange={handleLocaleChange} initialMode="reset" message={t("auth.resetExpired")} />
+            <SignIn
+              key="reset-expired"
+              locale={locale}
+              onLocaleChange={handleLocaleChange}
+              initialMode="reset"
+              message={t("auth.resetExpired")}
+            />
           ) : (
-            <SignIn locale={locale} onLocaleChange={handleLocaleChange} />
+            <SignIn
+              locale={locale}
+              onLocaleChange={handleLocaleChange}
+            />
           ))}
         {session && recovery === "set" && (
           <ResetPassword
@@ -279,19 +318,31 @@ export default function App() {
           />
         )}
         {session && recovery !== "set" && (
-          <PoeChatProvider key={session.user.id} userId={session.user.id}>
-          <React.Fragment key={locale}>
-            {showWizard && <FirstRunWizard profile={profileQuery.data ?? null} onLand={landFromSetup} onExplore={exploreFirst} />}
-            {showPages && pageContent}
-          </React.Fragment>
-          {/* On Prep the mascot opens the chat, so the bubble steps aside. */}
-          {showPages && <PoeChat showBubble={!onPrepWithMascot} />}
+          <PoeChatProvider
+            key={session.user.id}
+            userId={session.user.id}
+          >
+            <React.Fragment key={locale}>
+              {showWizard && (
+                <FirstRunWizard
+                  profile={profileQuery.data ?? null}
+                  onLand={landFromSetup}
+                  onExplore={exploreFirst}
+                />
+              )}
+              {showPages && pageContent}
+            </React.Fragment>
+            {/* On Prep the mascot opens the chat, so the bubble steps aside. */}
+            {showPages && <PoeChat showBubble={!onPrepWithMascot} />}
           </PoeChatProvider>
         )}
       </div>
 
       {/* Setup covers every page, so its links would only change the URL behind it. */}
-      <Footer pages={pages} onNavigate={session && !showWizard ? selectPage : null} />
+      <Footer
+        pages={pages}
+        onNavigate={session && !showWizard ? selectPage : null}
+      />
       <Analytics />
     </div>
   );

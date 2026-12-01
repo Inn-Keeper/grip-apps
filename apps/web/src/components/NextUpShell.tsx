@@ -24,7 +24,18 @@ type NextUpShellProps = {
 };
 
 // A screen's one main action (rule 1): a suggestion, one button, and quiet alternatives beneath.
-export function NextUpShell({ title, sub, tone, actionLabel, actionIcon = "drill", onAction, busy = false, disabled = false, links, error }: NextUpShellProps) {
+export function NextUpShell({
+  title,
+  sub,
+  tone,
+  actionLabel,
+  actionIcon = "drill",
+  onAction,
+  busy = false,
+  disabled = false,
+  links,
+  error,
+}: NextUpShellProps) {
   return (
     <section
       aria-label={t("nextUp.label")}
@@ -42,49 +53,68 @@ export function NextUpShell({ title, sub, tone, actionLabel, actionIcon = "drill
         boxShadow: shadow.card,
       }}
     >
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 3,
           minWidth: 0,
-          flex: "1 1 260px"
-        }}>
-        <span style={{
+          flex: "1 1 260px",
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.label,
             fontWeight: 700,
             letterSpacing: "0.08em",
             color: tone,
-            textTransform: "uppercase"
-          }}>
+            textTransform: "uppercase",
+          }}
+        >
           {t("nextUp.label")}
         </span>
-        <span style={{
+        <span
+          style={{
             fontSize: font.size.bodyLg,
             fontWeight: 700,
-            color: colors.textBright
-          }}>{title}</span>
-        <span style={{
+            color: colors.textBright,
+          }}
+        >
+          {title}
+        </span>
+        <span
+          style={{
             fontSize: font.size.small,
-            color: quietText
-          }}>{sub}</span>
+            color: quietText,
+          }}
+        >
+          {sub}
+        </span>
         {links && (
-          <span style={{
+          <span
+            style={{
               display: "flex",
               gap: 10,
               flexWrap: "wrap",
               marginTop: 4,
               fontSize: font.size.small,
-              color: colors.textFaint
-            }}>
+              color: colors.textFaint,
+            }}
+          >
             {links}
           </span>
         )}
         {error && (
-          <span role="alert" style={{
+          <span
+            role="alert"
+            style={{
               marginTop: 4,
               fontSize: font.size.small,
-              color: colors.warningBright
-            }}>{error}</span>
+              color: colors.warningBright,
+            }}
+          >
+            {error}
+          </span>
         )}
       </div>
       {onAction && (
@@ -108,7 +138,11 @@ export function NextUpShell({ title, sub, tone, actionLabel, actionIcon = "drill
             opacity: disabled ? 0.6 : 1,
           }}
         >
-          <BrandIcon name={actionIcon} color={colors.onAccent} size={14} />
+          <BrandIcon
+            name={actionIcon}
+            color={colors.onAccent}
+            size={14}
+          />
           {busy ? t("common.loading") : actionLabel}
         </button>
       )}
@@ -117,7 +151,19 @@ export function NextUpShell({ title, sub, tone, actionLabel, actionIcon = "drill
 }
 
 // An "or …" alternative under the main action.
-export function NextUpLink({ label, onClick, disabled = false, muted = false, withOr = true }: { label: string; onClick: () => void; disabled?: boolean; muted?: boolean; withOr?: boolean }) {
+export function NextUpLink({
+  label,
+  onClick,
+  disabled = false,
+  muted = false,
+  withOr = true,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  muted?: boolean;
+  withOr?: boolean;
+}) {
   const button = (
     <button
       type="button"
@@ -139,8 +185,16 @@ export function NextUpLink({ label, onClick, disabled = false, muted = false, wi
     </button>
   );
   // "or" carries its own size and color: it also sits outside Next Up (e.g. the Fly Me hero), where it inherited full-size bright text.
-  return withOr ? <span style={{
-      fontSize: font.size.small,
-      color: colors.textFaint
-    }}>{t("nextUp.or")} {button}</span> : button;
+  return withOr ? (
+    <span
+      style={{
+        fontSize: font.size.small,
+        color: colors.textFaint,
+      }}
+    >
+      {t("nextUp.or")} {button}
+    </span>
+  ) : (
+    button
+  );
 }

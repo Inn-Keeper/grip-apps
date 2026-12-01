@@ -6,10 +6,7 @@ export type Row = { id: string; summary: ReactNode; body: ReactNode };
 
 // Collapsible rows shared by both tabs. Rows that share a `name` are an exclusive
 // accordion in the browser itself; "Expand all" drops the name so every row can stay open.
-export function TalkRows({ rows, rowRefs }: {
-  rows: Row[];
-  rowRefs: Record<string, HTMLDetailsElement | null>;
-}) {
+export function TalkRows({ rows, rowRefs }: { rows: Row[]; rowRefs: Record<string, HTMLDetailsElement | null> }) {
   const name = useId();
   const [all, setAll] = useState(false);
   // After the render that drops the shared name, or the browser would close all but one again.
@@ -24,12 +21,24 @@ export function TalkRows({ rows, rowRefs }: {
   return (
     <>
       <div className={styles.toolbar}>
-        <button type="button" className={styles.expand} aria-pressed={all} onClick={toggleAll}>
+        <button
+          type="button"
+          className={styles.expand}
+          aria-pressed={all}
+          onClick={toggleAll}
+        >
           {t(all ? "talk.collapseAll" : "talk.expandAll")}
         </button>
       </div>
       {rows.map((row) => (
-        <details key={row.id} name={all ? undefined : name} className={styles.row} ref={(el) => { rowRefs[row.id] = el; }}>
+        <details
+          key={row.id}
+          name={all ? undefined : name}
+          className={styles.row}
+          ref={(el) => {
+            rowRefs[row.id] = el;
+          }}
+        >
           <summary>{row.summary}</summary>
           <div className={styles.body}>{row.body}</div>
         </details>

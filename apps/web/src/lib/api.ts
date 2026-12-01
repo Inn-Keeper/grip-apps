@@ -75,5 +75,5 @@ export const {
   getPreparation,
   savePreparation,
   saveGithubSignals,
-  publishPreparationPlaybook
+  publishPreparationPlaybook,
 } = api;

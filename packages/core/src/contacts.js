@@ -91,9 +91,7 @@ export function recentStruggledTechs(contacts, { maxRetros = 5 } = {}) {
   const tagged = contacts
     .flatMap((c) => c.retros ?? [])
     .filter((r) => r.struggledTechs?.length)
-    .sort(
-      (a, b) => (parseDDMMYYYY(b.date)?.getTime() ?? 0) - (parseDDMMYYYY(a.date)?.getTime() ?? 0)
-    );
+    .sort((a, b) => (parseDDMMYYYY(b.date)?.getTime() ?? 0) - (parseDDMMYYYY(a.date)?.getTime() ?? 0));
   return [...new Set(tagged.slice(0, maxRetros).flatMap((r) => r.struggledTechs))];
 }
 

@@ -29,7 +29,11 @@ const resumeWizard = (profile: User | null) => {
   }
 };
 
-export function FirstRunWizard({ profile, onLand, onExplore }: {
+export function FirstRunWizard({
+  profile,
+  onLand,
+  onExplore,
+}: {
   profile: User | null;
   onLand: (landing: Landing) => void;
   onExplore: () => void;
@@ -46,13 +50,16 @@ export function FirstRunWizard({ profile, onLand, onExplore }: {
       // Storage blocked: a reload starts over, as before.
     }
   }, [state, ownerId]);
-  useEffect(() => () => {
-    try {
-      sessionStorage.removeItem(DRAFT_KEY);
-    } catch {
-      // Nothing stored.
-    }
-  }, []);
+  useEffect(
+    () => () => {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Nothing stored.
+      }
+    },
+    [],
+  );
   const savePreparation = useSavePreparationMutation();
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = state;
@@ -63,90 +70,181 @@ export function FirstRunWizard({ profile, onLand, onExplore }: {
   const start = () => {
     // Saved before generating, so a failed generation never loses the setup; App sets the done flag on landing.
     if (savePreparation.isPending) return;
-    savePreparation.mutate(preparationSave(state, profile), { onSuccess: () => dispatch({ type: "goTo", step: "generate" }) });
+    savePreparation.mutate(preparationSave(state, profile), {
+      onSuccess: () => dispatch({ type: "goTo", step: "generate" }),
+    });
   };
 
   const number = NUMBERED.indexOf(step);
   const titleKey = `firstRun.${step}.title` as Key;
-  const introKey = (`firstRun.${step}.intro`) as Key;
+  const introKey = `firstRun.${step}.intro` as Key;
   const goal = state.goal || "explore";
   const startLabel = playbookApi ? t(`firstRun.review.start.${goal}` as Key) : t("firstRun.review.noAi");
 
   return (
-    <main style={{
+    <main
+      style={{
         width: "100%",
         maxWidth: 600,
         margin: "0 auto",
         padding: `${space.xxl * 2}px ${space.lg}px`,
-        boxSizing: "border-box"
-      }}>
-      <div style={{
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginBottom: space.lg
-        }}>
-        <span style={{
+          marginBottom: space.lg,
+        }}
+      >
+        <span
+          style={{
             ...dimText,
             fontSize: font.size.label,
             fontWeight: 700,
             letterSpacing: "0.1em",
-            color: colors.accentBright
-          }}>
+            color: colors.accentBright,
+          }}
+        >
           {number >= 0 && t("firstRun.stepOf", { n: number + 1, total: NUMBERED.length })}
           {SKIPPABLE.includes(step) && ` · ${t("firstRun.optional")}`}
         </span>
         {step !== "generate" && (
-          <button type="button" onClick={onExplore} style={ghostBtn}>{t("firstRun.explore")}</button>
+          <button
+            type="button"
+            onClick={onExplore}
+            style={ghostBtn}
+          >
+            {t("firstRun.explore")}
+          </button>
         )}
       </div>
-      {step !== "generate" && <h1 ref={heading} tabIndex={-1} style={{
-          margin: 0,
-          fontSize: font.size.display,
-          fontWeight: 800,
-          color: colors.textBright,
-          outline: "none"
-        }}>
-        {t(titleKey)}
-      </h1>}
-      {step !== "generate" && <p style={{
-          ...dimText,
-          fontSize: font.size.body,
-          margin: `${space.sm}px 0 ${space.xl}px`
-        }}>{t(introKey)}</p>}
-
-      {step === "stack" && <StepStack state={state} dispatch={dispatch} />}
-      {step === "goal" && <StepGoal state={state} dispatch={dispatch} />}
-      {step === "role" && <StepRole state={state} dispatch={dispatch} />}
-      {step === "experience" && <StepExperience state={state} dispatch={dispatch} displayName={profile?.displayName ?? ""} />}
-      {step === "review" && <StepReview state={state} dispatch={dispatch} />}
-      {step === "generate" && <GenerateStep state={state} profile={profile} onLand={onLand} />}
-
-      {savePreparation.error && step !== "generate" && <ErrorText>{(savePreparation.error as Error).message}</ErrorText>}
       {step !== "generate" && (
-        <footer style={{
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          style={{
+            margin: 0,
+            fontSize: font.size.display,
+            fontWeight: 800,
+            color: colors.textBright,
+            outline: "none",
+          }}
+        >
+          {t(titleKey)}
+        </h1>
+      )}
+      {step !== "generate" && (
+        <p
+          style={{
+            ...dimText,
+            fontSize: font.size.body,
+            margin: `${space.sm}px 0 ${space.xl}px`,
+          }}
+        >
+          {t(introKey)}
+        </p>
+      )}
+
+      {step === "stack" && (
+        <StepStack
+          state={state}
+          dispatch={dispatch}
+        />
+      )}
+      {step === "goal" && (
+        <StepGoal
+          state={state}
+          dispatch={dispatch}
+        />
+      )}
+      {step === "role" && (
+        <StepRole
+          state={state}
+          dispatch={dispatch}
+        />
+      )}
+      {step === "experience" && (
+        <StepExperience
+          state={state}
+          dispatch={dispatch}
+          displayName={profile?.displayName ?? ""}
+        />
+      )}
+      {step === "review" && (
+        <StepReview
+          state={state}
+          dispatch={dispatch}
+        />
+      )}
+      {step === "generate" && (
+        <GenerateStep
+          state={state}
+          profile={profile}
+          onLand={onLand}
+        />
+      )}
+
+      {savePreparation.error && step !== "generate" && (
+        <ErrorText>{(savePreparation.error as Error).message}</ErrorText>
+      )}
+      {step !== "generate" && (
+        <footer
+          style={{
             display: "flex",
             justifyContent: "space-between",
             gap: space.md,
             flexWrap: "wrap",
-            marginTop: space.xxl
-          }}>
+            marginTop: space.xxl,
+          }}
+        >
           {STEPS.indexOf(step) > 0 ? (
-            <button type="button" onClick={() => dispatch({ type: "back" })} style={ghostBtn}>{t("firstRun.back")}</button>
-          ) : <span />}
-          <div style={{
+            <button
+              type="button"
+              onClick={() => dispatch({ type: "back" })}
+              style={ghostBtn}
+            >
+              {t("firstRun.back")}
+            </button>
+          ) : (
+            <span />
+          )}
+          <div
+            style={{
               display: "flex",
               gap: space.sm,
               flexWrap: "wrap",
-              marginLeft: "auto"
-            }}>
+              marginLeft: "auto",
+            }}
+          >
             {SKIPPABLE.includes(step) && (
-              <button type="button" onClick={() => dispatch({ type: "skip" })} style={ghostBtn}>{t("firstRun.skip")}</button>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "skip" })}
+                style={ghostBtn}
+              >
+                {t("firstRun.skip")}
+              </button>
             )}
             {step === "review" ? (
-              <button type="button" onClick={start} disabled={savePreparation.isPending} aria-busy={savePreparation.isPending} style={primaryBtn(!savePreparation.isPending)}>{startLabel}</button>
+              <button
+                type="button"
+                onClick={start}
+                disabled={savePreparation.isPending}
+                aria-busy={savePreparation.isPending}
+                style={primaryBtn(!savePreparation.isPending)}
+              >
+                {startLabel}
+              </button>
             ) : (
-              <button type="button" onClick={() => dispatch({ type: "next" })} disabled={!canContinue(state)} style={primaryBtn(canContinue(state))}>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "next" })}
+                disabled={!canContinue(state)}
+                style={primaryBtn(canContinue(state))}
+              >
                 {t("firstRun.continue")}
               </button>
             )}

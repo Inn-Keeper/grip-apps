@@ -145,5 +145,5 @@ export const SCENARIO_SCALE = Object.fromEntries(
   Object.entries(TABLE).map(([id, [dau, actionsPerUserPerDay, writesPerUserPerDay, payloadKb, retentionDays]]) => [
     id,
     { dau, actionsPerUserPerDay, writesPerUserPerDay, payloadKb, retentionDays },
-  ])
+  ]),
 );

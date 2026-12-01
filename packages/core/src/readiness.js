@@ -33,8 +33,8 @@ export function computeReadiness({ postingTechs = [], answers = {}, stories = []
             const s = answers[tech];
             const attempts = s ? s.correct + s.wrong : 0;
             return attempts > 0 ? (s.correct / attempts) * 100 : 0;
-          })
-        )
+          }),
+        ),
       )
     : null;
 
@@ -64,9 +64,27 @@ export function readinessSignals({ postingTechs = [], answers, stories, boards }
   const story = stories ? t("plan.storyCount", { covered: r.storyCovered, total: r.storyTotal }) : unavailable;
   const design = !boards ? unavailable : r.arch === null ? t("plan.notAssessed") : `${r.arch}%`;
   return [
-    { id: "prep", label: t("plan.readinessPrep"), value: prep, hint: t("plan.readinessPrepHint"), missing: !postingTechs.length || !answers },
-    { id: "stories", label: t("plan.readinessStories"), value: story, hint: t("plan.readinessStoriesHint"), missing: !stories },
-    { id: "design", label: t("plan.readinessBoards"), value: design, hint: t("plan.readinessBoardsHint"), missing: !boards || r.arch === null },
+    {
+      id: "prep",
+      label: t("plan.readinessPrep"),
+      value: prep,
+      hint: t("plan.readinessPrepHint"),
+      missing: !postingTechs.length || !answers,
+    },
+    {
+      id: "stories",
+      label: t("plan.readinessStories"),
+      value: story,
+      hint: t("plan.readinessStoriesHint"),
+      missing: !stories,
+    },
+    {
+      id: "design",
+      label: t("plan.readinessBoards"),
+      value: design,
+      hint: t("plan.readinessBoardsHint"),
+      missing: !boards || r.arch === null,
+    },
   ];
 }
 
@@ -77,6 +95,8 @@ export function readinessSignals({ postingTechs = [], answers, stories, boards }
 export function toScoredBoards(boards) {
   return boards.flatMap((board) => {
     const scenario = SCENARIOS.find((s) => s.id === board.scenarioId);
-    return scenario ? [{ topology: evaluate(scenario, board.nodes, board.edges).score, talkGrade: board.talkGrade ?? null }] : [];
+    return scenario
+      ? [{ topology: evaluate(scenario, board.nodes, board.edges).score, talkGrade: board.talkGrade ?? null }]
+      : [];
   });
 }

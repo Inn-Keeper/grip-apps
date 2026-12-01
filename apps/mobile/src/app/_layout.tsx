@@ -51,9 +51,7 @@ function RootContent() {
       setSession(nextSession);
     };
     supabase.auth.getSession().then(({ data }) => applySession(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) =>
-      applySession(nextSession)
-    );
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => applySession(nextSession));
     return () => sub.subscription.unsubscribe();
   }, []);
 
@@ -65,12 +63,14 @@ function RootContent() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style={scheme === "light" ? "dark" : "light"} />
       {session === undefined && (
-        <View style={{
+        <View
+          style={{
             flex: 1,
             backgroundColor: colors.bg,
             alignItems: "center",
-            justifyContent: "center"
-          }}>
+            justifyContent: "center",
+          }}
+        >
           <Text style={{ color: colors.textFaint }}>Loading…</Text>
         </View>
       )}

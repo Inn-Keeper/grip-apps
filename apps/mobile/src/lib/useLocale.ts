@@ -25,7 +25,5 @@ export async function restoreLocale(): Promise<void> {
 // (re-rendering t() consumers); AsyncStorage makes it survive relaunches.
 export function changeLocale(code: string): void {
   setLocale(code);
-  AsyncStorage.setItem(LOCALE_STORAGE_KEY, code).catch((error) =>
-    console.warn("Failed to persist locale", error)
-  );
+  AsyncStorage.setItem(LOCALE_STORAGE_KEY, code).catch((error) => console.warn("Failed to persist locale", error));
 }

@@ -88,10 +88,11 @@ describe("edge mode warnings", () => {
     const service = node("service");
     const queue = node("queue");
     const worker = node("worker");
-    const result = evaluate(payment, [service, queue, worker], [
-      wire(service, queue, { mode: "sync" }),
-      wire(queue, worker),
-    ]);
+    const result = evaluate(
+      payment,
+      [service, queue, worker],
+      [wire(service, queue, { mode: "sync" }), wire(queue, worker)],
+    );
     expect(result.warnings.some((w) => w.includes("slow function call"))).toBe(true);
   });
 
@@ -99,10 +100,11 @@ describe("edge mode warnings", () => {
     const service = node("service");
     const queue = node("queue");
     const worker = node("worker");
-    const result = evaluate(payment, [service, queue, worker], [
-      wire(service, queue, { mode: "async" }),
-      wire(queue, worker),
-    ]);
+    const result = evaluate(
+      payment,
+      [service, queue, worker],
+      [wire(service, queue, { mode: "async" }), wire(queue, worker)],
+    );
     expect(result.warnings.some((w) => w.includes("slow function call"))).toBe(false);
   });
 
@@ -115,7 +117,9 @@ describe("edge mode warnings", () => {
   it("stays quiet about semantics on a small sketch", () => {
     const a = node("service");
     const b = node("sql");
-    expect(evaluate(payment, [a, b], [wire(a, b)]).warnings.some((w) => w.includes("synchronous or asynchronous"))).toBe(false);
+    expect(
+      evaluate(payment, [a, b], [wire(a, b)]).warnings.some((w) => w.includes("synchronous or asynchronous")),
+    ).toBe(false);
   });
 
   it("stops asking once any connection is labelled", () => {
@@ -161,7 +165,10 @@ describe("prop checks", () => {
 });
 
 describe("scale-aware store warnings", () => {
-  const big = { ...payment, scale: { ...payment.scale, dau: 50_000_000, actionsPerUserPerDay: 100, writesPerUserPerDay: 50 } };
+  const big = {
+    ...payment,
+    scale: { ...payment.scale, dau: 50_000_000, actionsPerUserPerDay: 100, writesPerUserPerDay: 50 },
+  };
 
   it("flags an unpartitioned store once the scenario is genuinely large", () => {
     const result = evaluate(big, [node("sql")], []);
@@ -174,7 +181,10 @@ describe("scale-aware store warnings", () => {
   });
 
   it("does not nag about partitioning on a small scenario", () => {
-    const small = { ...payment, scale: { ...payment.scale, dau: 1000, actionsPerUserPerDay: 2, writesPerUserPerDay: 1 } };
+    const small = {
+      ...payment,
+      scale: { ...payment.scale, dau: 1000, actionsPerUserPerDay: 2, writesPerUserPerDay: 1 },
+    };
     expect(evaluate(small, [node("sql")], []).warnings.some((w) => w.includes("partition"))).toBe(false);
   });
 
@@ -217,18 +227,37 @@ describe("free nodes", () => {
     const text = node("text");
     const extras = Array.from({ length: 12 }, () => node("box"));
     const before = evaluate(payment, nodes, edges);
-    const after = evaluate(payment, [...nodes, box, text, ...extras], [...edges, edge(box, nodes[0]), edge(nodes[0], box)]);
+    const after = evaluate(
+      payment,
+      [...nodes, box, text, ...extras],
+      [...edges, edge(box, nodes[0]), edge(nodes[0], box)],
+    );
     expect(after.score).toBe(before.score);
     expect(after.warnings).toEqual(before.warnings);
   });
 
   it("fill style defaults per kind: text at M, a shape at S, a note on amber, a line in muted", () => {
-    expect(styleOf(node("text"))).toEqual({ size: "m", color: "text", fill: "none", align: "left", bold: false, italic: false, underline: false, strike: false, dashed: false, heads: "end" });
+    expect(styleOf(node("text"))).toEqual({
+      size: "m",
+      color: "text",
+      fill: "none",
+      align: "left",
+      bold: false,
+      italic: false,
+      underline: false,
+      strike: false,
+      dashed: false,
+      heads: "end",
+    });
     expect(styleOf(node("box"))).toMatchObject({ size: "s", align: "center" });
     expect(styleOf({ ...node("box"), shape: "note" })).toMatchObject({ size: "m", fill: "warning", align: "left" });
     expect(styleOf(node("arrow")).color).toBe("textDim");
     expect(styleOf(node("sql"))).toMatchObject({ size: "s", color: "text", fill: "none", align: "center" });
-    expect(styleOf({ ...node("text"), style: { bold: true, color: "accent" } })).toMatchObject({ size: "m", bold: true, color: "accent" });
+    expect(styleOf({ ...node("text"), style: { bold: true, color: "accent" } })).toMatchObject({
+      size: "m",
+      bold: true,
+      color: "accent",
+    });
   });
 
   it("combine underline and strikethrough into one text decoration", () => {

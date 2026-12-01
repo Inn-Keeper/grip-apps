@@ -37,10 +37,12 @@
 ### Task 1: Track provider limits per model
 
 **Files:**
+
 - Modify: `app/service.py` (`GradeService.__init__`, `current_limit`, `remember`)
 - Test: `tests/test_quota.py`
 
 **Interfaces:**
+
 - Produces: `GradeService.current_limit(model: str | None = None) -> AppError | None` and `GradeService.remember(error: AppError, model: str | None = None) -> None`. `None` means `settings.ai_model_grade`, so existing callers (grade, import, posting, playbook, `grading_status`) are unchanged.
 
 - [ ] **Step 1: Write the failing test** in `tests/test_quota.py`
@@ -63,10 +65,12 @@ def test_limit_is_remembered_per_model():
 ### Task 2: Poe prompt and app guide
 
 **Files:**
+
 - Create: `app/poe_guide.md`, `app/poe_prompt.py`
 - Test: `tests/test_poe_prompt.py`
 
 **Interfaces:**
+
 - Produces: `POE_PROMPT: str` in `app/poe_prompt.py`, the persona + rules + the guide file's text, read once at import with `Path(__file__).with_name("poe_guide.md").read_text()`.
 
 - [ ] **Step 1: Write the guide** `app/poe_guide.md` from the current web app (read `apps/web/src/App.tsx` pages and each area's main screen in `grip-apps`). One section per area, each with: what it is for, the main actions, and "go here when you want to...". Areas: Quest, Interview Prep, Arch Board, Story Bank, Profile, About, first-run setup (reopened from Profile or Prep). Facts only; no feature that does not exist. No em or en dashes.
@@ -91,11 +95,13 @@ def test_prompt_carries_guide_and_rules():
 ### Task 3: Poe chat endpoint
 
 **Files:**
+
 - Modify: `app/config.py` (settings + validation), `app/main.py` (`attach_services`, route), `README.md` (env table + "update `app/poe_guide.md` when a screen changes" in the checklist), `render.yaml` (`AI_MODEL_POE`)
 - Create: `app/poe_schemas.py`, `app/poe_service.py`
 - Test: `tests/test_poe.py`
 
 **Interfaces:**
+
 - Consumes: `GradeService.current_limit(model)`, `GradeService.remember(error, model)` (Task 1); `POE_PROMPT` (Task 2); `ledger.redact(text) -> (str, dict)`.
 - Produces:
   - Settings: `ai_model_poe: str = "gemini-3.1-flash-lite"`, `ai_poe_daily_cap: int = Field(default=5, ge=0)`, `ai_poe_max_concurrent: int = Field(default=2, ge=1)`. `configure_provider` rejects a Poe model outside `STRICT_GEMINI_MODELS` when provider is gemini.
@@ -139,11 +145,13 @@ def test_rejects_non_strict_poe_model(): ...   # settings(ai_model_poe="gemini-1
 ### Task 4: Core Poe chat client
 
 **Files:**
+
 - Create: `packages/core/src/poeChat.js`
 - Modify: `packages/core/package.json` (`"./poeChat": "./src/poeChat.js"` in exports), `apps/web/src/lib/api.ts` (bind `poeChat`, null when `aiUrl` is empty)
 - Test: `packages/core/src/__tests__/poeChat.test.js`
 
 **Interfaces:**
+
 - Produces:
   - `POE_LIMITS = { userChars: 500, maxTurns: 20 }`
   - `class PoeChatError extends Error { code; status; retryAfter }`
@@ -166,10 +174,12 @@ test("throws authentication_required without a token", ...);
 ### Task 5: Poe chat panel and bubble
 
 **Files:**
+
 - Create: `apps/web/src/components/poe/PoeChat.tsx` (provider, bubble, panel), `apps/web/src/components/poe/PoeChat.module.css`, `apps/web/src/components/poe/poeChatState.js`, `apps/web/src/components/poe/poeChatState.test.js`, `apps/web/src/components/poe/usePoeMascotVisible.ts`
 - Modify: `apps/web/src/App.tsx` (wrap signed-in content), `apps/web/src/components/poe/PoeAssistant.tsx` (use the extracted hook), `packages/core/src/locales/{en,pt,sv}.js`
 
 **Interfaces:**
+
 - Consumes: `poeChat` from `lib/api.ts`, `PoeChatError` (Task 4).
 - Produces:
   - `poeChatState.js`: `canSend(text: string, pending: boolean): boolean` (trimmed non-empty, at most 500 chars, not pending); `isUnavailable(error): boolean` (`code === "poe_unavailable"`).
@@ -187,7 +197,7 @@ Panel behavior: non-modal `role="dialog"` with `aria-label={t("poe.chat.label")}
 ```js
 test("canSend", () => {
   assert.equal(canSend("  ", false), false);
-  assert.equal(canSend("hi", true), false);       // in flight: no double send
+  assert.equal(canSend("hi", true), false); // in flight: no double send
   assert.equal(canSend("x".repeat(501), false), false);
   assert.equal(canSend("Where do I start?", false), true);
 });
@@ -206,9 +216,11 @@ test("isUnavailable", () => {
 ### Task 6: One Poe on Interview Prep
 
 **Files:**
+
 - Modify: `apps/web/src/components/poe/PoeAssistant.tsx`, `apps/web/src/components/poe/poeAssistantUtils.ts` (drop the `thinking` click usage only if nothing else uses it), `CHANGELOG.md`
 
 **Interfaces:**
+
 - Consumes: `usePoeChat()` (Task 5).
 
 - [ ] **Step 1: Change the perch click** to `setOpen(!open)` instead of `showReaction("thinking")`. `aria-label` and `title` become `t("poe.chat.label")`. Answer cues (`correct`, `wrong`, `levelUp`) still call `showReaction`.

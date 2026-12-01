@@ -7,9 +7,13 @@ import { fail, type Db, type Tables, type TablesInsert } from "./shared";
 import type { Json } from "../database.types";
 
 // Everything the UI maps; user_id stays server-side.
-const BOARD_COLUMNS = "id,title,scenario_id,story_id,brief,nodes,edges,talk_track,talk_grade,talk_assessment,share_token,created_at,updated_at";
+const BOARD_COLUMNS =
+  "id,title,scenario_id,story_id,brief,nodes,edges,talk_track,talk_grade,talk_assessment,share_token,created_at,updated_at";
 type BoardRow = Omit<Tables<"arch_boards">, "user_id">;
-type BoardSummaryRow = Pick<BoardRow, "id" | "title" | "scenario_id" | "story_id" | "share_token" | "created_at" | "updated_at">;
+type BoardSummaryRow = Pick<
+  BoardRow,
+  "id" | "title" | "scenario_id" | "story_id" | "share_token" | "created_at" | "updated_at"
+>;
 
 // nodes/edges are jsonb; the board editor owns their shape.
 const asNodes = (json: unknown) => (json ?? []) as BoardNode[];
@@ -39,20 +43,22 @@ export function boardsApi(supabase: Db) {
     updatedAt: r.updated_at,
   });
 
-  const boardToDb = (b: SavedBoard) => ({
-    title: b.title,
-    scenario_id: b.scenarioId,
-    nodes: b.nodes ?? [],
-    edges: b.edges ?? [],
-    talk_track: normalizeTalkTrack(b.talkTrack),
-    talk_grade: typeof b.talkGrade === "number" && Number.isFinite(b.talkGrade) && b.talkGrade >= 0 && b.talkGrade <= 100
-      ? Math.round(b.talkGrade)
-      : null,
-    ...(b.talkAssessment !== undefined && { talk_assessment: (parseAssessment(b.talkAssessment) ?? null) as Json }),
-    // Only when the caller knows about the link, so clients without it (mobile) don't clear it.
-    ...(b.storyId !== undefined && { story_id: b.storyId || null }),
-    ...(b.brief !== undefined && { brief: b.brief.trim() || null }),
-  }) satisfies TablesInsert<"arch_boards">;
+  const boardToDb = (b: SavedBoard) =>
+    ({
+      title: b.title,
+      scenario_id: b.scenarioId,
+      nodes: b.nodes ?? [],
+      edges: b.edges ?? [],
+      talk_track: normalizeTalkTrack(b.talkTrack),
+      talk_grade:
+        typeof b.talkGrade === "number" && Number.isFinite(b.talkGrade) && b.talkGrade >= 0 && b.talkGrade <= 100
+          ? Math.round(b.talkGrade)
+          : null,
+      ...(b.talkAssessment !== undefined && { talk_assessment: (parseAssessment(b.talkAssessment) ?? null) as Json }),
+      // Only when the caller knows about the link, so clients without it (mobile) don't clear it.
+      ...(b.storyId !== undefined && { story_id: b.storyId || null }),
+      ...(b.brief !== undefined && { brief: b.brief.trim() || null }),
+    }) satisfies TablesInsert<"arch_boards">;
 
   const boardSummaryToUi = (r: BoardSummaryRow): BoardSummary => ({
     id: r.id,
@@ -80,7 +86,10 @@ export function boardsApi(supabase: Db) {
   }
 
   async function listBoards(): Promise<SavedBoard[]> {
-    const { data, error } = await supabase.from("arch_boards").select(BOARD_COLUMNS).order("updated_at", { ascending: false });
+    const { data, error } = await supabase
+      .from("arch_boards")
+      .select(BOARD_COLUMNS)
+      .order("updated_at", { ascending: false });
     if (error) fail(error);
     return data.map(boardToUi);
   }
@@ -104,13 +113,22 @@ export function boardsApi(supabase: Db) {
     }));
   }
 
-  async function upsertBoard(board: SavedBoard, draftId: string | null = null, expected?: SavedBoard): Promise<SavedBoard> {
+  async function upsertBoard(
+    board: SavedBoard,
+    draftId: string | null = null,
+    expected?: SavedBoard,
+  ): Promise<SavedBoard> {
     const row = boardToDb(board);
     if (board.id && expected) {
       const id = board.id;
       const updateAt = async (version: string) => {
-        const { data, error } = await supabase.from("arch_boards").update(row)
-          .eq("id", id).eq("updated_at", version).select(BOARD_COLUMNS).maybeSingle();
+        const { data, error } = await supabase
+          .from("arch_boards")
+          .update(row)
+          .eq("id", id)
+          .eq("updated_at", version)
+          .select(BOARD_COLUMNS)
+          .maybeSingle();
         if (error) fail(error);
         return data;
       };
@@ -120,8 +138,11 @@ export function boardsApi(supabase: Db) {
       if (saved) return boardToUi(saved);
 
       // Sharing can bump updated_at without changing the editable snapshot.
-      const { data: latest, error } = await supabase.from("arch_boards")
-        .select(BOARD_COLUMNS).eq("id", id).maybeSingle();
+      const { data: latest, error } = await supabase
+        .from("arch_boards")
+        .select(BOARD_COLUMNS)
+        .eq("id", id)
+        .maybeSingle();
       if (error) fail(error);
       if (latest && JSON.stringify(boardToDb(boardToUi(latest))) === JSON.stringify(boardToDb(expected))) {
         const retry = await updateAt(latest.updated_at);
@@ -167,5 +188,14 @@ export function boardsApi(supabase: Db) {
     };
   }
 
-  return { listBoards, listBoardSummaries, listBoardOverviews, getBoard, upsertBoard, deleteBoard, setBoardSharing, getSharedBoard };
+  return {
+    listBoards,
+    listBoardSummaries,
+    listBoardOverviews,
+    getBoard,
+    upsertBoard,
+    deleteBoard,
+    setBoardSharing,
+    getSharedBoard,
+  };
 }

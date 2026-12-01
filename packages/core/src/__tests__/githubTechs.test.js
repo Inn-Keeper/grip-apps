@@ -29,7 +29,9 @@ describe("fetchGithubTechSignals", () => {
     { fork: true, languages_url: "l/fork" },
   ];
   const respond = (body, ok = true) => Promise.resolve({ ok, json: async () => body });
-  afterEach(() => { delete global.fetch; });
+  afterEach(() => {
+    delete global.fetch;
+  });
 
   it("reports partial scans without claiming every repository", async () => {
     global.fetch = jest.fn((url) =>

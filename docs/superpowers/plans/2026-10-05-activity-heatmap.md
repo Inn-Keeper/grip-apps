@@ -10,16 +10,16 @@ as a weekday by week grid.
 
 ## Files
 
-| File | Change |
-| --- | --- |
-| `packages/core/src/activity.js` | new: `activityByDay`, `activityLevel` |
-| `packages/core/package.json` | add `"./activity": "./src/activity.js"` to `exports` |
-| `packages/core/src/__tests__/activity.test.js` | new |
-| `packages/core/src/locales/{en,pt,sv}.js` | 9 keys |
-| `apps/web/src/quest/ActivityHeatmap.tsx` | new panel |
-| `apps/web/src/quest/QuestRightRail.tsx` | render the panel under velocity |
-| `apps/web/src/quest/Quest.tsx` | pass status events loading and error state to the rail |
-| `CHANGELOG.md` | dated entry, Added |
+| File                                           | Change                                                 |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| `packages/core/src/activity.js`                | new: `activityByDay`, `activityLevel`                  |
+| `packages/core/package.json`                   | add `"./activity": "./src/activity.js"` to `exports`   |
+| `packages/core/src/__tests__/activity.test.js` | new                                                    |
+| `packages/core/src/locales/{en,pt,sv}.js`      | 9 keys                                                 |
+| `apps/web/src/quest/ActivityHeatmap.tsx`       | new panel                                              |
+| `apps/web/src/quest/QuestRightRail.tsx`        | render the panel under velocity                        |
+| `apps/web/src/quest/Quest.tsx`                 | pass status events loading and error state to the rail |
+| `CHANGELOG.md`                                 | dated entry, Added                                     |
 
 ## Task 1: core helper (TDD)
 
@@ -50,17 +50,17 @@ listed entry points).
 
 Keys in en, pt and sv:
 
-| Key | en |
-| --- | --- |
-| `quest.activityTitle` | Activity |
-| `quest.activityDays` | Active days: {count} |
-| `quest.activitySummary` | Active days in the last {weeks} weeks: {count} |
-| `quest.activityCell` | {date}: {count} |
-| `quest.activityLess` | Less |
-| `quest.activityMore` | More |
-| `quest.activityLoading` | Loading activity… |
-| `quest.activityError` | Activity unavailable. Try again later. |
-| `quest.activityShowDays` | Show daily counts |
+| Key                      | en                                             |
+| ------------------------ | ---------------------------------------------- |
+| `quest.activityTitle`    | Activity                                       |
+| `quest.activityDays`     | Active days: {count}                           |
+| `quest.activitySummary`  | Active days in the last {weeks} weeks: {count} |
+| `quest.activityCell`     | {date}: {count}                                |
+| `quest.activityLess`     | Less                                           |
+| `quest.activityMore`     | More                                           |
+| `quest.activityLoading`  | Loading activity…                              |
+| `quest.activityError`    | Activity unavailable. Try again later.         |
+| `quest.activityShowDays` | Show daily counts                              |
 
 Weekday and month labels are not locale keys: format them with
 `Intl.DateTimeFormat(locale, { weekday: "narrow" })` and `{ month: "short" }` using the

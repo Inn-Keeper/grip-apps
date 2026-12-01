@@ -67,8 +67,7 @@ export function shuffleOptions(question) {
  */
 export function selectDrillTechs(categories, answers, { techCount = 5, boost = [] } = {}) {
   const boosted = new Set(boost);
-  const byBoostThenAcc = (a, b) =>
-    (boosted.has(b.tech) ? 1 : 0) - (boosted.has(a.tech) ? 1 : 0) || a.acc - b.acc;
+  const byBoostThenAcc = (a, b) => (boosted.has(b.tech) ? 1 : 0) - (boosted.has(a.tech) ? 1 : 0) || a.acc - b.acc;
   const allTechs = categories.flatMap((c) => c.items.map((item) => item.tech));
   const attempted = Object.entries(answers)
     .map(([tech, s]) => {
@@ -78,16 +77,14 @@ export function selectDrillTechs(categories, answers, { techCount = 5, boost = [
     .sort(byBoostThenAcc)
     .map((s) => s.tech);
   const unattempted = shuffle(allTechs.filter((t) => !answers[t])).sort(
-    (a, b) => (boosted.has(b) ? 1 : 0) - (boosted.has(a) ? 1 : 0)
+    (a, b) => (boosted.has(b) ? 1 : 0) - (boosted.has(a) ? 1 : 0),
   );
   return [...attempted, ...unattempted].slice(0, techCount);
 }
 
 // Builds a static drill session from the per-tech flip-card quizzes.
 export function buildDrill(categories, answers, { techCount = 5, size = 10 } = {}) {
-  const allItems = categories.flatMap((c) =>
-    c.items.map((item) => ({ ...item, color: c.color }))
-  );
+  const allItems = categories.flatMap((c) => c.items.map((item) => ({ ...item, color: c.color })));
   const targetTechs = selectDrillTechs(categories, answers, { techCount });
   const pool = allItems
     .filter((i) => targetTechs.includes(i.tech))
@@ -122,7 +119,12 @@ export function buildDrillFromQuestions(questions, { colorByTech = {}, fallbackC
   const pool = questions.map((row) => ({
     tech: row.tech,
     color: colorByTech[row.tech] ?? fallbackColor,
-    q: shuffleOptions({ question: row.prompt, options: row.options, correct: row.correct, explanation: row.explanation }),
+    q: shuffleOptions({
+      question: row.prompt,
+      options: row.options,
+      correct: row.correct,
+      explanation: row.explanation,
+    }),
   }));
   return shuffle(pool).slice(0, size);
 }

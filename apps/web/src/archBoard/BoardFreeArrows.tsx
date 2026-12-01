@@ -15,7 +15,12 @@ type Props = {
   arrows: BoardNode[];
   isSelected: (id: string) => boolean;
   /** The multi-selection: dragging a member line moves the whole group through the node drag. */
-  groupDrag: { ids: string[]; down: (e: React.PointerEvent, n: BoardNode) => void; move: (e: React.PointerEvent) => void; up: (e: React.PointerEvent) => void };
+  groupDrag: {
+    ids: string[];
+    down: (e: React.PointerEvent, n: BoardNode) => void;
+    move: (e: React.PointerEvent) => void;
+    up: (e: React.PointerEvent) => void;
+  };
   /** Right-click: select only this arrow. */
   onPick: (id: string) => void;
   // The arrow being drawn with the Arrow or Line tool, before it is committed.
@@ -36,16 +41,48 @@ function Line({ p, color, dashed, heads }: { p: Points; color: string | undefine
   const end = { x: p.x2, y: p.y2 };
   return (
     <>
-      <line x1={p.x} y1={p.y} x2={p.x2} y2={p.y2} strokeWidth={2} strokeLinecap="round" strokeDasharray={dashed ? "7 5" : undefined} style={{ stroke: color }} />
-      {heads !== "none" && <polygon points={headPoints(start, end)} style={{ fill: color }} />}
-      {heads === "both" && <polygon points={headPoints(end, start)} style={{ fill: color }} />}
+      <line
+        x1={p.x}
+        y1={p.y}
+        x2={p.x2}
+        y2={p.y2}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeDasharray={dashed ? "7 5" : undefined}
+        style={{ stroke: color }}
+      />
+      {heads !== "none" && (
+        <polygon
+          points={headPoints(start, end)}
+          style={{ fill: color }}
+        />
+      )}
+      {heads === "both" && (
+        <polygon
+          points={headPoints(end, start)}
+          style={{ fill: color }}
+        />
+      )}
     </>
   );
 }
 
 // Free arrows and lines: never graded, ends stay where they are dropped.
 // Drag the line to move it, drag an end to reshape it; arrows nudge, Delete removes.
-export function BoardFreeArrows({ arrows, isSelected, groupDrag, onPick, draft, size, toBoard, autoPan, stopAutoPan, onSelect, onMove, onRemove }: Props) {
+export function BoardFreeArrows({
+  arrows,
+  isSelected,
+  groupDrag,
+  onPick,
+  draft,
+  size,
+  toBoard,
+  autoPan,
+  stopAutoPan,
+  onSelect,
+  onMove,
+  onRemove,
+}: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [live, setLive] = useState<Points | null>(null);
 
@@ -73,7 +110,8 @@ export function BoardFreeArrows({ arrows, isSelected, groupDrag, onPick, draft, 
     let dx = point.x - drag.from.x;
     let dy = point.y - drag.from.y;
     if (drag.part === "start") setLive({ ...p, x: clamp(p.x + dx, 0, size.width), y: clamp(p.y + dy, 0, size.height) });
-    else if (drag.part === "end") setLive({ ...p, x2: clamp(p.x2 + dx, 0, size.width), y2: clamp(p.y2 + dy, 0, size.height) });
+    else if (drag.part === "end")
+      setLive({ ...p, x2: clamp(p.x2 + dx, 0, size.width), y2: clamp(p.y2 + dy, 0, size.height) });
     else {
       dx = clamp(dx, -Math.min(p.x, p.x2), size.width - Math.max(p.x, p.x2));
       dy = clamp(dy, -Math.min(p.y, p.y2), size.height - Math.max(p.y, p.y2));
@@ -101,13 +139,17 @@ export function BoardFreeArrows({ arrows, isSelected, groupDrag, onPick, draft, 
   const handlers = { onPointerMove: move, onPointerUp: end, onPointerCancel: end };
 
   return (
-    <svg width={size.width} height={size.height} style={{
+    <svg
+      width={size.width}
+      height={size.height}
+      style={{
         position: "absolute",
         left: 0,
         top: 0,
         pointerEvents: "none",
-        overflow: "visible"
-      }}>
+        overflow: "visible",
+      }}
+    >
       {arrows.map((n) => {
         const style = styleOf(n);
         const p = drag?.id === n.id && live ? live : pointsOf(n);
@@ -127,37 +169,74 @@ export function BoardFreeArrows({ arrows, isSelected, groupDrag, onPick, draft, 
                 event.preventDefault();
                 onMove(n.id, { x: p.x + nudge[0], y: p.y + nudge[1], x2: p.x2 + nudge[0], y2: p.y2 + nudge[1] });
               }
-              if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); onRemove(n.id); }
+              if (event.key === "Delete" || event.key === "Backspace") {
+                event.preventDefault();
+                onRemove(n.id);
+              }
             }}
           >
-            {selected && <line x1={p.x} y1={p.y} x2={p.x2} y2={p.y2} strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" style={{ stroke: colors.accent }} />}
-            <Line p={p} color={colors[style.color]} dashed={style.dashed} heads={style.heads} />
-            {/* Wide invisible stroke: a 2px line is too thin to grab. */}
-            <line x1={p.x} y1={p.y} x2={p.x2} y2={p.y2} stroke="transparent" strokeWidth={14} style={{
-                pointerEvents: "stroke",
-                cursor: "move"
-              }} onPointerDown={start(n, "line")} {...handlers} />
-            {selected && (["start", "end"] as const).map((part) => (
-              <circle
-                key={part}
-                cx={part === "start" ? p.x : p.x2}
-                cy={part === "start" ? p.y : p.y2}
-                r={6}
-                strokeWidth={2}
-                style={{
-                  fill: colors.surface,
-                  stroke: colors.accent,
-                  pointerEvents: "all",
-                  cursor: "crosshair"
-                }}
-                onPointerDown={start(n, part)}
-                {...handlers}
+            {selected && (
+              <line
+                x1={p.x}
+                y1={p.y}
+                x2={p.x2}
+                y2={p.y2}
+                strokeOpacity={0.35}
+                strokeWidth={8}
+                strokeLinecap="round"
+                style={{ stroke: colors.accent }}
               />
-            ))}
+            )}
+            <Line
+              p={p}
+              color={colors[style.color]}
+              dashed={style.dashed}
+              heads={style.heads}
+            />
+            {/* Wide invisible stroke: a 2px line is too thin to grab. */}
+            <line
+              x1={p.x}
+              y1={p.y}
+              x2={p.x2}
+              y2={p.y2}
+              stroke="transparent"
+              strokeWidth={14}
+              style={{
+                pointerEvents: "stroke",
+                cursor: "move",
+              }}
+              onPointerDown={start(n, "line")}
+              {...handlers}
+            />
+            {selected &&
+              (["start", "end"] as const).map((part) => (
+                <circle
+                  key={part}
+                  cx={part === "start" ? p.x : p.x2}
+                  cy={part === "start" ? p.y : p.y2}
+                  r={6}
+                  strokeWidth={2}
+                  style={{
+                    fill: colors.surface,
+                    stroke: colors.accent,
+                    pointerEvents: "all",
+                    cursor: "crosshair",
+                  }}
+                  onPointerDown={start(n, part)}
+                  {...handlers}
+                />
+              ))}
           </g>
         );
       })}
-      {draft && <Line p={draft} color={colors.textDim} dashed={false} heads={draft.heads} />}
+      {draft && (
+        <Line
+          p={draft}
+          color={colors.textDim}
+          dashed={false}
+          heads={draft.heads}
+        />
+      )}
     </svg>
   );
 }

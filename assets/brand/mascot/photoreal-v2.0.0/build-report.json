@@ -13,8 +13,6 @@
   "body_albedo_linear": 0.028,
   "lens_mm": 85,
   "f_stop": 4,
-  "warm_light_receivers": [
-    "Small oval gold locket"
-  ],
+  "warm_light_receivers": ["Small oval gold locket"],
   "web_export": "Not produced: Cycles hair and angular shaders require a separate real-time treatment."
 }

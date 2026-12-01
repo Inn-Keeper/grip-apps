@@ -13,7 +13,7 @@ export function initialWizard(profile) {
   return {
     step: "stack",
     // A rerun starts from the last goals; a first run from Profile favorites.
-    stack: [...(profile?.goalTechs?.length ? profile.goalTechs : profile?.favoriteTechs ?? [])],
+    stack: [...(profile?.goalTechs?.length ? profile.goalTechs : (profile?.favoriteTechs ?? []))],
     goal: "",
     brief: "",
     role: profile?.targetRole ?? "",
@@ -36,7 +36,9 @@ export function wizardReducer(state, action) {
     case "toggleTech":
       return {
         ...state,
-        stack: state.stack.includes(action.tech) ? state.stack.filter((t) => t !== action.tech) : [...state.stack, action.tech],
+        stack: state.stack.includes(action.tech)
+          ? state.stack.filter((t) => t !== action.tech)
+          : [...state.stack, action.tech],
       };
     case "setGoal":
       return { ...state, goal: action.goal };
@@ -93,7 +95,12 @@ export function prepPlanTechs(state) {
 export function preparationSave(state, profile) {
   const { goalTechs, targetRole } = profileUpdate(state);
   return {
-    profilePatch: { targetRole: targetRole.trim(), goalTechs, favoriteTechs: [...(profile?.favoriteTechs ?? [])], cvTechs: [...(profile?.cvTechs ?? [])] },
+    profilePatch: {
+      targetRole: targetRole.trim(),
+      goalTechs,
+      favoriteTechs: [...(profile?.favoriteTechs ?? [])],
+      cvTechs: [...(profile?.cvTechs ?? [])],
+    },
     goal: state.goal || "explore",
     brief: state.brief.trim(),
   };

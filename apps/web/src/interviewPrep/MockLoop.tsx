@@ -32,17 +32,21 @@ const stageStyles: CSSProperties = {
 
 function StageHeader({ label, onExit }: { label: string; onExit: () => void }) {
   return (
-    <div style={{
+    <div
+      style={{
         display: "flex",
         alignItems: "center",
-        justifyContent: "space-between"
-      }}>
-      <span style={{
+        justifyContent: "space-between",
+      }}
+    >
+      <span
+        style={{
           fontSize: font.size.label,
           fontWeight: 800,
           color: colors.accentBright,
-          letterSpacing: "0.08em"
-        }}>
+          letterSpacing: "0.08em",
+        }}
+      >
         {label.toUpperCase()}
       </span>
       <button
@@ -77,7 +81,7 @@ export function MockLoop({
 }) {
   const [stage, setStage] = useState<Stage>("quiz");
   const [{ scenario, prompt }] = useState(
-    () => composeMockLoop({ scenarios: SCENARIOS, prompts: PROMPTS }) as { scenario: Scenario; prompt: Prompt }
+    () => composeMockLoop({ scenarios: SCENARIOS, prompts: PROMPTS }) as { scenario: Scenario; prompt: Prompt },
   );
   const [archScore, setArchScore] = useState("");
   const [archSkipped, setArchSkipped] = useState(false);
@@ -97,20 +101,29 @@ export function MockLoop({
 
   if (stage === "quiz") {
     return (
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
-          gap: 10
-        }}>
-        <span style={{
+          gap: 10,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.label,
             fontWeight: 800,
             color: colors.accentBright,
-            letterSpacing: "0.08em"
-          }}>
+            letterSpacing: "0.08em",
+          }}
+        >
           {t("mock.stageQuiz").toUpperCase()}
         </span>
-        <DrillSession drill={drill} onAnswer={onAnswer} onNext={onNextQuestion} onExit={onExit} />
+        <DrillSession
+          drill={drill}
+          onAnswer={onAnswer}
+          onNext={onNextQuestion}
+          onExit={onExit}
+        />
       </div>
     );
   }
@@ -118,34 +131,51 @@ export function MockLoop({
   if (stage === "arch") {
     return (
       <div style={stageStyles}>
-        <StageHeader label={t("mock.stageArch")} onExit={onExit} />
+        <StageHeader
+          label={t("mock.stageArch")}
+          onExit={onExit}
+        />
         <div>
-          <div style={{
+          <div
+            style={{
               fontSize: font.size.title,
               fontWeight: 800,
               color: colors.textBright,
-              marginBottom: 6
-            }}>{scenario.name}</div>
-          <p style={{
+              marginBottom: 6,
+            }}
+          >
+            {scenario.name}
+          </div>
+          <p
+            style={{
               margin: 0,
               fontSize: font.size.body,
               lineHeight: 1.6,
-              color: colors.text
-            }}>{scenario.brief}</p>
+              color: colors.text,
+            }}
+          >
+            {scenario.brief}
+          </p>
         </div>
-        <p style={{
+        <p
+          style={{
             margin: 0,
             fontSize: font.size.body,
             color: colors.textDim,
-            lineHeight: 1.55
-          }}>{t("mock.archInstruction")}</p>
-        <label style={{
+            lineHeight: 1.55,
+          }}
+        >
+          {t("mock.archInstruction")}
+        </p>
+        <label
+          style={{
             display: "flex",
             alignItems: "center",
             gap: 10,
             fontSize: font.size.small,
-            color: colors.textDim
-          }}>
+            color: colors.textDim,
+          }}
+        >
           {t("mock.archScoreLabel")}
           <input
             type="number"
@@ -165,11 +195,13 @@ export function MockLoop({
             }}
           />
         </label>
-        <div style={{
+        <div
+          style={{
             display: "flex",
             gap: 8,
-            justifyContent: "flex-end"
-          }}>
+            justifyContent: "flex-end",
+          }}
+        >
           <button
             onClick={() => {
               setArchSkipped(true);
@@ -183,7 +215,7 @@ export function MockLoop({
               color: colors.textDim,
               fontSize: font.size.small,
               fontWeight: 600,
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             {t("mock.skip")}
@@ -200,7 +232,7 @@ export function MockLoop({
               fontSize: font.size.small,
               fontWeight: 700,
               cursor: archScore === "" ? "not-allowed" : "pointer",
-              opacity: archScore === "" ? 0.5 : 1
+              opacity: archScore === "" ? 0.5 : 1,
             }}
           >
             {t("common.next")}
@@ -214,7 +246,10 @@ export function MockLoop({
     const competencyColor = COMPETENCY_COLORS[prompt.competency] ?? colors.accent;
     return (
       <div style={stageStyles}>
-        <StageHeader label={t("mock.stageStory")} onExit={onExit} />
+        <StageHeader
+          label={t("mock.stageStory")}
+          onExit={onExit}
+        />
         <span
           style={{
             alignSelf: "flex-start",
@@ -228,28 +263,42 @@ export function MockLoop({
         >
           {t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0])}
         </span>
-        <p style={{
+        <p
+          style={{
             margin: 0,
             fontSize: font.size.bodyLg,
             fontWeight: 700,
             lineHeight: 1.55,
-            color: colors.text
-          }}>{prompt.text}</p>
-        <p style={{
+            color: colors.text,
+          }}
+        >
+          {prompt.text}
+        </p>
+        <p
+          style={{
             margin: 0,
             fontSize: font.size.body,
-            color: colors.textDim
-          }}>{t("mock.storyInstruction")}</p>
-        <div style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("mock.storyInstruction")}
+        </p>
+        <div
+          style={{
             display: "flex",
             alignItems: "center",
             gap: 8,
-            flexWrap: "wrap"
-          }}>
-          <span style={{
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
               fontSize: font.size.small,
-              color: colors.textDim
-            }}>{t("mock.storyRateLabel")}</span>
+              color: colors.textDim,
+            }}
+          >
+            {t("mock.storyRateLabel")}
+          </span>
           {Array.from({ length: STORY_RATING_MAX }, (_, i) => i + 1).map((rating) => (
             <button
               key={rating}
@@ -270,11 +319,13 @@ export function MockLoop({
             </button>
           ))}
         </div>
-        <div style={{
+        <div
+          style={{
             display: "flex",
             gap: 8,
-            justifyContent: "flex-end"
-          }}>
+            justifyContent: "flex-end",
+          }}
+        >
           <button
             onClick={finish}
             style={{
@@ -285,7 +336,7 @@ export function MockLoop({
               color: colors.textDim,
               fontSize: font.size.small,
               fontWeight: 600,
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             {t("mock.skip")}
@@ -302,7 +353,7 @@ export function MockLoop({
               fontSize: font.size.small,
               fontWeight: 700,
               cursor: storyRating === null ? "not-allowed" : "pointer",
-              opacity: storyRating === null ? 0.5 : 1
+              opacity: storyRating === null ? 0.5 : 1,
             }}
           >
             {t("mock.finish")}
@@ -322,56 +373,77 @@ export function MockLoop({
   const seconds = Math.floor((elapsedMs % 60_000) / 1000);
 
   return (
-    <div style={{
+    <div
+      style={{
         ...stageStyles,
         textAlign: "center",
-        alignItems: "center"
-      }}>
-      <span style={{
+        alignItems: "center",
+      }}
+    >
+      <span
+        style={{
           fontSize: font.size.label,
           fontWeight: 800,
           color: colors.accentBright,
-          letterSpacing: "0.08em"
-        }}>
+          letterSpacing: "0.08em",
+        }}
+      >
         {t("mock.summaryTitle").toUpperCase()}
       </span>
-      <div style={{
+      <div
+        style={{
           fontSize: font.size.hero,
           fontWeight: 800,
           color: colors.textBright,
-          lineHeight: 1
-        }}>
+          lineHeight: 1,
+        }}
+      >
         {result.overall === null ? "--" : `${result.overall}%`}
       </div>
-      <span style={{
+      <span
+        style={{
           fontSize: font.size.small,
-          color: colors.textFaint
-        }}>{t("mock.elapsed", { minutes, seconds })}</span>
-      <div style={{
+          color: colors.textFaint,
+        }}
+      >
+        {t("mock.elapsed", { minutes, seconds })}
+      </span>
+      <div
+        style={{
           display: "flex",
           gap: 18,
-          justifyContent: "center"
-        }}>
+          justifyContent: "center",
+        }}
+      >
         {[
           { label: t("mock.summaryQuiz"), value: result.quiz },
           { label: t("mock.summaryArch"), value: result.arch },
           { label: t("mock.summaryStory"), value: result.story },
         ].map(({ label, value }) => (
-          <span key={label} style={{
+          <span
+            key={label}
+            style={{
               display: "flex",
               flexDirection: "column",
-              gap: 2
-            }}>
-            <span style={{
+              gap: 2,
+            }}
+          >
+            <span
+              style={{
                 fontSize: font.size.label,
                 color: colors.textFaint,
-                fontWeight: 700
-              }}>{label}</span>
-            <span style={{
+                fontWeight: 700,
+              }}
+            >
+              {label}
+            </span>
+            <span
+              style={{
                 fontSize: font.size.bodyLg,
                 fontWeight: 800,
-                color: value === null ? colors.textFaint : colors.text
-              }}>
+                color: value === null ? colors.textFaint : colors.text,
+              }}
+            >
               {value === null ? "--" : `${value}%`}
             </span>
           </span>
@@ -387,7 +459,7 @@ export function MockLoop({
           color: colors.onAccent,
           fontSize: font.size.body,
           fontWeight: 600,
-          cursor: "pointer"
+          cursor: "pointer",
         }}
       >
         {t("prep.backToCards")}

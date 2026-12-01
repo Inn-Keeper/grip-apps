@@ -15,13 +15,27 @@ jest.mock("@/lib/api", () => ({
     getReviewQueue: jest.fn(async () => []),
     listContacts: jest.fn(async () => []),
     getQuestions: jest.fn(async () => [
-      { id: "q1", tech: "TypeScript", category: "Languages", difficulty: "easy", prompt: "Sample?", options: ["a", "b", "c", "d"], correct: 0, explanation: null },
+      {
+        id: "q1",
+        tech: "TypeScript",
+        category: "Languages",
+        difficulty: "easy",
+        prompt: "Sample?",
+        options: ["a", "b", "c", "d"],
+        correct: 0,
+        explanation: null,
+      },
     ]),
   },
 }));
 
 jest.mock("@/lib/useScores", () => ({
-  useScores: jest.fn(() => ({ scores: { xp: 0, answers: {} }, saveStatus: { pending: 0, failed: 0, bonusFailed: 0, loadFailed: false, retry: jest.fn() }, record: jest.fn(), addXp: jest.fn() })),
+  useScores: jest.fn(() => ({
+    scores: { xp: 0, answers: {} },
+    saveStatus: { pending: 0, failed: 0, bonusFailed: 0, loadFailed: false, retry: jest.fn() },
+    record: jest.fn(),
+    addXp: jest.fn(),
+  })),
 }));
 
 describe("PrepScreen", () => {

@@ -37,7 +37,8 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
     if (saved) onDone(true);
   }, [saved, onDone]);
 
-  const set = <K extends keyof typeof draft>(key: K, value: (typeof draft)[K]) => setDraft((d) => ({ ...d, [key]: value }));
+  const set = <K extends keyof typeof draft>(key: K, value: (typeof draft)[K]) =>
+    setDraft((d) => ({ ...d, [key]: value }));
   const favouriteChoices = [...new Set([...draft.techs, ...draft.favoriteTechs, ...catalogue])].sort((a, b) =>
     a.localeCompare(b, undefined, { sensitivity: "base" }),
   );
@@ -54,10 +55,12 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
 
   return (
     <form onSubmit={submit}>
-      <WorkspacePanel style={{
+      <WorkspacePanel
+        style={{
           padding: 20,
-          marginBottom: 16
-        }}>
+          marginBottom: 16,
+        }}
+      >
         <div className={styles.field}>
           <label htmlFor="prep-role">{t("firstRun.role.label")}</label>
           <input
@@ -71,9 +74,17 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
         </div>
         <div className={styles.field}>
           <label htmlFor="prep-goal">{t("profile.preparation.focus")}</label>
-          <select id="prep-goal" value={draft.goal} onChange={(e) => set("goal", e.target.value as typeof draft.goal)} style={fieldStyle}>
+          <select
+            id="prep-goal"
+            value={draft.goal}
+            onChange={(e) => set("goal", e.target.value as typeof draft.goal)}
+            style={fieldStyle}
+          >
             {GOALS.map((goal) => (
-              <option key={goal} value={goal}>
+              <option
+                key={goal}
+                value={goal}
+              >
                 {t(`firstRun.goal.${goal}`)}
               </option>
             ))}
@@ -93,12 +104,24 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
         </div>
       </WorkspacePanel>
 
-      <WorkspacePanel style={{
+      <WorkspacePanel
+        style={{
           padding: 20,
-          marginBottom: 16
-        }}>
-        <span className={styles.fieldLabel} id="prep-stack-label">{t("profile.preparation.stack")}</span>
-        <div className={styles.chips} role="group" aria-labelledby="prep-stack-label" style={{ marginTop: 8 }}>
+          marginBottom: 16,
+        }}
+      >
+        <span
+          className={styles.fieldLabel}
+          id="prep-stack-label"
+        >
+          {t("profile.preparation.stack")}
+        </span>
+        <div
+          className={styles.chips}
+          role="group"
+          aria-labelledby="prep-stack-label"
+          style={{ marginTop: 8 }}
+        >
           {draft.techs.length === 0 && <span className={styles.muted}>{t("profile.preparation.noStack")}</span>}
           {draft.techs.map((tech) => (
             <button
@@ -106,7 +129,12 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
               type="button"
               className={styles.chip}
               aria-label={t("profile.preparation.removeTech", { tech })}
-              onClick={() => set("techs", draft.techs.filter((x) => x !== tech))}
+              onClick={() =>
+                set(
+                  "techs",
+                  draft.techs.filter((x) => x !== tech),
+                )
+              }
             >
               {tech} <span aria-hidden="true">×</span>
             </button>
@@ -129,17 +157,41 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
               style={fieldStyle}
             />
             <datalist id="prep-catalogue">
-              {catalogue.map((tech) => <option key={tech} value={tech} />)}
+              {catalogue.map((tech) => (
+                <option
+                  key={tech}
+                  value={tech}
+                />
+              ))}
             </datalist>
-            <button type="button" onClick={addTyped} disabled={!newTech.trim()} style={miniBtn(colors.accentBright ?? "")}>
+            <button
+              type="button"
+              onClick={addTyped}
+              disabled={!newTech.trim()}
+              style={miniBtn(colors.accentBright ?? "")}
+            >
               {t("profile.preparation.add")}
             </button>
           </div>
         </div>
 
-        <span className={styles.label} id="prep-fav-label">{t("profile.favoriteTechs")}</span>
-        <p className={styles.muted} style={{ margin: "0 0 10px" }}>{t("profile.preparation.preferredHint")}</p>
-        <div className={styles.chips} role="group" aria-labelledby="prep-fav-label">
+        <span
+          className={styles.label}
+          id="prep-fav-label"
+        >
+          {t("profile.favoriteTechs")}
+        </span>
+        <p
+          className={styles.muted}
+          style={{ margin: "0 0 10px" }}
+        >
+          {t("profile.preparation.preferredHint")}
+        </p>
+        <div
+          className={styles.chips}
+          role="group"
+          aria-labelledby="prep-fav-label"
+        >
           {favouriteChoices.map((tech) => (
             <button
               key={tech}
@@ -160,10 +212,19 @@ export function PreparationEditor({ profile, preparation, catalogue, onDone, imp
       )}
 
       <div className={styles.actions}>
-        <button type="submit" disabled={save.isPending || !dirty} aria-busy={save.isPending} style={miniBtn(colors.accentBright ?? "")}>
+        <button
+          type="submit"
+          disabled={save.isPending || !dirty}
+          aria-busy={save.isPending}
+          style={miniBtn(colors.accentBright ?? "")}
+        >
           {save.isPending ? t("common.saving") : t("common.save")}
         </button>
-        <button type="button" onClick={() => onDone(false)} style={miniBtn(colors.textDim ?? "")}>
+        <button
+          type="button"
+          onClick={() => onDone(false)}
+          style={miniBtn(colors.textDim ?? "")}
+        >
           {t("common.cancel")}
         </button>
         {dirty && <span className={styles.muted}>{t("profile.preparation.unsavedHint")}</span>}

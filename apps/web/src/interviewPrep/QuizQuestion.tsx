@@ -9,7 +9,8 @@ type OptionState = "idle" | "correct" | "wrong" | "dimmed";
 
 const letterFor = (i: number) => String.fromCharCode(65 + i);
 // The A-D keys only help with a keyboard: desktops with a precise pointer and hover.
-const hasKeyboardHint = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const hasKeyboardHint =
+  typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function optionState(i: number, answered: number | null, correct: number): OptionState {
   if (answered === null) return "idle";
@@ -26,7 +27,21 @@ const LOOK: Record<OptionState, { bg?: string; border?: string; text?: string }>
 };
 
 // Progress, question, answers and the feedback/next footer — shared by card quizzes and drills.
-export function QuizQuestion({ question, questionNumber, total, answered, xp, xpNote, color, link, large = false, wrongExtra, autoNextMs, onAnswer, onNext }: {
+export function QuizQuestion({
+  question,
+  questionNumber,
+  total,
+  answered,
+  xp,
+  xpNote,
+  color,
+  link,
+  large = false,
+  wrongExtra,
+  autoNextMs,
+  onAnswer,
+  onNext,
+}: {
   question: Question;
   questionNumber: number;
   total: number;
@@ -89,10 +104,14 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
         display: "flex",
         flexDirection: "column",
         gap: 12,
-        outline: "none"
+        outline: "none",
       }}
     >
-      <div className={styles.progress} role="img" aria-label={t("prep.questionProgress", { n: questionNumber, total })}>
+      <div
+        className={styles.progress}
+        role="img"
+        aria-label={t("prep.questionProgress", { n: questionNumber, total })}
+      >
         {Array.from({ length: total }, (_, i) => (
           <span
             key={i}
@@ -101,14 +120,19 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
         ))}
       </div>
 
-      <div key={questionNumber} className={styles.body}>
-        <p style={{
+      <div
+        key={questionNumber}
+        className={styles.body}
+      >
+        <p
+          style={{
             margin: 0,
             fontSize: large ? font.size.title : font.size.bodyLg,
             lineHeight: 1.55,
             color: colors.text,
-            fontWeight: large ? 700 : 600
-          }}>
+            fontWeight: large ? 700 : 600,
+          }}
+        >
           {question.question}
         </p>
         <div className={styles.options}>
@@ -129,7 +153,7 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
                   border: `1px solid ${look.border}`,
                   color: look.text,
                   fontSize: font.size.body,
-                  lineHeight: 1.45
+                  lineHeight: 1.45,
                 }}
               >
                 <span
@@ -149,11 +173,15 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
                 </span>
                 {/* The win lands where you clicked: +XP rises off the right answer. */}
                 {isCorrect && state === "correct" && (
-                  <span className={styles.xp} aria-hidden="true" style={{
+                  <span
+                    className={styles.xp}
+                    aria-hidden="true"
+                    style={{
                       background: tints.successSoft,
                       border: `1px solid ${alpha(colors.success, 0.5)}`,
-                      color: colors.successBright
-                    }}>
+                      color: colors.successBright,
+                    }}
+                  >
                     +{xp} XP{xpNote ? ` · ${xpNote}` : ""}
                   </span>
                 )}
@@ -162,40 +190,53 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
           })}
         </div>
         {/* Why the right answer is right, shown once answered. */}
-        {answered !== null && question.explanation && (
-          <p className={styles.explanation}>{question.explanation}</p>
-        )}
+        {answered !== null && question.explanation && <p className={styles.explanation}>{question.explanation}</p>}
       </div>
 
       {/* Always mounted so screen readers announce the result when it appears. */}
-      <span role="status" style={srOnly}>{answered === null ? "" : feedback}</span>
+      <span
+        role="status"
+        style={srOnly}
+      >
+        {answered === null ? "" : feedback}
+      </span>
 
       {/* Fixed-height footer: a hint before answering, feedback + next step after — no layout jump. */}
       <div className={styles.footer}>
         {answered === null ? (
-          <span style={{
+          <span
+            style={{
               fontSize: font.size.small,
-              color: colors.textFaint
-            }}>
+              color: colors.textFaint,
+            }}
+          >
             {hasKeyboardHint ? t("prep.pickAnswerKeys", { last: letterFor(optionCount - 1) }) : t("prep.pickAnswer")}
           </span>
         ) : (
           <>
             <span className={styles.feedback}>
-              <span aria-hidden="true" style={{
+              <span
+                aria-hidden="true"
+                style={{
                   fontSize: font.size.small,
                   fontWeight: 600,
-                  color: isCorrect ? colors.success : colors.danger
-                }}>
+                  color: isCorrect ? colors.success : colors.danger,
+                }}
+              >
                 {feedback}
               </span>
               {link && (
-                <a href={link} target="_blank" rel="noreferrer" style={{
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
                     fontSize: font.size.small,
                     color: colors.accentBright,
                     textDecoration: "none",
-                    fontWeight: 500
-                  }}>
+                    fontWeight: 500,
+                  }}
+                >
                   {t("prep.docs")}
                 </a>
               )}
@@ -221,10 +262,14 @@ export function QuizQuestion({ question, questionNumber, total, answered, xp, xp
             >
               {/* The button mounts on answering, so the fill starts with the countdown and ends with it. */}
               {autoNextMs !== undefined && (
-                <span aria-hidden className={styles.autoNextFill} style={{
+                <span
+                  aria-hidden
+                  className={styles.autoNextFill}
+                  style={{
                     background: alpha(color, 0.25),
-                    animationDuration: `${autoNextMs}ms`
-                  }} />
+                    animationDuration: `${autoNextMs}ms`,
+                  }}
+                />
               )}
               <span style={{ position: "relative" }}>{isLast ? t("prep.finish") : t("common.next")}</span>
             </button>

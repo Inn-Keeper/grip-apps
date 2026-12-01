@@ -18,7 +18,7 @@ describe("AccuracyChart", () => {
           { date: "2026-06-10", accuracy: 0.5, total: 2 },
           { date: "2026-06-11", accuracy: 0.75, total: 4 },
         ]}
-      />
+      />,
     );
 
     expect(view.getByText("75%")).toBeTruthy();

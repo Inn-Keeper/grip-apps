@@ -18,14 +18,28 @@ type Options = {
   /** Any node's size, with free text measured, so a group stops exactly at the board's edge. */
   sizeOf: (node: BoardNode) => { width: number; height: number };
   /** `how` carries the drag's start ring and drop point; keyboard connects pass none. */
-  addEdge: (from: string, to: string, how?: { fromSide?: ConnectDrag["fromSide"]; drop?: { x: number; y: number } }) => void;
+  addEdge: (
+    from: string,
+    to: string,
+    how?: { fromSide?: ConnectDrag["fromSide"]; drop?: { x: number; y: number } },
+  ) => void;
   // A finished drag becomes one undo step.
   onMoved: (nodes: BoardNode[]) => void;
 };
 
 // Pointer work on the canvas: dragging nodes, dragging from a handle to connect.
 // Drag frames are batched per animation frame; only the drop is committed.
-export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMoved, autoPan, stopAutoPan, groupOf, sizeOf }: Options) {
+export function useCanvasPointer({
+  nodes,
+  setNodes,
+  canvasPoint,
+  addEdge,
+  onMoved,
+  autoPan,
+  stopAutoPan,
+  groupOf,
+  sizeOf,
+}: Options) {
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [connectDrag, setConnectDrag] = useState<ConnectDrag | null>(null);
   const connectDragRef = useRef<ConnectDrag | null>(null);
@@ -55,17 +69,26 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
       if (node.id === sourceId || node.type === "text" || node.type === "arrow") continue;
       const { width, height } = nodeSize(node, { width: NODE_W, height: NODE_H });
       const distance = Math.hypot(node.x + width / 2 - x, node.y + height / 2 - y);
-      if (distance < best) { best = distance; target = node; }
+      if (distance < best) {
+        best = distance;
+        target = node;
+      }
     }
     return target;
   };
 
   const DROP_MARGIN = 16;
-  const nodeAt = (x: number, y: number, sourceId: string) => nodes.find((node) => {
-    if (node.id === sourceId || node.type === "text" || node.type === "arrow") return false;
-    const { width, height } = nodeSize(node, { width: NODE_W, height: NODE_H });
-    return x >= node.x - DROP_MARGIN && x <= node.x + width + DROP_MARGIN && y >= node.y - DROP_MARGIN && y <= node.y + height + DROP_MARGIN;
-  }) ?? null;
+  const nodeAt = (x: number, y: number, sourceId: string) =>
+    nodes.find((node) => {
+      if (node.id === sourceId || node.type === "text" || node.type === "arrow") return false;
+      const { width, height } = nodeSize(node, { width: NODE_W, height: NODE_H });
+      return (
+        x >= node.x - DROP_MARGIN &&
+        x <= node.x + width + DROP_MARGIN &&
+        y >= node.y - DROP_MARGIN &&
+        y <= node.y + height + DROP_MARGIN
+      );
+    }) ?? null;
 
   const startConnection = (e: React.PointerEvent, n: BoardNode, fromSide?: ConnectDrag["fromSide"]) => {
     const point = canvasPoint(e);
@@ -133,22 +156,26 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
       const moved = new Map(members.map((m) => [m.id, moveBy(m, dx, dy)]));
       d.moved = true;
       pendingNodesRef.current = (pendingNodesRef.current ?? nodes).map((n) => moved.get(n.id) ?? n);
-      if (dragFrameRef.current === null) dragFrameRef.current = window.requestAnimationFrame(() => {
-        if (pendingNodesRef.current) setNodes(pendingNodesRef.current);
-        dragFrameRef.current = null;
-      });
+      if (dragFrameRef.current === null)
+        dragFrameRef.current = window.requestAnimationFrame(() => {
+          if (pendingNodesRef.current) setNodes(pendingNodesRef.current);
+          dragFrameRef.current = null;
+        });
       return;
     }
     const dragged = nodes.find((n) => n.id === d.id);
-    const { width, height } = dragged ? nodeSize(dragged, { width: NODE_W, height: NODE_H }) : { width: NODE_W, height: NODE_H };
+    const { width, height } = dragged
+      ? nodeSize(dragged, { width: NODE_W, height: NODE_H })
+      : { width: NODE_W, height: NODE_H };
     const x = Math.max(0, Math.min(WORLD.width - width, point.x - d.dx));
     const y = Math.max(0, Math.min(WORLD.height - height, point.y - d.dy));
     d.moved = true;
     pendingNodesRef.current = (pendingNodesRef.current ?? nodes).map((n) => (n.id === d.id ? { ...n, x, y } : n));
-    if (dragFrameRef.current === null) dragFrameRef.current = window.requestAnimationFrame(() => {
-      if (pendingNodesRef.current) setNodes(pendingNodesRef.current);
-      dragFrameRef.current = null;
-    });
+    if (dragFrameRef.current === null)
+      dragFrameRef.current = window.requestAnimationFrame(() => {
+        if (pendingNodesRef.current) setNodes(pendingNodesRef.current);
+        dragFrameRef.current = null;
+      });
   };
 
   /** Starts moving the given group from a press on empty canvas inside its outline. */
@@ -201,7 +228,11 @@ export function useCanvasPointer({ nodes, setNodes, canvasPoint, addEdge, onMove
       grabbedRef.current = false;
       return grabbed;
     },
-    cancelPointer: () => { canvasGrabRef.current = false; resetDrag(); cancelConnection(); },
+    cancelPointer: () => {
+      canvasGrabRef.current = false;
+      resetDrag();
+      cancelConnection();
+    },
     onNodePointerDown,
     onNodePointerMove,
     onNodePointerUp,

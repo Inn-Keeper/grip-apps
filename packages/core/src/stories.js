@@ -38,12 +38,16 @@ export function groupStoriesByCompetency(stories) {
   for (const s of stories) {
     if (byCompetency[s.competency]) byCompetency[s.competency].push({ id: s.id, title: s.title });
   }
-  return COMPETENCIES.map((c) => ({ competency: c, color: COMPETENCY_COLORS[c], stories: byCompetency[c] }))
-    .sort((a, b) => b.stories.length - a.stories.length);
+  return COMPETENCIES.map((c) => ({ competency: c, color: COMPETENCY_COLORS[c], stories: byCompetency[c] })).sort(
+    (a, b) => b.stories.length - a.stories.length,
+  );
 }
 
 export const PROMPTS = [
-  { competency: "Conflict", text: "Tell me about a time you disagreed with a colleague or your manager. How did you resolve it?" },
+  {
+    competency: "Conflict",
+    text: "Tell me about a time you disagreed with a colleague or your manager. How did you resolve it?",
+  },
   { competency: "Conflict", text: "Describe a time you received harsh feedback. What did you do with it?" },
   { competency: "Failure", text: "Tell me about a project that failed. What was your role in the failure?" },
   { competency: "Failure", text: "Describe a mistake of yours that reached production. What happened next?" },

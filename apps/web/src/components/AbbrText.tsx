@@ -13,7 +13,14 @@ export function AbbrText({ children }: { children: string }) {
   return (
     <>
       {segments.map((segment, index) =>
-        segment.term ? <Term key={index} term={segment.term} /> : <span key={index}>{segment.text}</span>
+        segment.term ? (
+          <Term
+            key={index}
+            term={segment.term}
+          />
+        ) : (
+          <span key={index}>{segment.text}</span>
+        ),
       )}
     </>
   );
@@ -56,12 +63,14 @@ function Term({ term }: { term: string }) {
         ref={ref}
         popover="auto"
         className={styles.popover}
-        style={{
-          positionAnchor: anchor,
-          "--abbr-border": colors.borderSoft,
-          "--abbr-bg": colors.bgDeep,
-          "--abbr-text": colors.text,
-        } as CSSProperties}
+        style={
+          {
+            positionAnchor: anchor,
+            "--abbr-border": colors.borderSoft,
+            "--abbr-bg": colors.bgDeep,
+            "--abbr-text": colors.text,
+          } as CSSProperties
+        }
       >
         {expansion}
       </div>

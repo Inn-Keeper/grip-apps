@@ -30,39 +30,56 @@ export function QuizSizePicker({ quizSize, poolSize, onQuizSize }: Props) {
         gap: 10,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: 12
-        }}>
-        <View style={{
+          gap: 12,
+        }}
+      >
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 6
-          }}>
-          <BrandIcon name="layers" color={colors.accentBright} size={15} />
-          <Text style={{
+            gap: 6,
+          }}
+        >
+          <BrandIcon
+            name="layers"
+            color={colors.accentBright}
+            size={15}
+          />
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "700",
               color: colors.textDim,
-              letterSpacing: 0.6
-            }}>QUESTIONS</Text>
+              letterSpacing: 0.6,
+            }}
+          >
+            QUESTIONS
+          </Text>
         </View>
-        <Text style={{
+        <Text
+          style={{
             flex: 1,
             textAlign: "right",
             fontSize: font.size.captionLg,
-            color: colors.textFaint
-          }} numberOfLines={1}>
+            color: colors.textFaint,
+          }}
+          numberOfLines={1}
+        >
           {detail}
         </Text>
       </View>
 
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
-          gap: 6
-        }}>
+          gap: 6,
+        }}
+      >
         {QUIZ_SIZE_OPTIONS.map((option) => {
           const active = quizSize === option.value;
           const disabled = typeof option.value === "number" && poolSize !== null && option.value > poolSize;
@@ -82,11 +99,15 @@ export function QuizSizePicker({ quizSize, poolSize, onQuizSize }: Props) {
                 opacity: disabled && !active ? 0.55 : 1,
               }}
             >
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.small,
                   fontWeight: "700",
-                  color: active ? colors.accentBright : colors.textDim
-                }}>{option.label}</Text>
+                  color: active ? colors.accentBright : colors.textDim,
+                }}
+              >
+                {option.label}
+              </Text>
             </TouchableOpacity>
           );
         })}

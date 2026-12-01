@@ -33,7 +33,7 @@ describe("profile form helpers", () => {
         targetRole: "Staff Engineer",
         githubUrl: "https://github.com/ada",
         xp: 120,
-      })
+      }),
     ).toEqual({
       displayName: "Ada",
       headline: "",
@@ -47,7 +47,9 @@ describe("profile form helpers", () => {
   });
 
   it("leaves onboardingCompleted alone while preserving empty fields", () => {
-    expect(profileFormToUpdate({ displayName: "Ada", targetRole: "Principal Engineer", useGithubTechsForPrep: true })).toEqual({
+    expect(
+      profileFormToUpdate({ displayName: "Ada", targetRole: "Principal Engineer", useGithubTechsForPrep: true }),
+    ).toEqual({
       displayName: "Ada",
       headline: "",
       targetRole: "Principal Engineer",

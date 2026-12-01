@@ -66,11 +66,13 @@ export function DesignTimerBar({ timer }: Props) {
       : colors.textBright;
 
   return (
-    <View style={{
+    <View
+      style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 10
-      }}>
+        gap: 10,
+      }}
+    >
       <TouchableOpacity
         onPress={toggle}
         hitSlop={6}
@@ -79,42 +81,58 @@ export function DesignTimerBar({ timer }: Props) {
         style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 6
+          gap: 6,
         }}
       >
-        <BrandIcon name={running ? "close" : "spark"} color={running ? colors.textDim : colors.accentBright} size={14} />
-        <Text style={{
+        <BrandIcon
+          name={running ? "close" : "spark"}
+          color={running ? colors.textDim : colors.accentBright}
+          size={14}
+        />
+        <Text
+          style={{
             fontSize: font.size.lead,
             fontWeight: "700",
             color: clockColor,
-            fontVariant: ["tabular-nums"]
-          }}>{clock}</Text>
+            fontVariant: ["tabular-nums"],
+          }}
+        >
+          {clock}
+        </Text>
       </TouchableOpacity>
 
-      <View style={{
+      <View
+        style={{
           flex: 1,
-          gap: 3
-        }}>
-        <Text numberOfLines={1} style={{
+          gap: 3,
+        }}
+      >
+        <Text
+          numberOfLines={1}
+          style={{
             fontSize: font.size.label,
             fontWeight: "700",
-            color: overrun ? colors.dangerBright : colors.accentBright
-          }}>
+            color: overrun ? colors.dangerBright : colors.accentBright,
+          }}
+        >
           {overrun ? t("timer.overtime") : started ? phase.label : t("timer.round", { minutes: ROUND_MINUTES })}
         </Text>
         {/* Phase strip: each segment proportional to its minutes. */}
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             gap: 2,
-            height: 4
-          }}>
+            height: 4,
+          }}
+        >
           {DESIGN_PHASES.map((p, i) => (
             <View
               key={p.id}
               style={{
                 flex: p.minutes,
                 borderRadius: 2,
-                backgroundColor: i < index ? colors.accent : i === index && started ? colors.accentBright : colors.border,
+                backgroundColor:
+                  i < index ? colors.accent : i === index && started ? colors.accentBright : colors.border,
                 opacity: i < index ? 0.55 : 1,
               }}
             />
@@ -128,7 +146,13 @@ export function DesignTimerBar({ timer }: Props) {
         color={running ? colors.textDim : colors.accent}
         onPress={toggle}
       />
-      {started && <MiniButton label={t("timer.reset")} color={colors.textDim} onPress={reset} />}
+      {started && (
+        <MiniButton
+          label={t("timer.reset")}
+          color={colors.textDim}
+          onPress={reset}
+        />
+      )}
     </View>
   );
 }

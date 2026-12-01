@@ -11,13 +11,19 @@ test("placement stays visible in narrow viewports", () => {
 });
 
 test("placement scans for the first free cell", () => {
-  const nodes = [{ x: 30, y: 30 }, { x: 185, y: 30 }];
+  const nodes = [
+    { x: 30, y: 30 },
+    { x: 185, y: 30 },
+  ];
   assert.deepEqual(findPlacement(nodes, { width: 480, height: 560 }, size), { x: 30, y: 125 });
 });
 
 test("placement steps past a node that was resized bigger than a card", () => {
   const big = { x: 30, y: 30, w: 300 };
-  const point = findPlacement([big], { width: 800, height: 560 }, size, (n) => ({ width: n.w ?? size.width, height: size.height }));
+  const point = findPlacement([big], { width: 800, height: 560 }, size, (n) => ({
+    width: n.w ?? size.width,
+    height: size.height,
+  }));
   assert.ok(point.x >= 330 || point.y > 30);
 });
 
@@ -32,7 +38,15 @@ test("a drag leaves from the side facing the pointer, top and bottom included", 
 
 test("each connection fills the side it leaves from and the side it lands on", () => {
   const nodeById = { a: { x: 0, y: 0 }, b: { x: 400, y: 0 }, c: { x: 0, y: 400 } };
-  const sides = connectedSides([{ from: "a", to: "b" }, { from: "c", to: "a" }, { from: "a", to: "gone" }], nodeById, () => size);
+  const sides = connectedSides(
+    [
+      { from: "a", to: "b" },
+      { from: "c", to: "a" },
+      { from: "a", to: "gone" },
+    ],
+    nodeById,
+    () => size,
+  );
   // c sits below a, so that line leaves c from its top and lands on a's bottom; a missing node is skipped.
   assert.deepEqual([...sides.get("a")].sort(), ["bottom", "right"]);
   assert.deepEqual([...sides.get("b")], ["left"]);

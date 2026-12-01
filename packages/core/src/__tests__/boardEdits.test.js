@@ -18,7 +18,12 @@ describe("board edits", () => {
   });
 
   it("connects free boxes but never free text or free arrows", () => {
-    const withFree = addNode(addNode(addNode(two, "box", { x: 0, y: 100 }), "text", { x: 0, y: 200 }), "arrow", { x: 0, y: 300 }, { x2: 90, y2: 300 });
+    const withFree = addNode(
+      addNode(addNode(two, "box", { x: 0, y: 100 }), "text", { x: 0, y: 200 }),
+      "arrow",
+      { x: 0, y: 300 },
+      { x2: 90, y2: 300 },
+    );
     const [, , box, text, arrow] = withFree.nodes;
     expect(arrow).toMatchObject({ x: 0, y: 300, x2: 90, y2: 300 });
     expect(addEdge(withFree, box.id, a.id).edges).toHaveLength(1);

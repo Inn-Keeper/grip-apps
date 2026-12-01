@@ -30,7 +30,17 @@ type FeatureCardProps = {
   onNavigate: (page: string) => void;
 };
 
-function FeatureCard({ index, wide, icon, color, titleKey, taglineKey, bulletKeys, page, onNavigate }: FeatureCardProps) {
+function FeatureCard({
+  index,
+  wide,
+  icon,
+  color,
+  titleKey,
+  taglineKey,
+  bulletKeys,
+  page,
+  onNavigate,
+}: FeatureCardProps) {
   return (
     <article
       className={hover.hoverCard}

@@ -7,7 +7,11 @@ describe("edge geometry", () => {
     expect(edgeGeometry({ x: 300, y: 0 }, { x: 0, y: 0 }, size)).toMatchObject({ sx: 300, tx: 100 });
   });
   it("lands on the middle of a bigger target", () => {
-    expect(edgeGeometry({ x: 0, y: 0 }, { x: 300, y: 0 }, size, { width: 200, height: 80 })).toMatchObject({ tx: 300, ty: 40, sy: 20 });
+    expect(edgeGeometry({ x: 0, y: 0 }, { x: 300, y: 0 }, size, { width: 200, height: 80 })).toMatchObject({
+      tx: 300,
+      ty: 40,
+      sy: 20,
+    });
     expect(edgeGeometry({ x: 600, y: 0 }, { x: 0, y: 0 }, size, { width: 200, height: 80 })).toMatchObject({ tx: 200 });
   });
   it("connects top to bottom when one node sits above the other", () => {

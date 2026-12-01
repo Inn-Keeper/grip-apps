@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canContinue, initialWizard, playbookRequest, prepPlanTechs, preparationSave, profileUpdate, resumeDraft, wizardReducer } from "./wizardState.js";
+import {
+  canContinue,
+  initialWizard,
+  playbookRequest,
+  prepPlanTechs,
+  preparationSave,
+  profileUpdate,
+  resumeDraft,
+  wizardReducer,
+} from "./wizardState.js";
 
 const profile = { goalTechs: ["React", "SQL"], targetRole: "Backend Engineer" };
 const run = (state, ...actions) => actions.reduce(wizardReducer, state);
@@ -60,7 +69,10 @@ test("profile update before generating never marks setup done", () => {
 });
 
 test("playbook request respects the API caps", () => {
-  const state = { ...initialWizard({ favoriteTechs: Array.from({ length: 40 }, (_, i) => `T${i}`), targetRole: "x".repeat(200) }), goal: "stories" };
+  const state = {
+    ...initialWizard({ favoriteTechs: Array.from({ length: 40 }, (_, i) => `T${i}`), targetRole: "x".repeat(200) }),
+    goal: "stories",
+  };
   const req = playbookRequest(state, "pt");
   assert.equal(req.stack.length, 30);
   assert.equal(req.role.length, 120);
@@ -74,7 +86,13 @@ test("prep plan techs put the stack first, then the role's techs, once each", ()
 });
 
 test("the wizard saves preparation without touching favourites or CV detections", () => {
-  const state = { ...initialWizard({ favoriteTechs: ["rust"], cvTechs: ["go"], targetRole: "SRE" }), stack: ["go"], jobTechs: ["kafka"], goal: "design", brief: " pay " };
+  const state = {
+    ...initialWizard({ favoriteTechs: ["rust"], cvTechs: ["go"], targetRole: "SRE" }),
+    stack: ["go"],
+    jobTechs: ["kafka"],
+    goal: "design",
+    brief: " pay ",
+  };
   assert.deepEqual(preparationSave(state, { favoriteTechs: ["rust"], cvTechs: ["go"] }), {
     profilePatch: { targetRole: "SRE", goalTechs: ["go", "kafka"], favoriteTechs: ["rust"], cvTechs: ["go"] },
     goal: "design",

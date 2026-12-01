@@ -23,7 +23,10 @@ describe("computeReadiness", () => {
 
   it("counts mixed attempted and unattempted role techs, and no attempts as 0", () => {
     expect(computeReadiness({ postingTechs: ["Go"] }).prep).toBe(0);
-    const r = computeReadiness({ postingTechs: ["Go", "SQL", "AWS"], answers: { Go: { correct: 3, wrong: 0 }, SQL: { correct: 0, wrong: 0 } } });
+    const r = computeReadiness({
+      postingTechs: ["Go", "SQL", "AWS"],
+      answers: { Go: { correct: 3, wrong: 0 }, SQL: { correct: 0, wrong: 0 } },
+    });
     expect(r.prep).toBe(33);
   });
 
@@ -54,7 +57,14 @@ describe("computeReadiness", () => {
 
   it("is honest about a cold start", () => {
     const r = computeReadiness({});
-    expect(r).toEqual({ prep: null, storyCovered: 0, storyTotal: COMPETENCIES.length, arch: null, archTopology: null, archTalk: null });
+    expect(r).toEqual({
+      prep: null,
+      storyCovered: 0,
+      storyTotal: COMPETENCIES.length,
+      arch: null,
+      archTopology: null,
+      archTalk: null,
+    });
   });
 
   it("shows topology without calling unassessed diagrams design readiness", () => {
@@ -88,12 +98,25 @@ describe("readinessSignals", () => {
   const values = (signals) => Object.fromEntries(signals.map((s) => [s.id, s.value]));
 
   it("names each signal separately and never a composite", () => {
-    const v = values(readinessSignals({ postingTechs: ["Go"], answers: { Go: { correct: 1, wrong: 1 } }, stories: [{ competency: COMPETENCIES[0] }], boards: [] }));
-    expect(v).toEqual({ prep: "50%", stories: t("plan.storyCount", { covered: 1, total: COMPETENCIES.length }), design: t("plan.notAssessed") });
+    const v = values(
+      readinessSignals({
+        postingTechs: ["Go"],
+        answers: { Go: { correct: 1, wrong: 1 } },
+        stories: [{ competency: COMPETENCIES[0] }],
+        boards: [],
+      }),
+    );
+    expect(v).toEqual({
+      prep: "50%",
+      stories: t("plan.storyCount", { covered: 1, total: COMPETENCIES.length }),
+      design: t("plan.notAssessed"),
+    });
   });
 
   it("asks for role technologies when the posting has none", () => {
-    expect(values(readinessSignals({ postingTechs: [], answers: {}, stories: [], boards: [] })).prep).toBe(t("plan.addRoleTechs"));
+    expect(values(readinessSignals({ postingTechs: [], answers: {}, stories: [], boards: [] })).prep).toBe(
+      t("plan.addRoleTechs"),
+    );
   });
 
   it("shows loading or failed inputs as unavailable, not zero", () => {
@@ -102,6 +125,10 @@ describe("readinessSignals", () => {
   });
 
   it("shows an assessed design score", () => {
-    expect(values(readinessSignals({ postingTechs: [], answers: {}, stories: [], boards: [{ topology: 100, talkGrade: 60 }] })).design).toBe("80%");
+    expect(
+      values(
+        readinessSignals({ postingTechs: [], answers: {}, stories: [], boards: [{ topology: 100, talkGrade: 60 }] }),
+      ).design,
+    ).toBe("80%");
   });
 });

@@ -2,7 +2,10 @@ import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
 import { NextUpLink, NextUpShell } from "../components/NextUpShell";
 
-export function BoardNextUp({ stepCopy, onViewEvaluation }: {
+export function BoardNextUp({
+  stepCopy,
+  onViewEvaluation,
+}: {
   stepCopy: { title: string; sub: string };
   onViewEvaluation?: () => void;
 }) {
@@ -13,7 +16,15 @@ export function BoardNextUp({ stepCopy, onViewEvaluation }: {
       tone={colors.accent ?? ""}
       actionLabel=""
       onAction={null}
-      links={onViewEvaluation && <NextUpLink label={t("board.viewEvaluation")} onClick={onViewEvaluation} withOr={false} />}
+      links={
+        onViewEvaluation && (
+          <NextUpLink
+            label={t("board.viewEvaluation")}
+            onClick={onViewEvaluation}
+            withOr={false}
+          />
+        )
+      }
     />
   );
 }

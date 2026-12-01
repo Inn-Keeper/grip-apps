@@ -9,7 +9,11 @@ import { supabase } from "@/lib/supabase";
 import { changeLocale, useLocale } from "@/lib/useLocale";
 import { THEME_PREFS, alpha, font, layout, radius, space, useTheme } from "@/theme";
 
-const THEME_LABEL_KEYS = { dark: "profile.themeDark", light: "profile.themeLight", system: "profile.themeSystem" } as const;
+const THEME_LABEL_KEYS = {
+  dark: "profile.themeDark",
+  light: "profile.themeLight",
+  system: "profile.themeSystem",
+} as const;
 import { Button, Card, Field, HeaderAction, Screen, ScreenHeader, useInputStyle } from "@/components/ui";
 import { Switch } from "@/components/Switch";
 import { ConnectionBadge } from "@/components/profile/ConnectionBadge";
@@ -38,7 +42,7 @@ export default function ProfileScreen() {
   // Autosave feedback: the field that just saved, and a failed save for the field that caused it.
   const [savedKey, setSavedKey] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<{ key: string; message: string } | null>(null);
-  
+
   // The field being typed in survives the refresh that follows another field's save.
   const editingKey = useRef<string | null>(null);
   const inputs = useRef<Record<string, TextInput | null>>({});
@@ -65,20 +69,21 @@ export default function ProfileScreen() {
       else if (result.kind === "empty") Alert.alert(t("profile.cvSection"), t("profile.cvNoTechs"));
       else if (result.kind === "pdf-unsupported") Alert.alert(t("profile.cvSection"), t("profile.cvPdfMobile"));
     } catch (err) {
-      Alert.alert(t("profile.cvSection"), err instanceof CvImportError ? t("profile.cvReadError") : t("profile.cvReadError"));
+      Alert.alert(
+        t("profile.cvSection"),
+        err instanceof CvImportError ? t("profile.cvReadError") : t("profile.cvReadError"),
+      );
     }
   };
 
   useEffect(() => {
     if (!profile) return;
-    
+
     const next = profileToForm(profile) as ProfileForm;
     if (!next.githubUrl && displayGithubUrl) next.githubUrl = displayGithubUrl;
-    
-    setForm((current) => (
-      editingKey.current 
-      ? { ...next, [editingKey.current]: current[editingKey.current] ?? "" } 
-      : next)
+
+    setForm((current) =>
+      editingKey.current ? { ...next, [editingKey.current]: current[editingKey.current] ?? "" } : next,
     );
   }, [profile, displayGithubUrl]);
 
@@ -96,10 +101,10 @@ export default function ProfileScreen() {
   // Autosave, as on web: a field saves when you leave it, only if it changed.
   const commitField = (key: string) => {
     editingKey.current = null;
-    
+
     if (!profile) return;
     const saved = profileToForm(profile) as ProfileForm;
-    
+
     if ((form[key] ?? "") === (saved[key] ?? "")) return;
     setFieldError(null);
 
@@ -108,7 +113,7 @@ export default function ProfileScreen() {
       onError: (err: Error) => setFieldError({ key, message: t("profile.saveFailed", { message: err.message }) }),
     });
   };
-  
+
   const completionItems = PROFILE_FIELDS.filter((field) => (form[field.key] ?? "").trim()).length;
   const completionPct = Math.round((completionItems / PROFILE_FIELDS.length) * 100);
   const firstEmpty = PROFILE_FIELDS.find((field) => !(form[field.key] ?? "").trim());
@@ -120,9 +125,17 @@ export default function ProfileScreen() {
         action: { label: t("profile.nextFieldAction"), onPress: () => inputs.current[firstEmpty.key]?.focus() },
       }
     : !(profile?.cvTechs ?? []).length
-      ? { title: t("profile.nextCvTitle"), sub: t("profile.nextCvSub"), action: { label: t("profile.nextCvAction"), onPress: onImportCv } }
+      ? {
+          title: t("profile.nextCvTitle"),
+          sub: t("profile.nextCvSub"),
+          action: { label: t("profile.nextCvAction"), onPress: onImportCv },
+        }
       : !githubConnected
-        ? { title: t("profile.nextGithubTitle"), sub: t("profile.nextGithubSub"), action: { label: t("profile.nextGithubAction"), onPress: () => linkGitHubMutation.mutate() } }
+        ? {
+            title: t("profile.nextGithubTitle"),
+            sub: t("profile.nextGithubSub"),
+            action: { label: t("profile.nextGithubAction"), onPress: () => linkGitHubMutation.mutate() },
+          }
         : { title: t("profile.nextDoneTitle"), sub: t("profile.nextDoneSub"), action: null };
   const rank = rankForXp(profile?.xp ?? 0);
   const next = RANKS.find((item) => item.min > rank.min);
@@ -134,38 +147,62 @@ export default function ProfileScreen() {
     ]);
   };
   // Save failures show on their field instead.
-  const error = loadError || identitiesError || linkGitHubMutation.error || githubPrepMutation.error || resetMutation.error;
+  const error =
+    loadError || identitiesError || linkGitHubMutation.error || githubPrepMutation.error || resetMutation.error;
 
   return (
     <Screen>
       <ScreenHeader
         title={t("tabs.profile")}
         subtitle={t("screen.profileSubtitle")}
-        right={<HeaderAction label={t("auth.signOut")} tone="muted" onPress={() => supabase.auth.signOut()} />}
+        right={
+          <HeaderAction
+            label={t("auth.signOut")}
+            tone="muted"
+            onPress={() => supabase.auth.signOut()}
+          />
+        }
       />
       <ScrollView
         style={{
           flex: 1,
-          backgroundColor: colors.bg
+          backgroundColor: colors.bg,
         }}
-        contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: insets.bottom + layout.tabBarClearance }}
+        contentContainerStyle={{
+          padding: space.lg,
+          gap: space.md,
+          paddingBottom: insets.bottom + layout.tabBarClearance,
+        }}
         keyboardShouldPersistTaps="handled"
         // Scrolls a focused field above the keyboard, including one Next Up focused.
         automaticallyAdjustKeyboardInsets
       >
-        {error && <Text style={{
-            color: colors.dangerBright,
-            fontSize: font.size.body
-          }}>{error.message}</Text>}
+        {error && (
+          <Text
+            style={{
+              color: colors.dangerBright,
+              fontSize: font.size.body,
+            }}
+          >
+            {error.message}
+          </Text>
+        )}
 
-        <ProfileNextUp title={nextUp.title} sub={nextUp.sub} action={nextUp.action} disabled={!profile} />
+        <ProfileNextUp
+          title={nextUp.title}
+          sub={nextUp.sub}
+          action={nextUp.action}
+          disabled={!profile}
+        />
 
         <Card>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: space.md
-            }}>
+              gap: space.md,
+            }}
+          >
             <View
               style={{
                 width: 46,
@@ -176,31 +213,41 @@ export default function ProfileScreen() {
                 justifyContent: "center",
               }}
             >
-              <Text style={{
+              <Text
+                style={{
                   color: colors.onAccent,
                   fontSize: font.size.title,
-                  fontWeight: "700"
-                }}>
+                  fontWeight: "700",
+                }}
+              >
                 {(profile?.displayName || profile?.email || "?").slice(0, 1).toUpperCase()}
               </Text>
             </View>
-            <View style={{
+            <View
+              style={{
                 flex: 1,
-                minWidth: 0
-              }}>
-              <Text style={{
+                minWidth: 0,
+              }}
+            >
+              <Text
+                style={{
                   color: colors.textBright,
                   fontSize: font.size.title,
-                  fontWeight: "700"
-                }} numberOfLines={1}>
+                  fontWeight: "700",
+                }}
+                numberOfLines={1}
+              >
                 {profile?.displayName || t("profile.yourProfile")}
               </Text>
               {/* A demo user has no email; only a profile still loading says so. */}
               {(!profile || !!profile.email) && (
-                <Text style={{
+                <Text
+                  style={{
                     color: colors.textDim,
-                    fontSize: font.size.small
-                  }} numberOfLines={1}>
+                    fontSize: font.size.small,
+                  }}
+                  numberOfLines={1}
+                >
                   {profile ? profile.email : t("profile.loading")}
                 </Text>
               )}
@@ -208,106 +255,154 @@ export default function ProfileScreen() {
           </View>
 
           <View>
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 justifyContent: "space-between",
-                marginBottom: space.xs
-              }}>
-              <Text style={{
+                marginBottom: space.xs,
+              }}
+            >
+              <Text
+                style={{
                   color: colors.textBright,
                   fontSize: font.size.body,
-                  fontWeight: "700"
-                }}>{t(`enum.rank.${rank.name}` as Parameters<typeof t>[0])}</Text>
-              <Text style={{
+                  fontWeight: "700",
+                }}
+              >
+                {t(`enum.rank.${rank.name}` as Parameters<typeof t>[0])}
+              </Text>
+              <Text
+                style={{
                   color: colors.textDim,
-                  fontSize: font.size.small
-                }}>{profile?.xp ?? 0} XP</Text>
+                  fontSize: font.size.small,
+                }}
+              >
+                {profile?.xp ?? 0} XP
+              </Text>
             </View>
-            <View style={{
+            <View
+              style={{
                 height: 8,
                 backgroundColor: colors.bgDeep,
                 borderRadius: radius.pill,
-                overflow: "hidden"
-              }}>
-              <View style={{
+                overflow: "hidden",
+              }}
+            >
+              <View
+                style={{
                   width: `${progress * 100}%`,
                   height: "100%",
-                  backgroundColor: colors.accent
-                }} />
+                  backgroundColor: colors.accent,
+                }}
+              />
             </View>
-            <Text style={{
+            <Text
+              style={{
                 color: colors.textFaint,
                 fontSize: font.size.small,
-                marginTop: space.xs
-              }}>
-              {next ? t("profile.xpToNext", { xp: next.min - (profile?.xp ?? 0), rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]) }) : t("profile.topRank")}
+                marginTop: space.xs,
+              }}
+            >
+              {next
+                ? t("profile.xpToNext", {
+                    xp: next.min - (profile?.xp ?? 0),
+                    rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]),
+                  })
+                : t("profile.topRank")}
             </Text>
           </View>
 
           <View>
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 justifyContent: "space-between",
-                marginBottom: space.xs
-              }}>
-              <Text style={{
+                marginBottom: space.xs,
+              }}
+            >
+              <Text
+                style={{
                   color: colors.textBright,
                   fontSize: font.size.body,
-                  fontWeight: "700"
-                }}>{t("profile.completionLabel")}</Text>
-              <Text style={{
+                  fontWeight: "700",
+                }}
+              >
+                {t("profile.completionLabel")}
+              </Text>
+              <Text
+                style={{
                   color: colors.textDim,
-                  fontSize: font.size.small
-                }}>{completionPct}%</Text>
+                  fontSize: font.size.small,
+                }}
+              >
+                {completionPct}%
+              </Text>
             </View>
-            <View style={{
+            <View
+              style={{
                 height: 8,
                 backgroundColor: colors.bgDeep,
                 borderRadius: radius.pill,
-                overflow: "hidden"
-              }}>
-              <View style={{
+                overflow: "hidden",
+              }}
+            >
+              <View
+                style={{
                   width: `${completionPct}%`,
                   height: "100%",
-                  backgroundColor: colors.success
-                }} />
+                  backgroundColor: colors.success,
+                }}
+              />
             </View>
-            <Text style={{
+            <Text
+              style={{
                 color: colors.textFaint,
                 fontSize: font.size.small,
-                marginTop: space.xs
-              }}>
+                marginTop: space.xs,
+              }}
+            >
               {t("profile.fields", { filled: completionItems, total: PROFILE_FIELDS.length })}
             </Text>
           </View>
         </Card>
 
         <Card>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: space.md
-            }}>
-            <Text style={{
+              gap: space.md,
+            }}
+          >
+            <Text
+              style={{
                 color: colors.textBright,
                 fontSize: font.size.title,
-                fontWeight: "700"
-              }}>GitHub</Text>
+                fontWeight: "700",
+              }}
+            >
+              GitHub
+            </Text>
             <ConnectionBadge connected={githubConnected} />
           </View>
-          <Text style={{
+          <Text
+            style={{
               color: colors.textFaint,
               fontSize: font.size.small,
-              lineHeight: 18
-            }}>
+              lineHeight: 18,
+            }}
+          >
             {githubConnected ? t("profile.githubLinkedBlurb") : t("profile.githubUnlinkedBlurb")}
           </Text>
           {!!displayGithubUrl && (
-            <Text style={{
+            <Text
+              style={{
                 color: colors.accentBright,
-                fontSize: font.size.small
-              }} numberOfLines={1}>
+                fontSize: font.size.small,
+              }}
+              numberOfLines={1}
+            >
               {displayGithubUrl}
             </Text>
           )}
@@ -323,35 +418,49 @@ export default function ProfileScreen() {
               opacity: linkGitHubMutation.isPending || !profile ? 0.5 : 1,
             }}
           >
-            <Text style={{
+            <Text
+              style={{
                 color: githubConnected ? colors.successBright : colors.textBright,
                 fontSize: font.size.body,
-                fontWeight: "700"
-              }}>
-              {githubConnected ? t("profile.githubConnectedButton") : linkGitHubMutation.isPending ? t("profile.githubOpening") : t("profile.githubConnectButton")}
+                fontWeight: "700",
+              }}
+            >
+              {githubConnected
+                ? t("profile.githubConnectedButton")
+                : linkGitHubMutation.isPending
+                  ? t("profile.githubOpening")
+                  : t("profile.githubConnectButton")}
             </Text>
           </TouchableOpacity>
-          <View style={{
+          <View
+            style={{
               borderTopWidth: 1,
               borderTopColor: colors.border,
               paddingTop: space.md,
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: space.md
-            }}>
+              gap: space.md,
+            }}
+          >
             <View style={{ flex: 1 }}>
-              <Text style={{
+              <Text
+                style={{
                   color: colors.text,
                   fontSize: font.size.body,
-                  fontWeight: "700"
-                }}>{t("profile.useGithubLabel")}</Text>
-              <Text style={{
+                  fontWeight: "700",
+                }}
+              >
+                {t("profile.useGithubLabel")}
+              </Text>
+              <Text
+                style={{
                   color: colors.textFaint,
                   fontSize: font.size.small,
                   lineHeight: 18,
-                  marginTop: 2
-                }}>
+                  marginTop: 2,
+                }}
+              >
                 {t("profile.useGithubSub")}
               </Text>
             </View>
@@ -364,16 +473,22 @@ export default function ProfileScreen() {
         </Card>
 
         <Card>
-          <Text style={{
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.title,
-              fontWeight: "700"
-            }}>{t("profile.cvSection")}</Text>
-          <Text style={{
+              fontWeight: "700",
+            }}
+          >
+            {t("profile.cvSection")}
+          </Text>
+          <Text
+            style={{
               color: colors.textFaint,
               fontSize: font.size.small,
-              lineHeight: 18
-            }}>
+              lineHeight: 18,
+            }}
+          >
             {t("profile.cvSubtitleMobile")}
           </Text>
           <Button
@@ -383,29 +498,44 @@ export default function ProfileScreen() {
           />
           {!!profile?.cvTechs?.length && (
             <View style={{ gap: space.sm }}>
-              <View style={{
+              <View
+                style={{
                   flexDirection: "row",
                   alignItems: "center",
-                  justifyContent: "space-between"
-                }}>
-                <Text style={{
+                  justifyContent: "space-between",
+                }}
+              >
+                <Text
+                  style={{
                     color: colors.textBright,
                     fontSize: font.size.small,
-                    fontWeight: "700"
-                  }}>{t("profile.cvDetected")}</Text>
-                <TouchableOpacity onPress={() => cvTechsMutation.mutate([])} disabled={cvTechsMutation.isPending}>
-                  <Text style={{
+                    fontWeight: "700",
+                  }}
+                >
+                  {t("profile.cvDetected")}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => cvTechsMutation.mutate([])}
+                  disabled={cvTechsMutation.isPending}
+                >
+                  <Text
+                    style={{
                       color: colors.textFaint,
                       fontSize: font.size.small,
-                      fontWeight: "700"
-                    }}>{t("profile.cvClear")}</Text>
+                      fontWeight: "700",
+                    }}
+                  >
+                    {t("profile.cvClear")}
+                  </Text>
                 </TouchableOpacity>
               </View>
-              <View style={{
+              <View
+                style={{
                   flexDirection: "row",
                   flexWrap: "wrap",
-                  gap: space.sm
-                }}>
+                  gap: space.sm,
+                }}
+              >
                 {profile.cvTechs.map((tech) => (
                   <View
                     key={tech}
@@ -418,11 +548,15 @@ export default function ProfileScreen() {
                       borderColor: colors.accent,
                     }}
                   >
-                    <Text style={{
+                    <Text
+                      style={{
                         color: colors.accentBright,
                         fontSize: font.size.small,
-                        fontWeight: "700"
-                      }}>{tech}</Text>
+                        fontWeight: "700",
+                      }}
+                    >
+                      {tech}
+                    </Text>
                   </View>
                 ))}
               </View>
@@ -434,18 +568,29 @@ export default function ProfileScreen() {
 
         <Card>
           <Field label={t("profile.email")}>
-            <TextInput editable={false} value={profile?.email ?? ""} style={[inputStyle, { color: colors.textDim }]} />
+            <TextInput
+              editable={false}
+              value={profile?.email ?? ""}
+              style={[inputStyle, { color: colors.textDim }]}
+            />
           </Field>
 
-          <Text style={{
+          <Text
+            style={{
               color: colors.textFaint,
               fontSize: font.size.label,
-              fontWeight: "700"
-            }}>{`✓ ${t("profile.autosaveHint")}`}</Text>
+              fontWeight: "700",
+            }}
+          >{`✓ ${t("profile.autosaveHint")}`}</Text>
           {PROFILE_FIELDS.map((field) => (
-            <Field key={field.key} label={t(field.labelKey as Parameters<typeof t>[0])}>
+            <Field
+              key={field.key}
+              label={t(field.labelKey as Parameters<typeof t>[0])}
+            >
               <TextInput
-                ref={(input) => { inputs.current[field.key] = input; }}
+                ref={(input) => {
+                  inputs.current[field.key] = input;
+                }}
                 value={form[field.key]}
                 editable={!!profile}
                 onChangeText={(value) => changeField(field.key, value)}
@@ -460,38 +605,58 @@ export default function ProfileScreen() {
                 style={inputStyle}
               />
               {savedKey === field.key && (
-                <Text accessibilityLiveRegion="polite" style={{
+                <Text
+                  accessibilityLiveRegion="polite"
+                  style={{
                     color: colors.successBright,
                     fontSize: font.size.label,
-                    fontWeight: "700"
-                  }}>{t("profile.savedCheck")}</Text>
+                    fontWeight: "700",
+                  }}
+                >
+                  {t("profile.savedCheck")}
+                </Text>
               )}
               {fieldError?.key === field.key && (
-                <Text accessibilityRole="alert" style={{
+                <Text
+                  accessibilityRole="alert"
+                  style={{
                     color: colors.dangerBright,
-                    fontSize: font.size.label
-                  }}>{fieldError.message}</Text>
+                    fontSize: font.size.label,
+                  }}
+                >
+                  {fieldError.message}
+                </Text>
               )}
             </Field>
           ))}
         </Card>
 
         <Card>
-          <Text style={{
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.title,
-              fontWeight: "700"
-            }}>{t("profile.preferences")}</Text>
-          <Text style={{
+              fontWeight: "700",
+            }}
+          >
+            {t("profile.preferences")}
+          </Text>
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.body,
-              fontWeight: "700"
-            }}>{t("profile.language")}</Text>
-          <View style={{
+              fontWeight: "700",
+            }}
+          >
+            {t("profile.language")}
+          </Text>
+          <View
+            style={{
               flexDirection: "row",
               gap: space.sm,
-              flexWrap: "wrap"
-            }}>
+              flexWrap: "wrap",
+            }}
+          >
             {(Object.entries(LOCALE_LABELS) as [string, string][]).map(([code, label]) => {
               const active = locale === code;
               return (
@@ -510,25 +675,35 @@ export default function ProfileScreen() {
                   }}
                 >
                   {/* The language's own name: flag emoji don't render on every device. */}
-                  <Text style={{
+                  <Text
+                    style={{
                       fontSize: font.size.body,
                       fontWeight: "700",
-                      color: active ? colors.textBright : colors.textDim
-                    }}>{label}</Text>
+                      color: active ? colors.textBright : colors.textDim,
+                    }}
+                  >
+                    {label}
+                  </Text>
                 </TouchableOpacity>
               );
             })}
           </View>
-          <Text style={{
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.body,
-              fontWeight: "700"
-            }}>{t("profile.theme")}</Text>
-          <View style={{
+              fontWeight: "700",
+            }}
+          >
+            {t("profile.theme")}
+          </Text>
+          <View
+            style={{
               flexDirection: "row",
               gap: space.sm,
-              flexWrap: "wrap"
-            }}>
+              flexWrap: "wrap",
+            }}
+          >
             {THEME_PREFS.map((option) => {
               const active = themePref === option;
               return (
@@ -546,31 +721,45 @@ export default function ProfileScreen() {
                     backgroundColor: active ? alpha(colors.accent, 0.13) : "transparent",
                   }}
                 >
-                  <Text style={{
+                  <Text
+                    style={{
                       fontSize: font.size.body,
                       fontWeight: "700",
-                      color: active ? colors.textBright : colors.textDim
-                    }}>{t(THEME_LABEL_KEYS[option])}</Text>
+                      color: active ? colors.textBright : colors.textDim,
+                    }}
+                  >
+                    {t(THEME_LABEL_KEYS[option])}
+                  </Text>
                 </TouchableOpacity>
               );
             })}
           </View>
-          <View style={{
+          <View
+            style={{
               borderTopWidth: 1,
               borderTopColor: colors.border,
               paddingTop: space.md,
-              gap: space.xs
-            }}>
-            <Text style={{
+              gap: space.xs,
+            }}
+          >
+            <Text
+              style={{
                 color: colors.textBright,
                 fontSize: font.size.body,
-                fontWeight: "700"
-              }}>{t("profile.resetTitle")}</Text>
-            <Text style={{
+                fontWeight: "700",
+              }}
+            >
+              {t("profile.resetTitle")}
+            </Text>
+            <Text
+              style={{
                 color: colors.textFaint,
                 fontSize: font.size.small,
-                lineHeight: 18
-              }}>{t("profile.resetSub")}</Text>
+                lineHeight: 18,
+              }}
+            >
+              {t("profile.resetSub")}
+            </Text>
             <TouchableOpacity
               onPress={resetScores}
               disabled={!profile || resetMutation.isPending}
@@ -584,20 +773,26 @@ export default function ProfileScreen() {
                 opacity: !profile || resetMutation.isPending ? 0.5 : 1,
               }}
             >
-              <Text style={{
+              <Text
+                style={{
                   color: colors.dangerBright,
                   fontSize: font.size.body,
-                  fontWeight: "700"
-                }}>
+                  fontWeight: "700",
+                }}
+              >
                 {resetMutation.isPending ? t("profile.resetting") : t("profile.resetScore")}
               </Text>
             </TouchableOpacity>
             {resetMutation.isSuccess && (
-              <Text style={{
+              <Text
+                style={{
                   color: colors.successBright,
                   fontSize: font.size.small,
-                  fontWeight: "700"
-                }}>{t("profile.scoreReset")}</Text>
+                  fontWeight: "700",
+                }}
+              >
+                {t("profile.scoreReset")}
+              </Text>
             )}
           </View>
         </Card>
@@ -617,21 +812,33 @@ export default function ProfileScreen() {
           }}
         >
           <View>
-            <Text style={{
+            <Text
+              style={{
                 color: colors.textBright,
                 fontSize: font.size.body,
-                fontWeight: "700"
-              }}>{t("about.profileLinkTitle")}</Text>
-            <Text style={{
+                fontWeight: "700",
+              }}
+            >
+              {t("about.profileLinkTitle")}
+            </Text>
+            <Text
+              style={{
                 color: colors.textFaint,
                 fontSize: font.size.small,
-                marginTop: 2
-              }}>{t("about.profileLinkSubtitle")}</Text>
+                marginTop: 2,
+              }}
+            >
+              {t("about.profileLinkSubtitle")}
+            </Text>
           </View>
-          <Text style={{
+          <Text
+            style={{
               color: colors.textFaint,
-              fontSize: font.size.titleLg
-            }}>›</Text>
+              fontSize: font.size.titleLg,
+            }}
+          >
+            ›
+          </Text>
         </TouchableOpacity>
       </ScrollView>
     </Screen>
@@ -642,7 +849,7 @@ function githubUrlFromIdentities(identities: { provider?: string; identity_data?
   const github = identities.find((identity) => identity.provider === "github");
   const data = github?.identity_data ?? {};
   const username = [data.user_name, data.preferred_username, data.login].find(
-    (value): value is string => typeof value === "string" && value.trim().length > 0
+    (value): value is string => typeof value === "string" && value.trim().length > 0,
   );
   return username ? `https://github.com/${username}` : "";
 }

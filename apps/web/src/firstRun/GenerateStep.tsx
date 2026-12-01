@@ -26,7 +26,15 @@ export type Landing = { page: string; scenarioId: string | null; boardId?: strin
 
 // Keep the plan as the outcome; offer practice without it only after a failure.
 // Unmounting discards late responses and stops further writes.
-export function GenerateStep({ state, profile, onLand }: { state: WizardState; profile: User | null; onLand: (landing: Landing) => void }) {
+export function GenerateStep({
+  state,
+  profile,
+  onLand,
+}: {
+  state: WizardState;
+  profile: User | null;
+  onLand: (landing: Landing) => void;
+}) {
   const queryClient = useQueryClient();
   const heading = useRef<HTMLHeadingElement>(null);
   const [phase, setPhase] = useState<"writing" | "saving" | "error">("writing");
@@ -39,7 +47,10 @@ export function GenerateStep({ state, profile, onLand }: { state: WizardState; p
   const operation = useRef<"writing" | "saving" | null>(null);
   const departed = useRef(false);
   const retryLeft = useCountdown(error?.retryAfter ?? null);
-  const retryTime = retryLeft > 60 && error?.retryAt ? new Date(error.retryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : null;
+  const retryTime =
+    retryLeft > 60 && error?.retryAt
+      ? new Date(error.retryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" })
+      : null;
   const goal = state.goal || "explore";
   const label = playbookLabel({ role: state.role, goal });
 
@@ -50,8 +61,13 @@ export function GenerateStep({ state, profile, onLand }: { state: WizardState; p
     const techs = prepPlanTechs(state);
     if (techs.length) writePrepPlan({ name: label, deadline: "", techs });
     // Only a published plan has stories and a board to point at; skipping setup lands on the normal dashboard.
-    if (progress.current.scenarioId) startPrepFocus({ scenarioId: progress.current.scenarioId, boardId: progress.current.boardId ?? null });
-    onLand({ page: landingFor(goal), scenarioId: progress.current.scenarioId, boardId: progress.current.boardId ?? null });
+    if (progress.current.scenarioId)
+      startPrepFocus({ scenarioId: progress.current.scenarioId, boardId: progress.current.boardId ?? null });
+    onLand({
+      page: landingFor(goal),
+      scenarioId: progress.current.scenarioId,
+      boardId: progress.current.boardId ?? null,
+    });
   };
 
   // Same publish path as Profile: artifacts and the active manifest land together, or not at all.
@@ -65,7 +81,15 @@ export function GenerateStep({ state, profile, onLand }: { state: WizardState; p
     const manifest = await api.publishPreparationPlaybook({
       generationId: generationId.current,
       expectedGenerationId: current?.activePlaybook?.generationId ?? null,
-      snapshot: snapshotFor({ targetRole: saved.profilePatch.targetRole, goalTechs: saved.profilePatch.goalTechs, favoriteTechs: saved.profilePatch.favoriteTechs }, { goal: saved.goal, brief: saved.brief }, getLocale()),
+      snapshot: snapshotFor(
+        {
+          targetRole: saved.profilePatch.targetRole,
+          goalTechs: saved.profilePatch.goalTechs,
+          favoriteTechs: saved.profilePatch.favoriteTechs,
+        },
+        { goal: saved.goal, brief: saved.brief },
+        getLocale(),
+      ),
       label,
       playbook: publishablePlaybook(playbook.current!) as never,
     });
@@ -107,11 +131,17 @@ export function GenerateStep({ state, profile, onLand }: { state: WizardState; p
   };
 
   const fail = (code: string, retryAfter: number | null) => {
-    setError({ key: playbook.current ? "firstRun.error.save" : ERROR_KEYS[code] ?? "firstRun.error.generic", retryAfter, retryAt: retryAfter ? Date.now() + retryAfter * 1000 : null });
+    setError({
+      key: playbook.current ? "firstRun.error.save" : (ERROR_KEYS[code] ?? "firstRun.error.generic"),
+      retryAfter,
+      retryAt: retryAfter ? Date.now() + retryAfter * 1000 : null,
+    });
     setPhase("error");
   };
 
-  useEffect(() => { heading.current?.focus(); }, [phase]);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [phase]);
 
   useEffect(() => {
     let mounted = true;
@@ -150,44 +180,84 @@ export function GenerateStep({ state, profile, onLand }: { state: WizardState; p
   };
 
   return (
-    <div style={{
+    <div
+      style={{
         display: "flex",
         flexDirection: "column",
-        gap: space.xl
-      }}>
-      <h1 ref={heading} tabIndex={-1} style={{
+        gap: space.xl,
+      }}
+    >
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        style={{
           margin: 0,
           fontSize: font.size.display,
           fontWeight: 800,
           color: colors.textBright,
-          outline: "none"
-        }}>
-        {t(phase === "error" ? (playbook.current ? "firstRun.generate.saveErrorTitle" : "firstRun.generate.errorTitle") : "firstRun.generate.title")}
+          outline: "none",
+        }}
+      >
+        {t(
+          phase === "error"
+            ? playbook.current
+              ? "firstRun.generate.saveErrorTitle"
+              : "firstRun.generate.errorTitle"
+            : "firstRun.generate.title",
+        )}
       </h1>
       {(phase === "writing" || phase === "saving") && <PoeWalk saving={phase === "saving"} />}
       {error && <ErrorText>{t(error.key as Key)}</ErrorText>}
-      {phase === "error" && <div style={{
-          display: "flex",
-          gap: space.md,
-          flexWrap: "wrap"
-        }}>
-        <button type="button" onClick={run} disabled={retryLeft > 0} style={primaryBtn(retryLeft === 0)}>
-          {retryTime ? t("firstRun.generate.retryAt", { time: retryTime }) : retryLeft > 0 ? t("firstRun.generate.retryIn", { seconds: retryLeft }) : t("firstRun.generate.retry")}
-        </button>
-        <button type="button" onClick={instead} style={ghostBtn}>
-          {t("firstRun.generate.instead")}
-        </button>
-      </div>}
-      {(phase === "writing" || phase === "saving") && <p role="status" style={{
-        margin: 0,
-        color: colors.textDim,
-        fontSize: font.size.body
-      }}>{t(phase === "saving" ? "firstRun.generate.finishing" : "firstRun.generate.waitHint")}</p>}
+      {phase === "error" && (
+        <div
+          style={{
+            display: "flex",
+            gap: space.md,
+            flexWrap: "wrap",
+          }}
+        >
+          <button
+            type="button"
+            onClick={run}
+            disabled={retryLeft > 0}
+            style={primaryBtn(retryLeft === 0)}
+          >
+            {retryTime
+              ? t("firstRun.generate.retryAt", { time: retryTime })
+              : retryLeft > 0
+                ? t("firstRun.generate.retryIn", { seconds: retryLeft })
+                : t("firstRun.generate.retry")}
+          </button>
+          <button
+            type="button"
+            onClick={instead}
+            style={ghostBtn}
+          >
+            {t("firstRun.generate.instead")}
+          </button>
+        </div>
+      )}
+      {(phase === "writing" || phase === "saving") && (
+        <p
+          role="status"
+          style={{
+            margin: 0,
+            color: colors.textDim,
+            fontSize: font.size.body,
+          }}
+        >
+          {t(phase === "saving" ? "firstRun.generate.finishing" : "firstRun.generate.waitHint")}
+        </p>
+      )}
       {phase === "writing" && slow && (
-        <button type="button" onClick={skipWait} style={{
+        <button
+          type="button"
+          onClick={skipWait}
+          style={{
             ...ghostBtn,
-            alignSelf: "flex-start"
-          }}>
+            alignSelf: "flex-start",
+          }}
+        >
           {t("firstRun.generate.instead")}
         </button>
       )}

@@ -247,8 +247,12 @@
 }
 
 @keyframes helpTipGrow {
-  from { transform: scale(1); }
-  to { transform: scale(1.04); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
 }
 
 /* The tools and the style panel share one line, wrapping only when the row runs out of room. */

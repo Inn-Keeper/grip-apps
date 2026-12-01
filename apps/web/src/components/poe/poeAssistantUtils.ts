@@ -2,11 +2,7 @@ export const POE_ASSISTANT_VISIBLE_KEY = "grip.poeAssistantVisible";
 export const POE_ASSISTANT_PREF_EVENT = "grip:poe-assistant-preference";
 
 export const POE_PHRASES = {
-  idle: [
-    "One skill at a time, friend.",
-    "Back to the practice board.",
-    "Your next role is in there somewhere.",
-  ],
+  idle: ["One skill at a time, friend.", "Back to the practice board.", "Your next role is in there somewhere."],
   correct: [
     "Correct. I was prepared to pretend to be surprised.",
     "Good. The question has been humbled.",
@@ -17,11 +13,7 @@ export const POE_PHRASES = {
     "Incorrect. The path remains annoyed but open.",
     "No. But it was a very confident no.",
   ],
-  levelUp: [
-    "Rank up. Try to look surprised.",
-    "The ladder moved. You moved faster.",
-    "Progress, with witnesses.",
-  ],
+  levelUp: ["Rank up. Try to look surprised.", "The ladder moved. You moved faster.", "Progress, with witnesses."],
   thinking: [
     "Think it through. Then make it fear you.",
     "The answer is hiding in plain sight. Rude of it.",

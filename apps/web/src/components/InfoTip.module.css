@@ -13,8 +13,13 @@
   opacity: 0.8;
 }
 .button:hover,
-.button:focus-visible { opacity: 1; }
-.button:focus-visible { outline: 2px solid var(--tip-focus); outline-offset: 1px; }
+.button:focus-visible {
+  opacity: 1;
+}
+.button:focus-visible {
+  outline: 2px solid var(--tip-focus);
+  outline-offset: 1px;
+}
 
 /* Native popover: tap outside or Escape closes it. Without anchor positioning it opens
    centered on screen (the browser default); with it, right under the ⓘ. */
@@ -42,6 +47,9 @@
        and above when there's no room below. (A centered default gets pressed against the
        screen edge instead of falling back.) */
     position-area: bottom span-right;
-    position-try-fallbacks: bottom span-left, top span-right, top span-left;
+    position-try-fallbacks:
+      bottom span-left,
+      top span-right,
+      top span-left;
   }
 }

@@ -137,8 +137,16 @@
 }
 
 @keyframes typingDot {
-  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-3px); }
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 .error {
@@ -208,7 +216,9 @@
 @media (min-width: 1181px) and (min-height: 501px) and (hover: hover) and (pointer: fine) {
   .panelBesideMascot {
     right: auto;
-    left: calc(max(clamp(14px, 2.2vw, 30px), calc((100% - var(--page-max, 100%)) / 2 + 24px)) + clamp(150px, 12vw, 180px) + 12px);
+    left: calc(
+      max(clamp(14px, 2.2vw, 30px), calc((100% - var(--page-max, 100%)) / 2 + 24px)) + clamp(150px, 12vw, 180px) + 12px
+    );
     bottom: calc(max(22px, env(safe-area-inset-bottom)) + var(--poe-lift, 0px));
   }
 }

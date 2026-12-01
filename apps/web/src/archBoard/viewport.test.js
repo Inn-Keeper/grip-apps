@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MAX_SCALE, centeringShift, clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import {
+  MAX_SCALE,
+  centeringShift,
+  clampView,
+  edgeVelocity,
+  fitView,
+  nextZoomStop,
+  normalizeWheel,
+  screenToBoard,
+  wheelZoomFactor,
+  zoomAt,
+} from "./viewport.js";
 
 test("zooming keeps the board point under the anchor fixed", () => {
   const view = { scale: 1, x: 30, y: -20 };
@@ -39,7 +50,14 @@ test("fit centers the nodes and never enlarges small boards", () => {
 });
 
 test("fit shrinks wide boards to the viewport", () => {
-  const view = fitView([{ x: 0, y: 0 }, { x: 1900, y: 0 }], { width: 800, height: 600 }, { width: 100, height: 50 });
+  const view = fitView(
+    [
+      { x: 0, y: 0 },
+      { x: 1900, y: 0 },
+    ],
+    { width: 800, height: 600 },
+    { width: 100, height: 50 },
+  );
   assert.ok(view.scale < 1);
 });
 
@@ -48,7 +66,11 @@ test("the board always covers the canvas: no pan past its edges, no zoom below f
   const size = { width: 800, height: 600 };
   assert.deepEqual(clampView({ scale: 1, x: 120, y: 40 }, size, world), { scale: 1, x: 0, y: 0 });
   assert.deepEqual(clampView({ scale: 1, x: -5000, y: -5000 }, size, world), { scale: 1, x: -3200, y: -2400 });
-  assert.deepEqual(clampView({ scale: 0.25, x: -50, y: 0 }, { width: 1400, height: 900 }, world), { scale: 0.35, x: 0, y: 0 });
+  assert.deepEqual(clampView({ scale: 0.25, x: -50, y: 0 }, { width: 1400, height: 900 }, world), {
+    scale: 0.35,
+    x: 0,
+    y: 0,
+  });
   assert.deepEqual(clampView({ scale: 1, x: -300, y: -200 }, size, world), { scale: 1, x: -300, y: -200 });
 });
 

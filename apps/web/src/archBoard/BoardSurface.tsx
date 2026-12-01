@@ -22,7 +22,19 @@ type Props = {
 };
 
 // The pannable, zoomable board: a plain sunken plane with the world layer inside it.
-export function BoardSurface({ canvasRef, view, fullscreen, onPointerMove, onPointerUp, onPointerCancel, onCanvasClick, onCanvasDoubleClick, textTool, controls, children }: Props) {
+export function BoardSurface({
+  canvasRef,
+  view,
+  fullscreen,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onCanvasClick,
+  onCanvasDoubleClick,
+  textTool,
+  controls,
+  children,
+}: Props) {
   return (
     <div
       ref={canvasRef}
@@ -38,7 +50,10 @@ export function BoardSurface({ canvasRef, view, fullscreen, onPointerMove, onPoi
       onDoubleClick={(e) => onCanvasDoubleClick((e.target as HTMLElement).dataset.boardSurface === "true", e)}
       // The canvas clips but can still be scrolled by the browser to reveal focused or typed text,
       // which shifts the board and its toolbars; panning is the view's job, so pin it.
-      onScroll={(e) => { e.currentTarget.scrollLeft = 0; e.currentTarget.scrollTop = 0; }}
+      onScroll={(e) => {
+        e.currentTarget.scrollLeft = 0;
+        e.currentTarget.scrollTop = 0;
+      }}
       style={{
         position: "relative",
         minWidth: 0,

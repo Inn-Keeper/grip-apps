@@ -61,7 +61,10 @@ export function buildGradeFacts(scenario, nodes = [], result) {
     }),
     checks_passed: labelsWhere(true),
     checks_failed: labelsWhere(false),
-    node_types: [...new Set(nodes.filter((node) => !isFreeType(node.type)).map((node) => node.type))].slice(0, MAX_FACT_LIST),
+    node_types: [...new Set(nodes.filter((node) => !isFreeType(node.type)).map((node) => node.type))].slice(
+      0,
+      MAX_FACT_LIST,
+    ),
     partition_keys: nodes
       .map((node) => node.partitionKey?.trim())
       .filter(Boolean)
@@ -72,9 +75,7 @@ export function buildGradeFacts(scenario, nodes = [], result) {
 
 /** Every section the service expects, blanks included. */
 export function gradeSections(sections = {}) {
-  return Object.fromEntries(
-    TALK_TRACK_SECTIONS.map(({ id }) => [id, sections[id] ?? ""])
-  );
+  return Object.fromEntries(TALK_TRACK_SECTIONS.map(({ id }) => [id, sections[id] ?? ""]));
 }
 
 /**

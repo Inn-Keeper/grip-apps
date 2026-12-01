@@ -32,20 +32,29 @@ export function useSavedBoardsQuery(enabled = true) {
 
 export function useLoadBoard() {
   const queryClient = useQueryClient();
-  return (id: string) => queryClient.fetchQuery({ queryKey: archBoardQueryKeys.board(id), queryFn: () => api.getBoard(id), staleTime: 0 });
+  return (id: string) =>
+    queryClient.fetchQuery({ queryKey: archBoardQueryKeys.board(id), queryFn: () => api.getBoard(id), staleTime: 0 });
 }
 
 export function useSaveBoardMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ board, draftId, expected }: { board: SavedBoard; draftId: string | null; expected?: SavedBoard }) => api.upsertBoard(board, draftId, expected),
+    mutationFn: ({ board, draftId, expected }: { board: SavedBoard; draftId: string | null; expected?: SavedBoard }) =>
+      api.upsertBoard(board, draftId, expected),
     onSuccess: (board: SavedBoard) => {
       if (board.id) queryClient.setQueryData(archBoardQueryKeys.board(board.id), board);
       queryClient.invalidateQueries({ queryKey: archBoardQueryKeys.boardOverviews });
       queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards, (current) => {
         if (!current || !board.id) return current;
-        const summary: BoardSummary = { id: board.id, title: board.title, scenarioId: board.scenarioId, storyId: board.storyId ?? null,
-          shareToken: board.shareToken ?? null, createdAt: board.createdAt ?? new Date().toISOString(), updatedAt: board.updatedAt ?? new Date().toISOString() };
+        const summary: BoardSummary = {
+          id: board.id,
+          title: board.title,
+          scenarioId: board.scenarioId,
+          storyId: board.storyId ?? null,
+          shareToken: board.shareToken ?? null,
+          createdAt: board.createdAt ?? new Date().toISOString(),
+          updatedAt: board.updatedAt ?? new Date().toISOString(),
+        };
         return [summary, ...current.filter((item) => item.id !== board.id)];
       });
     },
@@ -63,7 +72,8 @@ export const talkGradeEnabled = Boolean(api.talkGrade);
 export function useGradingStatusQuery() {
   return useQuery({
     queryKey: archBoardQueryKeys.gradingStatus,
-    queryFn: async () => anchorGradingStatus(await api.talkGrade!.getGradingStatus() as GradingStatus) as GradingStatus,
+    queryFn: async () =>
+      anchorGradingStatus((await api.talkGrade!.getGradingStatus()) as GradingStatus) as GradingStatus,
     refetchInterval: (query) => gradingRefreshInterval(query.state.data),
     enabled: talkGradeEnabled,
     // A limit lapses on its own, so a stale "unavailable" must not stick.
@@ -78,7 +88,12 @@ export function useGradingStatusQuery() {
 export function useGradeTalkTrackMutation(onGraded: (result: TalkGradeResult) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { boardId: string; facts: object; sections: Record<string, string>; selfRating: number | null }) => {
+    mutationFn: async (input: {
+      boardId: string;
+      facts: object;
+      sections: Record<string, string>;
+      selfRating: number | null;
+    }) => {
       const client = api.talkGrade;
       if (!client) throw new Error("talkGrade: VITE_AI_URL is not configured");
       return (await client.gradeTalkTrack(input)) as TalkGradeResult;
@@ -95,8 +110,10 @@ export function useShareBoardMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, enable }: { id: string; enable: boolean }) => api.setBoardSharing(id, enable),
-    onSuccess: (token, variables) => queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards,
-      (current) => current?.map((item) => item.id === variables.id ? { ...item, shareToken: token } : item)),
+    onSuccess: (token, variables) =>
+      queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards, (current) =>
+        current?.map((item) => (item.id === variables.id ? { ...item, shareToken: token } : item)),
+      ),
   });
 }
 
@@ -108,7 +125,9 @@ export function useDeleteBoardMutation(onDeleted: (id: string) => void) {
       onDeleted(id);
       queryClient.removeQueries({ queryKey: archBoardQueryKeys.board(id) });
       queryClient.invalidateQueries({ queryKey: archBoardQueryKeys.boardOverviews });
-      queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards, (current) => current?.filter((item) => item.id !== id));
+      queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards, (current) =>
+        current?.filter((item) => item.id !== id),
+      );
     },
   });
 }
@@ -147,7 +166,11 @@ export function useGradeFollowupsMutation(onGraded: (round: FollowupRound) => vo
       const graded = (await client.gradeFollowups(input)) as FollowupGrades;
       return {
         score: graded.score,
-        items: input.followups.map((item, i) => ({ ...item, verdict: graded.answers[i]?.verdict ?? "missing", gap: graded.answers[i]?.gap ?? "" })),
+        items: input.followups.map((item, i) => ({
+          ...item,
+          verdict: graded.answers[i]?.verdict ?? "missing",
+          gap: graded.answers[i]?.gap ?? "",
+        })),
       };
     },
     onSuccess: onGraded,

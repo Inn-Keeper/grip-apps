@@ -62,11 +62,13 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
         gap: 12,
       }}
     >
-      <label style={{
+      <label
+        style={{
           display: "flex",
           flexDirection: "column",
-          gap: 4
-        }}>
+          gap: 4,
+        }}
+      >
         <span style={labelStyle}>{t("board.form.name")}</span>
         <input
           style={inputStyle}
@@ -76,18 +78,20 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
           autoFocus
         />
       </label>
-      <label style={{
+      <label
+        style={{
           display: "flex",
           flexDirection: "column",
-          gap: 4
-        }}>
+          gap: 4,
+        }}
+      >
         <span style={labelStyle}>{t("board.form.brief")}</span>
         <textarea
           style={{
             ...inputStyle,
             minHeight: 52,
             resize: "vertical" as const,
-            lineHeight: 1.5
+            lineHeight: 1.5,
           }}
           value={brief}
           onChange={(event) => setBrief(event.target.value)}
@@ -95,15 +99,21 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
       </label>
 
       <div>
-        <div style={{
+        <div
+          style={{
             ...labelStyle,
-            marginBottom: 6
-          }}>{t("board.form.requiredNodes")}</div>
-        <div style={{
+            marginBottom: 6,
+          }}
+        >
+          {t("board.form.requiredNodes")}
+        </div>
+        <div
+          style={{
             display: "flex",
             flexWrap: "wrap",
-            gap: 6
-          }}>
+            gap: 6,
+          }}
+        >
           {NODE_TYPES.map((spec) => {
             const active = requiredNodes.includes(spec.type);
             return (
@@ -124,7 +134,11 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
                   fontWeight: 600,
                 }}
               >
-                <BrandIcon name={nodeIconName(spec.type)} color={TYPE_COLORS[spec.type]} size={12} />
+                <BrandIcon
+                  name={nodeIconName(spec.type)}
+                  color={TYPE_COLORS[spec.type]}
+                  size={12}
+                />
                 {spec.label}
               </button>
             );
@@ -133,28 +147,41 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
       </div>
 
       <div>
-        <div style={{
+        <div
+          style={{
             ...labelStyle,
-            marginBottom: 6
-          }}>{t("board.form.requiredEdges")}</div>
-        <div style={{
+            marginBottom: 6,
+          }}
+        >
+          {t("board.form.requiredEdges")}
+        </div>
+        <div
+          style={{
             display: "flex",
             flexDirection: "column",
-            gap: 6
-          }}>
+            gap: 6,
+          }}
+        >
           {requiredEdges.map((edge, index) => (
-            <div key={index} style={{
+            <div
+              key={index}
+              style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 8
-              }}>
+                gap: 8,
+              }}
+            >
               <Combobox
                 value={edge.from}
                 options={nodeTypeOptions}
                 onChange={(value) => setEdgeAt(index, "from", value)}
                 style={{ flex: 1 }}
               />
-              <BrandIcon name="arrowRight" color={colors.textFaint} size={12} />
+              <BrandIcon
+                name="arrowRight"
+                color={colors.textFaint}
+                size={12}
+              />
               <Combobox
                 value={edge.to}
                 options={nodeTypeOptions}
@@ -169,10 +196,14 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
                   border: "none",
                   cursor: "pointer",
                   display: "flex",
-                  padding: 4
+                  padding: 4,
                 }}
               >
-                <BrandIcon name="close" color={colors.textFaint} size={11} />
+                <BrandIcon
+                  name="close"
+                  color={colors.textFaint}
+                  size={11}
+                />
               </button>
             </div>
           ))}
@@ -195,17 +226,25 @@ export function ScenarioForm({ onSave, onCancel, saving, error, initial }: Scena
         </div>
       </div>
 
-      {error && <p style={{
-          margin: 0,
-          fontSize: font.size.small,
-          color: colors.dangerBright
-        }}>Save failed: {error.message}</p>}
+      {error && (
+        <p
+          style={{
+            margin: 0,
+            fontSize: font.size.small,
+            color: colors.dangerBright,
+          }}
+        >
+          Save failed: {error.message}
+        </p>
+      )}
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           gap: 8,
-          justifyContent: "flex-end"
-        }}>
+          justifyContent: "flex-end",
+        }}
+      >
         <button
           onClick={onCancel}
           style={{

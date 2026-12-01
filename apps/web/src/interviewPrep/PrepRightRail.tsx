@@ -18,7 +18,19 @@ import { HeadlineMetric } from "../components/HeadlineMetric";
 import styles from "./InterviewPrep.module.css";
 
 // Status first (readiness, rank), then signal, then the practice settings folded away.
-export function PrepRightRail({ accuracy, level, onLevel, readiness, scores, summary, quizSize, poolSize, onQuizSize, autoNext, onAutoNext }: {
+export function PrepRightRail({
+  accuracy,
+  level,
+  onLevel,
+  readiness,
+  scores,
+  summary,
+  quizSize,
+  poolSize,
+  onQuizSize,
+  autoNext,
+  onAutoNext,
+}: {
   accuracy: AccuracyPoint[];
   level: string;
   onLevel: (key: string) => void;
@@ -58,40 +70,91 @@ export function PrepRightRail({ accuracy, level, onLevel, readiness, scores, sum
         {isDemo && <p className={styles.sampleNote}>{t("demo.sampleProgress")}</p>}
         {readiness && (
           // The screen's headline: how ready the chosen set of techs is. Untested techs count as 0.
-          <HeadlineMetric label={readiness.label} value={readiness.pct} unit="%" pct={readiness.pct} hint={t("prep.readinessHint", { count: readiness.count })} info={t("prep.readinessInfo")} />
+          <HeadlineMetric
+            label={readiness.label}
+            value={readiness.pct}
+            unit="%"
+            pct={readiness.pct}
+            hint={t("prep.readinessHint", { count: readiness.count })}
+            info={t("prep.readinessInfo")}
+          />
         )}
         <WorkspaceTitle
-          icon={<BrandIcon name="rank" color={colors.accentBright} size={17} />}
+          icon={
+            <BrandIcon
+              name="rank"
+              color={colors.accentBright}
+              size={17}
+            />
+          }
           title={t(`enum.rank.${rank.name}` as Parameters<typeof t>[0])}
           subtitle={t("prep.xpEarned", { xp: scores.xp })}
         />
-        <GlowBar pct={progress} flash={gained} marginTop={14} />
-        <div style={{
+        <GlowBar
+          pct={progress}
+          flash={gained}
+          marginTop={14}
+        />
+        <div
+          style={{
             display: "flex",
             justifyContent: "space-between",
             gap: 10,
             marginTop: 9,
             color: colors.textFaint,
-            fontSize: font.size.label
-          }}>
+            fontSize: font.size.label,
+          }}
+        >
           <span>{t("prep.answered", { count: summary.attempts })}</span>
-          <span>{next ? t("prep.xpToNext", { xp: next.min - scores.xp, rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]) }) : t("prep.topRank")}</span>
+          <span>
+            {next
+              ? t("prep.xpToNext", {
+                  xp: next.min - scores.xp,
+                  rank: t(`enum.rank.${next.name}` as Parameters<typeof t>[0]),
+                })
+              : t("prep.topRank")}
+          </span>
         </div>
       </WorkspacePanel>
 
-      <AccuracyChart points={accuracy} compact />
+      <AccuracyChart
+        points={accuracy}
+        compact
+      />
 
       <WorkspacePanel>
         <WorkspaceTitle
-          icon={<BrandIcon name="accuracy" color={colors.successBright} size={17} />}
+          icon={
+            <BrandIcon
+              name="accuracy"
+              color={colors.successBright}
+              size={17}
+            />
+          }
           title={t("prep.signal")}
         />
-        <p style={{
-          color: colors.textFaint,
-          fontSize: font.size.small
-        }}>{t("prep.signalHint", { pct: ACCURACY_GOOD_PCT })}</p>
-        <RailList title={t("prep.strongest2")} icon="arrowUp" items={strongest} empty={t(summary.attempts ? "prep.strengthEmpty" : "prep.signalEmpty")} color={colors.successBright ?? ""} />
-        <RailList title={t("prep.needsReps")} icon="arrowDown" items={weakest} empty={t(summary.attempts ? "prep.gapsEmpty" : "prep.signalEmpty")} color={colors.warningBright ?? ""} />
+        <p
+          style={{
+            color: colors.textFaint,
+            fontSize: font.size.small,
+          }}
+        >
+          {t("prep.signalHint", { pct: ACCURACY_GOOD_PCT })}
+        </p>
+        <RailList
+          title={t("prep.strongest2")}
+          icon="arrowUp"
+          items={strongest}
+          empty={t(summary.attempts ? "prep.strengthEmpty" : "prep.signalEmpty")}
+          color={colors.successBright ?? ""}
+        />
+        <RailList
+          title={t("prep.needsReps")}
+          icon="arrowDown"
+          items={weakest}
+          empty={t(summary.attempts ? "prep.gapsEmpty" : "prep.signalEmpty")}
+          color={colors.warningBright ?? ""}
+        />
       </WorkspacePanel>
 
       {/* Native disclosure, one card: the summary keeps the current values visible while
@@ -99,101 +162,179 @@ export function PrepRightRail({ accuracy, level, onLevel, readiness, scores, sum
       <details
         open
         className={styles.settings}
-        style={{
-          "--settings-focus": colors.accentBright,
-          "--settings-divider": colors.borderSoft,
-          background: colors.surface, border: `1px solid ${colors.borderSoft}`, borderRadius: 8, boxShadow: shadow.card,
-        } as React.CSSProperties}
+        style={
+          {
+            "--settings-focus": colors.accentBright,
+            "--settings-divider": colors.borderSoft,
+            background: colors.surface,
+            border: `1px solid ${colors.borderSoft}`,
+            borderRadius: 8,
+            boxShadow: shadow.card,
+          } as React.CSSProperties
+        }
       >
         <summary className={styles.settingsSummary}>
-          <BrandIcon name="drill" color={colors.accentBright} size={17} />
-          <span style={{
+          <BrandIcon
+            name="drill"
+            color={colors.accentBright}
+            size={17}
+          />
+          <span
+            style={{
               flex: 1,
-              minWidth: 0
-            }}>
-            <span style={{
+              minWidth: 0,
+            }}
+          >
+            <span
+              style={{
                 display: "block",
                 color: colors.textBright,
                 fontSize: font.size.body,
-                fontWeight: 800
-              }}>{t("prep.practiceSettings")}</span>
-            <span style={{
+                fontWeight: 800,
+              }}
+            >
+              {t("prep.practiceSettings")}
+            </span>
+            <span
+              style={{
                 display: "block",
                 marginTop: 4,
                 color: colors.textFaint,
-                fontSize: font.size.label
-              }}>
-              {t("prep.settingsSummary", { level: difficultyByKey(level)?.label ?? level, size: quizSize ?? t("prep.all") })}
+                fontSize: font.size.label,
+              }}
+            >
+              {t("prep.settingsSummary", {
+                level: difficultyByKey(level)?.label ?? level,
+                size: quizSize ?? t("prep.all"),
+              })}
               {autoNext && <span style={{ whiteSpace: "nowrap" }}>{` · ${t("prep.autoNext")}`}</span>}
             </span>
           </span>
-          <span className={styles.settingsChevron} aria-hidden="true">
-            <BrandIcon name="arrowDown" color={colors.textDim} size={14} />
+          <span
+            className={styles.settingsChevron}
+            aria-hidden="true"
+          >
+            <BrandIcon
+              name="arrowDown"
+              color={colors.textDim}
+              size={14}
+            />
           </span>
         </summary>
         <div className={styles.settingsBody}>
-          <LevelSelector level={level} onLevel={onLevel} />
-          <QuizSizeSelector quizSize={quizSize} poolSize={poolSize} onQuizSize={onQuizSize} />
-          <AutoNextToggle autoNext={autoNext} onAutoNext={onAutoNext} />
+          <LevelSelector
+            level={level}
+            onLevel={onLevel}
+          />
+          <QuizSizeSelector
+            quizSize={quizSize}
+            poolSize={poolSize}
+            onQuizSize={onQuizSize}
+          />
+          <AutoNextToggle
+            autoNext={autoNext}
+            onAutoNext={onAutoNext}
+          />
         </div>
       </details>
     </>
   );
 }
 
-function RailList({ color, empty, icon, items, title }: { color: string; empty: string; icon: string; items: { tech: string; acc: number; n: number }[]; title: string }) {
+function RailList({
+  color,
+  empty,
+  icon,
+  items,
+  title,
+}: {
+  color: string;
+  empty: string;
+  icon: string;
+  items: { tech: string; acc: number; n: number }[];
+  title: string;
+}) {
   return (
     <div style={{ marginTop: 14 }}>
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: 6,
           color: colors.textDim,
           fontSize: font.size.label,
           fontWeight: 800,
-          marginBottom: 8
-        }}>
-        <BrandIcon name={icon} color={color} size={12} />
+          marginBottom: 8,
+        }}
+      >
+        <BrandIcon
+          name={icon}
+          color={color}
+          size={12}
+        />
         {title}
       </div>
       {items.length === 0 ? (
-        <p style={{
+        <p
+          style={{
             margin: 0,
             color: colors.textFaint,
             fontSize: font.size.label,
-            lineHeight: 1.5
-          }}>{empty}</p>
+            lineHeight: 1.5,
+          }}
+        >
+          {empty}
+        </p>
       ) : (
-        <div style={{
+        <div
+          style={{
             display: "flex",
             flexDirection: "column",
-            gap: 7
-          }}>
+            gap: 7,
+          }}
+        >
           {items.map((item, index) => (
-            <div key={item.tech} style={{
+            <div
+              key={item.tech}
+              style={{
                 display: "flex",
                 justifyContent: "space-between",
                 gap: 10,
-                fontSize: font.size.small
-              }}>
-              <span style={{
+                fontSize: font.size.small,
+              }}
+            >
+              <span
+                style={{
                   color: colors.text,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
-                  whiteSpace: "nowrap"
-                }}>
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {item.tech}
-                <span style={{
-                  display: "block",
-                  color: colors.textFaint,
-                  fontSize: font.size.label
-                }}>{t("prep.answered", { count: item.n })}</span>
+                <span
+                  style={{
+                    display: "block",
+                    color: colors.textFaint,
+                    fontSize: font.size.label,
+                  }}
+                >
+                  {t("prep.answered", { count: item.n })}
+                </span>
               </span>
-              <span style={{
+              <span
+                style={{
                   color,
                   fontWeight: 800,
-                  fontVariantNumeric: "tabular-nums"
-                }}><CountUp value={item.acc} durationMs={1600 + index * 200} />%</span>
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                <CountUp
+                  value={item.acc}
+                  durationMs={1600 + index * 200}
+                />
+                %
+              </span>
             </div>
           ))}
         </div>
@@ -201,4 +342,3 @@ function RailList({ color, empty, icon, items, title }: { color: string; empty: 
     </div>
   );
 }
-

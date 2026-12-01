@@ -21,18 +21,24 @@ export function InfoTip({ children, label = t("common.moreInfo") }: { children: 
         aria-label={label}
         style={{ anchorName: anchor, "--tip-focus": colors.accentBright } as CSSProperties}
       >
-        <BrandIcon name="info" color={colors.textDim} size={15} />
+        <BrandIcon
+          name="info"
+          color={colors.textDim}
+          size={15}
+        />
       </button>
       <div
         id={id}
         popover="auto"
         className={styles.popover}
-        style={{
-          positionAnchor: anchor,
-          "--tip-border": colors.borderSoft,
-          "--tip-bg": colors.bgDeep,
-          "--tip-text": colors.text,
-        } as CSSProperties}
+        style={
+          {
+            positionAnchor: anchor,
+            "--tip-border": colors.borderSoft,
+            "--tip-bg": colors.bgDeep,
+            "--tip-text": colors.text,
+          } as CSSProperties
+        }
       >
         {children}
       </div>

@@ -2,7 +2,11 @@ import { activityByDay, activityLevel } from "../activity.js";
 
 // Wednesday 2026-10-07, mid-afternoon local time.
 const now = new Date(2026, 9, 7, 15, 0);
-const at = (y, m, d, h = 12, min = 0) => ({ contactId: "c", status: "Applied", createdAt: new Date(y, m, d, h, min).toISOString() });
+const at = (y, m, d, h = 12, min = 0) => ({
+  contactId: "c",
+  status: "Applied",
+  createdAt: new Date(y, m, d, h, min).toISOString(),
+});
 const days = (grid) => grid.flat().filter(Boolean);
 const find = (grid, date) => days(grid).find((day) => day.date === date);
 

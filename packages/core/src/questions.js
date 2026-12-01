@@ -17,7 +17,8 @@ export function validateQuestion(q) {
   const where = isNonEmptyString(q?.prompt) ? `"${q.prompt.slice(0, 50)}"` : "(no prompt)";
   if (!isNonEmptyString(q?.tech)) errors.push(`${where}: missing tech`);
   if (!isNonEmptyString(q?.category)) errors.push(`${where}: missing category`);
-  if (!DIFFICULTY_KEYS.includes(q?.difficulty)) errors.push(`${where}: difficulty must be one of ${DIFFICULTY_KEYS.join("/")}, got "${q?.difficulty}"`);
+  if (!DIFFICULTY_KEYS.includes(q?.difficulty))
+    errors.push(`${where}: difficulty must be one of ${DIFFICULTY_KEYS.join("/")}, got "${q?.difficulty}"`);
   if (!isNonEmptyString(q?.prompt)) errors.push(`${where}: missing prompt`);
   if (!Array.isArray(q?.options) || q.options.length !== OPTION_COUNT) {
     errors.push(`${where}: needs exactly ${OPTION_COUNT} options`);
@@ -38,7 +39,11 @@ export function validateQuestion(q) {
 // Case, punctuation and spacing don't make a question new: "What is JSX?" and
 // "what is jsx" are the same question.
 export const normalizePrompt = (prompt) =>
-  prompt.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+  prompt
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
 /**
  * Validates a full set and flags duplicate prompts within a tech, across all its

@@ -26,44 +26,114 @@ type Props = {
 // outside it (save, undo, the clock and the step's action).
 export function FullscreenBar({ status, save, history, round, onFinishSprint, action, primary, talk }: Props) {
   return (
-    <div className={`${styles.toolBar} ${styles.fullscreenBar}`} role="toolbar" aria-label={t("board.fullscreenBar")}>
-      <span className={styles.fullscreenStatus} aria-live="polite" style={{ color: status.dirty ? colors.warningBright : colors.textDim }}>
+    <div
+      className={`${styles.toolBar} ${styles.fullscreenBar}`}
+      role="toolbar"
+      aria-label={t("board.fullscreenBar")}
+    >
+      <span
+        className={styles.fullscreenStatus}
+        aria-live="polite"
+        style={{ color: status.dirty ? colors.warningBright : colors.textDim }}
+      >
         {status.text}
       </span>
-      <button type="button" className={styles.zoomButton} onClick={save.onSave} disabled={save.pending} aria-busy={save.pending}>
+      <button
+        type="button"
+        className={styles.zoomButton}
+        onClick={save.onSave}
+        disabled={save.pending}
+        aria-busy={save.pending}
+      >
         {save.pending ? t("common.saving") : t("common.save")}
       </button>
-      <button type="button" className={styles.zoomButton} onClick={history.onUndo} disabled={!history.canUndo}>{t("board.undo")}</button>
-      <button type="button" className={styles.zoomButton} onClick={history.onRedo} disabled={!history.canRedo}>{t("board.redo")}</button>
+      <button
+        type="button"
+        className={styles.zoomButton}
+        onClick={history.onUndo}
+        disabled={!history.canUndo}
+      >
+        {t("board.undo")}
+      </button>
+      <button
+        type="button"
+        className={styles.zoomButton}
+        onClick={history.onRedo}
+        disabled={!history.canRedo}
+      >
+        {t("board.redo")}
+      </button>
       {round && (
-        <span className={styles.fullscreenClock} style={{ color: round.overrun ? colors.dangerBright : colors.textBright }}>
+        <span
+          className={styles.fullscreenClock}
+          style={{ color: round.overrun ? colors.dangerBright : colors.textBright }}
+        >
           {round.overrun ? formatClock(-round.overrunMs) : formatClock(round.remainingMs)}
           <span className={styles.fullscreenPhase}>{round.overrun ? t("timer.overtime") : round.phase.label}</span>
         </span>
       )}
       {onFinishSprint && (
-        <button type="button" className={styles.zoomButton} onClick={onFinishSprint}>{t("sprint.finish")}</button>
+        <button
+          type="button"
+          className={styles.zoomButton}
+          onClick={onFinishSprint}
+        >
+          {t("sprint.finish")}
+        </button>
       )}
-      <button type="button" className={styles.zoomButton} ref={talk.restoreRef} onClick={talk.onToggle} aria-expanded={talk.open} aria-label={t(talk.open ? "board.floatingMinimize" : "board.floatingRestore", { label: t("talk.title") })}>
-        <BrandIcon name="spark" color={talk.open ? colors.accentBright : colors.textDim} size={13} />
+      <button
+        type="button"
+        className={styles.zoomButton}
+        ref={talk.restoreRef}
+        onClick={talk.onToggle}
+        aria-expanded={talk.open}
+        aria-label={t(talk.open ? "board.floatingMinimize" : "board.floatingRestore", { label: t("talk.title") })}
+      >
+        <BrandIcon
+          name="spark"
+          color={talk.open ? colors.accentBright : colors.textDim}
+          size={13}
+        />
         {t("talk.title")}
       </button>
       {action && (
-        <button type="button" className={styles.zoomButton} onClick={action.onClick} disabled={action.disabled}>
-          <BrandIcon name={action.icon} size={13} />
+        <button
+          type="button"
+          className={styles.zoomButton}
+          onClick={action.onClick}
+          disabled={action.disabled}
+        >
+          <BrandIcon
+            name={action.icon}
+            size={13}
+          />
           {action.label}
         </button>
       )}
       {primary && (
-        <button type="button" className={styles.fullscreenAction} onClick={primary.onClick} disabled={primary.disabled} style={{
-          background: colors.accent,
-          color: colors.onAccent,
-        }}>
-          <BrandIcon name={primary.icon} color={colors.onAccent} size={13} />
+        <button
+          type="button"
+          className={styles.fullscreenAction}
+          onClick={primary.onClick}
+          disabled={primary.disabled}
+          style={{
+            background: colors.accent,
+            color: colors.onAccent,
+          }}
+        >
+          <BrandIcon
+            name={primary.icon}
+            color={colors.onAccent}
+            size={13}
+          />
           {primary.label}
         </button>
       )}
-      {save.error && <div className={styles.fullscreenSaveError}><ErrorText>{save.error}</ErrorText></div>}
+      {save.error && (
+        <div className={styles.fullscreenSaveError}>
+          <ErrorText>{save.error}</ErrorText>
+        </div>
+      )}
     </div>
   );
 }

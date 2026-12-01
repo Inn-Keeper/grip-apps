@@ -9,20 +9,35 @@ import type { Contact, ScoredBoard } from "./types";
 // How many weakest posting techs the plan surfaces and hands to the Prep drill.
 const PLAN_TECH_COUNT = 5;
 
-function ReadinessStat({ label, value, hint, missing }: { label: string; value: string; hint: string; missing: boolean }) {
+function ReadinessStat({
+  label,
+  value,
+  hint,
+  missing,
+}: {
+  label: string;
+  value: string;
+  hint: string;
+  missing: boolean;
+}) {
   return (
-    <span title={hint} style={{
+    <span
+      title={hint}
+      style={{
         display: "inline-flex",
         alignItems: "baseline",
         gap: 4,
         fontSize: font.size.label,
-        color: colors.textDim
-      }}>
+        color: colors.textDim,
+      }}
+    >
       {label}
-      <span style={{
+      <span
+        style={{
           fontWeight: 800,
-          color: missing ? colors.textFaint : colors.text
-        }}>
+          color: missing ? colors.textFaint : colors.text,
+        }}
+      >
         {value}
       </span>
     </span>
@@ -71,45 +86,62 @@ export function PrepPlanSection({
         borderRadius: 8,
       }}
     >
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: 8,
-          flexWrap: "wrap"
-        }}>
-        <span style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <span
+          style={{
             display: "flex",
             alignItems: "center",
             gap: 6,
             fontSize: font.size.label,
             fontWeight: 800,
             color: colors.accentBright,
-            letterSpacing: "0.05em"
-          }}>
-          <BrandIcon name="drill" color={colors.accentBright} size={13} />
+            letterSpacing: "0.05em",
+          }}
+        >
+          <BrandIcon
+            name="drill"
+            color={colors.accentBright}
+            size={13}
+          />
           {t("plan.title").toUpperCase()}
         </span>
-        <span style={{
+        <span
+          style={{
             fontSize: font.size.label,
-            color: colors.textDim
-          }}>
+            color: colors.textDim,
+          }}
+        >
           {contact.nextActionDate
             ? t("plan.deadline", { date: contact.nextActionDate, days: plan.daysLeft ?? 0 })
             : t("plan.noDeadline")}
         </span>
-        <span style={{
+        <span
+          style={{
             marginLeft: "auto",
             display: "flex",
             alignItems: "baseline",
             gap: 10,
-            flexWrap: "wrap"
-          }}>
-          {signals.map((signal) => <ReadinessStat key={signal.id} {...signal} />)}
+            flexWrap: "wrap",
+          }}
+        >
+          {signals.map((signal) => (
+            <ReadinessStat
+              key={signal.id}
+              {...signal}
+            />
+          ))}
           {topology != null && (
             <span
               style={{
                 fontSize: font.size.label,
-                color: colors.textFaint
+                color: colors.textFaint,
               }}
               title={t("plan.readinessBoardsSplitHint")}
             >
@@ -122,13 +154,15 @@ export function PrepPlanSection({
         </span>
       </div>
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexWrap: "wrap",
           gap: 6,
           marginTop: 8,
-          alignItems: "center"
-        }}>
+          alignItems: "center",
+        }}
+      >
         {focus.map((item) => (
           <span
             key={item.tech}
@@ -145,10 +179,12 @@ export function PrepPlanSection({
             }}
           >
             {item.tech}
-            <span style={{
+            <span
+              style={{
                 fontWeight: 800,
-                color: item.accuracy === null ? colors.warningBright : colors.textDim
-              }}>
+                color: item.accuracy === null ? colors.warningBright : colors.textDim,
+              }}
+            >
               {item.accuracy === null ? t("plan.never") : `${item.accuracy}%`}
             </span>
           </span>

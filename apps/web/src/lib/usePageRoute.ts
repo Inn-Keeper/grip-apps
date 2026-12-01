@@ -30,7 +30,9 @@ const routeFor = (pathname: string): Route => {
 const initialRoute = (): Route => {
   if (typeof window === "undefined") return routeFor(`/${DEFAULT_PAGE}`);
   const { pathname, search } = window.location;
-  const linking = new URLSearchParams(search).get("linked") === "github" || window.localStorage.getItem(GITHUB_LINK_PENDING_KEY) === "1";
+  const linking =
+    new URLSearchParams(search).get("linked") === "github" ||
+    window.localStorage.getItem(GITHUB_LINK_PENDING_KEY) === "1";
   if (linking) return routeFor(pageFromPath(pathname) === "profile" ? pathname : "/profile/preparation");
   if (returningFromSignIn) return routeFor(`/${DEFAULT_PAGE}`);
   if (pageFromPath(pathname)) return routeFor(pathname);

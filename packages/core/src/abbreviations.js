@@ -24,7 +24,7 @@ const PATTERN = new RegExp(
     .sort((a, b) => b.length - a.length)
     .map((term) => term.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&"))
     .join("|")})`,
-  "g"
+  "g",
 );
 
 const isWordChar = (char) => char !== undefined && /[A-Za-z0-9]/.test(char);

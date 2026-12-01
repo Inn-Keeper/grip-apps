@@ -34,7 +34,9 @@
 /* Short landscape screens: a sticky header would take a third of the view, so it scrolls
    away with the page. index.html drops the header from scroll-padding at the same height. */
 @media (max-height: 500px) {
-  .header { position: static; }
+  .header {
+    position: static;
+  }
 }
 
 /* Teal hairline along the bottom edge, a glow behind the logo, a faint wash top-right. */
@@ -43,11 +45,26 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, transparent 5%, color-mix(in srgb, var(--c-accent-bright) 40%, transparent) 30%, transparent 70%),
+    linear-gradient(
+      90deg,
+      transparent 5%,
+      color-mix(in srgb, var(--c-accent-bright) 40%, transparent) 30%,
+      transparent 70%
+    ),
     radial-gradient(420px 120px at 60px 50%, color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%),
-    radial-gradient(600px 160px at 85% -40%, color-mix(in srgb, var(--c-accent-bright) 6%, transparent), transparent 70%);
-  background-size: 100% 1px, auto, auto;
-  background-position: bottom, 0 0, 0 0;
+    radial-gradient(
+      600px 160px at 85% -40%,
+      color-mix(in srgb, var(--c-accent-bright) 6%, transparent),
+      transparent 70%
+    );
+  background-size:
+    100% 1px,
+    auto,
+    auto;
+  background-position:
+    bottom,
+    0 0,
+    0 0;
   background-repeat: no-repeat;
 }
 
@@ -71,10 +88,15 @@
   color: inherit;
   text-decoration: none;
 }
-.brandLink:focus-visible { outline: 2px solid var(--c-accent-bright); outline-offset: 4px; }
+.brandLink:focus-visible {
+  outline: 2px solid var(--c-accent-bright);
+  outline-offset: 4px;
+}
 
 .brandMark {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-accent) 9%, transparent), 0 10px 24px rgba(0, 0, 0, 0.22);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c-accent) 9%, transparent),
+    0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
 .brandText {
@@ -124,7 +146,9 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--c-accent) 20%, transparent);
   box-shadow: 0 6px 18px color-mix(in srgb, var(--c-accent) 12%, transparent);
-  transition: left 320ms cubic-bezier(0.2, 0.72, 0.26, 1), width 320ms cubic-bezier(0.2, 0.72, 0.26, 1);
+  transition:
+    left 320ms cubic-bezier(0.2, 0.72, 0.26, 1),
+    width 320ms cubic-bezier(0.2, 0.72, 0.26, 1);
 }
 
 .tab {
@@ -146,7 +170,9 @@
   cursor: pointer;
   transition: color 0.2s ease;
 }
-.tab[aria-current="page"] { color: var(--c-text-bright); }
+.tab[aria-current="page"] {
+  color: var(--c-text-bright);
+}
 
 /* Fills the space between header and footer, so the footer sits at the bottom on short pages.
    Pages must not add their own full-screen min-height. */
@@ -168,12 +194,18 @@
    ~710px in English (768 tablets, 740 phone landscape; Swedish needs a little more). The full header needs ~830px in English and
    ~915px in Swedish (longest labels), hence 940. Phones in portrait still wrap to two rows. */
 @media (max-width: 940px) {
-  .tagline { display: none; }
-  .tab { padding: 8px 10px; }
+  .tagline {
+    display: none;
+  }
+  .tab {
+    padding: 8px 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navPill { transition: none; }
+  .navPill {
+    transition: none;
+  }
 }
 
 /* More tabs off to the right: fade the edge so the nav reads as scrollable. */

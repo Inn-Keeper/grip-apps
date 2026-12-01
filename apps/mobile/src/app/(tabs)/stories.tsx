@@ -7,7 +7,20 @@ import { t } from "@grip/core/i18n";
 import { useLocale } from "@/lib/useLocale";
 import { font, layout, useTheme } from "@/theme";
 import { BrandIcon } from "@/components/BrandIcon";
-import { Badge, Button, Field, HeaderAction, MiniButton, Pill, Screen, ScreenHeader, Section, SegmentedPills, useInputStyle, multilineStyle } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Field,
+  HeaderAction,
+  MiniButton,
+  Pill,
+  Screen,
+  ScreenHeader,
+  Section,
+  SegmentedPills,
+  useInputStyle,
+  multilineStyle,
+} from "@/components/ui";
 import type { Story } from "@grip/core/api";
 import { useDeleteStoryMutation, useSaveStoryMutation, useStoriesQuery } from "@/queries/stories";
 import { useScenarioCatalog } from "@/queries/board";
@@ -39,12 +52,21 @@ export default function StoriesScreen() {
     if (!form.title.trim() || saveMutation.isPending) return;
     saveMutation.mutate(form, { onSuccess: () => setEditing(null) });
   };
-  const openForm = (story: Story | null) => { saveMutation.reset(); setEditing(story); };
+  const openForm = (story: Story | null) => {
+    saveMutation.reset();
+    setEditing(story);
+  };
 
   if (editing) {
     return (
       <Screen key={locale}>
-        <StoryForm initial={editing} saving={saveMutation.isPending} error={saveMutation.error ? t("stories.saveError", { message: saveMutation.error.message }) : null} onSave={handleSave} onCancel={() => openForm(null)} />
+        <StoryForm
+          initial={editing}
+          saving={saveMutation.isPending}
+          error={saveMutation.error ? t("stories.saveError", { message: saveMutation.error.message }) : null}
+          onSave={handleSave}
+          onCancel={() => openForm(null)}
+        />
       </Screen>
     );
   }
@@ -54,7 +76,13 @@ export default function StoriesScreen() {
       <ScreenHeader
         title={t("tabs.stories")}
         subtitle={t("screen.storiesSubtitle")}
-        right={<HeaderAction icon="story" label={t("stories.addStory")} onPress={() => openForm(EMPTY_FORM)} />}
+        right={
+          <HeaderAction
+            icon="story"
+            label={t("stories.addStory")}
+            onPress={() => openForm(EMPTY_FORM)}
+          />
+        }
       >
         <SegmentedPills
           options={[
@@ -71,20 +99,28 @@ export default function StoriesScreen() {
         contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + layout.tabBarClearance }}
         ListHeaderComponent={
           <View style={{ gap: 12 }}>
-            {error && <Text style={{
-                color: colors.dangerBright,
-                fontSize: font.size.body
-              }}>{t("stories.loadError", { message: error.message })}</Text>}
+            {error && (
+              <Text
+                style={{
+                  color: colors.dangerBright,
+                  fontSize: font.size.body,
+                }}
+              >
+                {t("stories.loadError", { message: error.message })}
+              </Text>
+            )}
 
             {mode === "drill" && <PromptDrill stories={stories ?? []} />}
 
             {mode === "stories" && stories?.length === 0 && (
-              <Text style={{
+              <Text
+                style={{
                   color: colors.textFaint,
                   fontSize: font.size.body,
                   textAlign: "center",
-                  marginTop: 16
-                }}>
+                  marginTop: 16,
+                }}
+              >
                 {t("stories.empty")}
               </Text>
             )}
@@ -93,7 +129,11 @@ export default function StoriesScreen() {
         // No entrance animation: the list remounts after an edit and refetches mid-spring,
         // which left a card stuck invisible at its starting frame.
         renderItem={({ item }) => (
-          <StoryCard story={item} onEdit={() => openForm(item)} onDelete={() => confirmDelete(item)} />
+          <StoryCard
+            story={item}
+            onEdit={() => openForm(item)}
+            onDelete={() => confirmDelete(item)}
+          />
         )}
       />
     </Screen>
@@ -108,50 +148,87 @@ function StoryCard({ story, onEdit, onDelete }: StoryCardProps) {
   const color = dataColor(COMPETENCY_COLORS[story.competency]) ?? colors.textFaint;
 
   return (
-    <View style={{
+    <View
+      style={{
         backgroundColor: colors.surface,
         borderWidth: 1,
         borderColor: colors.borderSoft,
         boxShadow: shadow.card,
         borderRadius: 14,
-        padding: 16
-      }}>
+        padding: 16,
+      }}
+    >
       <TouchableOpacity
         onPress={() => setExpanded((value) => !value)}
         style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 8
+          gap: 8,
         }}
       >
-        <Badge label={t(`enum.competency.${story.competency}` as Parameters<typeof t>[0])} color={color} />
-        <Text style={{
+        <Badge
+          label={t(`enum.competency.${story.competency}` as Parameters<typeof t>[0])}
+          color={color}
+        />
+        <Text
+          style={{
             flex: 1,
             color: colors.textBright,
             fontSize: font.size.bodyMd,
-            fontWeight: "600"
-          }}>{story.title}</Text>
-        <BrandIcon name={expanded ? "arrowUp" : "arrowDown"} color={colors.textFaint} size={13} />
+            fontWeight: "600",
+          }}
+        >
+          {story.title}
+        </Text>
+        <BrandIcon
+          name={expanded ? "arrowUp" : "arrowDown"}
+          color={colors.textFaint}
+          size={13}
+        />
       </TouchableOpacity>
 
       {expanded && (
-        <View style={{
+        <View
+          style={{
             marginTop: 12,
-            gap: 10
-          }}>
-          <Section label={t("stories.situation")} text={story.situation} />
-          <Section label={t("stories.task")} text={story.task} />
-          <Section label={t("stories.action")} text={story.action} />
-          <Section label={t("stories.result")} text={story.result} />
+            gap: 10,
+          }}
+        >
+          <Section
+            label={t("stories.situation")}
+            text={story.situation}
+          />
+          <Section
+            label={t("stories.task")}
+            text={story.task}
+          />
+          <Section
+            label={t("stories.action")}
+            text={story.action}
+          />
+          <Section
+            label={t("stories.result")}
+            text={story.result}
+          />
           <StoryLinks story={story} />
           {onEdit && onDelete && (
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 gap: 8,
-                justifyContent: "flex-end"
-              }}>
-              <MiniButton label={t("common.edit")} color={colors.textDim} onPress={onEdit} />
-              <MiniButton label={t("common.delete")} color={colors.danger} onPress={onDelete} />
+                justifyContent: "flex-end",
+              }}
+            >
+              <MiniButton
+                label={t("common.edit")}
+                color={colors.textDim}
+                onPress={onEdit}
+              />
+              <MiniButton
+                label={t("common.delete")}
+                color={colors.danger}
+                onPress={onDelete}
+              />
             </View>
           )}
         </View>
@@ -160,7 +237,13 @@ function StoryCard({ story, onEdit, onDelete }: StoryCardProps) {
   );
 }
 
-type StoryFormProps = { initial: Story; saving: boolean; error: string | null; onSave: (story: Story) => void; onCancel: () => void };
+type StoryFormProps = {
+  initial: Story;
+  saving: boolean;
+  error: string | null;
+  onSave: (story: Story) => void;
+  onCancel: () => void;
+};
 
 function StoryForm({ initial, saving, error, onSave, onCancel }: StoryFormProps) {
   const inputStyle = useInputStyle();
@@ -178,20 +261,27 @@ function StoryForm({ initial, saving, error, onSave, onCancel }: StoryFormProps)
       pointerEvents={saving ? "none" : "auto"}
       style={{
         flex: 1,
-        backgroundColor: colors.bg
+        backgroundColor: colors.bg,
       }}
       contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: insets.bottom + layout.tabBarClearance }}
       keyboardShouldPersistTaps="handled"
     >
       <Field label={t("stories.fieldTitle")}>
-        <TextInput style={inputStyle} value={form.title} onChangeText={set("title")} autoFocus />
+        <TextInput
+          style={inputStyle}
+          value={form.title}
+          onChangeText={set("title")}
+          autoFocus
+        />
       </Field>
       <Field label={t("stories.fieldCompetency")}>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             flexWrap: "wrap",
-            gap: 6
-          }}>
+            gap: 6,
+          }}
+        >
           {COMPETENCIES.map((competency: string) => (
             <Pill
               key={competency}
@@ -204,41 +294,76 @@ function StoryForm({ initial, saving, error, onSave, onCancel }: StoryFormProps)
         </View>
       </Field>
       <Field label={t("stories.fieldSituation")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.situation} onChangeText={set("situation")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.situation}
+          onChangeText={set("situation")}
+          multiline
+        />
       </Field>
       <Field label={t("stories.fieldTask")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.task} onChangeText={set("task")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.task}
+          onChangeText={set("task")}
+          multiline
+        />
       </Field>
       <Field label={t("stories.fieldAction")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.action} onChangeText={set("action")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.action}
+          onChangeText={set("action")}
+          multiline
+        />
       </Field>
       <Field label={t("stories.fieldResult")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.result} onChangeText={set("result")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.result}
+          onChangeText={set("result")}
+          multiline
+        />
       </Field>
 
       {/* The system behind the story. Creating a scenario stays on web for now. */}
       <Field label={t("stories.fieldScenario")}>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 8
-          }}>
+            gap: 8,
+          }}
+        >
           <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel={t("board.pickScenario")}
             onPress={() => setScenarioOpen(true)}
             style={[inputStyle, { flex: 1, flexDirection: "row", alignItems: "center", gap: 8 }]}
           >
-            <Text numberOfLines={1} style={{
+            <Text
+              numberOfLines={1}
+              style={{
                 flex: 1,
                 fontSize: font.size.bodyMd,
-                color: scenario ? colors.text : colors.textFaint
-              }}>
+                color: scenario ? colors.text : colors.textFaint,
+              }}
+            >
               {scenario?.name ?? t("stories.noScenario")}
             </Text>
-            <BrandIcon name="arrowDown" color={colors.textFaint} size={12} />
+            <BrandIcon
+              name="arrowDown"
+              color={colors.textFaint}
+              size={12}
+            />
           </TouchableOpacity>
-          {form.scenarioId && <MiniButton label={t("common.clear")} color={colors.textDim} onPress={() => setForm((current) => ({ ...current, scenarioId: null }))} />}
+          {form.scenarioId && (
+            <MiniButton
+              label={t("common.clear")}
+              color={colors.textDim}
+              onPress={() => setForm((current) => ({ ...current, scenarioId: null }))}
+            />
+          )}
         </View>
       </Field>
       <ScenarioSheet
@@ -292,43 +417,69 @@ function PromptDrill({ stories }: { stories: Story[] }) {
           gap: 10,
         }}
       >
-        <Badge label={t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0])} color={dataColor(COMPETENCY_COLORS[prompt.competency])} />
-        <Text style={{
+        <Badge
+          label={t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0])}
+          color={dataColor(COMPETENCY_COLORS[prompt.competency])}
+        />
+        <Text
+          style={{
             color: colors.textBright,
             fontSize: font.size.lead,
             fontWeight: "600",
             lineHeight: 23,
-            textAlign: "center"
-          }}>
+            textAlign: "center",
+          }}
+        >
           "{prompt.text}"
         </Text>
-        <Text style={{
+        <Text
+          style={{
             color: colors.textFaint,
             fontSize: font.size.small,
-            textAlign: "center"
-          }}>
+            textAlign: "center",
+          }}
+        >
           {t("stories.answerOutLoud")}
         </Text>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
-            gap: 8
-          }}>
-          <Button label={t("stories.reveal")} onPress={() => setRevealed(true)} disabled={revealed} />
-          <Button label={t("stories.nextPrompt")} variant="ghost" onPress={nextPrompt} />
+            gap: 8,
+          }}
+        >
+          <Button
+            label={t("stories.reveal")}
+            onPress={() => setRevealed(true)}
+            disabled={revealed}
+          />
+          <Button
+            label={t("stories.nextPrompt")}
+            variant="ghost"
+            onPress={nextPrompt}
+          />
         </View>
       </Animated.View>
 
       {revealed &&
         (matching.length === 0 ? (
-          <Text style={{
+          <Text
+            style={{
               color: colors.warningBright,
               fontSize: font.size.body,
-              textAlign: "center"
-            }}>
-            {t("stories.noStoryFor", { competency: t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0]) })}
+              textAlign: "center",
+            }}
+          >
+            {t("stories.noStoryFor", {
+              competency: t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0]),
+            })}
           </Text>
         ) : (
-          matching.map((story) => <StoryCard key={story.id} story={story} />)
+          matching.map((story) => (
+            <StoryCard
+              key={story.id}
+              story={story}
+            />
+          ))
         ))}
     </View>
   );

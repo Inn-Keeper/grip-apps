@@ -49,25 +49,31 @@ export function PrepPlanSection({
         gap: 8,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
           gap: 8,
-          flexWrap: "wrap"
-        }}>
-        <Text style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <Text
+          style={{
             fontSize: font.size.label,
             fontWeight: "700",
             color: colors.accentBright,
-            letterSpacing: 0.5
-          }}>
+            letterSpacing: 0.5,
+          }}
+        >
           {t("plan.title").toUpperCase()}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.label,
             color: colors.textDim,
-            flex: 1
-          }}>
+            flex: 1,
+          }}
+        >
           {contact.nextActionDate
             ? t("plan.deadline", { date: contact.nextActionDate, days: plan.daysLeft ?? 0 })
             : t("plan.noDeadline")}
@@ -76,25 +82,35 @@ export function PrepPlanSection({
 
       <View style={{ gap: 2 }}>
         {signals.map((signal) => (
-          <Text key={signal.id} accessibilityHint={signal.hint} style={{
+          <Text
+            key={signal.id}
+            accessibilityHint={signal.hint}
+            style={{
               fontSize: font.size.label,
-              color: colors.textDim
-            }}>
+              color: colors.textDim,
+            }}
+          >
             {signal.label}{" "}
-            <Text style={{
+            <Text
+              style={{
                 fontWeight: "700",
-                color: signal.missing ? colors.textFaint : colors.text
-              }}>{signal.value}</Text>
+                color: signal.missing ? colors.textFaint : colors.text,
+              }}
+            >
+              {signal.value}
+            </Text>
           </Text>
         ))}
       </View>
 
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           flexWrap: "wrap",
           gap: 6,
-          alignItems: "center"
-        }}>
+          alignItems: "center",
+        }}
+      >
         {focus.map((item) => (
           <View
             key={item.tech}
@@ -109,10 +125,14 @@ export function PrepPlanSection({
               backgroundColor: colors.well,
             }}
           >
-            <Text style={{
+            <Text
+              style={{
                 fontSize: font.size.label,
-                color: colors.text
-              }}>{item.tech}</Text>
+                color: colors.text,
+              }}
+            >
+              {item.tech}
+            </Text>
             <Text
               style={{
                 fontSize: font.size.label,
@@ -134,11 +154,15 @@ export function PrepPlanSection({
             borderRadius: 8,
           }}
         >
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "700",
-              color: colors.onAccent
-            }}>{t("plan.drillCta")}</Text>
+              color: colors.onAccent,
+            }}
+          >
+            {t("plan.drillCta")}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

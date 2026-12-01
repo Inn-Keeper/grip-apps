@@ -24,10 +24,12 @@ export function PreparationSection({ profile, preparation, catalogue, onEdit, pl
   return (
     <>
       {playbook}
-      <WorkspacePanel style={{
+      <WorkspacePanel
+        style={{
           padding: 20,
-          marginBottom: 16
-        }}>
+          marginBottom: 16,
+        }}
+      >
         <div className={styles.heading}>
           <h2>{t("profile.preparation.summary")}</h2>
           <a
@@ -49,16 +51,30 @@ export function PreparationSection({ profile, preparation, catalogue, onEdit, pl
           </div>
           <div>
             <span className={styles.label}>{t("profile.preparation.focus")}</span>
-            <span className={styles.value}>{goal ? t(`firstRun.goal.${goal}`) : t("profile.preparation.notChosen")}</span>
+            <span className={styles.value}>
+              {goal ? t(`firstRun.goal.${goal}`) : t("profile.preparation.notChosen")}
+            </span>
           </div>
         </div>
         <span className={styles.label}>{t("profile.preparation.stack")}</span>
         <div className={styles.chips}>
-          {stack.length ? stack.map((tech) => <span key={tech} className={styles.chip}>{tech}</span>) : (
+          {stack.length ? (
+            stack.map((tech) => (
+              <span
+                key={tech}
+                className={styles.chip}
+              >
+                {tech}
+              </span>
+            ))
+          ) : (
             <span className={styles.muted}>{t("profile.preparation.noStack")}</span>
           )}
         </div>
-        <PreferredTechs profile={profile} catalogue={catalogue} />
+        <PreferredTechs
+          profile={profile}
+          catalogue={catalogue}
+        />
       </WorkspacePanel>
       {sources}
     </>
@@ -76,9 +92,23 @@ function PreferredTechs({ profile, catalogue }: { profile: User | null; catalogu
   );
   return (
     <>
-      <span className={styles.label} id="prep-preferred">{t("profile.favoriteTechs")}</span>
-      <p className={styles.muted} style={{ margin: "0 0 10px" }}>{t("profile.preparation.preferredHint")}</p>
-      <div className={styles.chips} role="group" aria-labelledby="prep-preferred">
+      <span
+        className={styles.label}
+        id="prep-preferred"
+      >
+        {t("profile.favoriteTechs")}
+      </span>
+      <p
+        className={styles.muted}
+        style={{ margin: "0 0 10px" }}
+      >
+        {t("profile.preparation.preferredHint")}
+      </p>
+      <div
+        className={styles.chips}
+        role="group"
+        aria-labelledby="prep-preferred"
+      >
         {choices.map((tech) => (
           <button
             key={tech}

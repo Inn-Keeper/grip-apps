@@ -34,14 +34,14 @@ export function Screen({ children }: { children: ReactNode }) {
 export function useInputStyle() {
   const { colors } = useTheme();
   return {
-  backgroundColor: colors.well,
-  borderWidth: 1,
-  borderColor: colors.border,
-  borderRadius: radius.sm,
-  padding: space.md,
-  color: colors.text,
-  fontSize: font.size.body,
-} as const;
+    backgroundColor: colors.well,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.sm,
+    padding: space.md,
+    color: colors.text,
+    fontSize: font.size.body,
+  } as const;
 }
 
 export const multilineStyle = { minHeight: 70, textAlignVertical: "top" } as const;
@@ -67,23 +67,40 @@ export function Pill({ label, active, activeColor: activeColorProp, icon, onPres
         borderColor: active ? activeColor : colors.border,
       }}
     >
-      {icon && <BrandIcon name={icon} color={active ? colors.onAccent : colors.textDim} size={14} />}
-      <Text style={{
+      {icon && (
+        <BrandIcon
+          name={icon}
+          color={active ? colors.onAccent : colors.textDim}
+          size={14}
+        />
+      )}
+      <Text
+        style={{
           fontSize: font.size.body,
           fontWeight: "600",
-          color: active ? colors.onAccent : colors.textDim
-        }}>{label}</Text>
+          color: active ? colors.onAccent : colors.textDim,
+        }}
+      >
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }
 
-type HeaderActionProps = { label: string; onPress: () => void; icon?: BrandIconName; tone?: "accent" | "muted" | "danger"; disabled?: boolean };
+type HeaderActionProps = {
+  label: string;
+  onPress: () => void;
+  icon?: BrandIconName;
+  tone?: "accent" | "muted" | "danger";
+  disabled?: boolean;
+};
 
 /** Compact action for a screen header right slot. */
 export function HeaderAction({ label, onPress, icon, tone = "accent", disabled = false }: HeaderActionProps) {
   const { colors, tints } = useTheme();
   const color = tone === "danger" ? colors.dangerBright : tone === "muted" ? colors.textDim : colors.accentBright;
-  const borderColor = tone === "danger" ? alpha(colors.danger, 0.31) : tone === "muted" ? colors.border : alpha(colors.accent, 0.31);
+  const borderColor =
+    tone === "danger" ? alpha(colors.danger, 0.31) : tone === "muted" ? colors.border : alpha(colors.accent, 0.31);
 
   return (
     <TouchableOpacity
@@ -102,12 +119,22 @@ export function HeaderAction({ label, onPress, icon, tone = "accent", disabled =
         opacity: disabled ? 0.5 : 1,
       }}
     >
-      {icon && <BrandIcon name={icon} color={color} size={14} />}
-      <Text style={{
+      {icon && (
+        <BrandIcon
+          name={icon}
+          color={color}
+          size={14}
+        />
+      )}
+      <Text
+        style={{
           color,
           fontSize: font.size.small,
-          fontWeight: "700"
-        }}>{label}</Text>
+          fontWeight: "700",
+        }}
+      >
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }
@@ -129,27 +156,38 @@ export function ScreenHeader({ title, subtitle, right, children }: ScreenHeaderP
         gap: space.md,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: space.md
-        }}>
-        <View style={{
+          gap: space.md,
+        }}
+      >
+        <View
+          style={{
             flex: 1,
-            minWidth: 0
-          }}>
-          <Text style={{
+            minWidth: 0,
+          }}
+        >
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.heading,
-              fontWeight: "700"
-            }}>{title}</Text>
+              fontWeight: "700",
+            }}
+          >
+            {title}
+          </Text>
           {!!subtitle && (
-            <Text numberOfLines={2} style={{
+            <Text
+              numberOfLines={2}
+              style={{
                 marginTop: 2,
                 color: colors.textDim,
                 fontSize: font.size.small,
-                lineHeight: 17
-              }}>
+                lineHeight: 17,
+              }}
+            >
               {subtitle}
             </Text>
           )}
@@ -162,12 +200,21 @@ export function ScreenHeader({ title, subtitle, right, children }: ScreenHeaderP
 }
 
 type SegmentedOption = { key: string | number; label: string; color?: string; icon?: BrandIconName };
-type SegmentedPillsProps = { options: SegmentedOption[]; activeKey: string | number; onChange: (key: string | number) => void };
+type SegmentedPillsProps = {
+  options: SegmentedOption[];
+  activeKey: string | number;
+  onChange: (key: string | number) => void;
+};
 
 /** Horizontal segmented selector housed by ScreenHeader or form fields. */
 export function SegmentedPills({ options, activeKey, onChange }: SegmentedPillsProps) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: space.sm }}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={{ flexGrow: 0 }}
+      contentContainerStyle={{ gap: space.sm }}
+    >
       {options.map((option) => (
         <Pill
           key={String(option.key)}
@@ -187,18 +234,24 @@ type BadgeProps = { label: string; color: string };
 /** Small colored label — statuses, competencies. */
 export function Badge({ label, color }: BadgeProps) {
   return (
-    <View style={{
+    <View
+      style={{
         paddingHorizontal: space.sm,
         paddingVertical: space.xs,
         backgroundColor: alpha(color, 0.13),
-        borderRadius: radius.pill
-      }}>
-      <Text style={{
+        borderRadius: radius.pill,
+      }}
+    >
+      <Text
+        style={{
           color,
           fontSize: font.size.caption,
           fontWeight: "700",
-          letterSpacing: 0.4
-        }}>{label.toUpperCase()}</Text>
+          letterSpacing: 0.4,
+        }}
+      >
+        {label.toUpperCase()}
+      </Text>
     </View>
   );
 }
@@ -215,14 +268,18 @@ export function MiniButton({ label, color, onPress }: MiniButtonProps) {
         paddingVertical: space.xs,
         borderWidth: 1,
         borderColor: alpha(color, 0.31),
-        borderRadius: radius.sm
+        borderRadius: radius.sm,
       }}
     >
-      <Text style={{
+      <Text
+        style={{
           color,
           fontSize: font.size.label,
-          fontWeight: "600"
-        }}>{label}</Text>
+          fontWeight: "600",
+        }}
+      >
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }
@@ -247,11 +304,15 @@ export function Button({ label, onPress, variant = "primary", disabled = false }
         opacity: disabled ? 0.5 : 1,
       }}
     >
-      <Text style={{
+      <Text
+        style={{
           color: primary ? colors.onAccent : colors.textDim,
           fontSize: font.size.body,
-          fontWeight: "600"
-        }}>{label}</Text>
+          fontWeight: "600",
+        }}
+      >
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }
@@ -263,12 +324,16 @@ export function Field({ label, children }: FieldProps) {
   const { colors } = useTheme();
   return (
     <View style={{ gap: space.xs }}>
-      <Text style={{
+      <Text
+        style={{
           fontSize: font.size.label,
           fontWeight: "600",
           color: colors.textFaint,
-          letterSpacing: 0.3
-        }}>{label}</Text>
+          letterSpacing: 0.3,
+        }}
+      >
+        {label}
+      </Text>
       {children}
     </View>
   );
@@ -282,20 +347,26 @@ export function Section({ label, text }: SectionProps) {
   if (!text) return null;
   return (
     <View>
-      <Text style={{
+      <Text
+        style={{
           fontSize: font.size.caption,
           fontWeight: "700",
           color: colors.textFaint,
           letterSpacing: 0.8,
-          marginBottom: 2
-        }}>
+          marginBottom: 2,
+        }}
+      >
         {label.toUpperCase()}
       </Text>
-      <Text style={{
+      <Text
+        style={{
           fontSize: font.size.body,
           lineHeight: 19,
-          color: colors.text
-        }}>{text}</Text>
+          color: colors.text,
+        }}
+      >
+        {text}
+      </Text>
     </View>
   );
 }
@@ -304,15 +375,17 @@ export function Section({ label, text }: SectionProps) {
 export function Card({ children }: { children: ReactNode }) {
   const { colors, shadow } = useTheme();
   return (
-    <View style={{
+    <View
+      style={{
         backgroundColor: colors.surface,
         borderWidth: 1,
         borderColor: colors.borderSoft,
         boxShadow: shadow.card,
         borderRadius: radius.md,
         padding: space.lg,
-        gap: space.md
-      }}>
+        gap: space.md,
+      }}
+    >
       {children}
     </View>
   );

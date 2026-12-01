@@ -25,7 +25,9 @@ export default function TabLayout() {
       hidden={hidden}
       tintColor={colors.accent}
       backgroundColor={liquidGlass ? undefined : tabChrome}
-      blurEffect={liquidGlass ? undefined : scheme === "light" ? "systemUltraThinMaterialLight" : "systemUltraThinMaterialDark"}
+      blurEffect={
+        liquidGlass ? undefined : scheme === "light" ? "systemUltraThinMaterialLight" : "systemUltraThinMaterialDark"
+      }
       shadowColor={liquidGlass ? undefined : alpha(colors.border, 0.5)}
       // iOS 26: the bar shrinks to a pill while you scroll down, and returns when you scroll up.
       minimizeBehavior="onScrollDown"

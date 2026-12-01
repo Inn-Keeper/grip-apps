@@ -1,8 +1,29 @@
-import { applyBoardPatch, assessmentFor, gradeInputsKey, gradeStillApplies, makeAssessment, parseAssessment, topologyChanged } from "../gradeState.js";
+import {
+  applyBoardPatch,
+  assessmentFor,
+  gradeInputsKey,
+  gradeStillApplies,
+  makeAssessment,
+  parseAssessment,
+  topologyChanged,
+} from "../gradeState.js";
 import { commitSnapshot, createHistory, redo, undo } from "../boardHistory.js";
 
 const node = (id, type, x = 0) => ({ id, type, x, y: 0 });
-const result = { board_id: "b1", score: 70, divergence: null, suggestion: { sections: ["requirements", "scale", "api", "dataModel", "bottleneck", "tradeoff"].map((section) => ({ section, verdict: "thin", evidence: "e", gap: "g" })), hardest_followup: "f" } };
+const result = {
+  board_id: "b1",
+  score: 70,
+  divergence: null,
+  suggestion: {
+    sections: ["requirements", "scale", "api", "dataModel", "bottleneck", "tradeoff"].map((section) => ({
+      section,
+      verdict: "thin",
+      evidence: "e",
+      gap: "g",
+    })),
+    hardest_followup: "f",
+  },
+};
 const base = {
   scenarioId: "url-shortener",
   storyId: null,
@@ -31,11 +52,19 @@ describe("assessment invalidation", () => {
 
   it("keeps the reasoning grade on a story link or node move", () => {
     expect(applyBoardPatch(graded, { storyId: "s1" }).talkGrade).toBe(70);
-    expect(applyBoardPatch(graded, { nodes: [node("a", "client", 40), node("b", "service")] }).talkAssessment).not.toBeNull();
+    expect(
+      applyBoardPatch(graded, { nodes: [node("a", "client", 40), node("b", "service")] }).talkAssessment,
+    ).not.toBeNull();
   });
 
   it("clears the reasoning grade when what it graded changes", () => {
-    for (const patch of [{ talkSections: { scale: "edited" } }, { talkRating: 5 }, { brief: "new brief" }, { edges: [] }, { scenarioId: "chat" }]) {
+    for (const patch of [
+      { talkSections: { scale: "edited" } },
+      { talkRating: 5 },
+      { brief: "new brief" },
+      { edges: [] },
+      { scenarioId: "chat" },
+    ]) {
       const next = applyBoardPatch(graded, patch);
       expect(next.talkGrade).toBeNull();
       expect(next.talkAssessment).toBeNull();
@@ -88,7 +117,6 @@ describe("persisted assessment", () => {
   });
 });
 
-
 it.each([
   [null],
   [{ section: "scale", verdict: "unknown", evidence: "e", gap: "g" }],
@@ -96,7 +124,13 @@ it.each([
   [{ section: "scale", verdict: "thin", evidence: null, gap: "g" }],
   [{ section: "scale", verdict: "thin", evidence: "e", gap: {} }],
 ])("rejects malformed persisted sections safely: %j", (entry) => {
-  const bad = { ...graded.talkAssessment, result: { ...result, suggestion: { ...result.suggestion, sections: [entry, ...result.suggestion.sections.slice(1)] } } };
+  const bad = {
+    ...graded.talkAssessment,
+    result: {
+      ...result,
+      suggestion: { ...result.suggestion, sections: [entry, ...result.suggestion.sections.slice(1)] },
+    },
+  };
   expect(parseAssessment(bad)).toBeNull();
   expect(assessmentFor({ ...graded, talkAssessment: bad })).toBeNull();
 });

@@ -1,6 +1,13 @@
 import { useEffect } from "react";
 import { AccessibilityInfo, Linking, Text, TouchableOpacity, View } from "react-native";
-import Animated, { Easing, FadeInRight, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, {
+  Easing,
+  FadeInRight,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { techLinks } from "@grip/core/techLinks";
 import { t } from "@grip/core/i18n";
@@ -36,7 +43,20 @@ function optionState(i: number, answered: number | null, correct: number): Optio
   return i === answered ? "wrong" : "dimmed";
 }
 
-export function QuizView({ tech, color, question, questionNumber, total, answered, xp, timedFrom, onAnswer, onNext, isLast, autoNextMs }: Props) {
+export function QuizView({
+  tech,
+  color,
+  question,
+  questionNumber,
+  total,
+  answered,
+  xp,
+  timedFrom,
+  onAnswer,
+  onNext,
+  isLast,
+  autoNextMs,
+}: Props) {
   const { colors } = useTheme();
   const isCorrect = answered !== null && answered === question.correct;
   const link = techLinks[tech];
@@ -47,7 +67,7 @@ export function QuizView({ tech, color, question, questionNumber, total, answere
     const right = i === question.correct;
     // Fire-and-forget: haptics are a nicety and may be unavailable (simulator, web).
     Haptics.notificationAsync(
-      right ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error
+      right ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error,
     ).catch(() => undefined);
     AccessibilityInfo.announceForAccessibility(feedbackFor(right));
     onAnswer(i);
@@ -55,45 +75,70 @@ export function QuizView({ tech, color, question, questionNumber, total, answere
 
   return (
     <View style={{ gap: 10 }}>
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: 8
-        }}>
-        <Text style={{
+          gap: 8,
+        }}
+      >
+        <Text
+          style={{
             flexShrink: 1,
             fontSize: font.size.caption,
             fontWeight: "700",
             color,
-            letterSpacing: 0.8
-          }}>
+            letterSpacing: 0.8,
+          }}
+        >
           {tech.toUpperCase()} · QUIZ
         </Text>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 8
-          }}>
-          {timedFrom !== undefined && answered === null && <SpeedClock key={questionNumber} shownAt={timedFrom} />}
-          <Text style={{
+            gap: 8,
+          }}
+        >
+          {timedFrom !== undefined && answered === null && (
+            <SpeedClock
+              key={questionNumber}
+              shownAt={timedFrom}
+            />
+          )}
+          <Text
+            style={{
               fontSize: font.size.caption,
-              color: colors.textFaint
-            }}>
+              color: colors.textFaint,
+            }}
+          >
             {questionNumber} / {total}
           </Text>
         </View>
       </View>
-      <ProgressSegments color={color} current={questionNumber} total={total} />
+      <ProgressSegments
+        color={color}
+        current={questionNumber}
+        total={total}
+      />
 
       {/* Keyed by question so each new question slides in. */}
-      <Animated.View key={questionNumber} entering={FadeInRight.springify().damping(18)} style={{ gap: 10 }}>
-        <Text style={{
+      <Animated.View
+        key={questionNumber}
+        entering={FadeInRight.springify().damping(18)}
+        style={{ gap: 10 }}
+      >
+        <Text
+          style={{
             fontSize: font.size.bodyMd,
             lineHeight: 20,
             color: colors.text,
-            fontWeight: "500"
-          }}>{question.question}</Text>
+            fontWeight: "500",
+          }}
+        >
+          {question.question}
+        </Text>
         <View style={{ gap: 7 }}>
           {question.options.map((opt, i) => (
             <AnswerOption
@@ -109,43 +154,65 @@ export function QuizView({ tech, color, question, questionNumber, total, answere
       </Animated.View>
 
       {/* Fixed-height footer: a hint before answering, feedback + next step after — no layout jump. */}
-      <View style={{
+      <View
+        style={{
           minHeight: 34,
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          marginTop: 2
-        }}>
+          marginTop: 2,
+        }}
+      >
         {answered === null ? (
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.labelLg,
-              color: colors.textFaint
-            }}>{t("prep.pickAnswer")}</Text>
+              color: colors.textFaint,
+            }}
+          >
+            {t("prep.pickAnswer")}
+          </Text>
         ) : (
           <>
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 10,
-                flexShrink: 1
-              }}>
+                flexShrink: 1,
+              }}
+            >
               <View>
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.small,
                     fontWeight: "600",
-                    color: isCorrect ? colors.success : colors.danger
-                  }}>
+                    color: isCorrect ? colors.success : colors.danger,
+                  }}
+                >
                   {feedbackFor(isCorrect)}
                 </Text>
-                {isCorrect && <XpFloat key={questionNumber} xp={xp} />}
+                {isCorrect && (
+                  <XpFloat
+                    key={questionNumber}
+                    xp={xp}
+                  />
+                )}
               </View>
               {link && (
-                <TouchableOpacity onPress={() => Linking.openURL(link)} accessibilityRole="link">
-                  <Text style={{
+                <TouchableOpacity
+                  onPress={() => Linking.openURL(link)}
+                  accessibilityRole="link"
+                >
+                  <Text
+                    style={{
                       fontSize: font.size.small,
                       color: colors.accentBright,
-                      fontWeight: "500"
-                    }}>{t("prep.docs")}</Text>
+                      fontWeight: "500",
+                    }}
+                  >
+                    {t("prep.docs")}
+                  </Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -162,12 +229,21 @@ export function QuizView({ tech, color, question, questionNumber, total, answere
                 overflow: "hidden",
               }}
             >
-              {autoNextMs !== undefined && <AutoNextFill ms={autoNextMs} color={color} />}
-              <Text style={{
+              {autoNextMs !== undefined && (
+                <AutoNextFill
+                  ms={autoNextMs}
+                  color={color}
+                />
+              )}
+              <Text
+                style={{
                   fontSize: font.size.small,
                   fontWeight: "600",
-                  color
-                }}>{isLast ? t("prep.finish") : t("common.next")}</Text>
+                  color,
+                }}
+              >
+                {isLast ? t("prep.finish") : t("common.next")}
+              </Text>
             </TouchableOpacity>
           </>
         )}
@@ -183,7 +259,7 @@ function ProgressSegments({ color, current, total }: { color: string; current: n
     <View
       style={{
         flexDirection: "row",
-        gap: 4
+        gap: 4,
       }}
       accessible
       accessibilityLabel={t("prep.questionProgress", { n: current, total })}
@@ -215,12 +291,19 @@ function XpFloat({ xp }: { xp: number }) {
     transform: [{ translateY: -18 * progress.value }],
   }));
   return (
-    <Animated.View pointerEvents="none" style={[{ position: "absolute", right: -4, top: -14 }, style]}>
-      <Text style={{
+    <Animated.View
+      pointerEvents="none"
+      style={[{ position: "absolute", right: -4, top: -14 }, style]}
+    >
+      <Text
+        style={{
           fontSize: font.size.label,
           fontWeight: "700",
-          color: colors.successBright
-        }}>+{xp}</Text>
+          color: colors.successBright,
+        }}
+      >
+        +{xp}
+      </Text>
     </Animated.View>
   );
 }
@@ -235,5 +318,10 @@ function AutoNextFill({ ms, color }: { ms: number; color: string }) {
   }, [ms, progress]);
   const style = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
   if (reduceMotion) return null;
-  return <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, bottom: 0, left: 0, backgroundColor: alpha(color, 0.25) }, style]} />;
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[{ position: "absolute", top: 0, bottom: 0, left: 0, backgroundColor: alpha(color, 0.25) }, style]}
+    />
+  );
 }

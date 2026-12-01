@@ -14,12 +14,13 @@ export function scenariosApi(supabase: Db) {
     checks: (r.checks ?? []) as Check[],
   });
 
-  const scenarioToDb = (s: CustomScenario) => ({
-    name: s.name,
-    brief: s.brief ?? "",
-    checks: (s.checks ?? []) as Json,
-    ...(s.playbook !== undefined && { playbook: s.playbook }),
-  }) satisfies TablesInsert<"custom_scenarios">;
+  const scenarioToDb = (s: CustomScenario) =>
+    ({
+      name: s.name,
+      brief: s.brief ?? "",
+      checks: (s.checks ?? []) as Json,
+      ...(s.playbook !== undefined && { playbook: s.playbook }),
+    }) satisfies TablesInsert<"custom_scenarios">;
 
   async function listCustomScenarios(): Promise<SavedScenario[]> {
     const { data, error } = await supabase.from("custom_scenarios").select(SCENARIO_COLUMNS).order("created_at");

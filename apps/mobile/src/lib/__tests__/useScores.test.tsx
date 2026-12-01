@@ -9,15 +9,20 @@ jest.mock("../api", () => ({
   api: { getScores: jest.fn(), recordAnswer: jest.fn(), addXp: jest.fn() },
 }));
 
-const mocked = api as unknown as Record<"getScores" | "recordAnswer" | "addXp", jest.Mock<(...args: any[]) => Promise<any>>>;
+const mocked = api as unknown as Record<
+  "getScores" | "recordAnswer" | "addXp",
+  jest.Mock<(...args: any[]) => Promise<any>>
+>;
 
 // A tiny server: record_answer dedupes by request id, like the real RPC.
 let server: { xp: number; ids: Set<string> };
 
 async function setup() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
-  return { ...await renderHook(() => useScores(), { wrapper }), client };
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  );
+  return { ...(await renderHook(() => useScores(), { wrapper })), client };
 }
 
 beforeEach(() => {
@@ -53,18 +58,25 @@ describe("useScores save status", () => {
   });
 
   it("keeps the other answer when one of two overlapping writes fails", async () => {
-    mocked.recordAnswer.mockImplementationOnce(async () => { throw new Error("offline"); });
+    mocked.recordAnswer.mockImplementationOnce(async () => {
+      throw new Error("offline");
+    });
     const { result } = await setup();
     await waitFor(() => expect(result.current.loaded).toBe(true));
 
-    await act(async () => { result.current.record("Go", true); result.current.record("SQL", true); });
+    await act(async () => {
+      result.current.record("Go", true);
+      result.current.record("SQL", true);
+    });
     await waitFor(() => expect(result.current.saveStatus.pending).toBe(0));
     expect(result.current.saveStatus.failed).toBe(1);
     await waitFor(() => expect(result.current.scores.xp).toBe(10));
   });
 
   it("reports a failed bonus without retrying it", async () => {
-    mocked.addXp.mockImplementationOnce(async () => { throw new Error("offline"); });
+    mocked.addXp.mockImplementationOnce(async () => {
+      throw new Error("offline");
+    });
     const { result } = await setup();
     await waitFor(() => expect(result.current.loaded).toBe(true));
 
@@ -75,22 +87,31 @@ describe("useScores save status", () => {
   });
 
   it("marks a failed score load as unavailable", async () => {
-    mocked.getScores.mockImplementation(async () => { throw new Error("offline"); });
+    mocked.getScores.mockImplementation(async () => {
+      throw new Error("offline");
+    });
     const { result } = await setup();
     await waitFor(() => expect(result.current.saveStatus.loadFailed).toBe(true));
     expect(result.current.loaded).toBe(false);
   });
 });
 
-
 it("ignores a late answer failure after the account cache was cleared", async () => {
   let rejectWrite!: (error: Error) => void;
-  mocked.recordAnswer.mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectWrite = reject; }));
+  mocked.recordAnswer.mockImplementationOnce(
+    () =>
+      new Promise((_resolve, reject) => {
+        rejectWrite = reject;
+      }),
+  );
   const { result, client, rerender } = await setup();
   await waitFor(() => expect(result.current.loaded).toBe(true));
   await act(async () => result.current.record("Go", true));
   await waitFor(() => expect(rejectWrite).toBeDefined());
-  await act(async () => { client.clear(); await rerender({}); });
+  await act(async () => {
+    client.clear();
+    await rerender({});
+  });
   await act(async () => rejectWrite(new Error("old account timed out")));
   await waitFor(() => expect(result.current.saveStatus.pending).toBe(0));
   expect(result.current.saveStatus.failed).toBe(0);
@@ -99,13 +120,18 @@ it("ignores a late answer failure after the account cache was cleared", async ()
 });
 
 it("refuses a stale retry action after the account cache was cleared", async () => {
-  mocked.recordAnswer.mockImplementationOnce(async () => { throw new Error("offline"); });
+  mocked.recordAnswer.mockImplementationOnce(async () => {
+    throw new Error("offline");
+  });
   const { result, client, rerender } = await setup();
   await waitFor(() => expect(result.current.loaded).toBe(true));
   await act(async () => result.current.record("Go", true));
   await waitFor(() => expect(result.current.saveStatus.failed).toBe(1));
   const retryOldAccount = result.current.saveStatus.retry;
-  await act(async () => { client.clear(); await rerender({}); });
+  await act(async () => {
+    client.clear();
+    await rerender({});
+  });
   await act(async () => retryOldAccount());
   expect(mocked.recordAnswer).toHaveBeenCalledTimes(1);
 });

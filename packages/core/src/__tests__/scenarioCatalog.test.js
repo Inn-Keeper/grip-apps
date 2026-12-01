@@ -27,7 +27,10 @@ describe("filterGroups", () => {
   });
 
   it("keeps only matching options, across groups", () => {
-    expect(filterGroups(groups, "payments").map((g) => g.options.map((o) => o.label))).toEqual([["Payments ledger"], ["Payments split"]]);
+    expect(filterGroups(groups, "payments").map((g) => g.options.map((o) => o.label))).toEqual([
+      ["Payments ledger"],
+      ["Payments split"],
+    ]);
   });
 
   it("keeps a whole group when its label matches, and drops empty ones", () => {

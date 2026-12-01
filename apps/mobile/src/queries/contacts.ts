@@ -48,8 +48,7 @@ export function useDeleteContactMutation() {
 export function useAddRetroMutation() {
   const invalidate = useInvalidateContacts();
   return useMutation({
-    mutationFn: ({ contactId, retro }: { contactId: string; retro: RetroDraft }) =>
-      api.addRetro(contactId, retro),
+    mutationFn: ({ contactId, retro }: { contactId: string; retro: RetroDraft }) => api.addRetro(contactId, retro),
     onSettled: invalidate,
   });
 }

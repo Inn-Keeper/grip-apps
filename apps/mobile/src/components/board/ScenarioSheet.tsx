@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { t } from "@grip/core/i18n";
 import { filterGroups } from "@grip/core/scenarioCatalog";
 import { font, useTheme } from "@/theme";
@@ -31,13 +41,25 @@ export function ScenarioSheet({ visible, groups, activeId, onPick, onClose }: Pr
   };
 
   return (
-    <Modal transparent animationType="slide" visible={visible} onRequestClose={close}>
+    <Modal
+      transparent
+      animationType="slide"
+      visible={visible}
+      onRequestClose={close}
+    >
       {/* The sheet rides above the keyboard, so search results stay visible while typing. */}
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <Pressable onPress={close} style={{
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <Pressable
+          onPress={close}
+          style={{
             flex: 1,
-            backgroundColor: tints.modalScrim
-          }} accessibilityLabel={t("common.close")} />
+            backgroundColor: tints.modalScrim,
+          }}
+          accessibilityLabel={t("common.close")}
+        />
         <View
           style={{
             maxHeight: "80%",
@@ -50,11 +72,15 @@ export function ScenarioSheet({ visible, groups, activeId, onPick, onClose }: Pr
             gap: 10,
           }}
         >
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.bodyLg,
               fontWeight: "700",
-              color: colors.textBright
-            }}>{t("board.pickScenario")}</Text>
+              color: colors.textBright,
+            }}
+          >
+            {t("board.pickScenario")}
+          </Text>
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -66,25 +92,40 @@ export function ScenarioSheet({ visible, groups, activeId, onPick, onClose }: Pr
             clearButtonMode="while-editing"
             style={inputStyle}
           />
-          <ScrollView style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 12 }}>
+          <ScrollView
+            style={{ flexGrow: 0 }}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ paddingBottom: 12 }}
+          >
             {visibleGroups.length === 0 && (
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.body,
                   color: colors.textFaint,
-                  paddingVertical: 8
-                }}>{t("common.noMatches")}</Text>
+                  paddingVertical: 8,
+                }}
+              >
+                {t("common.noMatches")}
+              </Text>
             )}
             {visibleGroups.map((group) => (
-              <View key={group.label ?? "free"} style={{ marginBottom: 6 }}>
-                {group.label && <Text style={{
-                    fontSize: font.size.label,
-                    fontWeight: "700",
-                    letterSpacing: 0.6,
-                    color: colors.textFaint,
-                    paddingVertical: 6
-                  }}>
-                  {group.label.toUpperCase()}
-                </Text>}
+              <View
+                key={group.label ?? "free"}
+                style={{ marginBottom: 6 }}
+              >
+                {group.label && (
+                  <Text
+                    style={{
+                      fontSize: font.size.label,
+                      fontWeight: "700",
+                      letterSpacing: 0.6,
+                      color: colors.textFaint,
+                      paddingVertical: 6,
+                    }}
+                  >
+                    {group.label.toUpperCase()}
+                  </Text>
+                )}
                 {group.options.map((option) => {
                   const active = option.value === activeId;
                   return (
@@ -106,15 +147,23 @@ export function ScenarioSheet({ visible, groups, activeId, onPick, onClose }: Pr
                         backgroundColor: active ? tints.accentSoft : "transparent",
                       }}
                     >
-                      <Text style={{
+                      <Text
+                        style={{
                           flex: 1,
                           fontSize: font.size.bodyMd,
                           fontWeight: active ? "700" : "500",
-                          color: active ? colors.accentBright : colors.text
-                        }}>
+                          color: active ? colors.accentBright : colors.text,
+                        }}
+                      >
                         {option.label}
                       </Text>
-                      {active && <BrandIcon name="check" color={colors.accentBright} size={14} />}
+                      {active && (
+                        <BrandIcon
+                          name="check"
+                          color={colors.accentBright}
+                          size={14}
+                        />
+                      )}
                     </TouchableOpacity>
                   );
                 })}

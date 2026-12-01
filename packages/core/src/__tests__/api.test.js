@@ -30,7 +30,10 @@ function fakeSupabase(tables = {}, authUser = null, options = {}) {
       const tableRows = tables[table] ?? [];
       const result = { data: tableRows.slice(0, serverCap), error: null };
       const query = {
-        select: (columns = "*") => { calls.selects.push({ table, columns }); return query; },
+        select: (columns = "*") => {
+          calls.selects.push({ table, columns });
+          return query;
+        },
         order: (column, orderOptions) => {
           calls.orders.push({ table, column, options: orderOptions });
           return query;
@@ -53,12 +56,22 @@ function fakeSupabase(tables = {}, authUser = null, options = {}) {
         single: async () => ({ data: Array.isArray(result.data) ? result.data[0] : result.data, error: null }),
         insert: (rows) => {
           calls.inserts.push({ table, rows });
-          result.data = { id: "new-id", created_at: "2026-01-01", updated_at: rows.updated_at ?? "2026-01-01", ...rows };
+          result.data = {
+            id: "new-id",
+            created_at: "2026-01-01",
+            updated_at: rows.updated_at ?? "2026-01-01",
+            ...rows,
+          };
           return query;
         },
         update: (rows) => {
           calls.updates.push({ table, rows });
-          result.data = { id: query._eq?.value ?? "existing-id", created_at: "2026-01-01", updated_at: rows.updated_at ?? "2026-01-02", ...rows };
+          result.data = {
+            id: query._eq?.value ?? "existing-id",
+            created_at: "2026-01-01",
+            updated_at: rows.updated_at ?? "2026-01-02",
+            ...rows,
+          };
           return query;
         },
         upsert: (rows) => {
@@ -90,15 +103,32 @@ function fakeSupabase(tables = {}, authUser = null, options = {}) {
 
 describe("createApi", () => {
   it("lists board summaries without graph payloads", async () => {
-    const { client, calls } = fakeSupabase({ arch_boards: [{ id: "b", title: "Board", scenario_id: "s", share_token: null, created_at: "c", updated_at: "u" }] });
+    const { client, calls } = fakeSupabase({
+      arch_boards: [{ id: "b", title: "Board", scenario_id: "s", share_token: null, created_at: "c", updated_at: "u" }],
+    });
     const summaries = await createApi(client).listBoardSummaries();
     expect(calls.selects.at(-1).columns).toBe("id,title,scenario_id,story_id,share_token,created_at,updated_at");
-    expect(summaries[0]).toEqual({ id: "b", title: "Board", scenarioId: "s", storyId: null, shareToken: null, createdAt: "c", updatedAt: "u" });
+    expect(summaries[0]).toEqual({
+      id: "b",
+      title: "Board",
+      scenarioId: "s",
+      storyId: null,
+      shareToken: null,
+      createdAt: "c",
+      updatedAt: "u",
+    });
   });
 
   it("gets one full board by id", async () => {
-    const { client } = fakeSupabase({ arch_boards: [{ id: "b", title: "Board", scenario_id: "s", nodes: [], edges: [] }] });
-    await expect(createApi(client).getBoard("b")).resolves.toMatchObject({ id: "b", scenarioId: "s", nodes: [], edges: [] });
+    const { client } = fakeSupabase({
+      arch_boards: [{ id: "b", title: "Board", scenario_id: "s", nodes: [], edges: [] }],
+    });
+    await expect(createApi(client).getBoard("b")).resolves.toMatchObject({
+      id: "b",
+      scenarioId: "s",
+      nodes: [],
+      edges: [],
+    });
   });
   it("maps per-tech stats from the RPC into scores", async () => {
     const { client, calls } = fakeSupabase({ profiles: [{ xp: 120 }] }, null, {
@@ -144,7 +174,7 @@ describe("createApi", () => {
         id: "user-1",
         email: "auth@example.com",
         user_metadata: { full_name: "Auth Name" },
-      }
+      },
     );
     const api = createApi(client);
 
@@ -165,7 +195,7 @@ describe("createApi", () => {
   it("falls back to auth metadata when the profile row is missing", async () => {
     const { client } = fakeSupabase(
       { profiles: [] },
-      { id: "user-1", email: "auth@example.com", user_metadata: { full_name: "Auth Name", user_name: "ada" } }
+      { id: "user-1", email: "auth@example.com", user_metadata: { full_name: "Auth Name", user_name: "ada" } },
     );
     const api = createApi(client);
 
@@ -181,10 +211,7 @@ describe("createApi", () => {
   });
 
   it("updates editable profile fields without changing auth-owned email", async () => {
-    const { client, calls } = fakeSupabase(
-      {},
-      { id: "user-1", email: "auth@example.com", user_metadata: {} }
-    );
+    const { client, calls } = fakeSupabase({}, { id: "user-1", email: "auth@example.com", user_metadata: {} });
     const api = createApi(client);
 
     const saved = await api.updateProfile({
@@ -280,12 +307,33 @@ describe("createApi", () => {
     const assessment = {
       version: 1,
       inputs: "fingerprint",
-      result: { board_id: "b", score: 72, divergence: null, suggestion: { sections: ["requirements", "scale", "api", "dataModel", "bottleneck", "tradeoff"].map((section) => ({ section, verdict: "thin", evidence: "e", gap: "g" })), hardest_followup: "Why?" } },
+      result: {
+        board_id: "b",
+        score: 72,
+        divergence: null,
+        suggestion: {
+          sections: ["requirements", "scale", "api", "dataModel", "bottleneck", "tradeoff"].map((section) => ({
+            section,
+            verdict: "thin",
+            evidence: "e",
+            gap: "g",
+          })),
+          hardest_followup: "Why?",
+        },
+      },
     };
     const { client, calls } = fakeSupabase({
       arch_boards: [
         { id: "good", title: "G", scenario_id: "s", nodes: [], edges: [], talk_grade: 72, talk_assessment: assessment },
-        { id: "bad", title: "B", scenario_id: "s", nodes: [], edges: [], talk_grade: 72, talk_assessment: { version: 7 } },
+        {
+          id: "bad",
+          title: "B",
+          scenario_id: "s",
+          nodes: [],
+          edges: [],
+          talk_grade: 72,
+          talk_assessment: { version: 7 },
+        },
       ],
     });
     const api = createApi(client);
@@ -294,7 +342,14 @@ describe("createApi", () => {
     expect(good.talkAssessment).toEqual(assessment);
     expect(bad.talkAssessment).toBeNull();
 
-    await api.upsertBoard({ title: "T", scenarioId: "s", nodes: [], edges: [], talkGrade: 72, talkAssessment: assessment });
+    await api.upsertBoard({
+      title: "T",
+      scenarioId: "s",
+      nodes: [],
+      edges: [],
+      talkGrade: 72,
+      talkAssessment: assessment,
+    });
     await api.upsertBoard({ title: "Old client", scenarioId: "s", nodes: [], edges: [] });
     expect(calls.inserts[0].rows.talk_assessment).toEqual(assessment);
     expect("talk_assessment" in calls.inserts[1].rows).toBe(false);
@@ -334,7 +389,12 @@ describe("createApi", () => {
 
     expect(calls.inserts[0]).toMatchObject({
       table: "arch_boards",
-      rows: { title: "Catalog board", scenario_id: "catalog", nodes: [{ id: "n1", type: "cdn", x: 10, y: 20 }], edges: [] },
+      rows: {
+        title: "Catalog board",
+        scenario_id: "catalog",
+        nodes: [{ id: "n1", type: "cdn", x: 10, y: 20 }],
+        edges: [],
+      },
     });
     expect(board).toMatchObject({ id: "new-id", title: "Catalog board", scenarioId: "catalog" });
   });
@@ -352,9 +412,26 @@ describe("createApi", () => {
   });
 
   describe("versioned board saves", () => {
-    const expected = { id: "board-1", title: "Payment", scenarioId: "payment", nodes: [], edges: [], storyId: null, brief: "", talkAssessment: null, updatedAt: "2026-12-01T10:00:00Z" };
+    const expected = {
+      id: "board-1",
+      title: "Payment",
+      scenarioId: "payment",
+      nodes: [],
+      edges: [],
+      storyId: null,
+      brief: "",
+      talkAssessment: null,
+      updatedAt: "2026-12-01T10:00:00Z",
+    };
     const next = { ...expected, nodes: [{ id: "n1", type: "queue", x: 10, y: 20 }] };
-    const row = { id: expected.id, title: expected.title, scenario_id: expected.scenarioId, nodes: [], edges: [], updated_at: "2026-12-01T10:01:00Z" };
+    const row = {
+      id: expected.id,
+      title: expected.title,
+      scenario_id: expected.scenarioId,
+      nodes: [],
+      edges: [],
+      updated_at: "2026-12-01T10:01:00Z",
+    };
 
     function guardedApi(answers, latest) {
       const write = {
@@ -364,7 +441,11 @@ describe("createApi", () => {
         maybeSingle: jest.fn(),
       };
       for (const data of answers) write.maybeSingle.mockResolvedValueOnce({ data, error: null });
-      const read = { select: jest.fn().mockReturnThis(), eq: jest.fn().mockReturnThis(), maybeSingle: jest.fn().mockResolvedValue({ data: latest, error: null }) };
+      const read = {
+        select: jest.fn().mockReturnThis(),
+        eq: jest.fn().mockReturnThis(),
+        maybeSingle: jest.fn().mockResolvedValue({ data: latest, error: null }),
+      };
       const table = { update: jest.fn(() => write), select: read.select.mockReturnValue(read) };
       return { api: createApi({ from: () => table }), write, table };
     }
@@ -372,7 +453,10 @@ describe("createApi", () => {
     it("matches the version read by the editor and returns the new version", async () => {
       const { api, write } = guardedApi([{ ...row, nodes: next.nodes }]);
       await expect(api.upsertBoard(next, null, expected)).resolves.toMatchObject({ updatedAt: row.updated_at });
-      expect(write.eq.mock.calls).toEqual([["id", expected.id], ["updated_at", expected.updatedAt]]);
+      expect(write.eq.mock.calls).toEqual([
+        ["id", expected.id],
+        ["updated_at", expected.updatedAt],
+      ]);
     });
 
     it("rejects a stale layout save when another editor changed the Talk Track", async () => {
@@ -385,8 +469,10 @@ describe("createApi", () => {
       const { api, write } = guardedApi([null, { ...row, nodes: next.nodes }], { ...row, share_token: "share-token" });
       await expect(api.upsertBoard(next, null, expected)).resolves.toMatchObject({ updatedAt: row.updated_at });
       expect(write.eq.mock.calls).toEqual([
-        ["id", expected.id], ["updated_at", expected.updatedAt],
-        ["id", expected.id], ["updated_at", row.updated_at],
+        ["id", expected.id],
+        ["updated_at", expected.updatedAt],
+        ["id", expected.id],
+        ["updated_at", row.updated_at],
       ]);
     });
   });
@@ -459,15 +545,12 @@ describe("createApi", () => {
       expect.objectContaining({
         fn: "record_answer",
         args: expect.objectContaining({ p_request_id: "attempt-3", p_difficulty: "ultra" }),
-      })
+      }),
     );
   });
 
   it("resets XP and answer history for the signed-in user", async () => {
-    const { client, calls } = fakeSupabase(
-      {},
-      { id: "user-1", email: "auth@example.com", user_metadata: {} }
-    );
+    const { client, calls } = fakeSupabase({}, { id: "user-1", email: "auth@example.com", user_metadata: {} });
     const api = createApi(client);
 
     await expect(api.resetScores()).resolves.toEqual({ xp: 0, answers: {} });
@@ -478,7 +561,16 @@ describe("createApi", () => {
 
   it("fetches tiered questions for the given techs", async () => {
     const rows = [
-      { id: "q1", tech: "TypeScript", category: "Languages", difficulty: "mid", prompt: "p", options: ["a", "b", "c", "d"], correct: 0, explanation: null },
+      {
+        id: "q1",
+        tech: "TypeScript",
+        category: "Languages",
+        difficulty: "mid",
+        prompt: "p",
+        options: ["a", "b", "c", "d"],
+        correct: 0,
+        explanation: null,
+      },
     ];
     const { client } = fakeSupabase({ questions: rows });
     const api = createApi(client);
@@ -502,7 +594,13 @@ describe("createApi", () => {
           status: "Interviewing",
           posting_techs: ["React", "Docker"],
           retros: [
-            { id: "r1", round: "Tech round", struggled_techs: ["Docker"], date: "2026-07-01", created_at: "2026-07-01" },
+            {
+              id: "r1",
+              round: "Tech round",
+              struggled_techs: ["Docker"],
+              date: "2026-07-01",
+              created_at: "2026-07-01",
+            },
           ],
         },
       ],
@@ -522,7 +620,9 @@ describe("createApi", () => {
 
   it("builds the review queue from per-tech stats", async () => {
     const { client } = fakeSupabase({}, null, {
-      rpcs: { answer_tech_stats: [{ tech: "React", correct: 1, wrong: 0, streak: 1, last_at: "2026-01-01T10:00:00Z" }] },
+      rpcs: {
+        answer_tech_stats: [{ tech: "React", correct: 1, wrong: 0, streak: 1, last_at: "2026-01-01T10:00:00Z" }],
+      },
     });
     const api = createApi(client);
 

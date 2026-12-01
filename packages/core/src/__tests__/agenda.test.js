@@ -23,8 +23,13 @@ describe("buildAgenda", () => {
 
   test("dates land in today, overdue, week or nowhere", () => {
     const agenda = buildAgenda(
-      [contact("Today", "07-10-2026"), contact("Late", "06-10-2026"), contact("Soon", "09-10-2026"), contact("Far", "30-10-2026")],
-      now
+      [
+        contact("Today", "07-10-2026"),
+        contact("Late", "06-10-2026"),
+        contact("Soon", "09-10-2026"),
+        contact("Far", "30-10-2026"),
+      ],
+      now,
     );
     expect(names(agenda.today)).toEqual(["Today"]);
     expect(names(agenda.overdue)).toEqual(["Late"]);
@@ -35,20 +40,23 @@ describe("buildAgenda", () => {
   test("terminal contacts never appear in date sections", () => {
     const agenda = buildAgenda(
       [contact("Won", "07-10-2026", { status: "Offer" }), contact("Lost", "01-10-2026", { status: "Rejected" })],
-      now
+      now,
     );
     expect(agenda.isEmpty).toBe(true);
   });
 
   test("overdue counts days late and lists the latest first", () => {
     const agenda = buildAgenda([contact("Two", "05-10-2026"), contact("Three", "04-10-2026")], now);
-    expect(agenda.overdue.map((c) => [c.name, c.daysLate])).toEqual([["Three", 3], ["Two", 2]]);
+    expect(agenda.overdue.map((c) => [c.name, c.daysLate])).toEqual([
+      ["Three", 3],
+      ["Two", 2],
+    ]);
   });
 
   test("week is soonest first and ends 7 days ahead", () => {
     const agenda = buildAgenda(
       [contact("Seven", "14-10-2026"), contact("One", "08-10-2026"), contact("Eight", "15-10-2026")],
-      now
+      now,
     );
     expect(names(agenda.week)).toEqual(["One", "Seven"]);
   });
@@ -60,7 +68,7 @@ describe("buildAgenda", () => {
         contact("Globex", "", { status: "Interviewing", postingTechs: ["Kafka"], retros }),
         contact("Bare", "", { status: "Interviewing", postingTechs: undefined, retros: undefined }),
       ],
-      now
+      now,
     );
     expect(agenda.prep.map((c) => [c.name, c.techs, c.lastToImprove])).toEqual([
       ["Bare", [], null],

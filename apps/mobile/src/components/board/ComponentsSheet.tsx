@@ -12,12 +12,22 @@ export function ComponentsSheet({ visible, onAdd, onClose }: Props) {
   const { colors, tints, dataColor } = useTheme();
   if (!visible) return null;
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable onPress={onClose} accessibilityLabel={t("common.close")} style={{
+    <Modal
+      transparent
+      animationType="slide"
+      visible
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        accessibilityLabel={t("common.close")}
+        style={{
           flex: 1,
-          backgroundColor: tints.modalScrim
-        }} />
-      <View style={{
+          backgroundColor: tints.modalScrim,
+        }}
+      />
+      <View
+        style={{
           maxHeight: "70%",
           backgroundColor: colors.surface,
           borderTopLeftRadius: 20,
@@ -25,26 +35,37 @@ export function ComponentsSheet({ visible, onAdd, onClose }: Props) {
           borderWidth: 1,
           borderColor: colors.borderSoft,
           padding: 16,
-          gap: 10
-        }}>
-        <Text accessibilityRole="header" style={{
+          gap: 10,
+        }}
+      >
+        <Text
+          accessibilityRole="header"
+          style={{
             fontSize: font.size.bodyLg,
             fontWeight: "700",
-            color: colors.textBright
-          }}>{t("board.components")}</Text>
-        <ScrollView contentContainerStyle={{
+            color: colors.textBright,
+          }}
+        >
+          {t("board.components")}
+        </Text>
+        <ScrollView
+          contentContainerStyle={{
             flexDirection: "row",
             flexWrap: "wrap",
             gap: 8,
-            paddingBottom: 24
-          }}>
+            paddingBottom: 24,
+          }}
+        >
           {NODE_TYPES.map((spec) => (
             <TouchableOpacity
               key={spec.type}
               accessibilityRole="button"
               accessibilityLabel={spec.label}
               accessibilityHint={t(`node.desc.${spec.type}` as Parameters<typeof t>[0])}
-              onPress={() => { onAdd(spec.type); onClose(); }}
+              onPress={() => {
+                onAdd(spec.type);
+                onClose();
+              }}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -54,15 +75,23 @@ export function ComponentsSheet({ visible, onAdd, onClose }: Props) {
                 backgroundColor: colors.bgDeep,
                 borderWidth: 1,
                 borderColor: alpha(dataColor(TYPE_COLORS[spec.type]) ?? colors.textDim, 0.25),
-                borderRadius: 8
+                borderRadius: 8,
               }}
             >
-              <BrandIcon name={nodeIconName(spec.type)} color={dataColor(TYPE_COLORS[spec.type]) ?? colors.textDim} size={16} />
-              <Text style={{
+              <BrandIcon
+                name={nodeIconName(spec.type)}
+                color={dataColor(TYPE_COLORS[spec.type]) ?? colors.textDim}
+                size={16}
+              />
+              <Text
+                style={{
                   fontSize: font.size.small,
                   fontWeight: "600",
-                  color: colors.text
-                }}>{spec.label}</Text>
+                  color: colors.text,
+                }}
+              >
+                {spec.label}
+              </Text>
             </TouchableOpacity>
           ))}
         </ScrollView>

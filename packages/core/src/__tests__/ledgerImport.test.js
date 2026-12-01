@@ -44,9 +44,24 @@ describe("importRowToContact", () => {
   });
 
   test("nulls become empty strings", () => {
-    const row = { ...parsed, role: null, date: null, stage_date: null, next_action: null, next_action_date: null, link: null, note: null };
+    const row = {
+      ...parsed,
+      role: null,
+      date: null,
+      stage_date: null,
+      next_action: null,
+      next_action_date: null,
+      link: null,
+      note: null,
+    };
     expect(importRowToContact(row, "id-2")).toMatchObject({
-      role: "", date: "", stageReachedOn: "", nextAction: "", nextActionDate: "", link: "", note: "",
+      role: "",
+      date: "",
+      stageReachedOn: "",
+      nextAction: "",
+      nextActionDate: "",
+      link: "",
+      note: "",
     });
   });
 });
@@ -73,12 +88,19 @@ describe("contactsApi.importContacts", () => {
         },
       }),
     };
-    await contactsApi(supabase).importContacts([importRowToContact(parsed, "id-1"), importRowToContact({ ...parsed, name: "Globex" }, "id-2")]);
+    await contactsApi(supabase).importContacts([
+      importRowToContact(parsed, "id-1"),
+      importRowToContact({ ...parsed, name: "Globex" }, "id-2"),
+    ]);
     expect(calls).toHaveLength(1);
     expect(calls[0].table).toBe("contacts");
     expect(calls[0].options).toEqual({ onConflict: "id", ignoreDuplicates: true });
     expect(calls[0].rows.map((r) => r.id)).toEqual(["id-1", "id-2"]);
-    expect(calls[0].rows[0]).toMatchObject({ next_action_date: "2026-10-12", stage_reached_on: "2026-10-01", date: "2026-09-30" });
+    expect(calls[0].rows[0]).toMatchObject({
+      next_action_date: "2026-10-12",
+      stage_reached_on: "2026-10-01",
+      date: "2026-09-30",
+    });
   });
 
   test("a failed upsert throws", async () => {
@@ -89,7 +111,9 @@ describe("contactsApi.importContacts", () => {
 
 describe("createLedgerImportApi", () => {
   const originalFetch = global.fetch;
-  afterEach(() => { global.fetch = originalFetch; });
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
 
   test("posts the payload with the bearer token", async () => {
     let request;
@@ -105,8 +129,16 @@ describe("createLedgerImportApi", () => {
   });
 
   test("service errors carry code and status", async () => {
-    global.fetch = async () => ({ ok: false, status: 413, json: async () => ({ error: { code: "ledger_too_long", message: "Too long." } }) });
+    global.fetch = async () => ({
+      ok: false,
+      status: 413,
+      json: async () => ({ error: { code: "ledger_too_long", message: "Too long." } }),
+    });
     const api = createLedgerImportApi(async () => "tok", "http://ai");
-    await expect(api.parseLedger({ text: "x" })).rejects.toMatchObject({ code: "ledger_too_long", status: 413, message: "Too long." });
+    await expect(api.parseLedger({ text: "x" })).rejects.toMatchObject({
+      code: "ledger_too_long",
+      status: 413,
+      message: "Too long.",
+    });
   });
 });

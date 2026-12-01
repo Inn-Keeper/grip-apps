@@ -40,60 +40,86 @@ export function AccuracyChart({ points, compact = false }: { points: AccuracyPoi
         marginBottom: compact ? 0 : 20,
       }}
     >
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
-          gap: 10
-        }}>
+          gap: 10,
+        }}
+      >
         <div style={{ flex: 1 }}>
-          <div style={{
+          <div
+            style={{
               fontSize: font.size.small,
               fontWeight: 700,
-              color: colors.textBright
-            }}>{t("accuracy.title")}</div>
-          <div style={{
+              color: colors.textBright,
+            }}
+          >
+            {t("accuracy.title")}
+          </div>
+          <div
+            style={{
               fontSize: font.size.label,
-              color: colors.textFaint
-            }}>{t("accuracy.subtitle")}</div>
+              color: colors.textFaint,
+            }}
+          >
+            {t("accuracy.subtitle")}
+          </div>
         </div>
         <span
           className={latest ? styles.landNumber : undefined}
-          style={{
-            fontSize: font.size.body,
-            fontWeight: 800,
-            fontVariantNumeric: "tabular-nums",
-            color: latest && latest.accuracy >= 0.7 ? colors.success : colors.warning,
-            "--land-glow": alpha(latest && latest.accuracy >= 0.7 ? colors.success : colors.warning, 0.6),
-          } as CSSProperties}
+          style={
+            {
+              fontSize: font.size.body,
+              fontWeight: 800,
+              fontVariantNumeric: "tabular-nums",
+              color: latest && latest.accuracy >= 0.7 ? colors.success : colors.warning,
+              "--land-glow": alpha(latest && latest.accuracy >= 0.7 ? colors.success : colors.warning, 0.6),
+            } as CSSProperties
+          }
         >
           {latest ? `${shownPct}%` : "--"}
         </span>
       </div>
 
       {points.length < 2 ? (
-        <div style={{
+        <div
+          style={{
             height: compact ? 64 : HEIGHT,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             color: colors.textFaint,
-            fontSize: font.size.label
-          }}>
+            fontSize: font.size.label,
+          }}
+        >
           {t("accuracy.empty")}
         </div>
       ) : (
-        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} style={{
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          style={{
             width: "100%",
             height: compact ? 64 : HEIGHT,
-            display: "block"
-          }}>
+            display: "block",
+          }}
+        >
           <path
             d={`M ${PAD_X} ${PAD_Y} L ${PAD_X} ${HEIGHT - PAD_Y} L ${WIDTH - PAD_X} ${HEIGHT - PAD_Y}`}
             fill="none"
-            strokeWidth="1" style={{ stroke: colors.borderSoft }}
+            strokeWidth="1"
+            style={{ stroke: colors.borderSoft }}
           />
           {/* pathLength=1 lets the CSS draw-in work for any line length. */}
-          <path d={path} pathLength={1} className={styles.chartLine} fill="none" strokeWidth="2.5" strokeLinejoin="round" style={{ stroke: colors.accent }} />
+          <path
+            d={path}
+            pathLength={1}
+            className={styles.chartLine}
+            fill="none"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            style={{ stroke: colors.accent }}
+          />
           {dots.map((dot, index) => {
             const last = index === dots.length - 1;
             return (
@@ -104,7 +130,15 @@ export function AccuracyChart({ points, compact = false }: { points: AccuracyPoi
                 r={last ? 4 : 2.5}
                 // Each dot appears as the line reaches it; the last one blinks when the line lands.
                 className={last ? `${styles.chartDot} ${styles.chartDotLast}` : styles.chartDot}
-                style={{ fill: last ? colors.success : colors.accent, animationDelay: last ? `${DRAW_MS - 150}ms, ${DRAW_MS}ms` : `${(index / maxIndex) * DRAW_MS - 150}ms`, "--land-glow": alpha(colors.success, 0.6) } as CSSProperties}
+                style={
+                  {
+                    fill: last ? colors.success : colors.accent,
+                    animationDelay: last
+                      ? `${DRAW_MS - 150}ms, ${DRAW_MS}ms`
+                      : `${(index / maxIndex) * DRAW_MS - 150}ms`,
+                    "--land-glow": alpha(colors.success, 0.6),
+                  } as CSSProperties
+                }
               />
             );
           })}

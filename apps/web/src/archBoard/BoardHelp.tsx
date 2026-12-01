@@ -29,13 +29,18 @@ export function BoardHelp({ empty }: { empty: boolean }) {
   // Escape closes it from anywhere, like the board's other floating panels.
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setChoice(false); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setChoice(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   return (
     <div className={styles.help}>
-      <section className={open ? styles.helpPanel : undefined} aria-label={open ? t("board.help.title") : undefined}>
+      <section
+        className={open ? styles.helpPanel : undefined}
+        aria-label={open ? t("board.help.title") : undefined}
+      >
         <div className={open ? styles.helpHeader : undefined}>
           {open && <h2 className={styles.helpTitle}>{t("board.help.title")}</h2>}
           <button
@@ -47,13 +52,29 @@ export function BoardHelp({ empty }: { empty: boolean }) {
             title={t(open ? "board.help.close" : "board.help.open")}
             onClick={() => setChoice(!open)}
           >
-            {open ? <BrandIcon name="close" color="currentColor" size={14} /> : "?"}
+            {open ? (
+              <BrandIcon
+                name="close"
+                color="currentColor"
+                size={14}
+              />
+            ) : (
+              "?"
+            )}
           </button>
         </div>
-        <ul id={id} className={open ? styles.helpList : undefined} hidden={!open}>
+        <ul
+          id={id}
+          className={open ? styles.helpList : undefined}
+          hidden={!open}
+        >
           {TIPS.map(({ icon, key, touchKey }) => (
             <li key={key}>
-              <BrandIcon name={icon} color="currentColor" size={14} />
+              <BrandIcon
+                name={icon}
+                color="currentColor"
+                size={14}
+              />
               <span>{t(coarsePointer && touchKey ? touchKey : key)}</span>
             </li>
           ))}

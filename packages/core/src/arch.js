@@ -134,11 +134,27 @@ export const NODE_TYPES = [
 // Data-viz ramp: Tailwind-400 weights, no teal (reserved for the brand accent),
 // no pure danger-red (reserved for errors). Rules in /DESIGN.md.
 export const TYPE_COLORS = {
-  client: "#38BDF8", cdn: "#7DD3FC", lb: "#FBBF24", gateway: "#FB923C",
-  auth: "#A78BFA", service: "#4ADE80", worker: "#818CF8", queue: "#FACC15",
-  cache: "#F472B6", sql: "#94A3B8", nosql: "#A3E635", psp: "#E879F9", monitor: "#C084FC",
-  blob: "#A8A29E", search: "#60A5FA", stream: "#FB7185",
-  encoder: "#34D399", packager: "#FDBA74", drm: "#C4B5FD", ssai: "#FCD34D", adserver: "#F9A8D4",
+  client: "#38BDF8",
+  cdn: "#7DD3FC",
+  lb: "#FBBF24",
+  gateway: "#FB923C",
+  auth: "#A78BFA",
+  service: "#4ADE80",
+  worker: "#818CF8",
+  queue: "#FACC15",
+  cache: "#F472B6",
+  sql: "#94A3B8",
+  nosql: "#A3E635",
+  psp: "#E879F9",
+  monitor: "#C084FC",
+  blob: "#A8A29E",
+  search: "#60A5FA",
+  stream: "#FB7185",
+  encoder: "#34D399",
+  packager: "#FDBA74",
+  drm: "#C4B5FD",
+  ssai: "#FCD34D",
+  adserver: "#F9A8D4",
 };
 
 /** Free box and free text: the user's own notes on the board, never graded. */
@@ -184,7 +200,8 @@ export const FILL_ALPHA = "33";
  */
 export function nodeSize(node, base) {
   // ponytail: assumes the arrow points right and down from x, y; Fit can crop arrows drawn the other way.
-  if (node.type === "arrow") return { width: Math.max(1, (node.x2 ?? node.x) - node.x), height: Math.max(1, (node.y2 ?? node.y) - node.y) };
+  if (node.type === "arrow")
+    return { width: Math.max(1, (node.x2 ?? node.x) - node.x), height: Math.max(1, (node.y2 ?? node.y) - node.y) };
   if (node.type === "text") return base;
   return { width: node.w ?? base.width, height: node.h ?? base.height };
 }
@@ -206,10 +223,18 @@ export function findPlacement(nodes, viewport, nodeSize, sizeOf = () => nodeSize
   const stepY = nodeSize.height + PLACE_GAP_Y;
   const columns = Math.max(1, Math.floor((viewport.width - PLACE_PADDING * 2 + PLACE_GAP_X) / stepX));
   for (let index = 0; ; index += 1) {
-    const point = { x: PLACE_PADDING + (index % columns) * stepX, y: PLACE_PADDING + Math.floor(index / columns) * stepY };
+    const point = {
+      x: PLACE_PADDING + (index % columns) * stepX,
+      y: PLACE_PADDING + Math.floor(index / columns) * stepY,
+    };
     const overlaps = (node) => {
       const size = sizeOf(node);
-      return point.x < node.x + size.width && node.x < point.x + nodeSize.width && point.y < node.y + size.height && node.y < point.y + nodeSize.height;
+      return (
+        point.x < node.x + size.width &&
+        node.x < point.x + nodeSize.width &&
+        point.y < node.y + size.height &&
+        node.y < point.y + nodeSize.height
+      );
     };
     if (!nodes.some(overlaps)) return point;
   }
@@ -229,8 +254,16 @@ export function resizeRect(rect, dir, dx, dy, min = MIN_SHAPE) {
   let { x, y, w, h } = rect;
   if (dir.includes("e")) w = Math.max(min.w, w + dx);
   if (dir.includes("s")) h = Math.max(min.h, h + dy);
-  if (dir.includes("w")) { const next = Math.max(min.w, w - dx); x += w - next; w = next; }
-  if (dir.includes("n")) { const next = Math.max(min.h, h - dy); y += h - next; h = next; }
+  if (dir.includes("w")) {
+    const next = Math.max(min.w, w - dx);
+    x += w - next;
+    w = next;
+  }
+  if (dir.includes("n")) {
+    const next = Math.max(min.h, h - dy);
+    y += h - next;
+    h = next;
+  }
   return { x: Math.max(0, x), y: Math.max(0, y), w, h };
 }
 
@@ -276,10 +309,12 @@ export const isFreeType = (type) => FREE_TYPES.some((t) => t.type === type);
  * @param {string} type
  * @returns {NodeSpec}
  */
-export const meta = (type) => NODE_TYPES.find((t) => t.type === type) ?? FREE_TYPES.find((t) => t.type === type) ?? NODE_TYPES[0];
+export const meta = (type) =>
+  NODE_TYPES.find((t) => t.type === type) ?? FREE_TYPES.find((t) => t.type === type) ?? NODE_TYPES[0];
 
 /** What a node reads as: the typed label for free nodes, else the palette name. @param {BoardNode} node */
-export const nodeLabel = (node) => (isFreeType(node.type) ? node.label?.trim() || meta(node.type).label : meta(node.type).label);
+export const nodeLabel = (node) =>
+  isFreeType(node.type) ? node.label?.trim() || meta(node.type).label : meta(node.type).label;
 
 /**
  * The graded part of a board: free nodes and every arrow touching one are dropped.
@@ -406,27 +441,19 @@ export function evaluate(scenario, boardNodes, boardEdges) {
   if (hasNode(["queue"]) && !hasEdge(["queue"], ["worker", "service"], true))
     warnings.push("A queue with no consumer: messages go in and rot.");
   // Rows this size make backups, replication, and every full scan miserable.
-  if (
-    scenario.scale?.payloadKb >= LARGE_PAYLOAD_KB &&
-    hasNode(["sql", "nosql"]) &&
-    !hasNode(["blob"])
-  )
+  if (scenario.scale?.payloadKb >= LARGE_PAYLOAD_KB && hasNode(["sql", "nosql"]) && !hasNode(["blob"]))
     warnings.push(
-      `Writes here are ~${Math.round(scenario.scale.payloadKb / 1000)}MB each and they're going into a database. Object storage holds the bytes; the database should hold the pointer.`
+      `Writes here are ~${Math.round(scenario.scale.payloadKb / 1000)}MB each and they're going into a database. Object storage holds the bytes; the database should hold the pointer.`,
     );
   // A buffer you block on gives up the only thing it was bought for.
-  if (
-    edges.some(
-      (e) => e.mode === "sync" && ["queue", "stream"].includes(typeOf[e.to])
-    )
-  )
+  if (edges.some((e) => e.mode === "sync" && ["queue", "stream"].includes(typeOf[e.to])))
     warnings.push(
-      "A connection into the buffer is marked synchronous. If the caller waits for it, that queue is just a slow function call."
+      "A connection into the buffer is marked synchronous. If the caller waits for it, that queue is just a slow function call.",
     );
 
   if (edges.length >= SEMANTICS_EDGE_FLOOR && !edges.some((e) => e.mode))
     warnings.push(
-      "No connection says whether it's synchronous or asynchronous. That choice decides which failures cascade. Say it on every hop that matters."
+      "No connection says whether it's synchronous or asynchronous. That choice decides which failures cascade. Say it on every hop that matters.",
     );
 
   // Sharding and replication only matter once the numbers say they do, so both
@@ -438,12 +465,12 @@ export function evaluate(scenario, boardNodes, boardEdges) {
 
     if (atScale && durable.length > 0 && !durable.some((n) => n.partitionKey?.trim()))
       warnings.push(
-        "At this volume the data has to be split, but no store declares a partition key. Which column, and what does it make expensive?"
+        "At this volume the data has to be split, but no store declares a partition key. Which column, and what does it make expensive?",
       );
 
     if (atScale && durable.some((n) => n.replicas === 1))
       warnings.push(
-        "A store is on a single instance under real traffic. One machine is one outage and one maintenance window."
+        "A store is on a single instance under real traffic. One machine is one outage and one maintenance window.",
       );
   }
 

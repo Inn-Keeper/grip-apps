@@ -4,14 +4,32 @@ import { Alert, Share, Text, TextInput, TouchableOpacity, View } from "react-nat
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { setTabBarHidden } from "@/lib/uiStore";
-import { SCENARIOS, SHAPE_SIZE, designOnly, findPlacement, nodeSize, evaluate, isFreeScenario, type FreeStyle } from "@grip/core/arch";
+import {
+  SCENARIOS,
+  SHAPE_SIZE,
+  designOnly,
+  findPlacement,
+  nodeSize,
+  evaluate,
+  isFreeScenario,
+  type FreeStyle,
+} from "@grip/core/arch";
 import { buildPushback } from "@grip/core/pushback";
 import { emptyTalkTrack, scoreTalkTrack, TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import * as boardEdits from "@grip/core/boardEdits";
 import { t } from "@grip/core/i18n";
 import { boardStepCopy, workflowStep } from "@grip/core/workflowState";
 import { buildGradeFacts } from "@grip/core/talkGrade";
-import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, gradeVerdict, makeAssessment, resumeTime, topologyChanged } from "@grip/core/gradeState";
+import {
+  assessmentFor,
+  gradeBlockedKey,
+  gradeInputsKey,
+  gradeStillApplies,
+  gradeVerdict,
+  makeAssessment,
+  resumeTime,
+  topologyChanged,
+} from "@grip/core/gradeState";
 import { useLocale } from "@/lib/useLocale";
 import type { BoardEdge, BoardNode, EvalResult } from "@grip/core/arch";
 import type { SavedBoard, TalkAssessment } from "@grip/core/api";
@@ -49,7 +67,6 @@ import {
   useScenarioCatalog,
 } from "@/queries/board";
 import { WEB_URL } from "@/lib/webUrl";
-
 
 export default function BoardScreen() {
   const { colors } = useTheme();
@@ -108,7 +125,11 @@ export default function BoardScreen() {
       setActiveBoardTitle(board.title);
     },
     // The one-board-per-story index gets words of its own; the story sheet normally prevents it.
-    (error) => Alert.alert(t("board.saveFailedTitle"), error.message.includes("arch_boards_one_per_story") ? t("board.storyTakenError") : error.message)
+    (error) =>
+      Alert.alert(
+        t("board.saveFailedTitle"),
+        error.message.includes("arch_boards_one_per_story") ? t("board.storyTakenError") : error.message,
+      ),
   );
   const deleteBoardMutation = useDeleteBoardMutation(
     (id) => {
@@ -117,7 +138,7 @@ export default function BoardScreen() {
         setActiveBoardTitle(null);
       }
     },
-    (error) => Alert.alert(t("common.delete"), error.message)
+    (error) => Alert.alert(t("common.delete"), error.message),
   );
   const talkAnswered = scoreTalkTrack({ sections: talkSections, rating: talkRating }).answered.length;
   // Free boxes and text are notes, so they don't move the journey forward.
@@ -128,7 +149,10 @@ export default function BoardScreen() {
   const gradeDoc = { scenarioId, nodes, edges, talkSections, talkRating, brief, talkGrade, talkAssessment };
   const assessmentStale = talkAssessment !== null && assessmentFor(gradeDoc, activeBoardId) === null;
   const liveGrade = assessmentStale ? null : talkGrade;
-  const clearGrade = () => { setTalkGrade(null); setTalkAssessment(null); };
+  const clearGrade = () => {
+    setTalkGrade(null);
+    setTalkAssessment(null);
+  };
   const step = workflowStep(design.nodes.length, design.edges.length, result !== null, liveGrade !== null);
 
   // A late answer applies only to the board and inputs it was asked about.
@@ -148,7 +172,11 @@ export default function BoardScreen() {
     submittedGradeRef.current = { boardId: activeBoardId, inputs: gradeInputsKey(gradeDoc) };
     gradeMutation.mutate({
       boardId: activeBoardId,
-      facts: buildGradeFacts(free ? { ...scenario, brief: brief.trim() } : scenario, nodes, result ?? evaluate(scenario, nodes, edges)),
+      facts: buildGradeFacts(
+        free ? { ...scenario, brief: brief.trim() } : scenario,
+        nodes,
+        result ?? evaluate(scenario, nodes, edges),
+      ),
       sections: talkSections,
       selfRating: talkRating,
     });
@@ -156,10 +184,14 @@ export default function BoardScreen() {
   // Written, not "covered": the grader's floor is any text at all.
   const talkWritten = TALK_TRACK_SECTIONS.filter(({ id }) => (talkSections[id] ?? "").trim()).length;
   const limit = gradingStatus?.grading === "unavailable" ? gradingStatus : null;
-  const blockedKey = free && !brief.trim() ? "board.gradeNeedsBrief" : gradeBlockedKey(activeBoardId, talkWritten, Boolean(limit));
+  const blockedKey =
+    free && !brief.trim() ? "board.gradeNeedsBrief" : gradeBlockedKey(activeBoardId, talkWritten, Boolean(limit));
   // Null once what it graded changed, or on a legacy score-only board.
   const talkDetail = assessmentFor(gradeDoc, activeBoardId);
-  const verdict = gradeVerdict(talkDetail, TALK_TRACK_SECTIONS.map((section) => section.id));
+  const verdict = gradeVerdict(
+    talkDetail,
+    TALK_TRACK_SECTIONS.map((section) => section.id),
+  );
   const weakestLabel = TALK_TRACK_SECTIONS.find((section) => section.id === verdict?.weakest?.section)?.label ?? "";
   // Steps 1 to 3 end in Evaluate, already in the toolbar; from 4 the action is the talk track.
   const stepCopy = boardStepCopy({ step, scenarioName: scenario.name, verdict, weakestLabel, touch: true });
@@ -229,7 +261,9 @@ export default function BoardScreen() {
   const placeFor = (size: { width: number; height: number }) => {
     const area = canvasRef.current?.visibleArea() ?? { x: 0, y: 0, width: 400, height: 600 };
     const shifted = nodes.map((node) => ({ ...node, x: node.x - area.x, y: node.y - area.y }));
-    const point = findPlacement(shifted, area, size, (node: BoardNode) => nodeSize(node, { width: NODE_W, height: NODE_H }));
+    const point = findPlacement(shifted, area, size, (node: BoardNode) =>
+      nodeSize(node, { width: NODE_W, height: NODE_H }),
+    );
     return { x: point.x + area.x, y: point.y + area.y };
   };
 
@@ -256,7 +290,12 @@ export default function BoardScreen() {
   };
   // A line is an arrow without heads.
   const drawArrow = (points: { x: number; y: number; x2: number; y2: number }) => {
-    const next = boardEdits.addNode({ nodes, edges }, "arrow", { x: points.x, y: points.y }, { x2: points.x2, y2: points.y2, ...(tool === "line" ? { style: { heads: "none" as const } } : {}) });
+    const next = boardEdits.addNode(
+      { nodes, edges },
+      "arrow",
+      { x: points.x, y: points.y },
+      { x2: points.x2, y2: points.y2, ...(tool === "line" ? { style: { heads: "none" as const } } : {}) },
+    );
     edit(next);
     setSelectedId(next.nodes[next.nodes.length - 1].id);
     setTool(null);
@@ -283,7 +322,8 @@ export default function BoardScreen() {
   // Turns the link on if needed, then the iOS share sheet; the link opens web's read-only page.
   const shareBoard = async (board: SavedBoard) => {
     if (!board.id) return;
-    const token = board.shareToken ?? await shareMutation.mutateAsync({ id: board.id, enable: true }).catch(() => null);
+    const token =
+      board.shareToken ?? (await shareMutation.mutateAsync({ id: board.id, enable: true }).catch(() => null));
     if (token) await Share.share({ message: `${WEB_URL}/share/${token}` });
   };
 
@@ -321,8 +361,12 @@ export default function BoardScreen() {
   const currentStory = stories.find((story) => story.id === storyId);
   // The board's own link counts even if the story was since pointed at another scenario.
   // A free board has no scenario to match, so any story can be its subject.
-  const storyCandidates = free ? stories : stories.filter((story) => story.scenarioId === scenario.id || story.id === storyId);
-  const takenStories = new Set(savedBoards.filter((board) => board.id !== activeBoardId && board.storyId).map((board) => board.storyId));
+  const storyCandidates = free
+    ? stories
+    : stories.filter((story) => story.scenarioId === scenario.id || story.id === storyId);
+  const takenStories = new Set(
+    savedBoards.filter((board) => board.id !== activeBoardId && board.storyId).map((board) => board.storyId),
+  );
 
   // A story's "New board" or "Open" arrives as route params. It waits for the saved boards
   // and custom scenarios it needs, runs once, then clears the params. The ref keeps the
@@ -365,7 +409,10 @@ export default function BoardScreen() {
     <Screen key={locale}>
       {chrome === "full" && (
         <Animated.View entering={FadeInDown.duration(180)}>
-          <ScreenHeader title={t("tabs.board")} subtitle={scenario.brief}>
+          <ScreenHeader
+            title={t("tabs.board")}
+            subtitle={scenario.brief}
+          >
             <TouchableOpacity
               accessibilityRole="button"
               accessibilityLabel={t("board.pickScenario")}
@@ -380,16 +427,25 @@ export default function BoardScreen() {
                 borderRadius: 10,
                 borderWidth: 1,
                 borderColor: colors.border,
-                backgroundColor: colors.surface
+                backgroundColor: colors.surface,
               }}
             >
-              <Text numberOfLines={1} style={{
+              <Text
+                numberOfLines={1}
+                style={{
                   flex: 1,
                   fontSize: font.size.bodyMd,
                   fontWeight: "600",
-                  color: colors.textBright
-                }}>{scenario.name}</Text>
-              <BrandIcon name="arrowDown" color={colors.textFaint} size={12} />
+                  color: colors.textBright,
+                }}
+              >
+                {scenario.name}
+              </Text>
+              <BrandIcon
+                name="arrowDown"
+                color={colors.textFaint}
+                size={12}
+              />
             </TouchableOpacity>
             {storyCandidates.length > 0 && (
               <TouchableOpacity
@@ -407,25 +463,39 @@ export default function BoardScreen() {
                   borderRadius: 10,
                   borderWidth: 1,
                   borderColor: colors.border,
-                  backgroundColor: colors.surface
+                  backgroundColor: colors.surface,
                 }}
               >
-                <BrandIcon name="story" color={currentStory ? colors.accentBright : colors.textFaint} size={14} />
-                <Text numberOfLines={1} style={{
+                <BrandIcon
+                  name="story"
+                  color={currentStory ? colors.accentBright : colors.textFaint}
+                  size={14}
+                />
+                <Text
+                  numberOfLines={1}
+                  style={{
                     flex: 1,
                     fontSize: font.size.body,
                     fontWeight: "600",
-                    color: currentStory ? colors.text : colors.textFaint
-                  }}>
+                    color: currentStory ? colors.text : colors.textFaint,
+                  }}
+                >
                   {currentStory?.title ?? t("board.noStory")}
                 </Text>
-                <BrandIcon name="arrowDown" color={colors.textFaint} size={12} />
+                <BrandIcon
+                  name="arrowDown"
+                  color={colors.textFaint}
+                  size={12}
+                />
               </TouchableOpacity>
             )}
             {free && (
               <TextInput
                 value={brief}
-                onChangeText={(value) => { invalidate({ brief: value }); setBrief(value); }}
+                onChangeText={(value) => {
+                  invalidate({ brief: value });
+                  setBrief(value);
+                }}
                 placeholder={t("board.freeBriefPlaceholder")}
                 placeholderTextColor={colors.textFaint}
                 accessibilityLabel={t("board.freeBriefLabel")}
@@ -442,7 +512,7 @@ export default function BoardScreen() {
                   borderColor: colors.border,
                   backgroundColor: colors.bgDeep,
                   color: colors.text,
-                  fontSize: font.size.body
+                  fontSize: font.size.body,
                 }}
               />
             )}
@@ -459,122 +529,163 @@ export default function BoardScreen() {
           paddingBottom: chrome === "zen" ? insets.bottom + 4 : insets.bottom + layout.tabBarClearance,
         }}
       >
-      {chrome === "full" && !free && (
-        <BoardProgress
-          step={step}
-          title={stepCopy.title}
-          sub={stepCopy.sub}
-          action={
-            step >= 4
-              ? { label: t("board.explainAction"), onPress: () => setTalkOpen(true) }
-              // As on web, an empty board's first action opens the Components picker.
-              : step === 1 ? { label: t("board.addComponentAction"), onPress: () => setComponentsOpen(true) } : null
-          }
-        />
-      )}
-
-      {/* As on web: the timer shows once a round starts; until then an offer, on the first step only. */}
-      {chrome !== "zen" && timer.started && <DesignTimerBar timer={timer} />}
-      {chrome !== "zen" && (!timer.started && step === 1 || chrome === "compact") && (
-        <View style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 12
-          }}>
-        {!timer.started && step === 1 && <TouchableOpacity accessibilityHint={t("timer.offerHint", { minutes: ROUND_MINUTES })} onPress={timer.toggle} accessibilityRole="link" style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 6,
-            paddingVertical: 6
-          }}>
-          <BrandIcon name="clock" color={colors.accentBright} size={16} />
-          <Text style={{
-              fontSize: font.size.small,
-              fontWeight: "600",
-              color: colors.accentBright,
-              textDecorationLine: "underline"
-            }}>{t("timer.offer")}</Text>
-        </TouchableOpacity>}
-        {chrome === "compact" && (
-          <Text numberOfLines={1} style={{
-              flex: 1,
-              fontSize: font.size.small,
-              fontWeight: "600",
-              color: colors.textDim
-            }}>{scenario.name}</Text>
-        )}
-        </View>
-      )}
-
-      {chrome !== "zen" && (
-        <BoardToolbar
-          chrome={chrome}
-          onChrome={setChrome}
-          talkAnswered={talkAnswered}
-          talkOpen={talkOpen}
-          savedOpen={savedOpen}
-          saving={saveBoardMutation.isPending}
-          canEvaluate={nodes.length > 0 && !free}
-          onOpenTalk={() => setTalkOpen(true)}
-          onToggleSaved={() => setSavedOpen((value) => !value)}
-          onSave={saveBoard}
-          onClear={clearBoard}
-          onEvaluate={evaluateBoard}
-          history={history}
-        />
-      )}
-
-      {boardsError && chrome !== "zen" && (
-        <Text style={{
-            fontSize: font.size.small,
-            color: colors.dangerBright
-          }}>
-          {t("board.boardsError", { message: boardsError.message })}
-        </Text>
-      )}
-
-      {savedOpen && chrome !== "zen" && (
-        <SavedBoardsTray boards={savedBoards} scenarios={allScenarios} stories={stories} activeId={activeBoardId} onLoad={loadBoard} onDelete={confirmDeleteBoard} onShare={isDemo ? null : shareBoard} onUnshare={(board) => board.id && shareMutation.mutate({ id: board.id, enable: false })} />
-      )}
-
-      <View style={{ flex: 1 }}>
-        <BoardCanvas
-          ref={canvasRef}
-          fitKey={viewKey}
-          onZen={chrome === "zen" ? undefined : () => setChrome("zen")}
-          nodes={nodes}
-          edges={edges}
-          onMoveNode={moveNode}
-          onRemoveNode={removeNode}
-          onAddEdge={addEdge}
-          onTapEdge={setInspectingEdgeId}
-          onInspectNode={(id) => setInspectingId(id)}
-          tool={tool}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          onPlaceText={placeText}
-          onDrawArrow={drawArrow}
-          onMoveArrow={patchLive}
-          onResizeNode={patchLive}
-        />
-
-        {/* Zen only: in the other modes the header already names the scenario, and this would cover nodes. */}
-        {chrome === "zen" && (
-          <ZenOverlay
-            label={`${scenario.name}${timer.started ? ` · ${timer.clock}` : ""}`}
-            onExit={() => setChrome("compact")}
+        {chrome === "full" && !free && (
+          <BoardProgress
+            step={step}
+            title={stepCopy.title}
+            sub={stepCopy.sub}
+            action={
+              step >= 4
+                ? { label: t("board.explainAction"), onPress: () => setTalkOpen(true) }
+                : // As on web, an empty board's first action opens the Components picker.
+                  step === 1
+                  ? { label: t("board.addComponentAction"), onPress: () => setComponentsOpen(true) }
+                  : null
+            }
           />
         )}
 
-        {selected && <StyleBar node={selected} onChange={setStyle} onDelete={() => removeNode(selected.id)} />}
+        {/* As on web: the timer shows once a round starts; until then an offer, on the first step only. */}
+        {chrome !== "zen" && timer.started && <DesignTimerBar timer={timer} />}
+        {chrome !== "zen" && ((!timer.started && step === 1) || chrome === "compact") && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+            }}
+          >
+            {!timer.started && step === 1 && (
+              <TouchableOpacity
+                accessibilityHint={t("timer.offerHint", { minutes: ROUND_MINUTES })}
+                onPress={timer.toggle}
+                accessibilityRole="link"
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  paddingVertical: 6,
+                }}
+              >
+                <BrandIcon
+                  name="clock"
+                  color={colors.accentBright}
+                  size={16}
+                />
+                <Text
+                  style={{
+                    fontSize: font.size.small,
+                    fontWeight: "600",
+                    color: colors.accentBright,
+                    textDecorationLine: "underline",
+                  }}
+                >
+                  {t("timer.offer")}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {chrome === "compact" && (
+              <Text
+                numberOfLines={1}
+                style={{
+                  flex: 1,
+                  fontSize: font.size.small,
+                  fontWeight: "600",
+                  color: colors.textDim,
+                }}
+              >
+                {scenario.name}
+              </Text>
+            )}
+          </View>
+        )}
 
-        <BoardTools
-          onOpenComponents={() => setComponentsOpen(true)}
-          onAddShape={addShape}
-          tool={tool}
-          onTool={(name) => setTool((current) => (current === name ? null : name))}
-        />
-      </View>
+        {chrome !== "zen" && (
+          <BoardToolbar
+            chrome={chrome}
+            onChrome={setChrome}
+            talkAnswered={talkAnswered}
+            talkOpen={talkOpen}
+            savedOpen={savedOpen}
+            saving={saveBoardMutation.isPending}
+            canEvaluate={nodes.length > 0 && !free}
+            onOpenTalk={() => setTalkOpen(true)}
+            onToggleSaved={() => setSavedOpen((value) => !value)}
+            onSave={saveBoard}
+            onClear={clearBoard}
+            onEvaluate={evaluateBoard}
+            history={history}
+          />
+        )}
+
+        {boardsError && chrome !== "zen" && (
+          <Text
+            style={{
+              fontSize: font.size.small,
+              color: colors.dangerBright,
+            }}
+          >
+            {t("board.boardsError", { message: boardsError.message })}
+          </Text>
+        )}
+
+        {savedOpen && chrome !== "zen" && (
+          <SavedBoardsTray
+            boards={savedBoards}
+            scenarios={allScenarios}
+            stories={stories}
+            activeId={activeBoardId}
+            onLoad={loadBoard}
+            onDelete={confirmDeleteBoard}
+            onShare={isDemo ? null : shareBoard}
+            onUnshare={(board) => board.id && shareMutation.mutate({ id: board.id, enable: false })}
+          />
+        )}
+
+        <View style={{ flex: 1 }}>
+          <BoardCanvas
+            ref={canvasRef}
+            fitKey={viewKey}
+            onZen={chrome === "zen" ? undefined : () => setChrome("zen")}
+            nodes={nodes}
+            edges={edges}
+            onMoveNode={moveNode}
+            onRemoveNode={removeNode}
+            onAddEdge={addEdge}
+            onTapEdge={setInspectingEdgeId}
+            onInspectNode={(id) => setInspectingId(id)}
+            tool={tool}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            onPlaceText={placeText}
+            onDrawArrow={drawArrow}
+            onMoveArrow={patchLive}
+            onResizeNode={patchLive}
+          />
+
+          {/* Zen only: in the other modes the header already names the scenario, and this would cover nodes. */}
+          {chrome === "zen" && (
+            <ZenOverlay
+              label={`${scenario.name}${timer.started ? ` · ${timer.clock}` : ""}`}
+              onExit={() => setChrome("compact")}
+            />
+          )}
+
+          {selected && (
+            <StyleBar
+              node={selected}
+              onChange={setStyle}
+              onDelete={() => removeNode(selected.id)}
+            />
+          )}
+
+          <BoardTools
+            onOpenComponents={() => setComponentsOpen(true)}
+            onAddShape={addShape}
+            tool={tool}
+            onTool={(name) => setTool((current) => (current === name ? null : name))}
+          />
+        </View>
 
         <EdgeInspectorSheet
           edge={edges.find((edge) => edge.id === inspectingEdgeId) ?? null}
@@ -591,7 +702,6 @@ export default function BoardScreen() {
           onClose={() => setInspectingId(null)}
           onRemove={() => inspectingId && removeNode(inspectingId)}
         />
-
 
         <TalkTrackSheet
           visible={talkOpen}
@@ -632,7 +742,11 @@ export default function BoardScreen() {
           onClose={() => setStoryOpen(false)}
         />
 
-        <ComponentsSheet visible={componentsOpen} onAdd={addNode} onClose={() => setComponentsOpen(false)} />
+        <ComponentsSheet
+          visible={componentsOpen}
+          onAdd={addNode}
+          onClose={() => setComponentsOpen(false)}
+        />
 
         <ResultSheet
           result={resultOpen ? result : null}

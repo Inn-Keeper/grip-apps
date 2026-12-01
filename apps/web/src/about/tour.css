@@ -89,7 +89,7 @@
   border-radius: 10px;
   background: var(--c-bg-deep);
   border: 1px solid var(--c-border-soft);
-  box-shadow: inset 0 1px 0 #FFFFFF08;
+  box-shadow: inset 0 1px 0 #ffffff08;
   overflow: hidden;
 }
 
@@ -108,7 +108,12 @@
 
 .grip-tour .grip-tour-poe-welcome .grip-tour-poe-stage {
   background:
-    linear-gradient(145deg, transparent 0 55%, color-mix(in srgb, var(--c-accent) 11%, transparent) 56% 58%, transparent 59%),
+    linear-gradient(
+      145deg,
+      transparent 0 55%,
+      color-mix(in srgb, var(--c-accent) 11%, transparent) 56% 58%,
+      transparent 59%
+    ),
     var(--c-bg-deep);
 }
 
@@ -431,7 +436,10 @@
   padding: 7px 14px;
   cursor: pointer;
   text-shadow: none;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
   font-family: inherit;
 }
 
@@ -464,7 +472,9 @@
   height: 28px;
   line-height: 28px;
   border-radius: 6px;
-  transition: color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 
 .grip-tour .driver-popover-close-btn:hover,

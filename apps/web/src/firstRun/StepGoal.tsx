@@ -11,7 +11,11 @@ type Key = Parameters<typeof t>[0];
 export function StepGoal({ state, dispatch }: StepProps) {
   return (
     <div style={stackCol()}>
-      <div role="radiogroup" aria-label={t("firstRun.goal.title")} style={stackCol(space.md)}>
+      <div
+        role="radiogroup"
+        aria-label={t("firstRun.goal.title")}
+        style={stackCol(space.md)}
+      >
         {GOALS.map((goal) => {
           const selected = state.goal === goal;
           return (
@@ -25,10 +29,14 @@ export function StepGoal({ state, dispatch }: StepProps) {
             >
               <span>
                 {t(`firstRun.goal.${goal}` as Key)}
-                <span style={{
+                <span
+                  style={{
                     ...dimText,
-                    display: "block"
-                  }}>{t(`firstRun.goal.${goal}.desc` as Key)}</span>
+                    display: "block",
+                  }}
+                >
+                  {t(`firstRun.goal.${goal}.desc` as Key)}
+                </span>
               </span>
               <span aria-hidden="true">{selected ? "✓" : ""}</span>
             </button>

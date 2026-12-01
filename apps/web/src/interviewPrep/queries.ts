@@ -34,7 +34,11 @@ export function usePrepContactsQuery() {
   return useQuery({ queryKey: prepQueryKeys.contacts, queryFn: api.listContacts });
 }
 
-export function usePrepQuestionFetchers(level: string, quizSize: number | null, onCardPoolSize?: (size: number) => void) {
+export function usePrepQuestionFetchers(
+  level: string,
+  quizSize: number | null,
+  onCardPoolSize?: (size: number) => void,
+) {
   const queryClient = useQueryClient();
 
   // The whole pool is fetched (and cached briefly); the deck then picks unseen questions,
@@ -56,9 +60,13 @@ export function usePrepQuestionFetchers(level: string, quizSize: number | null, 
       if (rows.length) {
         onCardPoolSize?.(rows.length);
         const cap = questionCapForPool(quizSize, rows.length);
-        return drawUnseen(level, rows, cap).map((r) => shuffleOptions({ question: r.prompt, options: r.options, correct: r.correct, explanation: r.explanation }));
+        return drawUnseen(level, rows, cap).map((r) =>
+          shuffleOptions({ question: r.prompt, options: r.options, correct: r.correct, explanation: r.explanation }),
+        );
       }
-      console.warn(`No ${level} questions in the DB for "${tech}". Falling back to static prep questions (these don't vary by level). Run the questions seed.`);
+      console.warn(
+        `No ${level} questions in the DB for "${tech}". Falling back to static prep questions (these don't vary by level). Run the questions seed.`,
+      );
     } catch (err) {
       console.error(`Failed to load ${level} questions for "${tech}"; using static prep questions.`, err);
     }

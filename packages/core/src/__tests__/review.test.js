@@ -17,9 +17,7 @@ describe("buildReviewQueue", () => {
   it("marks a tech due once its streak interval has passed", () => {
     // Streak 1 -> 2-day interval, answered 3 days ago -> due.
     const queue = buildReviewQueue([{ tech: "React", streak: 1, last_at: daysAgo(3) }], NOW);
-    expect(queue).toEqual([
-      expect.objectContaining({ tech: "React", streak: 1, intervalDays: 2, due: true }),
-    ]);
+    expect(queue).toEqual([expect.objectContaining({ tech: "React", streak: 1, intervalDays: 2, due: true })]);
   });
 
   it("keeps a freshly answered tech out of the due set", () => {
@@ -34,7 +32,10 @@ describe("buildReviewQueue", () => {
 
   it("is exactly due when the interval has just passed", () => {
     // Streak 2 -> 4-day interval, answered 4 days ago.
-    expect(buildReviewQueue([{ tech: "Go", streak: 2, last_at: daysAgo(4) }], NOW)[0]).toMatchObject({ intervalDays: 4, due: true });
+    expect(buildReviewQueue([{ tech: "Go", streak: 2, last_at: daysAgo(4) }], NOW)[0]).toMatchObject({
+      intervalDays: 4,
+      due: true,
+    });
   });
 
   it("orders most-overdue first and drops unparseable timestamps", () => {

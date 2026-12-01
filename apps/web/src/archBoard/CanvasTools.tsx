@@ -15,9 +15,17 @@ type Props = {
   openRequest?: number;
 };
 
-const SHAPE_ICONS: Record<Shape, string> = { rect: "shapeRect", diamond: "shapeDiamond", ellipse: "shapeEllipse", note: "shapeNote" };
+const SHAPE_ICONS: Record<Shape, string> = {
+  rect: "shapeRect",
+  diamond: "shapeDiamond",
+  ellipse: "shapeEllipse",
+  note: "shapeNote",
+};
 const TOOL_ICONS: Record<Tool, string> = { arrow: "arrowRight", line: "shapeLine", text: "text" };
-const keyFor = (map: Record<string, string>, value: string) => Object.keys(map).find((k) => map[k] === value)!.toUpperCase();
+const keyFor = (map: Record<string, string>, value: string) =>
+  Object.keys(map)
+    .find((k) => map[k] === value)!
+    .toUpperCase();
 
 // The board's tools, floating top left on the canvas: the built-in components behind
 // one dropdown (so the canvas keeps the room), then free shapes, arrows, lines and text.
@@ -50,7 +58,11 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
 
   return (
     <>
-      <div role="toolbar" aria-label={t("board.tools")} className={styles.toolBar}>
+      <div
+        role="toolbar"
+        aria-label={t("board.tools")}
+        className={styles.toolBar}
+      >
         <button
           ref={buttonRef}
           type="button"
@@ -62,19 +74,41 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
           title={t("board.components")}
           onClick={() => setOpen((value) => !value)}
         >
-          <BrandIcon name="layers" color="currentColor" size={15} />
+          <BrandIcon
+            name="layers"
+            color="currentColor"
+            size={15}
+          />
         </button>
-        <span className={styles.toolDivider} aria-hidden="true" />
+        <span
+          className={styles.toolDivider}
+          aria-hidden="true"
+        />
         {(Object.keys(SHAPE_ICONS) as Shape[]).map((shape) => {
           const label = t(`board.shape.${shape}` as Key);
           const key = keyFor(SHAPE_KEYS, shape);
           return (
-            <button key={shape} type="button" className={styles.zoomButton} onClick={() => onAddShape(shape)} aria-label={label} aria-keyshortcuts={key} title={`${label} (${key})`}>
-              <BrandIcon name={SHAPE_ICONS[shape]} color="currentColor" size={16} />
+            <button
+              key={shape}
+              type="button"
+              className={styles.zoomButton}
+              onClick={() => onAddShape(shape)}
+              aria-label={label}
+              aria-keyshortcuts={key}
+              title={`${label} (${key})`}
+            >
+              <BrandIcon
+                name={SHAPE_ICONS[shape]}
+                color="currentColor"
+                size={16}
+              />
             </button>
           );
         })}
-        <span className={styles.toolDivider} aria-hidden="true" />
+        <span
+          className={styles.toolDivider}
+          aria-hidden="true"
+        />
         {(Object.keys(TOOL_ICONS) as Tool[]).map((name) => {
           const label = t(`board.tool.${name}` as Key);
           const key = keyFor(TOOL_KEYS, name);
@@ -90,7 +124,11 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
               title={`${t(`board.tool.${name}Hint` as Key)} (${key})`}
               data-active={tool === name || undefined}
             >
-              <BrandIcon name={TOOL_ICONS[name]} color="currentColor" size={16} />
+              <BrandIcon
+                name={TOOL_ICONS[name]}
+                color="currentColor"
+                size={16}
+              />
             </button>
           );
         })}
@@ -102,9 +140,19 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
           role="dialog"
           aria-label={t("board.components")}
           className={styles.componentsPopover}
-          onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              close();
+            }
+          }}
         >
-          <NodePalette onAddNode={(type) => { onAddNode(type); close(); }} />
+          <NodePalette
+            onAddNode={(type) => {
+              onAddNode(type);
+              close();
+            }}
+          />
         </div>
       )}
     </>

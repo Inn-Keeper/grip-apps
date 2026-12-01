@@ -18,7 +18,10 @@ export function techsFromPage(text) {
  * @param {number} max
  */
 export function linksToRead(rows, max) {
-  return [...new Set(rows.filter((row) => row.included && row.link && !row.linkStatus).map((row) => row.link))].slice(0, max);
+  return [...new Set(rows.filter((row) => row.included && row.link && !row.linkStatus).map((row) => row.link))].slice(
+    0,
+    max,
+  );
 }
 
 /**
@@ -59,7 +62,11 @@ export function createPostingReaderApi(getToken, baseUrl) {
       body: JSON.stringify({ urls }),
     });
     const body = await response.json().catch(() => null);
-    if (!response.ok) throw new LedgerImportError(body?.error?.message ?? "Could not read the links.", { code: body?.error?.code, status: response.status });
+    if (!response.ok)
+      throw new LedgerImportError(body?.error?.message ?? "Could not read the links.", {
+        code: body?.error?.code,
+        status: response.status,
+      });
     return body.postings;
   }
 

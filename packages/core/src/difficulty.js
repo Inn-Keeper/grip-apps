@@ -19,10 +19,24 @@ import { colors } from "./tokens.js";
 
 /** @type {Difficulty[]} Ordered easy → hardest. */
 export const DIFFICULTIES = [
-  { key: "easy", label: "Clear Skies", emoji: "☀️", color: colors.success, blurbKey: "enum.difficulty.easyBlurb", xp: 5 },
+  {
+    key: "easy",
+    label: "Clear Skies",
+    emoji: "☀️",
+    color: colors.success,
+    blurbKey: "enum.difficulty.easyBlurb",
+    xp: 5,
+  },
   { key: "mid", label: "Tailwind", emoji: "🍃", color: colors.accent, blurbKey: "enum.difficulty.midBlurb", xp: 10 },
   { key: "high", label: "Headwind", emoji: "🌬️", color: colors.warning, blurbKey: "enum.difficulty.highBlurb", xp: 20 },
-  { key: "ultra", label: "Thunderstorm", emoji: "⛈️", color: colors.deco6, blurbKey: "enum.difficulty.ultraBlurb", xp: 40 },
+  {
+    key: "ultra",
+    label: "Thunderstorm",
+    emoji: "⛈️",
+    color: colors.deco6,
+    blurbKey: "enum.difficulty.ultraBlurb",
+    xp: 40,
+  },
 ];
 
 /** @type {("easy"|"mid"|"high"|"ultra")[]} */

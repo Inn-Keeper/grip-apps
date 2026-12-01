@@ -39,8 +39,10 @@ export function buildScenarioCatalog(customScenarios = []) {
 export function filterGroups(groups, query) {
   if (!query) return groups;
   return groups
-    .map((group) => group.label?.toLowerCase().includes(query)
-      ? group
-      : { ...group, options: group.options.filter((option) => option.label.toLowerCase().includes(query)) })
+    .map((group) =>
+      group.label?.toLowerCase().includes(query)
+        ? group
+        : { ...group, options: group.options.filter((option) => option.label.toLowerCase().includes(query)) },
+    )
     .filter((group) => group.options.length > 0);
 }

@@ -26,7 +26,7 @@ export function activityByDay(events, now, weeks = 26) {
     Array.from({ length: 7 }, (_, weekday) => {
       const date = dayKey(new Date(first.getFullYear(), first.getMonth(), first.getDate() + week * 7 + weekday));
       return date > today ? null : { date, count: counts.get(date) ?? 0 };
-    })
+    }),
   );
 }
 

@@ -44,7 +44,8 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
 
   // Auto-next, as on web: a correct answer moves on once its +XP has landed. Wrong answers
   // wait for Next, since reading the right answer is the point. Next, Exit or unmount cancel it.
-  const answeredCorrectly = !drill.done && drill.answered !== null && drill.answered === drill.questions[drill.index]?.q.correct;
+  const answeredCorrectly =
+    !drill.done && drill.answered !== null && drill.answered === drill.questions[drill.index]?.q.correct;
   const advance = useRef(onNext);
   advance.current = onNext;
   useEffect(() => {
@@ -81,37 +82,51 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
             borderColor: alpha(perfect ? colors.success : colors.accent, 0.38),
           }}
         >
-          <BrandIcon name={perfect ? "rank" : drill.correctCount >= drill.questions.length / 2 ? "spark" : "story"} color={perfect ? colors.successBright : colors.accentBright} size={25} />
+          <BrandIcon
+            name={perfect ? "rank" : drill.correctCount >= drill.questions.length / 2 ? "spark" : "story"}
+            color={perfect ? colors.successBright : colors.accentBright}
+            size={25}
+          />
         </View>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.headingLg,
             fontWeight: "700",
-            color: colors.textBright
-          }}>
+            color: colors.textBright,
+          }}
+        >
           {shownCorrect} / {drill.questions.length}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.body,
             color: colors.textDim,
-            textAlign: "center"
-          }}>
+            textAlign: "center",
+          }}
+        >
           {t("prep.drillResult", {
             xp: drill.correctCount * perAnswerXp + drill.bonusXp,
             bonus: perfect ? t("prep.perfectBonusSuffix", { bonus: PERFECT_QUIZ_BONUS }) : "",
           })}
         </Text>
         {drill.correctCount * 2 < drill.questions.length && (
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.small,
               color: colors.textFaint,
-              textAlign: "center"
-            }}>{t("prep.drillEncourage")}</Text>
+              textAlign: "center",
+            }}
+          >
+            {t("prep.drillEncourage")}
+          </Text>
         )}
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             gap: 8,
-            marginTop: 8
-          }}>
+            marginTop: 8,
+          }}
+        >
           {onRestart && (
             <TouchableOpacity
               onPress={onRestart}
@@ -121,14 +136,18 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
                 borderColor: alpha(colors.accent, 0.38),
                 borderRadius: 8,
                 paddingHorizontal: 16,
-                paddingVertical: 9
+                paddingVertical: 9,
               }}
             >
-              <Text style={{
+              <Text
+                style={{
                   color: colors.accentBright,
                   fontWeight: "600",
-                  fontSize: font.size.body
-                }}>{t("prep.drillAgain")}</Text>
+                  fontSize: font.size.body,
+                }}
+              >
+                {t("prep.drillAgain")}
+              </Text>
             </TouchableOpacity>
           )}
           <TouchableOpacity
@@ -138,14 +157,18 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
               backgroundColor: colors.accent,
               borderRadius: 8,
               paddingHorizontal: 18,
-              paddingVertical: 9
+              paddingVertical: 9,
             }}
           >
-            <Text style={{
+            <Text
+              style={{
                 color: colors.onAccent,
                 fontWeight: "600",
-                fontSize: font.size.body
-              }}>{t("prep.backToCards")}</Text>
+                fontSize: font.size.body,
+              }}
+            >
+              {t("prep.backToCards")}
+            </Text>
           </TouchableOpacity>
         </View>
       </Animated.View>
@@ -167,25 +190,38 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
         gap: 10,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center"
-        }}>
-        <View style={{
+          alignItems: "center",
+        }}
+      >
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 6
-          }}>
-          <BrandIcon name="drill" color={dataColor(cur.color)} size={13} />
-          <Text style={{
+            gap: 6,
+          }}
+        >
+          <BrandIcon
+            name="drill"
+            color={dataColor(cur.color)}
+            size={13}
+          />
+          <Text
+            style={{
               fontSize: font.size.caption,
               fontWeight: "700",
               color: dataColor(cur.color),
-              letterSpacing: 0.8
-            }}>DRILL</Text>
+              letterSpacing: 0.8,
+            }}
+          >
+            DRILL
+          </Text>
           {tier && (
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 3,
@@ -194,27 +230,48 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
                 borderRadius: 999,
                 backgroundColor: alpha(dataColor(tier.color), 0.1),
                 borderWidth: 1,
-                borderColor: alpha(dataColor(tier.color), 0.38)
-              }}>
-              <DifficultyIcon tier={tier} size={11} />
-              <Text style={{
+                borderColor: alpha(dataColor(tier.color), 0.38),
+              }}
+            >
+              <DifficultyIcon
+                tier={tier}
+                size={11}
+              />
+              <Text
+                style={{
                   fontSize: font.size.tier,
                   fontWeight: "700",
                   color: dataColor(tier.color),
-                  letterSpacing: 0.3
-                }}>{tier.label.toUpperCase()}</Text>
+                  letterSpacing: 0.3,
+                }}
+              >
+                {tier.label.toUpperCase()}
+              </Text>
             </View>
           )}
         </View>
         <TouchableOpacity onPress={onExit}>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: 4
-            }}><Text style={{
-              fontSize: font.size.label,
-              color: colors.textFaint
-            }}>{t("prep.exit")}</Text><BrandIcon name="close" color={colors.textFaint} size={11} /></View>
+              gap: 4,
+            }}
+          >
+            <Text
+              style={{
+                fontSize: font.size.label,
+                color: colors.textFaint,
+              }}
+            >
+              {t("prep.exit")}
+            </Text>
+            <BrandIcon
+              name="close"
+              color={colors.textFaint}
+              size={11}
+            />
+          </View>
         </TouchableOpacity>
       </View>
       <QuizView

@@ -11,8 +11,17 @@ export const TOOL_KEYS: Record<string, Tool> = { a: "arrow", l: "line", t: "text
 
 // 24px: the smallest tap target (rule 45), and small enough not to crowd the label.
 export const cornerButton: React.CSSProperties = {
-  position: "absolute", right: -12, width: 24, height: 24, borderRadius: "50%", border: "none",
-  cursor: "pointer", padding: 0, display: "flex", alignItems: "center", justifyContent: "center",
+  position: "absolute",
+  right: -12,
+  width: 24,
+  height: 24,
+  borderRadius: "50%",
+  border: "none",
+  cursor: "pointer",
+  padding: 0,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
 };
 
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -24,7 +33,12 @@ export type ConnectSide = (typeof CONNECT_SIDES)[number];
 // Corners only: the middle of every side belongs to a connect circle.
 export const RESIZE_HANDLES = ["ne", "nw", "se", "sw"] as const;
 
-const RESIZE_KEYS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+const RESIZE_KEYS: Record<string, [number, number]> = {
+  ArrowRight: [1, 0],
+  ArrowLeft: [-1, 0],
+  ArrowDown: [0, 1],
+  ArrowUp: [0, -1],
+};
 
 /** Alt + arrow keys grow or shrink from the bottom-right corner, by 10 or by 1 with Shift; null otherwise. */
 export function resizeFromKey(event: React.KeyboardEvent): [number, number] | null {
@@ -47,6 +61,11 @@ export function focusAtEnd(el: HTMLElement) {
 /** Arrow keys move a node by 10, or by 1 with Shift; null for any other key. */
 export function nudgeFromKey(event: React.KeyboardEvent): [number, number] | null {
   const step = event.shiftKey ? 1 : 10;
-  const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  const moves: Record<string, [number, number]> = {
+    ArrowLeft: [-step, 0],
+    ArrowRight: [step, 0],
+    ArrowUp: [0, -step],
+    ArrowDown: [0, step],
+  };
   return moves[event.key] ?? null;
 }

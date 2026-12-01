@@ -6,7 +6,11 @@ import styles from "./ArchBoard.module.css";
 import { cornerButton, type ConnectSide } from "./boardControls";
 
 type PointerHandler = (e: React.PointerEvent) => void;
-export type ConnectHandlers = { start: (e: React.PointerEvent, side: ConnectSide) => void; move: PointerHandler; finish: PointerHandler };
+export type ConnectHandlers = {
+  start: (e: React.PointerEvent, side: ConnectSide) => void;
+  move: PointerHandler;
+  finish: PointerHandler;
+};
 
 type HandleProps = {
   side: ConnectSide;
@@ -36,17 +40,38 @@ export const RING_RADIUS = DOT / 2;
 // Where the border (the ring's centre) falls inside the target, measured from the node side.
 const EDGE_IN_TARGET = HIT - OUTSIDE;
 
-export function ConnectHandle({ side, size, color, name, isSource, connected = false, connect, onActivate }: HandleProps) {
+export function ConnectHandle({
+  side,
+  size,
+  color,
+  name,
+  isSource,
+  connected = false,
+  connect,
+  onActivate,
+}: HandleProps) {
   const vertical = side === "top" || side === "bottom";
   return (
     <button
       className={styles.handle}
       data-connected={connected || undefined}
-      onPointerDown={(ev) => { ev.stopPropagation(); connect.start(ev, side); }}
-      onPointerMove={(ev) => { ev.stopPropagation(); connect.move(ev); }}
-      onPointerUp={(ev) => { ev.stopPropagation(); connect.finish(ev); }}
+      onPointerDown={(ev) => {
+        ev.stopPropagation();
+        connect.start(ev, side);
+      }}
+      onPointerMove={(ev) => {
+        ev.stopPropagation();
+        connect.move(ev);
+      }}
+      onPointerUp={(ev) => {
+        ev.stopPropagation();
+        connect.finish(ev);
+      }}
       // detail 0: a keyboard press; mouse and touch connect by dragging.
-      onClick={(ev) => { ev.stopPropagation(); if (ev.detail === 0) onActivate(); }}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        if (ev.detail === 0) onActivate();
+      }}
       aria-label={isSource ? t("board.cancelConnectFrom", { name }) : t("board.connectFrom", { name })}
       title={isSource ? t("board.cancelConnect") : t("board.connectTitle")}
       tabIndex={vertical ? -1 : undefined}
@@ -74,17 +99,24 @@ export function RemoveButton({ onRemove }: { onRemove: () => void }) {
   return (
     <button
       onPointerDown={(ev) => ev.stopPropagation()}
-      onClick={(ev) => { ev.stopPropagation(); onRemove(); }}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        onRemove();
+      }}
       title={t("board.remove")}
       aria-label={t("board.remove")}
       className={styles.corner}
       style={{
         ...cornerButton,
         top: -12,
-        background: colors.borderSoft
+        background: colors.borderSoft,
       }}
     >
-      <BrandIcon name="close" color={colors.textDim} size={10} />
+      <BrandIcon
+        name="close"
+        color={colors.textDim}
+        size={10}
+      />
     </button>
   );
 }

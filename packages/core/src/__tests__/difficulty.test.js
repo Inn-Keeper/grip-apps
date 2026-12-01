@@ -1,4 +1,11 @@
-import { DIFFICULTIES, DIFFICULTY_KEYS, SPEED_LIMIT_MS, difficultyByKey, isTimedTier, speedBonusXp } from "../difficulty.js";
+import {
+  DIFFICULTIES,
+  DIFFICULTY_KEYS,
+  SPEED_LIMIT_MS,
+  difficultyByKey,
+  isTimedTier,
+  speedBonusXp,
+} from "../difficulty.js";
 
 describe("difficulty tiers", () => {
   it("ships the four tiers in easy → hardest order", () => {

@@ -6,15 +6,15 @@ interview-prep topic, and the project itself becomes a STAR story.
 
 ## Decisions (with reasoning)
 
-| Decision | Choice | Why / tradeoff |
-| --- | --- | --- |
-| Backend | **Supabase** (not Neon) | Neon is raw Postgres — would force building/hosting an API layer first. Supabase = Postgres + auto REST (PostgREST) + auth + RLS; same JS client on web and RN. Tradeoff: more vendor surface, fine for a personal tool. |
-| Repo shape | **pnpm workspaces monorepo** | Web + mobile share quiz content, scenarios, scoring logic via a `core` package. pnpm/Corepack is itself on the study list. |
-| Server state | **TanStack Query** in both apps | Caching, optimistic updates, retry — replaces the hand-rolled fetch/rollback code. Also on the study list. |
-| Quiz content | **Stays in code** (`packages/core`) | Static, version-controlled content doesn't belong in a DB. Only user-generated data (contacts, stories, answers) moves to Postgres. |
-| Scores model | **Normalized `answer_events` table** | Instead of one JSON blob: one row per answer (tech, correct, source, timestamp). Enables accuracy-over-time analytics; XP becomes derivable. Better SQL study case. |
-| Auth | **Supabase magic-link, from day one** | The anon key ships in the client; without RLS + auth, anyone could read your hiring pipeline. RLS policies (`user_id = auth.uid()`) are literally a card in the Prep tab. |
-| Phone connection | **Expo Go over LAN first** | Metro dev server on the Mac, phone on same Wi-Fi. Supabase is cloud, so no tunneling needed for data. Dev build (expo-dev-client) only if a native module demands it. |
+| Decision         | Choice                                | Why / tradeoff                                                                                                                                                                                                           |
+| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Backend          | **Supabase** (not Neon)               | Neon is raw Postgres — would force building/hosting an API layer first. Supabase = Postgres + auto REST (PostgREST) + auth + RLS; same JS client on web and RN. Tradeoff: more vendor surface, fine for a personal tool. |
+| Repo shape       | **pnpm workspaces monorepo**          | Web + mobile share quiz content, scenarios, scoring logic via a `core` package. pnpm/Corepack is itself on the study list.                                                                                               |
+| Server state     | **TanStack Query** in both apps       | Caching, optimistic updates, retry — replaces the hand-rolled fetch/rollback code. Also on the study list.                                                                                                               |
+| Quiz content     | **Stays in code** (`packages/core`)   | Static, version-controlled content doesn't belong in a DB. Only user-generated data (contacts, stories, answers) moves to Postgres.                                                                                      |
+| Scores model     | **Normalized `answer_events` table**  | Instead of one JSON blob: one row per answer (tech, correct, source, timestamp). Enables accuracy-over-time analytics; XP becomes derivable. Better SQL study case.                                                      |
+| Auth             | **Supabase magic-link, from day one** | The anon key ships in the client; without RLS + auth, anyone could read your hiring pipeline. RLS policies (`user_id = auth.uid()`) are literally a card in the Prep tab.                                                |
+| Phone connection | **Expo Go over LAN first**            | Metro dev server on the Mac, phone on same Wi-Fi. Supabase is cloud, so no tunneling needed for data. Dev build (expo-dev-client) only if a native module demands it.                                                    |
 
 ## Target layout
 
@@ -58,28 +58,28 @@ second Maestro flow, and RNTL screen tests are done; EAS/OTA remains deliberatel
 **Phase 0 — Foundations (1 evening)** ✅
 git init + first commit (protect everything before restructuring). pnpm + Corepack pinned.
 Monorepo skeleton; move web app to `apps/web`; extract `packages/core` (prepData, techLinks,
-scenarios, scoring). Verify web build is identical. *Exit: web runs from the monorepo.*
+scenarios, scoring). Verify web build is identical. _Exit: web runs from the monorepo._
 
 **Phase 1 — Single DB (1–2 evenings)** ✅
 Supabase project, schema migration, RLS, magic-link auth. Seed script imports the three JSON
 files. Web app swaps the file-API for Supabase via TanStack Query (optimistic updates replace
-the hand-rolled rollback). Retire the Vite middleware. *Exit: web reads/writes Supabase;
-phone-readiness is now free.*
+the hand-rolled rollback). Retire the Vite middleware. _Exit: web reads/writes Supabase;
+phone-readiness is now free._
 
 **Phase 2 — Expo app: Prep tab (2–3 evenings)** ✅
 Expo + expo-router tabs + TanStack Query + Supabase client. Prep tab: card grid, **Reanimated
 3D flip** (rotateY worklet — the flip the web version lost), quiz flow, weakest-drill, XP bar.
-Stats from `answer_events`. *Exit: full quiz loop on the phone over LAN.*
+Stats from `answer_events`. _Exit: full quiz loop on the phone over LAN._
 
 **Phase 3 — Stories + Quest tabs (1–2 evenings)** ✅
 Standard RN forms/lists; prompt drill with Reanimated transitions; next-action due
-highlighting and retro forms. *Exit: full CRUD parity on mobile.*
+highlighting and retro forms. _Exit: full CRUD parity on mobile._
 
 **Phase 4 — Arch Board with Skia (2–3 evenings, hardest)** ✅
 Skia `Canvas` for nodes + bezier edges + arrowheads; gesture-handler for drag (worklets —
 JSI in practice); evaluation panel in RN views. Fallback if gestures fight the scroll view:
-mobile v1 is evaluate/view-focused, web stays the primary editor. *Exit: at least one scenario
-playable on the phone.*
+mobile v1 is evaluate/view-focused, web stays the primary editor. _Exit: at least one scenario
+playable on the phone._
 
 **Phase 5 — Platform polish & delivery (in progress)**
 
@@ -163,7 +163,7 @@ all additive, none reframing; content volume is past diminishing returns.
 Market note (11-06-2026): the Arch Board (scenario-driven system-design practice with
 cost/maintainability scoring) may have legs as a standalone product — system design is a
 top-tier hiring skill and the practice-tool space is thin (ByteByteGo teaches, excalidraw
-draws, nothing *scores decisions*). Engineering bar is therefore product-grade, not
+draws, nothing _scores decisions_). Engineering bar is therefore product-grade, not
 demo-grade: the viewport (focal-point zoom/pan, fit-to-content) is built on a virtual
 canvas for that reason. Obvious next steps if pursued: more scenarios, shareable evaluations, scenario authoring. Saved boards now persist node/edge snapshots to Supabase and are the base for later sharing.
 
@@ -181,16 +181,16 @@ canvas for that reason. Obvious next steps if pursued: more scenarios, shareable
 
 Animations are a first-class goal — each one is built to be shown in an interview, labeled by the API it demonstrates:
 
-| Moment | Animation | Demonstrates |
-| --- | --- | --- |
-| Card flip | 3D rotateY with spring physics + backface visibility | Reanimated shared values, interpolate, worklets |
-| Card grid load | Staggered entrance (FadeInDown with per-index delay) | Layout/entering animations |
-| Perfect drill | Skia confetti particle burst over the score | Skia canvas, per-frame animation off the JS thread |
-| Rank-up | Celebratory overlay: scale + glow on the new rank | Sequenced animations, withSpring/withSequence |
-| Drill questions | Swipe-away transition between questions with momentum | Gesture-handler + worklet-driven gestures (the JSI story) |
-| XP bar | Springy fill + count-up number | Animating derived values |
-| Arch Board wiring | Animated dashed "pending" connector; arrowhead draws on when linked | Skia path interpolation |
-| Arch Board nodes | Drag with subtle scale-up + shadow lift, magnetic snap on release | Gesture + Skia integration |
+| Moment            | Animation                                                           | Demonstrates                                              |
+| ----------------- | ------------------------------------------------------------------- | --------------------------------------------------------- |
+| Card flip         | 3D rotateY with spring physics + backface visibility                | Reanimated shared values, interpolate, worklets           |
+| Card grid load    | Staggered entrance (FadeInDown with per-index delay)                | Layout/entering animations                                |
+| Perfect drill     | Skia confetti particle burst over the score                         | Skia canvas, per-frame animation off the JS thread        |
+| Rank-up           | Celebratory overlay: scale + glow on the new rank                   | Sequenced animations, withSpring/withSequence             |
+| Drill questions   | Swipe-away transition between questions with momentum               | Gesture-handler + worklet-driven gestures (the JSI story) |
+| XP bar            | Springy fill + count-up number                                      | Animating derived values                                  |
+| Arch Board wiring | Animated dashed "pending" connector; arrowhead draws on when linked | Skia path interpolation                                   |
+| Arch Board nodes  | Drag with subtle scale-up + shadow lift, magnetic snap on release   | Gesture + Skia integration                                |
 
 Stretch: a hidden **Showcase screen** that replays each demo in sequence — a self-running portfolio piece for interviews.
 

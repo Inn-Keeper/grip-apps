@@ -6,9 +6,7 @@ export function useIsDemo() {
   const [isDemo, setIsDemo] = useState(false);
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setIsDemo(!!data.session?.user.is_anonymous));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) =>
-      setIsDemo(!!session?.user.is_anonymous)
-    );
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => setIsDemo(!!session?.user.is_anonymous));
     return () => sub.subscription.unsubscribe();
   }, []);
   return isDemo;

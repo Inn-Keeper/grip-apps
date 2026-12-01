@@ -2,7 +2,16 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import type { BoardNode } from "./types";
 import { NODE_H, NODE_W, WORLD } from "./constants";
 import { nodeSize } from "@grip/core/arch";
-import { clampView, edgeVelocity, fitView, nextZoomStop, normalizeWheel, screenToBoard, wheelZoomFactor, zoomAt } from "./viewport.js";
+import {
+  clampView,
+  edgeVelocity,
+  fitView,
+  nextZoomStop,
+  normalizeWheel,
+  screenToBoard,
+  wheelZoomFactor,
+  zoomAt,
+} from "./viewport.js";
 
 export type View = { scale: number; x: number; y: number };
 
@@ -45,11 +54,14 @@ export function useBoardViewport(
   }, [canvasRef]);
 
   // Every pan, zoom and fit lands here, so none can show canvas beyond the board's edges.
-  const setView = useCallback((next: View) => {
-    const clamped = clampView(next, size(), WORLD);
-    viewRef.current = clamped;
-    setViewState(clamped);
-  }, [size]);
+  const setView = useCallback(
+    (next: View) => {
+      const clamped = clampView(next, size(), WORLD);
+      viewRef.current = clamped;
+      setViewState(clamped);
+    },
+    [size],
+  );
 
   const center = useCallback(() => {
     const { width, height } = size();
@@ -57,16 +69,22 @@ export function useBoardViewport(
   }, [size]);
 
   /** Board coordinates under a client (page) point. */
-  const toBoard = useCallback((clientX: number, clientY: number) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    return screenToBoard(viewRef.current, { x: clientX - (rect?.left ?? 0), y: clientY - (rect?.top ?? 0) });
-  }, [canvasRef]);
+  const toBoard = useCallback(
+    (clientX: number, clientY: number) => {
+      const rect = canvasRef.current?.getBoundingClientRect();
+      return screenToBoard(viewRef.current, { x: clientX - (rect?.left ?? 0), y: clientY - (rect?.top ?? 0) });
+    },
+    [canvasRef],
+  );
 
-  const zoomStep = useCallback((direction: 1 | -1) => {
-    const current = viewRef.current.scale;
-    const target = nextZoomStop(current * 100, direction) / 100;
-    setView(zoomAt(viewRef.current, center(), target / current));
-  }, [center, setView]);
+  const zoomStep = useCallback(
+    (direction: 1 | -1) => {
+      const current = viewRef.current.scale;
+      const target = nextZoomStop(current * 100, direction) / 100;
+      setView(zoomAt(viewRef.current, center(), target / current));
+    },
+    [center, setView],
+  );
 
   const resetZoom = useCallback(() => {
     setView(zoomAt(viewRef.current, center(), 1 / viewRef.current.scale));
@@ -74,65 +92,89 @@ export function useBoardViewport(
 
   // Free text has no stored size (it grows with its lines), so measure it where it is drawn;
   // offset sizes are in board units because the zoom is a transform on the layer above.
-  const sizeOf = useCallback((n: BoardNode) => {
-    if (n.type !== "text") return nodeSize(n, NODE_SIZE);
-    const el = canvasRef.current?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(n.id)}"]`);
-    return el ? { width: el.offsetWidth, height: el.offsetHeight } : nodeSize(n, NODE_SIZE);
-  }, [canvasRef]);
+  const sizeOf = useCallback(
+    (n: BoardNode) => {
+      if (n.type !== "text") return nodeSize(n, NODE_SIZE);
+      const el = canvasRef.current?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(n.id)}"]`);
+      return el ? { width: el.offsetWidth, height: el.offsetHeight } : nodeSize(n, NODE_SIZE);
+    },
+    [canvasRef],
+  );
 
   // Frames the nodes with their middle at the canvas centre. The clamp may zoom in further
   // (so the board covers the canvas), so recentre at the final scale.
-  const fit = useCallback((nodes: BoardNode[]) => {
-    const canvas = size();
-    const framed = fitView(nodes, canvas, sizeOf);
-    const middle = screenToBoard(framed, { x: canvas.width / 2, y: canvas.height / 2 });
-    const scale = clampView(framed, canvas, WORLD).scale;
-    setView({ scale, x: canvas.width / 2 - middle.x * scale, y: canvas.height / 2 - middle.y * scale });
-  }, [setView, size, sizeOf]);
+  const fit = useCallback(
+    (nodes: BoardNode[]) => {
+      const canvas = size();
+      const framed = fitView(nodes, canvas, sizeOf);
+      const middle = screenToBoard(framed, { x: canvas.width / 2, y: canvas.height / 2 });
+      const scale = clampView(framed, canvas, WORLD).scale;
+      setView({ scale, x: canvas.width / 2 - middle.x * scale, y: canvas.height / 2 - middle.y * scale });
+    },
+    [setView, size, sizeOf],
+  );
 
   /** The scale Fit would land on for these nodes, after the board-covering clamp. */
-  const fitScale = useCallback((nodes: BoardNode[]) => {
-    const canvas = size();
-    return clampView(fitView(nodes, canvas, sizeOf), canvas, WORLD).scale;
-  }, [size, sizeOf]);
+  const fitScale = useCallback(
+    (nodes: BoardNode[]) => {
+      const canvas = size();
+      return clampView(fitView(nodes, canvas, sizeOf), canvas, WORLD).scale;
+    },
+    [size, sizeOf],
+  );
 
   // Edge auto-pan while dragging: each frame scrolls toward the edge the pointer is near, then
   // replays the drag so the element stays under the pointer. Stops at the board limits.
-  const autoPanRef = useRef<{ x: number; y: number; replay: () => void; frame: number | null; since: number | null; last: number | null } | null>(null);
+  const autoPanRef = useRef<{
+    x: number;
+    y: number;
+    replay: () => void;
+    frame: number | null;
+    since: number | null;
+    last: number | null;
+  } | null>(null);
   const stopAutoPan = useCallback(() => {
     const current = autoPanRef.current;
     if (current?.frame != null) window.cancelAnimationFrame(current.frame);
     autoPanRef.current = null;
   }, []);
-  const autoPan = useCallback((clientX: number, clientY: number, replay: () => void) => {
-    const current = autoPanRef.current ?? { x: 0, y: 0, replay, frame: null, since: null, last: null };
-    Object.assign(current, { x: clientX, y: clientY, replay });
-    autoPanRef.current = current;
-    if (current.frame != null) return;
-    const step = () => {
-      const pan = autoPanRef.current;
-      const rect = canvasRef.current?.getBoundingClientRect();
-      if (!pan || !rect) return;
-      const edge = edgeVelocity({ x: pan.x - rect.left, y: pan.y - rect.top }, size());
-      // Eases in: slow for the first moments at an edge, so a short pause there doesn't fling the drag.
-      const now = performance.now();
-      pan.since ??= now;
-      const ease = 0.15 + 0.85 * Math.min(1, (now - pan.since) / AUTO_PAN_EASE_MS);
-      // Speeds are per 60fps frame; scale by the real frame time so fast screens don't scroll faster.
-      const frames = Math.min(3, (now - (pan.last ?? now - 1000 / 60)) / (1000 / 60));
-      pan.last = now;
-      const dx = edge.dx * ease * frames;
-      const dy = edge.dy * ease * frames;
-      const before = viewRef.current;
-      if (dx || dy) setView({ ...before, x: before.x - dx, y: before.y - dy });
-      const after = viewRef.current;
-      // Nothing moved: either away from the edges or already at the board's limit.
-      if (after.x === before.x && after.y === before.y) { pan.frame = null; pan.since = null; pan.last = null; return; }
-      pan.replay();
-      pan.frame = window.requestAnimationFrame(step);
-    };
-    current.frame = window.requestAnimationFrame(step);
-  }, [canvasRef, setView, size]);
+  const autoPan = useCallback(
+    (clientX: number, clientY: number, replay: () => void) => {
+      const current = autoPanRef.current ?? { x: 0, y: 0, replay, frame: null, since: null, last: null };
+      Object.assign(current, { x: clientX, y: clientY, replay });
+      autoPanRef.current = current;
+      if (current.frame != null) return;
+      const step = () => {
+        const pan = autoPanRef.current;
+        const rect = canvasRef.current?.getBoundingClientRect();
+        if (!pan || !rect) return;
+        const edge = edgeVelocity({ x: pan.x - rect.left, y: pan.y - rect.top }, size());
+        // Eases in: slow for the first moments at an edge, so a short pause there doesn't fling the drag.
+        const now = performance.now();
+        pan.since ??= now;
+        const ease = 0.15 + 0.85 * Math.min(1, (now - pan.since) / AUTO_PAN_EASE_MS);
+        // Speeds are per 60fps frame; scale by the real frame time so fast screens don't scroll faster.
+        const frames = Math.min(3, (now - (pan.last ?? now - 1000 / 60)) / (1000 / 60));
+        pan.last = now;
+        const dx = edge.dx * ease * frames;
+        const dy = edge.dy * ease * frames;
+        const before = viewRef.current;
+        if (dx || dy) setView({ ...before, x: before.x - dx, y: before.y - dy });
+        const after = viewRef.current;
+        // Nothing moved: either away from the edges or already at the board's limit.
+        if (after.x === before.x && after.y === before.y) {
+          pan.frame = null;
+          pan.since = null;
+          pan.last = null;
+          return;
+        }
+        pan.replay();
+        pan.frame = window.requestAnimationFrame(step);
+      };
+      current.frame = window.requestAnimationFrame(step);
+    },
+    [canvasRef, setView, size],
+  );
 
   /** True once, right after a pan, so the canvas click handler can ignore it. */
   const consumePan = useCallback(() => {
@@ -154,7 +196,8 @@ export function useBoardViewport(
     };
 
     let select: { id: number; start: { x: number; y: number } } | null = null;
-    let pan: { id: number; start: { x: number; y: number }; last: { x: number; y: number }; moved: boolean } | null = null;
+    let pan: { id: number; start: { x: number; y: number }; last: { x: number; y: number }; moved: boolean } | null =
+      null;
     const touches = new Map<number, { x: number; y: number }>();
     let pinch: { distance: number; mid: { x: number; y: number } } | null = null;
 
@@ -188,25 +231,42 @@ export function useBoardViewport(
         const point = local(event);
         select = { id: event.pointerId, start: point };
         setSelectBox({ x: point.x, y: point.y, width: 0, height: 0 });
-        try { el.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+        try {
+          el.setPointerCapture(event.pointerId);
+        } catch {
+          /* ignore */
+        }
         return;
       }
       if (!isSurface(event.target) || (event.button !== 0 && event.button !== 1)) return;
       if (event.button === 0 && grabRef?.current?.(event)) {
-        try { el.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+        try {
+          el.setPointerCapture(event.pointerId);
+        } catch {
+          /* ignore */
+        }
         return;
       }
       const point = local(event);
       pan = { id: event.pointerId, start: point, last: point, moved: false };
       // Capture keeps the pan going if the pointer leaves the canvas; a pointer that is already gone can't be captured.
-      try { el.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+      try {
+        el.setPointerCapture(event.pointerId);
+      } catch {
+        /* ignore */
+      }
     };
 
     const pointerMove = (event: PointerEvent) => {
       if (select && select.id === event.pointerId) {
         const point = local(event);
         const { start } = select;
-        setSelectBox({ x: Math.min(start.x, point.x), y: Math.min(start.y, point.y), width: Math.abs(point.x - start.x), height: Math.abs(point.y - start.y) });
+        setSelectBox({
+          x: Math.min(start.x, point.x),
+          y: Math.min(start.y, point.y),
+          width: Math.abs(point.x - start.x),
+          height: Math.abs(point.y - start.y),
+        });
         return;
       }
       if (event.pointerType === "touch" && touches.has(event.pointerId)) {
@@ -237,7 +297,12 @@ export function useBoardViewport(
         const b = screenToBoard(viewRef.current, local(event));
         select = null;
         setSelectBox(null);
-        onSelectRectRef?.current?.({ left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), right: Math.max(a.x, b.x), bottom: Math.max(a.y, b.y) });
+        onSelectRectRef?.current?.({
+          left: Math.min(a.x, b.x),
+          top: Math.min(a.y, b.y),
+          right: Math.max(a.x, b.x),
+          bottom: Math.max(a.y, b.y),
+        });
         return;
       }
       touches.delete(event.pointerId);
@@ -253,7 +318,10 @@ export function useBoardViewport(
       if (event.target !== el || event.metaKey || event.ctrlKey || event.altKey) return;
       const step = event.shiftKey ? SHIFT_KEY_PAN_PX : KEY_PAN_PX;
       const pans: Record<string, [number, number]> = {
-        ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step],
+        ArrowLeft: [step, 0],
+        ArrowRight: [-step, 0],
+        ArrowUp: [0, step],
+        ArrowDown: [0, -step],
       };
       const panKey = pans[event.key];
       if (panKey) panBy(panKey[0], panKey[1]);
@@ -288,5 +356,19 @@ export function useBoardViewport(
     };
   }, [canvasRef, fit, fitKeyRef, grabRef, nodesRef, onSelectRectRef, setView, size, zoomStep]);
 
-  return { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size, sizeOf, consumePan, autoPan, stopAutoPan, selectBox };
+  return {
+    view,
+    setView,
+    toBoard,
+    zoomStep,
+    resetZoom,
+    fit,
+    fitScale,
+    size,
+    sizeOf,
+    consumePan,
+    autoPan,
+    stopAutoPan,
+    selectBox,
+  };
 }

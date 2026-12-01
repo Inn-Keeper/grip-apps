@@ -27,7 +27,10 @@ export function buildAgenda(contacts, now) {
     .map((c) => ({ contact: c, days: daysUntil(c, today) }))
     .filter((item) => item.days !== null);
 
-  const todayList = dated.filter((item) => item.days === 0).map((item) => item.contact).sort(byName);
+  const todayList = dated
+    .filter((item) => item.days === 0)
+    .map((item) => item.contact)
+    .sort(byName);
   const overdue = dated
     .filter((item) => item.days < 0)
     .sort((a, b) => a.days - b.days)

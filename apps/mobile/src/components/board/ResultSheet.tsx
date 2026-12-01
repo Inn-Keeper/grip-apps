@@ -25,11 +25,19 @@ export function ResultSheet({ result, pushback = [], onClose }: Props) {
   return (
     // Modal's native slide animation — Reanimated entering animations
     // don't fire reliably inside RN Modals.
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{
+    <Modal
+      transparent
+      animationType="slide"
+      visible
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        style={{
           flex: 1,
-          backgroundColor: tints.modalScrim
-        }} />
+          backgroundColor: tints.modalScrim,
+        }}
+      />
       <View
         style={{
           maxHeight: "75%",
@@ -41,48 +49,72 @@ export function ResultSheet({ result, pushback = [], onClose }: Props) {
           padding: 20,
         }}
       >
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "baseline",
             gap: 12,
             marginBottom: 14,
-            flexWrap: "wrap"
-          }}>
-          <Text style={{
+            flexWrap: "wrap",
+          }}
+        >
+          <Text
+            style={{
               fontSize: font.size.statLg,
               fontWeight: "700",
-              color
-            }}>{result.score}%</Text>
-          <Text style={{
+              color,
+            }}
+          >
+            {result.score}%
+          </Text>
+          <Text
+            style={{
               fontSize: font.size.bodyMd,
               fontWeight: "600",
               color: colors.textBright,
-              flex: 1
-            }}>{label}</Text>
+              flex: 1,
+            }}
+          >
+            {label}
+          </Text>
         </View>
-        <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 14, paddingBottom: 8 }}>
+        <ScrollView
+          style={{ flexGrow: 0 }}
+          contentContainerStyle={{ gap: 14, paddingBottom: 8 }}
+        >
           <View style={{ gap: 6 }}>
-            <Text style={{
+            <Text
+              style={{
                 fontSize: font.size.label,
                 fontWeight: "700",
                 color: colors.textDim,
-                letterSpacing: 0.6
-              }}>
+                letterSpacing: 0.6,
+              }}
+            >
               {t("board.designChecks")}
             </Text>
             {result.checks.map((check) => (
-              <View key={check.label} style={{
+              <View
+                key={check.label}
+                style={{
                   flexDirection: "row",
                   alignItems: "flex-start",
-                  gap: 7
-                }}>
-                <BrandIcon name={check.passed ? "check" : "error"} color={check.passed ? colors.successBright : colors.dangerBright} size={14} />
-                <Text style={{
+                  gap: 7,
+                }}
+              >
+                <BrandIcon
+                  name={check.passed ? "check" : "error"}
+                  color={check.passed ? colors.successBright : colors.dangerBright}
+                  size={14}
+                />
+                <Text
+                  style={{
                     flex: 1,
                     fontSize: font.size.smallLg,
                     lineHeight: 18,
-                    color: check.passed ? colors.successBright : colors.dangerBright
-                  }}>
+                    color: check.passed ? colors.successBright : colors.dangerBright,
+                  }}
+                >
                   {check.label} ({check.points} pts)
                 </Text>
               </View>
@@ -91,27 +123,40 @@ export function ResultSheet({ result, pushback = [], onClose }: Props) {
 
           {result.warnings.length > 0 && (
             <View style={{ gap: 6 }}>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.label,
                   fontWeight: "700",
                   color: colors.textDim,
-                  letterSpacing: 0.6
-                }}>
+                  letterSpacing: 0.6,
+                }}
+              >
                 {t("board.meetingNotes")}
               </Text>
               {result.warnings.map((warning) => (
-                <View key={warning} style={{
+                <View
+                  key={warning}
+                  style={{
                     flexDirection: "row",
                     alignItems: "flex-start",
-                    gap: 7
-                  }}>
-                  <BrandIcon name="warning" color={colors.warningBright} size={14} />
-                  <Text style={{
+                    gap: 7,
+                  }}
+                >
+                  <BrandIcon
+                    name="warning"
+                    color={colors.warningBright}
+                    size={14}
+                  />
+                  <Text
+                    style={{
                       flex: 1,
                       fontSize: font.size.smallLg,
                       lineHeight: 18,
-                      color: colors.warningBright
-                    }}>{warning}</Text>
+                      color: colors.warningBright,
+                    }}
+                  >
+                    {warning}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -119,49 +164,69 @@ export function ResultSheet({ result, pushback = [], onClose }: Props) {
 
           {pushback.length > 0 && (
             <View style={{ gap: 6 }}>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.label,
                   fontWeight: "700",
                   color: colors.textDim,
-                  letterSpacing: 0.6
-                }}>
+                  letterSpacing: 0.6,
+                }}
+              >
                 {t("board.pushback")}
               </Text>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.label,
-                  color: colors.textFaint
-                }}>{t("board.pushbackHint")}</Text>
+                  color: colors.textFaint,
+                }}
+              >
+                {t("board.pushbackHint")}
+              </Text>
               {pushback.map((question, index) => (
-                <View key={question} style={{
+                <View
+                  key={question}
+                  style={{
                     flexDirection: "row",
                     alignItems: "flex-start",
-                    gap: 7
-                  }}>
-                  <Text style={{
+                    gap: 7,
+                  }}
+                >
+                  <Text
+                    style={{
                       fontSize: font.size.smallLg,
                       lineHeight: 18,
                       color: colors.textFaint,
-                      fontWeight: "700"
-                    }}>
+                      fontWeight: "700",
+                    }}
+                  >
                     {index + 1}.
                   </Text>
-                  <Text style={{
+                  <Text
+                    style={{
                       flex: 1,
                       fontSize: font.size.smallLg,
                       lineHeight: 18,
-                      color: colors.text
-                    }}>{question}</Text>
+                      color: colors.text,
+                    }}
+                  >
+                    {question}
+                  </Text>
                 </View>
               ))}
             </View>
           )}
         </ScrollView>
 
-        <View style={{
+        <View
+          style={{
             marginTop: 12,
-            alignItems: "flex-end"
-          }}>
-          <Button label={t("common.close")} onPress={onClose} />
+            alignItems: "flex-end",
+          }}
+        >
+          <Button
+            label={t("common.close")}
+            onPress={onClose}
+          />
         </View>
       </View>
     </Modal>

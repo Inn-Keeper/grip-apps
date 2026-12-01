@@ -7,9 +7,7 @@ import { alpha, font, useTheme } from "@/theme";
 import { FormActions } from "@/components/FormActions";
 import { Field, Pill, useInputStyle, multilineStyle } from "@/components/ui";
 
-const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) =>
-  c.items.map((item) => item.tech)
-);
+const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) => c.items.map((item) => item.tech));
 
 export const EMPTY_RETRO = {
   round: "",
@@ -19,7 +17,12 @@ export const EMPTY_RETRO = {
   struggledTechs: [] as string[],
 };
 
-type RetroFormProps = { saving: boolean; error: string | null; onSave: (retro: typeof EMPTY_RETRO) => void; onCancel: () => void };
+type RetroFormProps = {
+  saving: boolean;
+  error: string | null;
+  onSave: (retro: typeof EMPTY_RETRO) => void;
+  onCancel: () => void;
+};
 
 export function RetroForm({ saving, error, onSave, onCancel }: RetroFormProps) {
   const inputStyle = useInputStyle();
@@ -32,13 +35,11 @@ export function RetroForm({ saving, error, onSave, onCancel }: RetroFormProps) {
     setForm((current) => ({ ...current, [field]: value }));
 
   const detected = extractTechsFromText(`${form.questions}\n${form.toImprove}`, ALL_TECHS).map(
-    (d: { tech: string }) => d.tech
+    (d: { tech: string }) => d.tech,
   );
   const struggledTechs = detected.filter((tech) => !excluded.includes(tech));
   const toggleTech = (tech: string) =>
-    setExcluded((current) =>
-      current.includes(tech) ? current.filter((item) => item !== tech) : [...current, tech]
-    );
+    setExcluded((current) => (current.includes(tech) ? current.filter((item) => item !== tech) : [...current, tech]));
 
   return (
     <View
@@ -63,30 +64,56 @@ export function RetroForm({ saving, error, onSave, onCancel }: RetroFormProps) {
         />
       </Field>
       <Field label={t("retro.questions")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.questions} onChangeText={set("questions")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.questions}
+          onChangeText={set("questions")}
+          multiline
+        />
       </Field>
       <Field label={t("retro.wentWell")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.wentWell} onChangeText={set("wentWell")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.wentWell}
+          onChangeText={set("wentWell")}
+          multiline
+        />
       </Field>
       <Field label={t("retro.toImprove")}>
-        <TextInput style={[inputStyle, multilineStyle]} value={form.toImprove} onChangeText={set("toImprove")} multiline />
+        <TextInput
+          style={[inputStyle, multilineStyle]}
+          value={form.toImprove}
+          onChangeText={set("toImprove")}
+          multiline
+        />
       </Field>
       {detected.length > 0 && (
         <Field label={t("retro.struggled")}>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               flexWrap: "wrap",
-              gap: 6
-            }}>
+              gap: 6,
+            }}
+          >
             {detected.map((tech) => (
-              <Pill key={tech} label={tech} active={!excluded.includes(tech)} onPress={() => toggleTech(tech)} />
+              <Pill
+                key={tech}
+                label={tech}
+                active={!excluded.includes(tech)}
+                onPress={() => toggleTech(tech)}
+              />
             ))}
           </View>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.label,
               color: colors.textFaint,
-              marginTop: 4
-            }}>{t("retro.struggledHint")}</Text>
+              marginTop: 4,
+            }}
+          >
+            {t("retro.struggledHint")}
+          </Text>
         </Field>
       )}
       <FormActions

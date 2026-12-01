@@ -11,27 +11,31 @@ import { mayLeave, useUnsavedGuard } from "../lib/useUnsavedGuard";
 import type { Retro } from "./types";
 import { EMPTY_RETRO } from "./types";
 
-const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) =>
-  c.items.map((item) => item.tech)
-);
+const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) => c.items.map((item) => item.tech));
 
 export function RetroLine({ label, text }: { label: string; text?: string }) {
   if (!text) return null;
   return (
     <div style={{ marginBottom: 4 }}>
-      <span style={{
+      <span
+        style={{
           fontSize: font.size.caption,
           fontWeight: 700,
           color: colors.textFaint,
-          letterSpacing: "0.06em"
-        }}>
+          letterSpacing: "0.06em",
+        }}
+      >
         {label.toUpperCase()}:{" "}
       </span>
-      <span style={{
+      <span
+        style={{
           fontSize: font.size.body,
           color: colors.textDim,
-          whiteSpace: "pre-wrap"
-        }}>{text}</span>
+          whiteSpace: "pre-wrap",
+        }}
+      >
+        {text}
+      </span>
     </div>
   );
 }
@@ -56,13 +60,11 @@ export function RetroForm({
     setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const detected = extractTechsFromText(`${form.questions}\n${form.toImprove}`, ALL_TECHS).map(
-    (d: { tech: string }) => d.tech
+    (d: { tech: string }) => d.tech,
   );
   const struggledTechs = detected.filter((tech) => !excluded.includes(tech));
   const toggleTech = (tech: string) =>
-    setExcluded((current) =>
-      current.includes(tech) ? current.filter((item) => item !== tech) : [...current, tech]
-    );
+    setExcluded((current) => (current.includes(tech) ? current.filter((item) => item !== tech) : [...current, tech]));
 
   // A fieldset freezes the submitted values until the save settles.
   return (
@@ -91,31 +93,62 @@ export function RetroForm({
         />
       </Field>
       <Field label={t("retro.questions")}>
-        <textarea style={textareaStyle} value={form.questions} onChange={set("questions")} />
+        <textarea
+          style={textareaStyle}
+          value={form.questions}
+          onChange={set("questions")}
+        />
       </Field>
-      <div style={{
+      <div
+        style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
-          gap: 8
-        }}>
+          gap: 8,
+        }}
+      >
         <Field label={t("retro.wentWell")}>
-          <textarea style={textareaStyle} value={form.wentWell} onChange={set("wentWell")} />
+          <textarea
+            style={textareaStyle}
+            value={form.wentWell}
+            onChange={set("wentWell")}
+          />
         </Field>
         <Field label={t("retro.toImprove")}>
-          <textarea style={textareaStyle} value={form.toImprove} onChange={set("toImprove")} />
+          <textarea
+            style={textareaStyle}
+            value={form.toImprove}
+            onChange={set("toImprove")}
+          />
         </Field>
       </div>
       {detected.length > 0 && (
         <div>
-          <TechChips label={t("retro.struggled")} techs={detected} dimmed={excluded} onToggle={toggleTech} />
-          <p style={{
+          <TechChips
+            label={t("retro.struggled")}
+            techs={detected}
+            dimmed={excluded}
+            onToggle={toggleTech}
+          />
+          <p
+            style={{
               margin: "6px 0 0",
               fontSize: font.size.label,
-              color: colors.textFaint
-            }}>{t("retro.struggledHint")}</p>
+              color: colors.textFaint,
+            }}
+          >
+            {t("retro.struggledHint")}
+          </p>
         </div>
       )}
-      <FormActions compact canSave saveLabel={t("contacts.saveRetro")} saving={saving} error={error} onSave={() => onSave({ ...form, struggledTechs })} onCancel={() => mayLeave() && onCancel()} />
+      <FormActions
+        compact
+        canSave
+        saveLabel={t("contacts.saveRetro")}
+        saving={saving}
+        error={error}
+        onSave={() => onSave({ ...form, struggledTechs })}
+        onCancel={() => mayLeave() && onCancel()}
+      />
     </fieldset>
   );
 }

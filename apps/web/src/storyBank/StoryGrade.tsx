@@ -25,65 +25,103 @@ export function StoryGrade({ story }: { story: Story }) {
   const stale = !grade && Boolean(story.assessment);
 
   return (
-    <div style={{
+    <div
+      style={{
         marginTop: 16,
         paddingTop: 14,
         borderTop: `1px solid ${colors.borderSoft}`,
         display: "flex",
         flexDirection: "column",
-        gap: 10
-      }}>
-      <div style={{
+        gap: 10,
+      }}
+    >
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: 10,
-          flexWrap: "wrap"
-        }}>
-        <button type="button" className={`tap ${spinner.withSpinner}`} disabled={mutation.isPending} aria-busy={mutation.isPending} onClick={() => mutation.mutate(story)} style={miniBtn(colors.accentBright ?? "")}>
-          {mutation.isPending && <span aria-hidden="true" className={spinner.spinner} />}
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          type="button"
+          className={`tap ${spinner.withSpinner}`}
+          disabled={mutation.isPending}
+          aria-busy={mutation.isPending}
+          onClick={() => mutation.mutate(story)}
+          style={miniBtn(colors.accentBright ?? "")}
+        >
+          {mutation.isPending && (
+            <span
+              aria-hidden="true"
+              className={spinner.spinner}
+            />
+          )}
           {mutation.isPending ? t("talk.grading") : t(grade || stale ? "stories.gradeAgain" : "stories.gradeAction")}
         </button>
-        <span style={{
+        <span
+          style={{
             ...small,
-            color: colors.textFaint
-          }}>{t(stale ? "stories.gradeStale" : "stories.gradeHint")}</span>
+            color: colors.textFaint,
+          }}
+        >
+          {t(stale ? "stories.gradeStale" : "stories.gradeHint")}
+        </span>
       </div>
       {mutation.error && <ErrorText>{`${t("talk.gradeFailed")}: ${mutation.error.message}`}</ErrorText>}
       {/* Always mounted so the result is announced when it arrives. */}
-      <div role="status" style={{
+      <div
+        role="status"
+        style={{
           display: "flex",
           flexDirection: "column",
-          gap: 8
-        }}>
+          gap: 8,
+        }}
+      >
         {grade && (
           <>
-            <p style={{
+            <p
+              style={{
                 ...small,
                 fontWeight: 700,
-                color: colors.textBright
-              }}>{t("stories.gradeScore", { score: grade.score })}</p>
+                color: colors.textBright,
+              }}
+            >
+              {t("stories.gradeScore", { score: grade.score })}
+            </p>
             {STORY_SECTIONS.map((id) => {
               const graded = grade.suggestion.sections.find((item) => item.section === id);
               if (!graded) return null;
               const verdict = VERDICTS[graded.verdict];
               return (
-                <p key={id} style={{
+                <p
+                  key={id}
+                  style={{
                     ...small,
-                    color: colors.text
-                  }}>
-                  <strong>{t(`stories.${id}` as Parameters<typeof t>[0])}</strong>{" · "}
-                  <span style={{
+                    color: colors.text,
+                  }}
+                >
+                  <strong>{t(`stories.${id}` as Parameters<typeof t>[0])}</strong>
+                  {" · "}
+                  <span
+                    style={{
                       color: verdict.color,
-                      fontWeight: 600
-                    }}>{t(verdict.key)}</span>{" · "}
+                      fontWeight: 600,
+                    }}
+                  >
+                    {t(verdict.key)}
+                  </span>
+                  {" · "}
                   {graded.gap}
                 </p>
               );
             })}
-            <p style={{
+            <p
+              style={{
                 ...small,
-                color: colors.text
-              }}>
+                color: colors.text,
+              }}
+            >
               <strong>{t("talk.gradeFollowup")}</strong> {grade.suggestion.hardest_followup}
             </p>
           </>

@@ -45,7 +45,17 @@ function useAcceptGithubMutation() {
 }
 
 // GitHub: connection, usage and sync are separate. Sync only fetches suggestions to review.
-export function PreparationSources({ profile, preparation, catalogue, githubConnected, linkPending, usagePending, onLinkGitHub, onUsageChange, onEdit }: Props) {
+export function PreparationSources({
+  profile,
+  preparation,
+  catalogue,
+  githubConnected,
+  linkPending,
+  usagePending,
+  onLinkGitHub,
+  onUsageChange,
+  onEdit,
+}: Props) {
   const [sync, setSync] = useState<Sync>({ phase: "idle" });
   const [selected, setSelected] = useState<string[]>([]);
   const controller = useRef<AbortController | null>(null);
@@ -85,13 +95,17 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
   const acceptSelected = () =>
     accept.mutate({ acceptedTechs: selected, syncedAt: null }, { onSuccess: () => setSync({ phase: "idle" }) });
 
-  const syncedAt = preparation?.githubSyncedAt ? new Date(preparation.githubSyncedAt).toLocaleString() : t("profile.sources.never");
+  const syncedAt = preparation?.githubSyncedAt
+    ? new Date(preparation.githubSyncedAt).toLocaleString()
+    : t("profile.sources.never");
 
   return (
-    <WorkspacePanel style={{
+    <WorkspacePanel
+      style={{
         padding: 20,
-        marginBottom: 16
-      }}>
+        marginBottom: 16,
+      }}
+    >
       <div className={styles.heading}>
         <h2>{t("profile.sources.title")}</h2>
       </div>
@@ -101,7 +115,11 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
         <div>
           <strong className={styles.value}>GitHub</strong>
           <p className={styles.muted}>
-            {githubConnected ? (username ? `@${username}` : t("profile.sources.connected")) : t("profile.sources.notConnected")}
+            {githubConnected
+              ? username
+                ? `@${username}`
+                : t("profile.sources.connected")
+              : t("profile.sources.notConnected")}
           </p>
           {githubConnected && <p className={styles.muted}>{t("profile.sources.lastSync", { time: syncedAt })}</p>}
         </div>
@@ -116,16 +134,24 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
             {sync.phase === "syncing" ? t("profile.sources.syncing") : t("profile.sources.syncNow")}
           </button>
         ) : (
-          <button type="button" onClick={onLinkGitHub} disabled={linkPending || !profile} style={miniBtn(colors.accentBright ?? "")}>
+          <button
+            type="button"
+            onClick={onLinkGitHub}
+            disabled={linkPending || !profile}
+            style={miniBtn(colors.accentBright ?? "")}
+          >
             {linkPending ? t("profile.githubOpening") : t("profile.githubConnectButton")}
           </button>
         )}
       </div>
       {githubConnected && (
-        <div className={styles.inline} style={{
+        <div
+          className={styles.inline}
+          style={{
             alignItems: "center",
-            justifyContent: "space-between"
-          }}>
+            justifyContent: "space-between",
+          }}
+        >
           <span className={styles.muted}>{t("profile.useGithubLabel")}</span>
           <Switch
             checked={!!profile?.useGithubTechsForPrep}
@@ -141,13 +167,19 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
         <ErrorText margin="10px 0 0">{t("profile.sources.syncFailed", { message: sync.message })}</ErrorText>
       )}
       {sync.phase === "review" && (
-        <section aria-label={t("profile.sources.reviewTitle")} style={{ marginTop: 12 }}>
+        <section
+          aria-label={t("profile.sources.reviewTitle")}
+          style={{ marginTop: 12 }}
+        >
           <span className={styles.fieldLabel}>{t("profile.sources.reviewTitle")}</span>
           {sync.partial && <p className={styles.muted}>{t("profile.sources.partial")}</p>}
           {sync.suggestions.length === 0 ? (
             <p className={styles.muted}>{t("profile.sources.nothingNew")}</p>
           ) : (
-            <div className={styles.chips} style={{ marginTop: 8 }}>
+            <div
+              className={styles.chips}
+              style={{ marginTop: 8 }}
+            >
               {sync.suggestions.map((tech) => (
                 <button
                   key={tech}
@@ -163,11 +195,20 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
           )}
           <div className={styles.actions}>
             {sync.suggestions.length > 0 && (
-              <button type="button" onClick={acceptSelected} disabled={!selected.length || accept.isPending} style={miniBtn(colors.accentBright ?? "")}>
+              <button
+                type="button"
+                onClick={acceptSelected}
+                disabled={!selected.length || accept.isPending}
+                style={miniBtn(colors.accentBright ?? "")}
+              >
                 {t("profile.sources.accept")}
               </button>
             )}
-            <button type="button" onClick={() => setSync({ phase: "idle" })} style={miniBtn(colors.textDim ?? "")}>
+            <button
+              type="button"
+              onClick={() => setSync({ phase: "idle" })}
+              style={miniBtn(colors.textDim ?? "")}
+            >
               {t("profile.sources.dismiss")}
             </button>
             {accept.error && <ErrorText>{(accept.error as Error).message}</ErrorText>}
@@ -179,7 +220,9 @@ export function PreparationSources({ profile, preparation, catalogue, githubConn
         <div>
           <strong className={styles.value}>CV</strong>
           <p className={styles.muted}>
-            {profile?.cvTechs?.length ? t("profile.sources.cvCount", { count: profile.cvTechs.length }) : t("profile.sources.cvNone")}
+            {profile?.cvTechs?.length
+              ? t("profile.sources.cvCount", { count: profile.cvTechs.length })
+              : t("profile.sources.cvNone")}
           </p>
         </div>
         <a

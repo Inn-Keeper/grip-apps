@@ -3,7 +3,15 @@ import { t } from "@grip/core/i18n";
 import { colors, font } from "../lib/tokens";
 import { SettingSection } from "./SettingSection";
 
-export function QuizSizeSelector({ quizSize, poolSize, onQuizSize }: { quizSize: number | null; poolSize: number | null; onQuizSize: (v: number | null) => void }) {
+export function QuizSizeSelector({
+  quizSize,
+  poolSize,
+  onQuizSize,
+}: {
+  quizSize: number | null;
+  poolSize: number | null;
+  onQuizSize: (v: number | null) => void;
+}) {
   const isAll = quizSize === null;
   // Slider ceiling is availability, not the selected preference. Once a card
   // detects the real pool size, the user's chosen cap should not become the max.
@@ -21,18 +29,26 @@ export function QuizSizeSelector({ quizSize, poolSize, onQuizSize }: { quizSize:
     <SettingSection
       title={t("prep.questionsPerCard")}
       hint={subtitle}
-      right={<span style={{
-          fontSize: font.size.bodyLg,
-          fontWeight: 800,
-          color: colors.textBright,
-          fontVariantNumeric: "tabular-nums"
-        }}>{isAll ? t("prep.all") : effective}</span>}
+      right={
+        <span
+          style={{
+            fontSize: font.size.bodyLg,
+            fontWeight: 800,
+            color: colors.textBright,
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          {isAll ? t("prep.all") : effective}
+        </span>
+      }
     >
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
-          gap: 10
-        }}>
+          gap: 10,
+        }}
+      >
         <input
           type="range"
           aria-label={t("prep.questionsPerCard")}
@@ -48,7 +64,7 @@ export function QuizSizeSelector({ quizSize, poolSize, onQuizSize }: { quizSize:
             flex: 1,
             minWidth: 0,
             height: 24,
-            accentColor: colors.accent
+            accentColor: colors.accent,
           }}
         />
         <button
@@ -70,14 +86,16 @@ export function QuizSizeSelector({ quizSize, poolSize, onQuizSize }: { quizSize:
           {t("prep.all")}
         </button>
       </div>
-      <div style={{
+      <div
+        style={{
           display: "flex",
           justifyContent: "space-between",
           marginTop: 4,
           color: colors.textFaint,
           fontSize: font.size.label,
-          fontWeight: 700
-        }}>
+          fontWeight: 700,
+        }}
+      >
         <span>{QUIZ_SIZE_MIN}</span>
         <span>{max > QUIZ_SIZE_MIN ? max : "—"}</span>
       </div>

@@ -2,11 +2,9 @@ import { isGithubProfileUrl } from "@grip/core/githubUrl";
 
 export function githubUrlFromIdentity(identity: { identity_data?: Record<string, unknown> } | undefined) {
   const data = identity?.identity_data ?? {};
-  const directUrl = (
-    data.html_url ||
+  const directUrl = (data.html_url ||
     data.profile_url ||
-    (typeof data.avatar_url === "string" ? data.avatar_url.replace(/\/?u\/\d+.*/, "") : "")
-  ) as string;
+    (typeof data.avatar_url === "string" ? data.avatar_url.replace(/\/?u\/\d+.*/, "") : "")) as string;
   if (isGithubProfileUrl(directUrl)) {
     return directUrl;
   }

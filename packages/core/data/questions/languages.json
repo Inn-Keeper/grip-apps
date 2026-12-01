@@ -4,12 +4,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword declares a value that can't be reassigned?",
-    "options": [
-      "const",
-      "let",
-      "var",
-      "static"
-    ],
+    "options": ["const", "let", "var", "static"],
     "correct": 0,
     "explanation": "const creates a binding that can't be reassigned. (The object it points to can still be mutated.)"
   },
@@ -18,12 +13,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you annotate a variable as a number?",
-    "options": [
-      "let x: number",
-      "let x = number",
-      "let number x",
-      "let x:: number"
-    ],
+    "options": ["let x: number", "let x = number", "let number x", "let x:: number"],
     "correct": 0,
     "explanation": "Type annotations use `name: type`, so `let x: number`."
   },
@@ -32,12 +22,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What symbol marks an interface property as optional?",
-    "options": [
-      "?",
-      "!",
-      "*",
-      "&"
-    ],
+    "options": ["?", "!", "*", "&"],
     "correct": 0,
     "explanation": "A trailing `?` (e.g. `name?: string`) makes the property optional."
   },
@@ -46,12 +31,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which type represents true/false values?",
-    "options": [
-      "boolean",
-      "bool",
-      "Boolean[]",
-      "truthy"
-    ],
+    "options": ["boolean", "bool", "Boolean[]", "truthy"],
     "correct": 0,
     "explanation": "The primitive type is `boolean` (lowercase)."
   },
@@ -74,12 +54,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What is the standard file extension for a TypeScript file?",
-    "options": [
-      ".ts",
-      ".tsj",
-      ".tsc",
-      ".typescript"
-    ],
+    "options": [".ts", ".tsj", ".tsc", ".typescript"],
     "correct": 0,
     "explanation": "TypeScript files use `.ts` (or `.tsx` when they contain JSX)."
   },
@@ -88,12 +63,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which command compiles TypeScript to JavaScript?",
-    "options": [
-      "tsc",
-      "node --ts",
-      "tscompile",
-      "ts build"
-    ],
+    "options": ["tsc", "node --ts", "tscompile", "ts build"],
     "correct": 0,
     "explanation": "`tsc` is the TypeScript compiler CLI."
   },
@@ -102,12 +72,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you type an array of strings?",
-    "options": [
-      "string[]",
-      "array<string>",
-      "[string]",
-      "strings"
-    ],
+    "options": ["string[]", "array<string>", "[string]", "strings"],
     "correct": 0,
     "explanation": "`string[]` (or the generic `Array<string>`) types an array of strings."
   },
@@ -116,12 +81,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which type means a function returns no value?",
-    "options": [
-      "void",
-      "null",
-      "empty",
-      "none"
-    ],
+    "options": ["void", "null", "empty", "none"],
     "correct": 0,
     "explanation": "`void` is the return type for a function that doesn't return a usable value."
   },
@@ -130,12 +90,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you write a union of string or number?",
-    "options": [
-      "string | number",
-      "string & number",
-      "string, number",
-      "union<string, number>"
-    ],
+    "options": ["string | number", "string & number", "string, number", "union<string, number>"],
     "correct": 0,
     "explanation": "The `|` operator forms a union type."
   },
@@ -158,12 +113,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you type a tuple of a string then a number?",
-    "options": [
-      "[string, number]",
-      "{string, number}",
-      "(string, number)",
-      "string|number"
-    ],
+    "options": ["[string, number]", "{string, number}", "(string, number)", "string|number"],
     "correct": 0,
     "explanation": "Tuples use bracket syntax with fixed positions: `[string, number]`."
   },
@@ -172,12 +122,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword defines a reusable named type alias?",
-    "options": [
-      "type",
-      "alias",
-      "typedef",
-      "define"
-    ],
+    "options": ["type", "alias", "typedef", "define"],
     "correct": 0,
     "explanation": "`type Name = ...` creates a type alias."
   },
@@ -186,12 +131,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword declares an interface?",
-    "options": [
-      "interface",
-      "struct",
-      "shape",
-      "contract"
-    ],
+    "options": ["interface", "struct", "shape", "contract"],
     "correct": 0,
     "explanation": "`interface Name { ... }` declares an interface."
   },
@@ -200,12 +140,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you assert a value to a type?",
-    "options": [
-      "value as Type",
-      "value is Type",
-      "cast(value)",
-      "value to Type"
-    ],
+    "options": ["value as Type", "value is Type", "cast(value)", "value to Type"],
     "correct": 0,
     "explanation": "The `as` operator performs a type assertion: `value as Type`."
   },
@@ -214,12 +149,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What is the primitive type name for text?",
-    "options": [
-      "string",
-      "String",
-      "str",
-      "text"
-    ],
+    "options": ["string", "String", "str", "text"],
     "correct": 0,
     "explanation": "Use the lowercase primitive `string`, not the `String` object type."
   },
@@ -228,12 +158,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you make a function parameter optional?",
-    "options": [
-      "param?: type",
-      "param!: type",
-      "?param: type",
-      "param*: type"
-    ],
+    "options": ["param?: type", "param!: type", "?param: type", "param*: type"],
     "correct": 0,
     "explanation": "A trailing `?` after the parameter name makes it optional."
   },
@@ -242,12 +167,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which annotation types a callback that returns nothing?",
-    "options": [
-      "() => void",
-      "() => null",
-      "void()",
-      "function void"
-    ],
+    "options": ["() => void", "() => null", "void()", "function void"],
     "correct": 0,
     "explanation": "`() => void` is a function type taking no args and returning nothing usable."
   },
@@ -256,12 +176,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you give a parameter a default value?",
-    "options": [
-      "function f(x = 5)",
-      "function f(x := 5)",
-      "function f(x default 5)",
-      "function f(x: 5)"
-    ],
+    "options": ["function f(x = 5)", "function f(x := 5)", "function f(x default 5)", "function f(x: 5)"],
     "correct": 0,
     "explanation": "Defaults use `=` in the parameter list: `function f(x = 5)`."
   },
@@ -270,12 +185,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which comment suppresses the type error on the next line?",
-    "options": [
-      "// @ts-ignore",
-      "// ignore-type",
-      "// @ts-skip",
-      "/* notype */"
-    ],
+    "options": ["// @ts-ignore", "// ignore-type", "// @ts-skip", "/* notype */"],
     "correct": 0,
     "explanation": "`// @ts-ignore` suppresses errors on the following line (prefer `@ts-expect-error`)."
   },
@@ -298,12 +208,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which is the generic form of an array of numbers?",
-    "options": [
-      "Array<number>",
-      "List<number>",
-      "number{}",
-      "Arr(number)"
-    ],
+    "options": ["Array<number>", "List<number>", "number{}", "Arr(number)"],
     "correct": 0,
     "explanation": "`Array<number>` is equivalent to `number[]`."
   },
@@ -312,12 +217,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you type a variable that may be a number or undefined?",
-    "options": [
-      "number | undefined",
-      "number?",
-      "number!",
-      "undefined(number)"
-    ],
+    "options": ["number | undefined", "number?", "number!", "undefined(number)"],
     "correct": 0,
     "explanation": "Use a union: `number | undefined`."
   },
@@ -326,12 +226,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword declares an enumeration?",
-    "options": [
-      "enum",
-      "enums",
-      "const group",
-      "set"
-    ],
+    "options": ["enum", "enums", "const group", "set"],
     "correct": 0,
     "explanation": "`enum Name { A, B }` declares an enum."
   },
@@ -340,12 +235,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which compiler flag turns on all strict checks at once?",
-    "options": [
-      "strict",
-      "allStrict",
-      "pedantic",
-      "strictMode"
-    ],
+    "options": ["strict", "allStrict", "pedantic", "strictMode"],
     "correct": 0,
     "explanation": "`\"strict\": true` enables the whole family of strict options."
   },
@@ -382,12 +272,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you annotate an inline object with a string `name`?",
-    "options": [
-      "{ name: string }",
-      "{ name = string }",
-      "(name: string)",
-      "[name: string]"
-    ],
+    "options": ["{ name: string }", "{ name = string }", "(name: string)", "[name: string]"],
     "correct": 0,
     "explanation": "Object type literals use `{ key: type }`."
   },
@@ -466,12 +351,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "Which capability is unique to `interface` (not `type`)?",
-    "options": [
-      "Declaration merging",
-      "Union types",
-      "Mapped types",
-      "Conditional types"
-    ],
+    "options": ["Declaration merging", "Union types", "Mapped types", "Conditional types"],
     "correct": 0,
     "explanation": "Interfaces with the same name merge; type aliases cannot."
   },
@@ -536,12 +416,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does `Record<K, V>` describe?",
-    "options": [
-      "An object with keys K and values V",
-      "A database record",
-      "A readonly tuple",
-      "A union of K and V"
-    ],
+    "options": ["An object with keys K and values V", "A database record", "A readonly tuple", "A union of K and V"],
     "correct": 0,
     "explanation": "`Record<K, V>` types an object whose keys are K and values are V."
   },
@@ -564,12 +439,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does a user-defined type guard return type look like?",
-    "options": [
-      "arg is Type",
-      "arg as Type",
-      "typeof arg",
-      "Type<arg>"
-    ],
+    "options": ["arg is Type", "arg as Type", "typeof arg", "Type<arg>"],
     "correct": 0,
     "explanation": "A predicate `arg is Type` tells the compiler the narrowing the function performs."
   },
@@ -690,12 +560,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does optional chaining `a?.b` evaluate to when `a` is null?",
-    "options": [
-      "undefined",
-      "null",
-      "An error is thrown",
-      "false"
-    ],
+    "options": ["undefined", "null", "An error is thrown", "false"],
     "correct": 0,
     "explanation": "Optional chaining short-circuits to `undefined` when the left side is null/undefined."
   },
@@ -928,12 +793,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "What does the `-?` modifier do in a mapped type?",
-    "options": [
-      "Removes optionality from properties",
-      "Adds optionality",
-      "Removes readonly",
-      "Negates the key"
-    ],
+    "options": ["Removes optionality from properties", "Adds optionality", "Removes readonly", "Negates the key"],
     "correct": 0,
     "explanation": "`-?` strips the optional modifier (as `Required<T>` does)."
   },
@@ -1166,12 +1026,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "What does a conditional type with a naked type parameter trigger over a union?",
-    "options": [
-      "Distribution across each union member",
-      "A compile error",
-      "Collapse to never",
-      "Widening to any"
-    ],
+    "options": ["Distribution across each union member", "A compile error", "Collapse to never", "Widening to any"],
     "correct": 0,
     "explanation": "A naked type parameter distributes the conditional over each member of a union."
   },
@@ -1180,12 +1035,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "How do you prevent a conditional type from distributing over a union?",
-    "options": [
-      "Wrap the parameter in a tuple: `[T] extends [U]`",
-      "Use `as const`",
-      "Add `readonly`",
-      "Use `infer`"
-    ],
+    "options": ["Wrap the parameter in a tuple: `[T] extends [U]`", "Use `as const`", "Add `readonly`", "Use `infer`"],
     "correct": 0,
     "explanation": "Wrapping both sides in single-element tuples stops distribution."
   },
@@ -1264,12 +1114,7 @@
     "category": "Languages",
     "difficulty": "ultra",
     "prompt": "Which constructs support declaration merging?",
-    "options": [
-      "interfaces, namespaces, and enums",
-      "type aliases",
-      "arrow functions",
-      "const objects"
-    ],
+    "options": ["interfaces, namespaces, and enums", "type aliases", "arrow functions", "const objects"],
     "correct": 0,
     "explanation": "Interfaces, namespaces, and enums (among others) merge across declarations."
   },
@@ -1642,12 +1487,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword declares a block-scoped variable?",
-    "options": [
-      "let",
-      "var",
-      "def",
-      "scope"
-    ],
+    "options": ["let", "var", "def", "scope"],
     "correct": 0,
     "explanation": "`let` (and `const`) are block-scoped; `var` is function-scoped."
   },
@@ -1656,12 +1496,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does `typeof \"hello\"` return?",
-    "options": [
-      "\"string\"",
-      "\"text\"",
-      "\"String\"",
-      "\"char\""
-    ],
+    "options": ["\"string\"", "\"text\"", "\"String\"", "\"char\""],
     "correct": 0,
     "explanation": "`typeof` returns the lowercase string `\"string\"` for string values."
   },
@@ -1670,12 +1505,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which operator checks both value and type without coercion?",
-    "options": [
-      "===",
-      "==",
-      "=",
-      "=>"
-    ],
+    "options": ["===", "==", "=", "=>"],
     "correct": 0,
     "explanation": "`===` is strict equality; `==` performs type coercion before comparing."
   },
@@ -1698,12 +1528,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you write a single-line comment?",
-    "options": [
-      "// comment",
-      "# comment",
-      "<!-- comment -->",
-      "-- comment"
-    ],
+    "options": ["// comment", "# comment", "<!-- comment -->", "-- comment"],
     "correct": 0,
     "explanation": "`//` starts a single-line comment; `/* */` wraps a block comment."
   },
@@ -1922,12 +1747,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword declares a variable that can't be reassigned?",
-    "options": [
-      "const",
-      "let",
-      "var",
-      "static"
-    ],
+    "options": ["const", "let", "var", "static"],
     "correct": 0,
     "explanation": "const objects can still be mutated internally."
   },
@@ -2006,12 +1826,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What is the value of typeof null?",
-    "options": [
-      "\"object\"",
-      "\"null\"",
-      "\"undefined\"",
-      "\"number\""
-    ],
+    "options": ["\"object\"", "\"null\"", "\"undefined\"", "\"number\""],
     "correct": 0,
     "explanation": "A long-standing quirk of the language."
   },
@@ -2104,12 +1919,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What is NaN?",
-    "options": [
-      "A numeric value meaning \"Not a Number\"",
-      "An undefined variable",
-      "A null value",
-      "A string"
-    ],
+    "options": ["A numeric value meaning \"Not a Number\"", "An undefined variable", "A null value", "A string"],
     "correct": 0,
     "explanation": "NaN is not equal to itself; use Number.isNaN."
   },
@@ -3042,12 +2852,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword defines a function?",
-    "options": [
-      "def",
-      "func",
-      "function",
-      "fn"
-    ],
+    "options": ["def", "func", "function", "fn"],
     "correct": 0,
     "explanation": "`def name(args):` defines a function in Python."
   },
@@ -3056,12 +2861,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you start a single-line comment?",
-    "options": [
-      "#",
-      "//",
-      "--",
-      "/*"
-    ],
+    "options": ["#", "//", "--", "/*"],
     "correct": 0,
     "explanation": "Python comments begin with `#`."
   },
@@ -3070,12 +2870,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which built-in returns the number of items in a list?",
-    "options": [
-      "len(x)",
-      "x.length",
-      "count(x)",
-      "size(x)"
-    ],
+    "options": ["len(x)", "x.length", "count(x)", "size(x)"],
     "correct": 0,
     "explanation": "`len()` returns the length of a sequence or collection."
   },
@@ -3084,12 +2879,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does the literal `{}` create?",
-    "options": [
-      "An empty dict",
-      "An empty set",
-      "An empty list",
-      "An empty tuple"
-    ],
+    "options": ["An empty dict", "An empty set", "An empty list", "An empty tuple"],
     "correct": 0,
     "explanation": "`{}` is an empty dict; an empty set needs `set()`."
   },
@@ -3098,12 +2888,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword iterates over a sequence?",
-    "options": [
-      "for",
-      "loop",
-      "foreach",
-      "iterate"
-    ],
+    "options": ["for", "loop", "foreach", "iterate"],
     "correct": 0,
     "explanation": "`for item in sequence:` iterates over an iterable."
   },
@@ -3112,12 +2897,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does a list comprehension `[x for x in xs]` produce?",
-    "options": [
-      "A new list",
-      "A generator",
-      "A tuple",
-      "The original list mutated"
-    ],
+    "options": ["A new list", "A generator", "A tuple", "The original list mutated"],
     "correct": 0,
     "explanation": "A list comprehension builds a new list; use parentheses for a generator expression."
   },
@@ -3322,12 +3102,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which function prints output to the console?",
-    "options": [
-      "print()",
-      "echo()",
-      "console.log()",
-      "write()"
-    ],
+    "options": ["print()", "echo()", "console.log()", "write()"],
     "correct": 0,
     "explanation": "print() writes to stdout by default."
   },
@@ -3336,12 +3111,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does indentation do in Python?",
-    "options": [
-      "Defines code blocks",
-      "Nothing; it's just style",
-      "Marks comments",
-      "Ends statements"
-    ],
+    "options": ["Defines code blocks", "Nothing; it's just style", "Marks comments", "Ends statements"],
     "correct": 0,
     "explanation": "Inconsistent indentation causes errors."
   },
@@ -3350,12 +3120,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword imports a module?",
-    "options": [
-      "import",
-      "include",
-      "require",
-      "using"
-    ],
+    "options": ["import", "include", "require", "using"],
     "correct": 0,
     "explanation": "from x import y imports specific names."
   },
@@ -3364,12 +3129,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does range(5) produce?",
-    "options": [
-      "The numbers 0 to 4",
-      "The numbers 1 to 5",
-      "The numbers 0 to 5",
-      "Five random numbers"
-    ],
+    "options": ["The numbers 0 to 4", "The numbers 1 to 5", "The numbers 0 to 5", "Five random numbers"],
     "correct": 0,
     "explanation": "The stop value is excluded."
   },
@@ -3392,12 +3152,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which type is immutable?",
-    "options": [
-      "str",
-      "list",
-      "dict",
-      "set"
-    ],
+    "options": ["str", "list", "dict", "set"],
     "correct": 0,
     "explanation": "String methods return new strings."
   },
@@ -3406,12 +3161,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you add an item to the end of a list?",
-    "options": [
-      "list.append(x)",
-      "list.push(x)",
-      "list.add(x)",
-      "list.insert_end(x)"
-    ],
+    "options": ["list.append(x)", "list.push(x)", "list.add(x)", "list.insert_end(x)"],
     "correct": 0,
     "explanation": "extend() adds several items."
   },
@@ -3434,12 +3184,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does int(\"42\") return?",
-    "options": [
-      "The integer 42",
-      "The string \"42\"",
-      "A float",
-      "An error"
-    ],
+    "options": ["The integer 42", "The string \"42\"", "A float", "An error"],
     "correct": 0,
     "explanation": "Invalid strings raise ValueError."
   },
@@ -3448,12 +3193,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword handles exceptions?",
-    "options": [
-      "try/except",
-      "try/catch",
-      "begin/rescue",
-      "on error"
-    ],
+    "options": ["try/except", "try/catch", "begin/rescue", "on error"],
     "correct": 0,
     "explanation": "finally runs regardless."
   },
@@ -3490,12 +3230,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you get a dict value without a KeyError if missing?",
-    "options": [
-      "dict.get(key)",
-      "dict[key]",
-      "dict.find(key)",
-      "dict.fetch(key)"
-    ],
+    "options": ["dict.get(key)", "dict[key]", "dict.find(key)", "dict.fetch(key)"],
     "correct": 0,
     "explanation": "get() returns None or a default."
   },
@@ -3546,12 +3281,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword defines a class?",
-    "options": [
-      "class",
-      "struct",
-      "object",
-      "type"
-    ],
+    "options": ["class", "struct", "object", "type"],
     "correct": 0,
     "explanation": "Methods take self as the first parameter."
   },
@@ -3658,12 +3388,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does a dict comprehension look like?",
-    "options": [
-      "{k: v for k, v in items}",
-      "[k: v for k, v in items]",
-      "dict(for k in items)",
-      "{for k, v in items}"
-    ],
+    "options": ["{k: v for k, v in items}", "[k: v for k, v in items]", "dict(for k in items)", "{for k, v in items}"],
     "correct": 0,
     "explanation": "Similar to list comprehensions."
   },
@@ -3700,12 +3425,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What does collections.Counter do?",
-    "options": [
-      "Counts hashable items",
-      "Counts lines in files",
-      "Times code",
-      "Numbers list indexes"
-    ],
+    "options": ["Counts hashable items", "Counts lines in files", "Times code", "Numbers list indexes"],
     "correct": 0,
     "explanation": "most_common() returns the top items."
   },
@@ -4442,12 +4162,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword marks a variable that cannot be reassigned?",
-    "options": [
-      "final",
-      "const",
-      "static",
-      "readonly"
-    ],
+    "options": ["final", "const", "static", "readonly"],
     "correct": 0,
     "explanation": "`final` prevents reassignment of a variable in Java."
   },
@@ -4470,12 +4185,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which collection stores key-value pairs?",
-    "options": [
-      "Map",
-      "List",
-      "Set",
-      "Queue"
-    ],
+    "options": ["Map", "List", "Set", "Queue"],
     "correct": 0,
     "explanation": "`Map` (e.g. HashMap) stores key-to-value associations."
   },
@@ -4484,12 +4194,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does JVM stand for?",
-    "options": [
-      "Java Virtual Machine",
-      "Java Variable Manager",
-      "Just-in-time Virtual Memory",
-      "Java Verified Module"
-    ],
+    "options": ["Java Virtual Machine", "Java Variable Manager", "Just-in-time Virtual Memory", "Java Verified Module"],
     "correct": 0,
     "explanation": "The Java Virtual Machine executes compiled bytecode."
   },
@@ -4498,12 +4203,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which primitive is a 32-bit signed integer?",
-    "options": [
-      "int",
-      "long",
-      "short",
-      "byte"
-    ],
+    "options": ["int", "long", "short", "byte"],
     "correct": 0,
     "explanation": "`int` is 32 bits; `long` is 64, `short` is 16, `byte` is 8."
   },
@@ -4624,12 +4324,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "Which is mutable and synchronized?",
-    "options": [
-      "StringBuffer",
-      "String",
-      "StringBuilder",
-      "CharSequence"
-    ],
+    "options": ["StringBuffer", "String", "StringBuilder", "CharSequence"],
     "correct": 0,
     "explanation": "String is immutable; StringBuilder is mutable but not synchronized; StringBuffer is mutable and synchronized."
   },
@@ -4722,12 +4417,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword creates a new object?",
-    "options": [
-      "new",
-      "create",
-      "make",
-      "alloc"
-    ],
+    "options": ["new", "create", "make", "alloc"],
     "correct": 0,
     "explanation": "new calls a constructor and returns a reference."
   },
@@ -4736,12 +4426,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword defines a class that inherits from another?",
-    "options": [
-      "extends",
-      "implements",
-      "inherits",
-      "derives"
-    ],
+    "options": ["extends", "implements", "inherits", "derives"],
     "correct": 0,
     "explanation": "A class can extend only one superclass."
   },
@@ -4750,12 +4435,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword makes a class adopt an interface?",
-    "options": [
-      "implements",
-      "extends",
-      "requires",
-      "instanceof"
-    ],
+    "options": ["implements", "extends", "requires", "instanceof"],
     "correct": 0,
     "explanation": "A class can implement multiple interfaces."
   },
@@ -4778,12 +4458,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which collection keeps elements in insertion order and allows duplicates?",
-    "options": [
-      "ArrayList",
-      "HashSet",
-      "TreeSet",
-      "PriorityQueue"
-    ],
+    "options": ["ArrayList", "HashSet", "TreeSet", "PriorityQueue"],
     "correct": 0,
     "explanation": "Lists allow duplicates; sets don't."
   },
@@ -4792,12 +4467,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which collection holds unique elements without guaranteed order?",
-    "options": [
-      "HashSet",
-      "ArrayList",
-      "LinkedList",
-      "ArrayDeque"
-    ],
+    "options": ["HashSet", "ArrayList", "LinkedList", "ArrayDeque"],
     "correct": 0,
     "explanation": "LinkedHashSet keeps insertion order."
   },
@@ -4946,12 +4616,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which method gives the number of elements in a List?",
-    "options": [
-      "size()",
-      "length()",
-      "count()",
-      "length"
-    ],
+    "options": ["size()", "length()", "count()", "length"],
     "correct": 0,
     "explanation": "Arrays use .length (a field)."
   },
@@ -5534,12 +5199,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "What does -Xmx configure?",
-    "options": [
-      "The maximum heap size",
-      "The minimum stack size",
-      "The number of threads",
-      "The JIT level"
-    ],
+    "options": ["The maximum heap size", "The minimum stack size", "The number of threads", "The JIT level"],
     "correct": 0,
     "explanation": "Too small causes OutOfMemoryError; too big can lengthen GC pauses."
   },
@@ -5842,12 +5502,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do all PHP variables begin?",
-    "options": [
-      "With a $ sign",
-      "With an @ sign",
-      "With a # sign",
-      "With a % sign"
-    ],
+    "options": ["With a $ sign", "With an @ sign", "With a # sign", "With a % sign"],
     "correct": 0,
     "explanation": "PHP variables are written as `$name`."
   },
@@ -5856,12 +5511,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which operator concatenates two strings?",
-    "options": [
-      ".",
-      "+",
-      "&",
-      "++"
-    ],
+    "options": [".", "+", "&", "++"],
     "correct": 0,
     "explanation": "PHP uses `.` for string concatenation; `+` is numeric addition."
   },
@@ -5870,12 +5520,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which tag opens a PHP code block?",
-    "options": [
-      "<?php",
-      "<php>",
-      "{php}",
-      "<%"
-    ],
+    "options": ["<?php", "<php>", "{php}", "<%"],
     "correct": 0,
     "explanation": "PHP code starts with `<?php`."
   },
@@ -5884,12 +5529,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which PHP language construct writes text directly to output?",
-    "options": [
-      "echo",
-      "printf_r",
-      "console.log",
-      "write"
-    ],
+    "options": ["echo", "printf_r", "console.log", "write"],
     "correct": 0,
     "explanation": "echo is a language construct that outputs strings. print is another output construct; printf and print_r are functions."
   },
@@ -5898,12 +5538,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which superglobal holds URL query parameters?",
-    "options": [
-      "$_GET",
-      "$_POST",
-      "$_QUERY",
-      "$_PARAMS"
-    ],
+    "options": ["$_GET", "$_POST", "$_QUERY", "$_PARAMS"],
     "correct": 0,
     "explanation": "`$_GET` contains query-string parameters; `$_POST` holds form body data."
   },
@@ -6122,12 +5757,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which function counts the elements in an array?",
-    "options": [
-      "count()",
-      "length()",
-      "size()",
-      "strlen()"
-    ],
+    "options": ["count()", "length()", "size()", "strlen()"],
     "correct": 0,
     "explanation": "strlen() counts bytes in a string."
   },
@@ -6136,12 +5766,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which function returns a string's length in bytes?",
-    "options": [
-      "strlen()",
-      "count()",
-      "length()",
-      "mb_count()"
-    ],
+    "options": ["strlen()", "count()", "length()", "mb_count()"],
     "correct": 0,
     "explanation": "mb_strlen() counts characters in multibyte strings."
   },
@@ -6150,12 +5775,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which superglobal holds parsed URL-encoded or multipart POST form fields?",
-    "options": [
-      "$_POST",
-      "$_GET",
-      "$_FORM",
-      "$_DATA"
-    ],
+    "options": ["$_POST", "$_GET", "$_FORM", "$_DATA"],
     "correct": 0,
     "explanation": "PHP populates $_POST for these form encodings. A raw JSON body is read from php://input and decoded separately."
   },
@@ -6178,12 +5798,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which keyword defines a function?",
-    "options": [
-      "function",
-      "def",
-      "func",
-      "fn only"
-    ],
+    "options": ["function", "def", "func", "fn only"],
     "correct": 0,
     "explanation": "fn is used for short arrow functions."
   },
@@ -6220,12 +5835,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which loop iterates over arrays by key and value?",
-    "options": [
-      "foreach",
-      "for only",
-      "while only",
-      "loop"
-    ],
+    "options": ["foreach", "for only", "while only", "loop"],
     "correct": 0,
     "explanation": "foreach ($arr as $key => $value)."
   },
@@ -6262,12 +5872,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you define a class in PHP?",
-    "options": [
-      "With class",
-      "With struct",
-      "With object",
-      "With typedef"
-    ],
+    "options": ["With class", "With struct", "With object", "With typedef"],
     "correct": 0,
     "explanation": "Instances are created with new."
   },
@@ -7242,12 +6847,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which operator accesses a member through a pointer?",
-    "options": [
-      "->",
-      ".",
-      "::",
-      "*"
-    ],
+    "options": ["->", ".", "::", "*"],
     "correct": 0,
     "explanation": "`ptr->member` dereferences and accesses; `.` is for objects/references."
   },
@@ -7270,12 +6870,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which header provides `std::vector`?",
-    "options": [
-      "<vector>",
-      "<array>",
-      "<list>",
-      "<string>"
-    ],
+    "options": ["<vector>", "<array>", "<list>", "<string>"],
     "correct": 0,
     "explanation": "`std::vector` lives in the `<vector>` header."
   },
@@ -7284,12 +6879,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which qualifier prevents ordinary modification of an object through that qualified name?",
-    "options": [
-      "const",
-      "static",
-      "mutable",
-      "volatile"
-    ],
+    "options": ["const", "static", "mutable", "volatile"],
     "correct": 0,
     "explanation": "const restricts modification, but does not require compile-time evaluation. A const object can be initialized from a runtime value."
   },
@@ -7340,12 +6930,7 @@
     "category": "Languages",
     "difficulty": "mid",
     "prompt": "What ownership does `std::unique_ptr` express?",
-    "options": [
-      "Exclusive ownership",
-      "Shared ownership",
-      "Non-owning observation",
-      "Garbage-collected ownership"
-    ],
+    "options": ["Exclusive ownership", "Shared ownership", "Non-owning observation", "Garbage-collected ownership"],
     "correct": 0,
     "explanation": "`unique_ptr` is move-only and owns its resource exclusively, freeing it on destruction."
   },
@@ -7522,12 +7107,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which function is the entry point of a hosted C++ program?",
-    "options": [
-      "main",
-      "start",
-      "init",
-      "run"
-    ],
+    "options": ["main", "start", "init", "run"],
     "correct": 0,
     "explanation": "A hosted program defines main with an int return type. Freestanding environments, such as kernels, can have different startup requirements."
   },
@@ -7536,12 +7116,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which header provides std::string?",
-    "options": [
-      "<string>",
-      "<str>",
-      "<text>",
-      "<cstring> only"
-    ],
+    "options": ["<string>", "<str>", "<text>", "<cstring> only"],
     "correct": 0,
     "explanation": "<cstring> is the C string library."
   },
@@ -7550,12 +7125,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which operator is used to read input with std::cin?",
-    "options": [
-      ">>",
-      "<<",
-      "->",
-      "::"
-    ],
+    "options": [">>", "<<", "->", "::"],
     "correct": 0,
     "explanation": "std::cin >> x reads into x."
   },
@@ -7634,12 +7204,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which method adds an element to the end of a std::vector?",
-    "options": [
-      "push_back",
-      "append",
-      "add",
-      "insert_end"
-    ],
+    "options": ["push_back", "append", "add", "insert_end"],
     "correct": 0,
     "explanation": "emplace_back constructs the element in place."
   },
@@ -8810,12 +8375,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does listOf(1, 2, 3) return?",
-    "options": [
-      "A read-only List",
-      "A MutableList that can grow",
-      "An Array of Int",
-      "A Set that removes duplicates"
-    ],
+    "options": ["A read-only List", "A MutableList that can grow", "An Array of Int", "A Set that removes duplicates"],
     "correct": 0,
     "explanation": "Use mutableListOf for a list you can modify."
   },
@@ -8852,12 +8412,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does an object declaration create?",
-    "options": [
-      "A singleton",
-      "A data holder with generated equals",
-      "An anonymous function",
-      "An abstract class"
-    ],
+    "options": ["A singleton", "A data holder with generated equals", "An anonymous function", "An abstract class"],
     "correct": 0,
     "explanation": "object Config { } defines a class and its single instance."
   },
@@ -8922,12 +8477,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which company created Kotlin?",
-    "options": [
-      "JetBrains",
-      "Google's Android team",
-      "Oracle",
-      "Square"
-    ],
+    "options": ["JetBrains", "Google's Android team", "Oracle", "Square"],
     "correct": 0,
     "explanation": "JetBrains started Kotlin; Google later backed it for Android."
   },
@@ -8992,12 +8542,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "What does a named argument look like?",
-    "options": [
-      "greet(name = \"Ada\")",
-      "greet(\"Ada\" as name)",
-      "greet(:name \"Ada\")",
-      "greet(name: \"Ada\")"
-    ],
+    "options": ["greet(name = \"Ada\")", "greet(\"Ada\" as name)", "greet(:name \"Ada\")", "greet(name: \"Ada\")"],
     "correct": 0,
     "explanation": "Named arguments make calls readable and order-independent."
   },
@@ -9006,12 +8551,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you declare a function in Kotlin?",
-    "options": [
-      "With the fun keyword",
-      "With the def keyword",
-      "With the function keyword",
-      "With the func keyword"
-    ],
+    "options": ["With the fun keyword", "With the def keyword", "With the function keyword", "With the func keyword"],
     "correct": 0,
     "explanation": "fun add(a: Int, b: Int): Int = a + b"
   },
@@ -10168,12 +9708,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which company created Swift?",
-    "options": [
-      "Apple",
-      "Google",
-      "JetBrains",
-      "Microsoft"
-    ],
+    "options": ["Apple", "Google", "JetBrains", "Microsoft"],
     "correct": 0,
     "explanation": "Swift was announced in 2014 and open-sourced in 2015."
   },
@@ -10182,12 +9717,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you interpolate a value into a Swift string?",
-    "options": [
-      "\"Hello, \\(name)\"",
-      "\"Hello, ${name}\"",
-      "\"Hello, #{name}\"",
-      "\"Hello, {name}\""
-    ],
+    "options": ["\"Hello, \\(name)\"", "\"Hello, ${name}\"", "\"Hello, #{name}\"", "\"Hello, {name}\""],
     "correct": 0,
     "explanation": "Any expression can go inside \\( )."
   },
@@ -10210,12 +9740,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you write a dictionary type from String to Int?",
-    "options": [
-      "[String: Int]",
-      "Dictionary(String, Int)",
-      "{String: Int}",
-      "Map<String, Int>"
-    ],
+    "options": ["[String: Int]", "Dictionary(String, Int)", "{String: Int}", "Map<String, Int>"],
     "correct": 0,
     "explanation": "The long form is Dictionary<String, Int>."
   },
@@ -10280,12 +9805,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How is a simple closure that doubles a number written?",
-    "options": [
-      "{ x in x * 2 }",
-      "{ x -> x * 2 }",
-      "(x) => x * 2",
-      "lambda x: x * 2"
-    ],
+    "options": ["{ x in x * 2 }", "{ x -> x * 2 }", "(x) => x * 2", "lambda x: x * 2"],
     "correct": 0,
     "explanation": "$0 * 2 is the shorthand form."
   },
@@ -10378,12 +9898,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "Which values does 0..<5 include?",
-    "options": [
-      "0, 1, 2, 3 and 4",
-      "0 through 5 inclusive",
-      "1 through 5 inclusive",
-      "1 through 4 only"
-    ],
+    "options": ["0, 1, 2, 3 and 4", "0 through 5 inclusive", "1 through 5 inclusive", "1 through 4 only"],
     "correct": 0,
     "explanation": "..< is half-open; ... is closed."
   },
@@ -10406,12 +9921,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you declare an array of integers?",
-    "options": [
-      "[Int]",
-      "Array[Int]",
-      "Int[]",
-      "List<Int>"
-    ],
+    "options": ["[Int]", "Array[Int]", "Int[]", "List<Int>"],
     "correct": 0,
     "explanation": "The long form is Array<Int>."
   },
@@ -10420,12 +9930,7 @@
     "category": "Languages",
     "difficulty": "easy",
     "prompt": "How do you declare a function in Swift?",
-    "options": [
-      "With the func keyword",
-      "With the fun keyword",
-      "With the def keyword",
-      "With the function keyword"
-    ],
+    "options": ["With the func keyword", "With the fun keyword", "With the def keyword", "With the function keyword"],
     "correct": 0,
     "explanation": "func add(_ a: Int, _ b: Int) -> Int"
   },
@@ -11036,12 +10541,7 @@
     "category": "Languages",
     "difficulty": "high",
     "prompt": "Which API handles FairPlay keys in modern apps?",
-    "options": [
-      "AVContentKeySession",
-      "URLSession",
-      "AVAudioSession with the playback category",
-      "NSURLProtocol"
-    ],
+    "options": ["AVContentKeySession", "URLSession", "AVAudioSession with the playback category", "NSURLProtocol"],
     "correct": 0,
     "explanation": "It lets apps request and manage content keys."
   },

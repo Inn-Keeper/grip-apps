@@ -30,7 +30,11 @@ export function SpeedClock({ shownAt }: { shownAt: number }) {
   return (
     <View
       accessibilityRole="timer"
-      accessibilityLabel={timeUp ? t("prep.timesUp") : t("prep.speedHint", { seconds: SPEED_LIMIT_MS / 1000, multiplier: SPEED_MULTIPLIER })}
+      accessibilityLabel={
+        timeUp
+          ? t("prep.timesUp")
+          : t("prep.speedHint", { seconds: SPEED_LIMIT_MS / 1000, multiplier: SPEED_MULTIPLIER })
+      }
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -43,13 +47,19 @@ export function SpeedClock({ shownAt }: { shownAt: number }) {
         backgroundColor: timeUp ? "transparent" : urgent ? tints.warningSoft : alpha(colors.accent, 0.1),
       }}
     >
-      <BrandIcon name="spark" color={tone} size={12} />
-      <Text style={{
+      <BrandIcon
+        name="spark"
+        color={tone}
+        size={12}
+      />
+      <Text
+        style={{
           fontSize: font.size.small,
           fontWeight: "700",
           color: tone,
-          fontVariant: ["tabular-nums"]
-        }}>
+          fontVariant: ["tabular-nums"],
+        }}
+      >
         {timeUp ? t("prep.timesUp") : `0:${String(seconds).padStart(2, "0")}`}
       </Text>
     </View>

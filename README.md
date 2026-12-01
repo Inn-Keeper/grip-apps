@@ -12,14 +12,14 @@ Interview prep and a hiring-pipeline tracker: a **web app and a React Native mob
 
 Six tabs, shared between web and mobile:
 
-| Tab | What you do there |
-| --- | --- |
-| **Prep** | Quiz cards for 54 technologies, 5,440 questions across four difficulty tiers. Drills target your weakest techs; techs detected from your CV or GitHub get their own category. XP and ranks (Hatchling → Nevermore). |
-| **Arch Board** | A full system-design round: draw the boxes, write the six-beat talk track, estimate QPS and storage, then defend it against interviewer follow-ups. 104 scenarios, 21 component types, a 40-minute phased timer. |
-| **Stories** | STAR stories across eight competencies, with randomized behavioral prompts. |
-| **Quest** | Pipeline tracker (Contacted → Applied → Interviewing → Offer → Rejected) with stage velocity and due follow-ups from the Java pipeline service. |
-| **Fly Me** | What the product is and why each piece exists. |
-| **Profile** | Account, preferences and "Your preparation": role, focus, stack and preferred techs that shape the playbook, with freshness tracking, reviewed GitHub suggestions and CV import (parsed on-device, only detected techs are saved). |
+| Tab            | What you do there                                                                                                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prep**       | Quiz cards for 54 technologies, 5,440 questions across four difficulty tiers. Drills target your weakest techs; techs detected from your CV or GitHub get their own category. XP and ranks (Hatchling → Nevermore).                |
+| **Arch Board** | A full system-design round: draw the boxes, write the six-beat talk track, estimate QPS and storage, then defend it against interviewer follow-ups. 104 scenarios, 21 component types, a 40-minute phased timer.                   |
+| **Stories**    | STAR stories across eight competencies, with randomized behavioral prompts.                                                                                                                                                        |
+| **Quest**      | Pipeline tracker (Contacted → Applied → Interviewing → Offer → Rejected) with stage velocity and due follow-ups from the Java pipeline service.                                                                                    |
+| **Fly Me**     | What the product is and why each piece exists.                                                                                                                                                                                     |
+| **Profile**    | Account, preferences and "Your preparation": role, focus, stack and preferred techs that shape the playbook, with freshness tracking, reviewed GitHub suggestions and CV import (parsed on-device, only detected techs are saved). |
 
 Two details worth calling out. **Arch Board scores two halves separately** — topology (the boxes) and reasoning (the talk track) — and readiness stays unassessed until the reasoning is graded, so a pretty diagram alone never reads as a pass. And **estimates are graded by order of magnitude**: within 3× is spot on, within 10× passes.
 
@@ -27,28 +27,28 @@ Two details worth calling out. **Arch Board scores two halves separately** — t
 
 Captured at 1600×1000 with `scripts/capture-web-screenshots.mjs`.
 
-| Poe — the raven guide | Stories |
-| --- | --- |
+| Poe — the raven guide                              | Stories                                                |
+| -------------------------------------------------- | ------------------------------------------------------ |
 | ![Poe assistant](docs/screenshots/web/01b-poe.png) | ![Stories screen](docs/screenshots/web/02-stories.png) |
 
-| Arch Board | Quest |
-| --- | --- |
+| Arch Board                                                   | Quest                                              |
+| ------------------------------------------------------------ | -------------------------------------------------- |
 | ![Arch Board screen](docs/screenshots/web/03-arch-board.png) | ![Quest screen](docs/screenshots/web/04-quest.png) |
 
-| Profile |
-| --- |
+| Profile                                                |
+| ------------------------------------------------------ |
 | ![Profile screen](docs/screenshots/web/05-profile.png) |
 
 ## Stack
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Backend | Supabase (Postgres, PostgREST, Auth, RLS) | One database, two clients; RLS is the authorization study case |
-| Repo | pnpm workspaces | Web and mobile share quiz content and scoring logic |
-| Web | Vite + React | Fast dev loop, simple static build |
-| Mobile | Expo + expo-router | Tabbed native navigation, Reanimated, Skia canvas |
-| Server state | TanStack Query | Caching, dedupe, optimistic updates, offline reads |
-| Design | Dark-first, teal accent | One token set drives both apps |
+| Layer        | Choice                                    | Why                                                            |
+| ------------ | ----------------------------------------- | -------------------------------------------------------------- |
+| Backend      | Supabase (Postgres, PostgREST, Auth, RLS) | One database, two clients; RLS is the authorization study case |
+| Repo         | pnpm workspaces                           | Web and mobile share quiz content and scoring logic            |
+| Web          | Vite + React                              | Fast dev loop, simple static build                             |
+| Mobile       | Expo + expo-router                        | Tabbed native navigation, Reanimated, Skia canvas              |
+| Server state | TanStack Query                            | Caching, dedupe, optimistic updates, offline reads             |
+| Design       | Dark-first, teal accent                   | One token set drives both apps                                 |
 
 ## Layout
 
@@ -131,13 +131,13 @@ Mobile builds go through `pnpm exec eas build` (`.ipa` / `.aab`). Expo OTA updat
 
 ## Study case: what each piece teaches
 
-| Topic | Where | Why it matters |
-| --- | --- | --- |
-| Postgres + RLS | `supabase/migrations/` | Authorization at the database edge |
-| PostgREST | `packages/core/src/api.js` | The schema is the API contract |
-| TanStack Query | `apps/*/src/` | Server state: caching, dedupe, offline |
-| Reanimated + Skia | `apps/mobile/src/components/` | JSI and GPU rendering at 60fps |
-| System design | `packages/core/src/arch.js` | Reliability against complexity |
+| Topic             | Where                         | Why it matters                         |
+| ----------------- | ----------------------------- | -------------------------------------- |
+| Postgres + RLS    | `supabase/migrations/`        | Authorization at the database edge     |
+| PostgREST         | `packages/core/src/api.js`    | The schema is the API contract         |
+| TanStack Query    | `apps/*/src/`                 | Server state: caching, dedupe, offline |
+| Reanimated + Skia | `apps/mobile/src/components/` | JSI and GPU rendering at 60fps         |
+| System design     | `packages/core/src/arch.js`   | Reliability against complexity         |
 
 ## Contributing
 

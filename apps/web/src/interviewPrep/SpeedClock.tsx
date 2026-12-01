@@ -32,25 +32,48 @@ export function SpeedClock({ shownAt }: { shownAt: number }) {
       role="status"
       className={urgent ? styles.clockUrgent : undefined}
       title={t("prep.speedHint", { seconds: SPEED_LIMIT_MS / 1000, multiplier: SPEED_MULTIPLIER })}
-      style={{
-        "--clock-glow": alpha(colors.warning, 0.5),
-        display: "inline-flex", alignItems: "center", gap: 6,
-        padding: "4px 11px", borderRadius: 999,
-        background: timeUp ? "transparent" : urgent ? tints.warningSoft : alpha(colors.accent, 0.1),
-        border: `1px solid ${timeUp ? colors.borderSoft : urgent ? alpha(colors.warning, 0.5) : alpha(colors.accent, 0.33)}`,
-        color: tone, fontSize: font.size.bodyLg, fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1,
-        transition: "background 200ms ease, border-color 200ms ease, color 200ms ease",
-      } as CSSProperties}
+      style={
+        {
+          "--clock-glow": alpha(colors.warning, 0.5),
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          padding: "4px 11px",
+          borderRadius: 999,
+          background: timeUp ? "transparent" : urgent ? tints.warningSoft : alpha(colors.accent, 0.1),
+          border: `1px solid ${timeUp ? colors.borderSoft : urgent ? alpha(colors.warning, 0.5) : alpha(colors.accent, 0.33)}`,
+          color: tone,
+          fontSize: font.size.bodyLg,
+          fontWeight: 800,
+          fontVariantNumeric: "tabular-nums",
+          lineHeight: 1,
+          transition: "background 200ms ease, border-color 200ms ease, color 200ms ease",
+        } as CSSProperties
+      }
     >
-      <BrandIcon name="clock" color={tone} size={15} />
+      <BrandIcon
+        name="clock"
+        color={tone}
+        size={15}
+      />
       {timeUp ? (
-        <span style={{
+        <span
+          style={{
             fontSize: font.size.small,
-            fontWeight: 700
-          }}>{t("prep.timesUp")}</span>
+            fontWeight: 700,
+          }}
+        >
+          {t("prep.timesUp")}
+        </span>
       ) : (
         // Keyed by the second, so the pop replays on every tick while urgent.
-        <span key={seconds} className={styles.clockDigits} aria-hidden="true">0:{String(seconds).padStart(2, "0")}</span>
+        <span
+          key={seconds}
+          className={styles.clockDigits}
+          aria-hidden="true"
+        >
+          0:{String(seconds).padStart(2, "0")}
+        </span>
       )}
     </span>
   );

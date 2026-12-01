@@ -52,9 +52,7 @@ export function SignIn() {
       if (err) {
         setError(friendlyAuthError(err.message));
       } else if (!data.session) {
-        setNotice(
-          t("auth.confirmEmailNotice")
-        );
+        setNotice(t("auth.confirmEmailNotice"));
       }
     }
     resetCaptcha();
@@ -94,24 +92,28 @@ export function SignIn() {
         flex: 1,
         backgroundColor: colors.bg,
         justifyContent: "center",
-        padding: 32
+        padding: 32,
       }}
     >
-      <Text style={{
+      <Text
+        style={{
           color: colors.textBright,
           fontSize: font.size.headingLg,
           fontWeight: "700",
           textAlign: "center",
-          marginBottom: 6
-        }}>
+          marginBottom: 6,
+        }}
+      >
         {t("auth.appName")}
       </Text>
-      <Text style={{
+      <Text
+        style={{
           color: colors.textFaint,
           fontSize: font.size.body,
           textAlign: "center",
-          marginBottom: 28
-        }}>
+          marginBottom: 28,
+        }}
+      >
         {t("auth.promise")}
       </Text>
 
@@ -127,12 +129,14 @@ export function SignIn() {
           opacity: busy ? 0.6 : 1,
         }}
       >
-        <Text style={{
+        <Text
+          style={{
             color: colors.textBright,
             fontWeight: "700",
             textAlign: "center",
-            fontSize: font.size.bodyLg
-          }}>
+            fontSize: font.size.bodyLg,
+          }}
+        >
           Continue with GitHub
         </Text>
       </TouchableOpacity>
@@ -151,43 +155,59 @@ export function SignIn() {
           opacity: busy || waitingForCaptcha ? 0.6 : 1,
         }}
       >
-        <Text style={{
+        <Text
+          style={{
             color: colors.accentBright,
             fontWeight: "700",
             textAlign: "center",
-            fontSize: font.size.bodyLg
-          }}>
+            fontSize: font.size.bodyLg,
+          }}
+        >
           {t("demo.try")}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             color: colors.textFaint,
             textAlign: "center",
             fontSize: font.size.label,
-            marginTop: 2
-          }}>{t("demo.trySub")}</Text>
+            marginTop: 2,
+          }}
+        >
+          {t("demo.trySub")}
+        </Text>
       </TouchableOpacity>
 
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
           gap: 10,
-          marginVertical: 14
-        }}>
-        <View style={{
+          marginVertical: 14,
+        }}
+      >
+        <View
+          style={{
             flex: 1,
             height: 1,
-            backgroundColor: colors.border
-          }} />
-        <Text style={{
+            backgroundColor: colors.border,
+          }}
+        />
+        <Text
+          style={{
             color: colors.textFaint,
             fontSize: font.size.label,
-            fontWeight: "700"
-          }}>or</Text>
-        <View style={{
+            fontWeight: "700",
+          }}
+        >
+          or
+        </Text>
+        <View
+          style={{
             flex: 1,
             height: 1,
-            backgroundColor: colors.border
-          }} />
+            backgroundColor: colors.border,
+          }}
+        />
       </View>
 
       <TextInput
@@ -210,7 +230,10 @@ export function SignIn() {
         style={[inputStyle, { marginTop: 10 }]}
       />
 
-      <Turnstile key={captchaKey} onToken={onToken} />
+      <Turnstile
+        key={captchaKey}
+        onToken={onToken}
+      />
 
       <TouchableOpacity
         onPress={submit}
@@ -223,12 +246,14 @@ export function SignIn() {
           opacity: busy || !canSubmit || waitingForCaptcha ? 0.6 : 1,
         }}
       >
-        <Text style={{
+        <Text
+          style={{
             color: colors.onAccent,
             fontWeight: "600",
             textAlign: "center",
-            fontSize: font.size.bodyLg
-          }}>
+            fontSize: font.size.bodyLg,
+          }}
+        >
           {busy ? "…" : mode === "signin" ? t("auth.signIn") : t("auth.createAccount")}
         </Text>
       </TouchableOpacity>
@@ -241,31 +266,39 @@ export function SignIn() {
         }}
         style={{ marginTop: 18 }}
       >
-        <Text style={{
+        <Text
+          style={{
             color: colors.textDim,
             fontSize: font.size.body,
-            textAlign: "center"
-          }}>
+            textAlign: "center",
+          }}
+        >
           {mode === "signin" ? t("auth.switchToSignUp") : t("auth.switchToSignIn")}
         </Text>
       </TouchableOpacity>
 
       {error && (
-        <Text style={{
+        <Text
+          style={{
             color: colors.dangerBright,
             fontSize: font.size.body,
             textAlign: "center",
-            marginTop: 16
-          }}>{error}</Text>
+            marginTop: 16,
+          }}
+        >
+          {error}
+        </Text>
       )}
       {notice && (
-        <Text style={{
+        <Text
+          style={{
             color: colors.warningBright,
             fontSize: font.size.body,
             textAlign: "center",
             marginTop: 16,
-            lineHeight: 19
-          }}>
+            lineHeight: 19,
+          }}
+        >
           {notice}
         </Text>
       )}
@@ -276,12 +309,12 @@ export function SignIn() {
 function useInputStyle() {
   const { colors } = useTheme();
   return {
-  backgroundColor: colors.surface,
-  borderWidth: 1,
-  borderColor: colors.border,
-  borderRadius: 12,
-  padding: 14,
-  color: colors.text,
-  fontSize: font.size.bodyLg,
-} as const;
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    padding: 14,
+    color: colors.text,
+    fontSize: font.size.bodyLg,
+  } as const;
 }

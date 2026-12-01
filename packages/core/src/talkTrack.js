@@ -76,15 +76,11 @@ export function emptyTalkTrack() {
 export function normalizeTalkTrack(raw) {
   const source = raw && typeof raw === "object" ? /** @type {Record<string, unknown>} */ (raw) : {};
   const stored = source.sections && typeof source.sections === "object" ? source.sections : {};
-  const sections = Object.fromEntries(
-    SECTION_IDS.map((id) => [id, typeof stored[id] === "string" ? stored[id] : ""])
-  );
+  const sections = Object.fromEntries(SECTION_IDS.map((id) => [id, typeof stored[id] === "string" ? stored[id] : ""]));
 
   const rawRating = Number(source.rating);
   const rating =
-    Number.isFinite(rawRating) && rawRating >= 1 && rawRating <= SELF_RATING_MAX
-      ? Math.round(rawRating)
-      : null;
+    Number.isFinite(rawRating) && rawRating >= 1 && rawRating <= SELF_RATING_MAX ? Math.round(rawRating) : null;
 
   return { sections, rating };
 }

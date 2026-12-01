@@ -26,9 +26,16 @@ export function ResetPassword({ onSaved, onSignOut }: { onSaved: () => void; onS
   return (
     <main className={styles.page}>
       <div className={styles.card}>
-        <BrandMark size={88} className={styles.mark} />
+        <BrandMark
+          size={88}
+          className={styles.mark}
+        />
         <h1 className={styles.title}>{t("auth.newPasswordTitle")}</h1>
-        <form onSubmit={submit} className={styles.form} data-busy={busy || undefined}>
+        <form
+          onSubmit={submit}
+          className={styles.form}
+          data-busy={busy || undefined}
+        >
           <Field label={t("auth.newPasswordLabel")}>
             <input
               type="password"
@@ -42,12 +49,27 @@ export function ResetPassword({ onSaved, onSignOut }: { onSaved: () => void; onS
               className={styles.field}
             />
           </Field>
-          <button type="submit" disabled={busy} className={`${styles.action} ${styles.submit}`}>
+          <button
+            type="submit"
+            disabled={busy}
+            className={`${styles.action} ${styles.submit}`}
+          >
             {busy ? "…" : t("auth.savePassword")}
           </button>
-          {error && <p className={styles.error} role="alert">{error}</p>}
+          {error && (
+            <p
+              className={styles.error}
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
         </form>
-        <button type="button" onClick={onSignOut} className={styles.modeSwitch}>
+        <button
+          type="button"
+          onClick={onSignOut}
+          className={styles.modeSwitch}
+        >
           {t("auth.signOut")}
         </button>
       </div>

@@ -29,6 +29,9 @@ export function useHeaderHeightVar(header: RefObject<HTMLElement | null>) {
     const root = document.documentElement;
     const observer = new ResizeObserver(() => root.style.setProperty("--header-h", `${el.offsetHeight}px`));
     observer.observe(el);
-    return () => { observer.disconnect(); root.style.removeProperty("--header-h"); };
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-h");
+    };
   }, [header]);
 }

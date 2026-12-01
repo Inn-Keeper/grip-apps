@@ -23,19 +23,19 @@
 
 ## Coverage and sequence
 
-| Review finding | Task |
-| --- | --- |
-| Unsafe clear, load, scenario switch and navigation | 1 |
-| Offscreen nodes and inaccessible larger boards | 2 |
-| Connection target inconsistency and cancellation | 3 |
-| Keyboard editing and small targets | 4 |
-| Narrow screens, crowded toolbar, distant inspectors | 5 |
-| Missing save, share and clipboard feedback | 1, 6 |
-| Misleading drag-from-palette instructions | 3, 5 |
-| Percentage implies broader validation than performed | 7 |
-| Whole-page rerenders and duplicate pointer processing | 8 |
-| Eager full-board loading and broad refetches | 9 |
-| Browser, regression and runtime verification | 10 |
+| Review finding                                        | Task |
+| ----------------------------------------------------- | ---- |
+| Unsafe clear, load, scenario switch and navigation    | 1    |
+| Offscreen nodes and inaccessible larger boards        | 2    |
+| Connection target inconsistency and cancellation      | 3    |
+| Keyboard editing and small targets                    | 4    |
+| Narrow screens, crowded toolbar, distant inspectors   | 5    |
+| Missing save, share and clipboard feedback            | 1, 6 |
+| Misleading drag-from-palette instructions             | 3, 5 |
+| Percentage implies broader validation than performed  | 7    |
+| Whole-page rerenders and duplicate pointer processing | 8    |
+| Eager full-board loading and broad refetches          | 9    |
+| Browser, regression and runtime verification          | 10   |
 
 Implement tasks 1–7 first, then profile/optimize in task 8 and change data loading in task 9. Task 10 verifies the integrated result. Record before/after profiling evidence before changing the rendering boundary.
 
@@ -75,15 +75,20 @@ Use JSDoc for the local JavaScript helpers. If the web TypeScript configuration 
 - [ ] Add failing tests for edit/undo/redo, redo invalidation after a new edit, the 50-entry cap, clear restoration, and save-baseline comparison. Use this minimum history contract:
 
 ```js
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { createHistory, commitSnapshot, undo, redo } from './editorState.js';
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createHistory, commitSnapshot, undo, redo } from "./editorState.js";
 
-test('undo restores nodes and their incident edges together', () => {
-  const original = { scenarioId: 's', nodes: [{ id: 'a' }, { id: 'b' }],
-    edges: [{ id: 'e', from: 'a', to: 'b' }], talkSections: {}, talkRating: null, talkGrade: null };
-  const history = commitSnapshot(createHistory(original), { ...original,
-    nodes: [{ id: 'b' }], edges: [] });
+test("undo restores nodes and their incident edges together", () => {
+  const original = {
+    scenarioId: "s",
+    nodes: [{ id: "a" }, { id: "b" }],
+    edges: [{ id: "e", from: "a", to: "b" }],
+    talkSections: {},
+    talkRating: null,
+    talkGrade: null,
+  };
+  const history = commitSnapshot(createHistory(original), { ...original, nodes: [{ id: "b" }], edges: [] });
   assert.deepEqual(undo(history).present, original);
   assert.deepEqual(redo(undo(history)).present, history.present);
 });
@@ -105,8 +110,7 @@ test('undo restores nodes and their incident edges together', () => {
 - [ ] Add failing geometry tests for 320px and 480px viewports, a fourth/fifth node, a full first row, deletion followed by addition, and loaded nodes beyond the viewport.
 
 ```js
-assert.equal(pointerToBoard({ x: 140, y: 90 },
-  { left: 100, top: 50 }, { left: 200, top: 120 }).x, 240);
+assert.equal(pointerToBoard({ x: 140, y: 90 }, { left: 100, top: 50 }, { left: 200, top: 120 }).x, 240);
 const p = findPlacement([], { width: 320, height: 560 }, { width: 132, height: 54 });
 assert.ok(p.x >= 0 && p.x + 132 <= 320);
 ```
@@ -126,11 +130,12 @@ assert.ok(p.x >= 0 && p.x + 132 <= 320);
 - [ ] Write and run transition tests before changing handlers:
 
 ```js
-assert.deepEqual(activateConnection(null, 'a'), { sourceId: 'a', edge: null });
-assert.deepEqual(activateConnection('a', 'b'), {
-  sourceId: null, edge: { from: 'a', to: 'b' }
+assert.deepEqual(activateConnection(null, "a"), { sourceId: "a", edge: null });
+assert.deepEqual(activateConnection("a", "b"), {
+  sourceId: null,
+  edge: { from: "a", to: "b" },
 });
-assert.deepEqual(activateConnection('a', 'a'), { sourceId: null, edge: null });
+assert.deepEqual(activateConnection("a", "a"), { sourceId: null, edge: null });
 ```
 
 - [ ] Route body and either side-handle activation through the same transition. Preserve click-to-connect and Shift-drag. Add a movement threshold before treating a pointer interaction as a drag.
@@ -182,11 +187,13 @@ assert.deepEqual(activateConnection('a', 'a'), { sourceId: null, edge: null });
 - [ ] Preserve the evaluator formula and stored score contracts. Do not turn warnings into undisclosed point deductions. Add a domain regression if one is missing for this combination:
 
 ```js
-const result = evaluate({ budget: 0, checks: [
-  { kind: 'node', type: ['service'], label: 'Service exists', points: 100 }
-] }, [{ id: 's', type: 'service', x: 0, y: 0 }], []);
+const result = evaluate(
+  { budget: 0, checks: [{ kind: "node", type: ["service"], label: "Service exists", points: 100 }] },
+  [{ id: "s", type: "service", x: 0, y: 0 }],
+  [],
+);
 expect(result.score).toBe(100);
-expect(result.warnings.some(w => w.startsWith('Over budget:'))).toBe(true);
+expect(result.warnings.some((w) => w.startsWith("Over budget:"))).toBe(true);
 ```
 
 - [ ] Verify the UI displays both 100% checklist coverage and the over-budget warning. Run `rtk pnpm --filter @grip/core exec jest --runInBand --no-watchman arch.test.js i18n.test.js`.

@@ -12,9 +12,7 @@ import { Combobox } from "@/components/Combobox";
 import { DateField } from "@/components/DateField";
 import type { Contact } from "@grip/core/api";
 
-const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) =>
-  c.items.map((item) => item.tech)
-);
+const ALL_TECHS: string[] = categories.flatMap((c: { items: { tech: string }[] }) => c.items.map((item) => item.tech));
 const POSTING_TECH_LIMIT = 12;
 
 export const EMPTY_CONTACT_FORM: Contact = {
@@ -29,7 +27,13 @@ export const EMPTY_CONTACT_FORM: Contact = {
   postingTechs: [],
 };
 
-type ContactFormProps = { initial: Contact; saving: boolean; error: string | null; onSave: (contact: Contact) => void; onCancel: () => void };
+type ContactFormProps = {
+  initial: Contact;
+  saving: boolean;
+  error: string | null;
+  onSave: (contact: Contact) => void;
+  onCancel: () => void;
+};
 
 export function ContactForm({ initial, saving, error, onSave, onCancel }: ContactFormProps) {
   const inputStyle = useInputStyle();
@@ -57,20 +61,28 @@ export function ContactForm({ initial, saving, error, onSave, onCancel }: Contac
       pointerEvents={saving ? "none" : "auto"}
       style={{
         flex: 1,
-        backgroundColor: colors.bg
+        backgroundColor: colors.bg,
       }}
       contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: insets.bottom + layout.tabBarClearance }}
       keyboardShouldPersistTaps="handled"
     >
       <Field label={t("contacts.fieldName")}>
-        <TextInput accessibilityLabel={t("contacts.fieldName")} style={inputStyle} value={form.name} onChangeText={set("name")} autoFocus />
+        <TextInput
+          accessibilityLabel={t("contacts.fieldName")}
+          style={inputStyle}
+          value={form.name}
+          onChangeText={set("name")}
+          autoFocus
+        />
       </Field>
       <Field label={t("contacts.fieldStatus")}>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             flexWrap: "wrap",
-            gap: 6
-          }}>
+            gap: 6,
+          }}
+        >
           {STATUSES.map((status: string) => (
             <Pill
               key={status}
@@ -103,7 +115,11 @@ export function ContactForm({ initial, saving, error, onSave, onCancel }: Contac
         />
       </Field>
       <Field label={t("contacts.fieldNote")}>
-        <TextInput style={inputStyle} value={form.note} onChangeText={set("note")} />
+        <TextInput
+          style={inputStyle}
+          value={form.note}
+          onChangeText={set("note")}
+        />
       </Field>
       <Field label={t("contacts.fieldPosting")}>
         <TextInput
@@ -117,18 +133,29 @@ export function ContactForm({ initial, saving, error, onSave, onCancel }: Contac
       </Field>
       {form.postingTechs.length > 0 && (
         <Field label={t("contacts.postingDetected")}>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               flexWrap: "wrap",
-              gap: 6
-            }}>
+              gap: 6,
+            }}
+          >
             {form.postingTechs.map((tech) => (
-              <Pill key={tech} label={`${tech} ×`} active onPress={() => removePostingTech(tech)} />
+              <Pill
+                key={tech}
+                label={`${tech} ×`}
+                active
+                onPress={() => removePostingTech(tech)}
+              />
             ))}
           </View>
         </Field>
       )}
-      <DateField label={t("contacts.fieldDate")} value={form.date} onChange={set("date")} />
+      <DateField
+        label={t("contacts.fieldDate")}
+        value={form.date}
+        onChange={set("date")}
+      />
       <Field label={t("contacts.fieldNextAction")}>
         <TextInput
           style={inputStyle}
@@ -138,7 +165,12 @@ export function ContactForm({ initial, saving, error, onSave, onCancel }: Contac
           placeholderTextColor={colors.textFaint}
         />
       </Field>
-      <DateField label={t("contacts.nextActionDue")} value={form.nextActionDate} onChange={set("nextActionDate")} clearable />
+      <DateField
+        label={t("contacts.nextActionDue")}
+        value={form.nextActionDate}
+        onChange={set("nextActionDate")}
+        clearable
+      />
 
       <FormActions
         canSave={!!form.name.trim()}

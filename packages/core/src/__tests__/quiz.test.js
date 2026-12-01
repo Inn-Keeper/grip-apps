@@ -1,4 +1,11 @@
-import { buildDrill, buildDrillFromQuestions, drawFromDeck, selectCategoryDrillTechs, selectDrillTechs, shuffleOptions } from "../quiz.js";
+import {
+  buildDrill,
+  buildDrillFromQuestions,
+  drawFromDeck,
+  selectCategoryDrillTechs,
+  selectDrillTechs,
+  shuffleOptions,
+} from "../quiz.js";
 
 const question = {
   question: "Which one is right?",
@@ -123,7 +130,11 @@ describe("buildDrillFromQuestions", () => {
   }));
 
   it("maps DB rows to shuffled drill entries with resolved colors", () => {
-    const drill = buildDrillFromQuestions(rows, { colorByTech: { TypeScript: "#abcdef" }, fallbackColor: "#000000", size: 10 });
+    const drill = buildDrillFromQuestions(rows, {
+      colorByTech: { TypeScript: "#abcdef" },
+      fallbackColor: "#000000",
+      size: 10,
+    });
     expect(drill).toHaveLength(3);
     for (const entry of drill) {
       expect(entry.tech).toBe("TypeScript");

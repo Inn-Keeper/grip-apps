@@ -14,7 +14,6 @@ Acceptance: no running tour/switch animations under reduced motion; no repeating
 
 Manual follow-up: native iOS/Android rendering and Safari remain environment-limited; no claims of native-device acceptance. Firefox authenticated coverage requires separate automation. Full browser-version policy is unchanged.
 
-
 ## Final verification
 
 - `pnpm run ci` passed on the final source: lint, 446 core tests, 23 mobile tests, 37 web tests, the ESLint-rule test, all three typechecks and production build. The first sandbox attempt could not access Watchman; the successful run used local socket access. Watchman's existing recrawl warning and Vite's large-JavaScript-chunk warning remain.

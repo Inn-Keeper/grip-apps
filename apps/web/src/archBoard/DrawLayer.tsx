@@ -33,14 +33,19 @@ export function DrawLayer({ toBoard, onDraft, onDone }: Props) {
         startRef.current = toBoard(e);
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
-      onPointerMove={(e) => { if (startRef.current) onDraft(pointsAt(e)); }}
+      onPointerMove={(e) => {
+        if (startRef.current) onDraft(pointsAt(e));
+      }}
       onPointerUp={(e) => {
         const points = pointsAt(e);
         startRef.current = null;
         onDraft(null);
         if (points && Math.hypot(points.x2 - points.x, points.y2 - points.y) >= MIN_LENGTH) onDone(points);
       }}
-      onPointerCancel={() => { startRef.current = null; onDraft(null); }}
+      onPointerCancel={() => {
+        startRef.current = null;
+        onDraft(null);
+      }}
     />
   );
 }

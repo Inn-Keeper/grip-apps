@@ -14,15 +14,15 @@ Confirmed requirement: “problem” means a preparation goal plus an optional t
 
 Source inspection on 2026-11-07, including existing uncommitted work; this is not runtime or usability-test evidence.
 
-| Existing surface | Reuse and required change |
-| --- | --- |
-| `packages/core/src/api/profile.ts` | Stores favorite techs, CV techs, GitHub opt-in and an onboarding boolean. Explicit preparation selections need their own meaning; favorites and detected experience are not identical to learning goals. |
-| `packages/core/src/user.js` | Profile saving marks onboarding completed. The new wizard must have independent version/status fields, so editing a profile cannot accidentally complete it. |
-| `packages/core/src/prepPlan.js`, `nextUp.js` | Deterministic weak-topic ordering and next-action selection already exist. Extend these rules instead of asking a model to schedule every click. |
-| `apps/web/src/lib/prepPlanHandoff.ts` | Quest-to-Prep target is currently a localStorage payload. A durable, account-owned focus should replace this as the source of truth and work across devices. |
-| `packages/core/src/api/stories.ts`, `boards.ts`, `scenarios.ts` | Stories, custom scenarios and boards are persisted; story/scenario/board links already exist. Add focus associations and draft provenance without duplicating these editors. |
-| `packages/core/src/scenarioCatalog.js`, `apps/web/src/archBoard/ArchBoard.tsx` | Built-in and custom scenarios are supported. A custom brief is not automatically a valid scored scenario: checks must match the supported evaluator. |
-| `grip-ai-api/app/main.py`, `posting_reader.py`, `import_service.py`, `service.py` | Authenticated grading, ledger extraction and protected URL reading exist. Tailored preparation requires new contracts and evaluation fixtures, not just one larger grading prompt. |
+| Existing surface                                                                  | Reuse and required change                                                                                                                                                                                |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/src/api/profile.ts`                                                | Stores favorite techs, CV techs, GitHub opt-in and an onboarding boolean. Explicit preparation selections need their own meaning; favorites and detected experience are not identical to learning goals. |
+| `packages/core/src/user.js`                                                       | Profile saving marks onboarding completed. The new wizard must have independent version/status fields, so editing a profile cannot accidentally complete it.                                             |
+| `packages/core/src/prepPlan.js`, `nextUp.js`                                      | Deterministic weak-topic ordering and next-action selection already exist. Extend these rules instead of asking a model to schedule every click.                                                         |
+| `apps/web/src/lib/prepPlanHandoff.ts`                                             | Quest-to-Prep target is currently a localStorage payload. A durable, account-owned focus should replace this as the source of truth and work across devices.                                             |
+| `packages/core/src/api/stories.ts`, `boards.ts`, `scenarios.ts`                   | Stories, custom scenarios and boards are persisted; story/scenario/board links already exist. Add focus associations and draft provenance without duplicating these editors.                             |
+| `packages/core/src/scenarioCatalog.js`, `apps/web/src/archBoard/ArchBoard.tsx`    | Built-in and custom scenarios are supported. A custom brief is not automatically a valid scored scenario: checks must match the supported evaluator.                                                     |
+| `grip-ai-api/app/main.py`, `posting_reader.py`, `import_service.py`, `service.py` | Authenticated grading, ledger extraction and protected URL reading exist. Tailored preparation requires new contracts and evaluation fixtures, not just one larger grading prompt.                       |
 
 Implementation spans **grip-apps and grip-ai-api**. No pipeline-service change is needed for the initial scope. This document lives in grip-apps so the product journey has one durable source.
 
@@ -88,13 +88,13 @@ Use one **active preparation focus**, with saved focuses available later for dif
 
 Precedence: explicit edits and exclusions first; confirmed target requirements next; selected goal next; previously authorized profile suggestions last. AI recommendations never override user decisions. Keep excluded techs excluded until the user changes that choice. A JD change produces a reviewable difference, not automatic regeneration.
 
-| Area | Focus behavior |
-| --- | --- |
-| Prep | Start with selected/confirmed techs; prioritize unattempted and weaker topics using existing evidence. Relevant due reviews remain useful; allow opening global reviews separately. Apply session size/difficulty explicitly. |
-| Stories | Suggest competencies and real existing stories; give reflection prompts where evidence is missing. Preserve the user's facts and wording choices. |
-| Arch Board | Choose a suitable existing scenario first; otherwise offer a validated custom brief. Start with an empty canvas and clear requirements by default. Optional hints are distinguishable from the user's solution. |
-| Quest | Link a focus to an application only when requested. A role can have a focus before the user applies. |
-| Profile | Edit default stack and manage/resume setup. Separate durable defaults from temporary role-specific additions. |
+| Area       | Focus behavior                                                                                                                                                                                                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prep       | Start with selected/confirmed techs; prioritize unattempted and weaker topics using existing evidence. Relevant due reviews remain useful; allow opening global reviews separately. Apply session size/difficulty explicitly. |
+| Stories    | Suggest competencies and real existing stories; give reflection prompts where evidence is missing. Preserve the user's facts and wording choices.                                                                             |
+| Arch Board | Choose a suitable existing scenario first; otherwise offer a validated custom brief. Start with an empty canvas and clear requirements by default. Optional hints are distinguishable from the user's solution.               |
+| Quest      | Link a focus to an application only when requested. A role can have a focus before the user applies.                                                                                                                          |
+| Profile    | Edit default stack and manage/resume setup. Separate durable defaults from temporary role-specific additions.                                                                                                                 |
 
 Keep a deterministic next-action rule: resume an unfinished task first; otherwise respect the selected starting goal; after that, use due review and weak-area evidence within the focus. Show a short reason, such as “You have not practiced SQL yet; this role requires it.” Avoid model-generated claims of readiness.
 

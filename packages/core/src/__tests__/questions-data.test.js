@@ -64,7 +64,15 @@ describe("question bank content", () => {
 });
 
 describe("validateQuestionSet duplicate rules", () => {
-  const q = (over) => ({ tech: "Java", category: "Languages", difficulty: "easy", prompt: "What is the JVM?", options: ["a", "b", "c", "d"], correct: 0, ...over });
+  const q = (over) => ({
+    tech: "Java",
+    category: "Languages",
+    difficulty: "easy",
+    prompt: "What is the JVM?",
+    options: ["a", "b", "c", "d"],
+    correct: 0,
+    ...over,
+  });
 
   it("flags the same prompt at another level, ignoring case and punctuation", () => {
     const errors = validateQuestionSet([q({}), q({ difficulty: "ultra", prompt: "what is the JVM" })]);
@@ -76,6 +84,8 @@ describe("validateQuestionSet duplicate rules", () => {
   });
 
   it("flags repeated options inside one question", () => {
-    expect(validateQuestionSet([q({ options: ["a", "a ", "c", "d"] })]).join()).toMatch(/options must all be different/);
+    expect(validateQuestionSet([q({ options: ["a", "a ", "c", "d"] })]).join()).toMatch(
+      /options must all be different/,
+    );
   });
 });

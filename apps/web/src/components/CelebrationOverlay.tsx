@@ -42,7 +42,12 @@ const backdropStyle: CSSProperties = {
 };
 
 const titleStyle: CSSProperties = { color: colors.textBright, fontSize: font.size.heading, fontWeight: "800" };
-const subtitleStyle: CSSProperties = { color: colors.textDim, fontSize: font.size.body, marginTop: space.xs, lineHeight: 1.4 };
+const subtitleStyle: CSSProperties = {
+  color: colors.textDim,
+  fontSize: font.size.body,
+  marginTop: space.xs,
+  lineHeight: 1.4,
+};
 
 function particleStyle(particle: (typeof PARTICLES)[number]): CSSProperties {
   return {

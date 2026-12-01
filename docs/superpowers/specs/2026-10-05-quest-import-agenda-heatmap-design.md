@@ -13,11 +13,11 @@ Each ships on its own and gets its own implementation plan.
 
 ## Projects touched
 
-| Feature | grip-apps | grip-ai-api | grip-pipeline-service |
-| --- | --- | --- | --- |
-| Heatmap | core helper + Quest panel | | |
-| Import | modal + insert | parse endpoint | |
-| Agenda | core helper + Quest panel | | |
+| Feature | grip-apps                 | grip-ai-api    | grip-pipeline-service |
+| ------- | ------------------------- | -------------- | --------------------- |
+| Heatmap | core helper + Quest panel |                |                       |
+| Import  | modal + insert            | parse endpoint |                       |
+| Agenda  | core helper + Quest panel |                |                       |
 
 ---
 
@@ -78,6 +78,7 @@ Entry: **Import list** button next to Add contact; also offered in the Quest emp
 One modal, three steps, then a confirmation:
 
 **Upload**
+
 ```
 Import your applications
 Drop a .docx or .md file. Any format works: a list, notes, bullets.
@@ -89,12 +90,14 @@ Emails, phone numbers, links and salaries are removed before your list
 is read by AI. Company names and the rest of your text are sent to
 Google Gemini.
 ```
+
 Wrong type or size is rejected right away with the reason.
 
 **Reading**: "Reading your list..." with Cancel. On failure: "We couldn't read this file.
 Try again, or paste the text instead." Paste is the fallback for any file.
 
 **Review**
+
 ```
 We found 14 applications. Check them, then import.
 
@@ -107,12 +110,14 @@ We found 14 applications. Check them, then import.
 
 [ Back ]                              [ Import 12 applications ]
 ```
+
 - Cells are editable in place; stage is a dropdown of the 5 Quest stages.
 - Each row can expand to show the source text it came from.
 - Likely duplicates (same name, case-insensitive, already in Quest) start unchecked.
 - Unplaced text is listed as written, never dropped silently.
 
 **Confirm**
+
 ```
 Import 12 applications into Quest?
   10 new
@@ -120,6 +125,7 @@ Import 12 applications into Quest?
    2 skipped (already in Quest)
 [ Cancel ]                  [ Import 12 ]
 ```
+
 Cancel returns to review with edits kept. Import inserts the rows from the web client
 (clients own writes), then shows "12 applications added to Quest."
 
@@ -176,12 +182,12 @@ with a warning, never guessed.
 
 Regex replacement before the prompt, restore after:
 
-| Pattern | Placeholder | Restored into |
-| --- | --- | --- |
-| Email | `[EMAIL_n]` | note |
-| Phone | `[PHONE_n]` | note |
-| URL | `[LINK_n]` | `link` (first one), others to note |
-| Money amount | `[SALARY_n]` | note |
+| Pattern      | Placeholder  | Restored into                      |
+| ------------ | ------------ | ---------------------------------- |
+| Email        | `[EMAIL_n]`  | note                               |
+| Phone        | `[PHONE_n]`  | note                               |
+| URL          | `[LINK_n]`   | `link` (first one), others to note |
+| Money amount | `[SALARY_n]` | note                               |
 
 Known limit: people's names in free text ("talked to Maria") are not detected. The upload
 copy says what is sent.
@@ -190,12 +196,12 @@ The file and its text are never stored or logged; only counts are logged.
 
 ### Failure modes
 
-| Case | Behavior |
-| --- | --- |
-| Invalid JSON from model | one retry, then 502 with a readable message |
-| Gemini quota exhausted | 503 "Import is busy, try again in a minute" |
-| Empty result | review step shows "We didn't find any applications" with paste fallback |
-| Huge list | cap at 200 rows, warn the rest were not read |
+| Case                    | Behavior                                                                |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Invalid JSON from model | one retry, then 502 with a readable message                             |
+| Gemini quota exhausted  | 503 "Import is busy, try again in a minute"                             |
+| Empty result            | review step shows "We didn't find any applications" with paste fallback |
+| Huge list               | cap at 200 rows, warn the rest were not read                            |
 
 ### Imported history (decided)
 
@@ -273,12 +279,12 @@ endpoint, no migration.
 
 `buildAgenda(contacts, today)` in `@grip/core`, exported as `./agenda`:
 
-| Section | Rule |
-| --- | --- |
-| Today | non-terminal, `nextActionDate` is today |
-| Overdue | non-terminal, `nextActionDate` before today, oldest first, with days late |
+| Section        | Rule                                                                              |
+| -------------- | --------------------------------------------------------------------------------- |
+| Today          | non-terminal, `nextActionDate` is today                                           |
+| Overdue        | non-terminal, `nextActionDate` before today, oldest first, with days late         |
 | Interview prep | status Interviewing; techs from `postingTechs`, `toImprove` from the newest retro |
-| This week | non-terminal, `nextActionDate` in the next 1 to 7 days, soonest first |
+| This week      | non-terminal, `nextActionDate` in the next 1 to 7 days, soonest first             |
 
 Terminal means Offer or Rejected, same as the pipeline service. Dates are the user's local
 day. The panel follows the contacts query states: loading text, an error message on
@@ -363,7 +369,7 @@ Off by default. Toggle in Profile: "Daily agenda email". Migration `0021` adds
   due today or earlier and would miss someone who is only interviewing or only has
   something later this week. One query returns opted-in users with at least one
   non-terminal contact where `next_action_date <= today + 7` **or** `status =
-  'Interviewing'`. That covers every section; a user matching none gets no email.
+'Interviewing'`. That covers every section; a user matching none gets no email.
 - The agenda is built per eligible user from the same rules, so the eligibility query and
   the sections cannot disagree (tested together).
 - Email address read from `auth.users.email` (the service role can read it).

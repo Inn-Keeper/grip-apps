@@ -235,11 +235,11 @@ export function PrepLeftRail({
             ? t("github.loading")
             : !githubStatus.synced
               ? t("github.reviewInvite")
-            : githubStatus.error
-              ? t("github.error")
-              : githubStatus.count
-                ? t("github.matched", { count: githubStatus.count })
-                : t("github.noMatch")}
+              : githubStatus.error
+                ? t("github.error")
+                : githubStatus.count
+                  ? t("github.matched", { count: githubStatus.count })
+                  : t("github.noMatch")}
         </WorkspacePanel>
       )}
     </>

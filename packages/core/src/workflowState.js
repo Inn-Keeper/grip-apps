@@ -24,8 +24,7 @@ export const workflowStep = (nodeCount, edgeCount, evaluated = false, graded = f
   nodeCount === 0 ? 1 : edgeCount === 0 ? 2 : !evaluated ? 3 : !graded ? 4 : 5;
 
 /** done | current | todo, so a finished step stays on screen instead of vanishing. */
-export const stepState = (step, activeStep) =>
-  step < activeStep ? "done" : step === activeStep ? "current" : "todo";
+export const stepState = (step, activeStep) => (step < activeStep ? "done" : step === activeStep ? "current" : "todo");
 
 // Next Up's title and line for each step. Touch swaps in the tap wording for steps 1 to 3.
 /**
@@ -38,7 +37,10 @@ export function boardStepCopy({ step, connectFromName = null, scenarioName, verd
   if (step === 2)
     return {
       title: t("board.stepConnectTitle"),
-      sub: connectFromName && !touch ? t("board.stepConnectTarget", { name: connectFromName }) : sub("board.stepConnectSub"),
+      sub:
+        connectFromName && !touch
+          ? t("board.stepConnectTarget", { name: connectFromName })
+          : sub("board.stepConnectSub"),
     };
   if (step === 3) return { title: t("board.stepDescribeTitle"), sub: sub("board.stepDescribeSub") };
   if (step === 4) return { title: t("board.stepExplainTitle"), sub: t("board.stepExplainSub") };
@@ -48,7 +50,12 @@ export function boardStepCopy({ step, connectFromName = null, scenarioName, verd
     sub: !verdict
       ? t("board.stepGradedSub")
       : verdict.weakest
-        ? t("board.stepGradedDiagnosis", { covered: verdict.covered, total: verdict.total, section: weakestLabel, question: verdict.weakest.gap })
+        ? t("board.stepGradedDiagnosis", {
+            covered: verdict.covered,
+            total: verdict.total,
+            section: weakestLabel,
+            question: verdict.weakest.gap,
+          })
         : t("board.stepGradedClear", { total: verdict.total }),
   };
 }

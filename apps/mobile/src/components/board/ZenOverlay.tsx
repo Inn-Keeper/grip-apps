@@ -22,11 +22,14 @@ export function ZenOverlay({ label, onExit }: Props) {
           borderRadius: 16,
         }}
       >
-        <Text numberOfLines={1} style={{
+        <Text
+          numberOfLines={1}
+          style={{
             fontSize: font.size.small,
             fontWeight: "600",
-            color: colors.textDim
-          }}>
+            color: colors.textDim,
+          }}
+        >
           {label}
         </Text>
       </View>
@@ -47,7 +50,11 @@ export function ZenOverlay({ label, onExit }: Props) {
           justifyContent: "center",
         }}
       >
-        <BrandIcon name="close" color={colors.textDim} size={14} />
+        <BrandIcon
+          name="close"
+          color={colors.textDim}
+          size={14}
+        />
       </TouchableOpacity>
     </>
   );

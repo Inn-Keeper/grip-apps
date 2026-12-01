@@ -162,15 +162,7 @@ export function ProfileLeftRail({
 }
 
 // Right rail = status (rule 5): rank and XP. No completion score: filled fields are not readiness.
-export function ProfileRightRail({
-  profile,
-  rank,
-  next,
-}: {
-  profile: ProfileRecord | null;
-  rank: Rank;
-  next?: Rank;
-}) {
+export function ProfileRightRail({ profile, rank, next }: { profile: ProfileRecord | null; rank: Rank; next?: Rank }) {
   const xp = profile?.xp ?? 0;
   const rankPct = next ? ((xp - rank.min) / (next.min - rank.min)) * 100 : 100;
   return (

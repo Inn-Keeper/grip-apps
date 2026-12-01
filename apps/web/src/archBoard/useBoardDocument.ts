@@ -50,7 +50,8 @@ export function useBoardDocument(initial: () => BoardDoc, onApply: (prev: BoardD
     canUndo: history.current.past.length > 0,
     canRedo: history.current.future.length > 0,
     // One undo step; no-op when nothing changed. Clears the reasoning grade when what it graded changed.
-    commit: (patch: Partial<BoardDoc>) => apply(commitSnapshot({ ...history.current!, present: doc }, applyBoardPatch(doc, patch))),
+    commit: (patch: Partial<BoardDoc>) =>
+      apply(commitSnapshot({ ...history.current!, present: doc }, applyBoardPatch(doc, patch))),
     undo: () => apply(undo(history.current)),
     redo: () => apply(redo(history.current)),
     // Live drag frames: shown at once, recorded only by recordNodes on drop.

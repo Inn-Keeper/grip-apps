@@ -39,43 +39,74 @@ export function DateField({ label, value, onChange, clearable = false }: Props) 
 
   return (
     <Field label={label}>
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 10
-        }}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} onPress={openPicker} style={[inputStyle, { flex: 1 }]}>
-          <View style={{
+          gap: 10,
+        }}
+      >
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          onPress={openPicker}
+          style={[inputStyle, { flex: 1 }]}
+        >
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: 8
-            }}>
-            <BrandIcon name="calendar" color={value ? colors.accentBright : colors.textFaint} size={16} />
-            <Text style={{
+              gap: 8,
+            }}
+          >
+            <BrandIcon
+              name="calendar"
+              color={value ? colors.accentBright : colors.textFaint}
+              size={16}
+            />
+            <Text
+              style={{
                 color: value ? colors.text : colors.textFaint,
-                fontSize: font.size.body
-              }}>
+                fontSize: font.size.body,
+              }}
+            >
               {value || t("contacts.setDate")}
             </Text>
           </View>
         </TouchableOpacity>
         {clearable && !!value && (
-          <MiniButton label={t("common.clear")} color={colors.textFaint} onPress={() => onChange("")} />
+          <MiniButton
+            label={t("common.clear")}
+            color={colors.textFaint}
+            onPress={() => onChange("")}
+          />
         )}
       </View>
 
       {pickerOpen && Platform.OS === "android" && (
-        <DateTimePicker value={date} mode="date" onChange={handlePicked} />
+        <DateTimePicker
+          value={date}
+          mode="date"
+          onChange={handlePicked}
+        />
       )}
 
       {pickerOpen && Platform.OS === "ios" && (
         // Modal's native slide animation — Reanimated entering animations
         // don't fire reliably inside RN Modals.
-        <Modal transparent animationType="slide" visible onRequestClose={() => setPickerOpen(false)}>
-          <Pressable onPress={() => setPickerOpen(false)} style={{
+        <Modal
+          transparent
+          animationType="slide"
+          visible
+          onRequestClose={() => setPickerOpen(false)}
+        >
+          <Pressable
+            onPress={() => setPickerOpen(false)}
+            style={{
               flex: 1,
-              backgroundColor: tints.modalScrim
-            }} />
+              backgroundColor: tints.modalScrim,
+            }}
+          />
           <View
             style={{
               backgroundColor: colors.surface,

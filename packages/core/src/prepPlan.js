@@ -24,12 +24,7 @@ export function buildPrepPlan({ techs = [], answers = {}, deadline = "" }) {
       const accuracy = attempts > 0 ? Math.round((s.correct / attempts) * 100) : null;
       return { tech, attempts, accuracy };
     })
-    .sort(
-      (a, b) =>
-        (a.accuracy ?? -1) - (b.accuracy ?? -1) ||
-        a.attempts - b.attempts ||
-        a.tech.localeCompare(b.tech)
-    );
+    .sort((a, b) => (a.accuracy ?? -1) - (b.accuracy ?? -1) || a.attempts - b.attempts || a.tech.localeCompare(b.tech));
 
   const due = deadline ? parseDDMMYYYY(deadline) : null;
   const today = new Date();

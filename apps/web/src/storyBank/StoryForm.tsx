@@ -79,25 +79,43 @@ export function StoryForm({
         />
       </div>
       <Field label={t("stories.fieldSituation")}>
-        <textarea style={textareaStyle} value={form.situation} onChange={set("situation")} />
+        <textarea
+          style={textareaStyle}
+          value={form.situation}
+          onChange={set("situation")}
+        />
       </Field>
       <Field label={t("stories.fieldTask")}>
-        <textarea style={textareaStyle} value={form.task} onChange={set("task")} />
+        <textarea
+          style={textareaStyle}
+          value={form.task}
+          onChange={set("task")}
+        />
       </Field>
       <Field label={t("stories.fieldAction")}>
-        <textarea style={textareaStyle} value={form.action} onChange={set("action")} />
+        <textarea
+          style={textareaStyle}
+          value={form.action}
+          onChange={set("action")}
+        />
       </Field>
       <Field label={t("stories.fieldResult")}>
-        <textarea style={textareaStyle} value={form.result} onChange={set("result")} />
+        <textarea
+          style={textareaStyle}
+          value={form.result}
+          onChange={set("result")}
+        />
       </Field>
 
       {/* The system behind the story: a built-in scenario, or a new one drafted from the story. */}
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "flex-end",
           gap: 10,
-          flexWrap: "wrap"
-        }}>
+          flexWrap: "wrap",
+        }}
+      >
         <Combobox
           filterable
           label={t("stories.fieldScenario")}
@@ -107,7 +125,11 @@ export function StoryForm({
           style={{ flex: "1 1 260px" }}
         />
         {!creatingScenario && (
-          <button type="button" onClick={() => setCreatingScenario(true)} style={miniBtn(colors.accentBright ?? "")}>
+          <button
+            type="button"
+            onClick={() => setCreatingScenario(true)}
+            style={miniBtn(colors.accentBright ?? "")}
+          >
             {t("stories.newScenarioFromStory")}
           </button>
         )}
@@ -122,7 +144,13 @@ export function StoryForm({
         />
       )}
 
-      <FormActions canSave={!!form.title.trim()} saving={saving} error={error} onSave={() => onSave(form)} onCancel={() => mayLeave() && onCancel()} />
+      <FormActions
+        canSave={!!form.title.trim()}
+        saving={saving}
+        error={error}
+        onSave={() => onSave(form)}
+        onCancel={() => mayLeave() && onCancel()}
+      />
     </fieldset>
   );
 }

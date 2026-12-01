@@ -12,7 +12,13 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { nodeSize, styleOf, type BoardEdge, type BoardNode } from "@grip/core/arch";
-import { arrowheadPath, bezierPath, distanceToEdge, edgeGeometry as geometryFor, headPoints } from "@grip/core/edgeGeometry";
+import {
+  arrowheadPath,
+  bezierPath,
+  distanceToEdge,
+  edgeGeometry as geometryFor,
+  headPoints,
+} from "@grip/core/edgeGeometry";
 
 const NODE_SIZE = { width: NODE_W, height: NODE_H };
 // Resized nodes (saved on web) keep their size, so arrows meet their real edges.
@@ -94,7 +100,25 @@ type Props = {
   ref?: Ref<BoardCanvasHandle>;
 };
 
-export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge, onTapEdge, onInspectNode, tool, selectedId, onSelect, onPlaceText, onDrawArrow, onMoveArrow, onResizeNode, fitKey, onZen, ref }: Props) {
+export function BoardCanvas({
+  nodes,
+  edges,
+  onMoveNode,
+  onRemoveNode,
+  onAddEdge,
+  onTapEdge,
+  onInspectNode,
+  tool,
+  selectedId,
+  onSelect,
+  onPlaceText,
+  onDrawArrow,
+  onMoveArrow,
+  onResizeNode,
+  fitKey,
+  onZen,
+  ref,
+}: Props) {
   const EDGE_COLOR = useEdgeColor();
   const { colors } = useTheme();
   const [draft, setDraft] = useState<Points | null>(null);
@@ -116,7 +140,7 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     () => Math.round(scale.value * 100),
     (percent, previous) => {
       if (percent !== previous) runOnJS(setZoomPercent)(percent);
-    }
+    },
   );
   const baseScale = Math.max(MIN_BASE_SCALE, Math.min(1, boardSize.width / BASE_VISIBLE_WIDTH));
 
@@ -164,10 +188,16 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
       const ratio = next / start.s;
       scale.value = next;
       translateX.value = clampTranslate(
-        event.focalX - (start.fx - start.tx) * ratio, boardSize.width, CANVAS.width, next
+        event.focalX - (start.fx - start.tx) * ratio,
+        boardSize.width,
+        CANVAS.width,
+        next,
       );
       translateY.value = clampTranslate(
-        event.focalY - (start.fy - start.ty) * ratio, boardSize.height, CANVAS.height, next
+        event.focalY - (start.fy - start.ty) * ratio,
+        boardSize.height,
+        CANVAS.height,
+        next,
       );
     });
 
@@ -182,10 +212,16 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     })
     .onUpdate((event) => {
       translateX.value = clampTranslate(
-        panStart.value.tx + event.translationX, boardSize.width, CANVAS.width, scale.value
+        panStart.value.tx + event.translationX,
+        boardSize.width,
+        CANVAS.width,
+        scale.value,
       );
       translateY.value = clampTranslate(
-        panStart.value.ty + event.translationY, boardSize.height, CANVAS.height, scale.value
+        panStart.value.ty + event.translationY,
+        boardSize.height,
+        CANVAS.height,
+        scale.value,
       );
     });
 
@@ -210,13 +246,23 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     const usableHeight = Math.max(120, boardSize.height - BOTTOM_OVERLAY);
     const fitScale = Math.max(
       MIN_SCALE,
-      Math.min(boardSize.width / (maxX - minX), usableHeight / (maxY - minY), baseScale)
+      Math.min(boardSize.width / (maxX - minX), usableHeight / (maxY - minY), baseScale),
     );
     // Clamped like a pan: centring a node near the origin would pull the canvas edge into view.
     glideTo(
       fitScale,
-      clampTranslate((boardSize.width - (maxX - minX) * fitScale) / 2 - minX * fitScale, boardSize.width, CANVAS.width, fitScale),
-      clampTranslate((usableHeight - (maxY - minY) * fitScale) / 2 - minY * fitScale, boardSize.height, CANVAS.height, fitScale)
+      clampTranslate(
+        (boardSize.width - (maxX - minX) * fitScale) / 2 - minX * fitScale,
+        boardSize.width,
+        CANVAS.width,
+        fitScale,
+      ),
+      clampTranslate(
+        (usableHeight - (maxY - minY) * fitScale) / 2 - minY * fitScale,
+        boardSize.height,
+        CANVAS.height,
+        fitScale,
+      ),
     );
   };
 
@@ -230,7 +276,7 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     glideTo(
       next,
       clampTranslate(cx - (cx - from.tx) * ratio, boardSize.width, CANVAS.width, next),
-      clampTranslate(cy - (cy - from.ty) * ratio, boardSize.height, CANVAS.height, next)
+      clampTranslate(cy - (cy - from.ty) * ratio, boardSize.height, CANVAS.height, next),
     );
   };
 
@@ -283,7 +329,9 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
       onPlaceText(px, py);
       return;
     }
-    const arrow = nodes.find((node) => node.type === "arrow" && distanceToSegment(pointsOf(node), px, py) <= EDGE_TAP_TOLERANCE);
+    const arrow = nodes.find(
+      (node) => node.type === "arrow" && distanceToSegment(pointsOf(node), px, py) <= EDGE_TAP_TOLERANCE,
+    );
     if (arrow) {
       onSelect(arrow.id);
       return;
@@ -314,13 +362,29 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
     .minDistance(4)
     .onUpdate((event) => {
       const s = scale.value;
-      const start = { x: (event.x - event.translationX - translateX.value) / s, y: (event.y - event.translationY - translateY.value) / s };
-      runOnJS(setDraft)({ x: start.x, y: start.y, x2: (event.x - translateX.value) / s, y2: (event.y - translateY.value) / s });
+      const start = {
+        x: (event.x - event.translationX - translateX.value) / s,
+        y: (event.y - event.translationY - translateY.value) / s,
+      };
+      runOnJS(setDraft)({
+        x: start.x,
+        y: start.y,
+        x2: (event.x - translateX.value) / s,
+        y2: (event.y - translateY.value) / s,
+      });
     })
     .onEnd((event) => {
       const s = scale.value;
-      const start = { x: (event.x - event.translationX - translateX.value) / s, y: (event.y - event.translationY - translateY.value) / s };
-      runOnJS(finishDraw)({ x: start.x, y: start.y, x2: (event.x - translateX.value) / s, y2: (event.y - translateY.value) / s });
+      const start = {
+        x: (event.x - event.translationX - translateX.value) / s,
+        y: (event.y - event.translationY - translateY.value) / s,
+      };
+      runOnJS(finishDraw)({
+        x: start.x,
+        y: start.y,
+        x2: (event.x - translateX.value) / s,
+        y2: (event.y - translateY.value) / s,
+      });
     });
   const drawing = tool === "arrow" || tool === "line";
   const boardGesture = Gesture.Race(boardTap, pinch, drawing ? drawPan : panBackground);
@@ -328,29 +392,33 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
   // The selected free arrow gets three handles: each end reshapes it, the middle moves it.
   const selectedArrow = nodes.find((node) => node.id === selectedId && node.type === "arrow") ?? null;
   const arrowStart = useRef<Points | null>(null);
-  const beginArrowDrag = () => { arrowStart.current = selectedArrow ? pointsOf(selectedArrow) : null; };
+  const beginArrowDrag = () => {
+    arrowStart.current = selectedArrow ? pointsOf(selectedArrow) : null;
+  };
   const dragArrow = (part: "start" | "end" | "line", dx: number, dy: number) => {
     const p = arrowStart.current;
     if (!p || !selectedArrow) return;
-    onMoveArrow(selectedArrow.id, part === "start" ? { ...p, x: p.x + dx, y: p.y + dy }
-      : part === "end" ? { ...p, x2: p.x2 + dx, y2: p.y2 + dy }
-      : { x: p.x + dx, y: p.y + dy, x2: p.x2 + dx, y2: p.y2 + dy });
+    onMoveArrow(
+      selectedArrow.id,
+      part === "start"
+        ? { ...p, x: p.x + dx, y: p.y + dy }
+        : part === "end"
+          ? { ...p, x2: p.x2 + dx, y2: p.y2 + dy }
+          : { x: p.x + dx, y: p.y + dy, x2: p.x2 + dx, y2: p.y2 + dy },
+    );
   };
-  const arrowHandle = (part: "start" | "end" | "line") => Gesture.Pan()
-    .minDistance(2)
-    .onStart(() => {
-      runOnJS(beginArrowDrag)();
-    })
-    .onUpdate((event) => {
-      runOnJS(dragArrow)(part, event.translationX / scale.value, event.translationY / scale.value);
-    });
+  const arrowHandle = (part: "start" | "end" | "line") =>
+    Gesture.Pan()
+      .minDistance(2)
+      .onStart(() => {
+        runOnJS(beginArrowDrag)();
+      })
+      .onUpdate((event) => {
+        runOnJS(dragArrow)(part, event.translationX / scale.value, event.translationY / scale.value);
+      });
 
   const viewportStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: translateX.value },
-      { translateY: translateY.value },
-      { scale: scale.value },
-    ],
+    transform: [{ translateX: translateX.value }, { translateY: translateY.value }, { scale: scale.value }],
   }));
 
   const pendingGeometry = ((): EdgeGeometry | null => {
@@ -386,11 +454,13 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
             viewportStyle,
           ]}
         >
-          <Canvas style={{
+          <Canvas
+            style={{
               position: "absolute",
               width: CANVAS.width,
-              height: CANVAS.height
-            }}>
+              height: CANVAS.height,
+            }}
+          >
             {edges.map((edge) => {
               const a = nodeById[edge.from];
               const b = nodeById[edge.to];
@@ -399,31 +469,62 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
               return (
                 <Group key={edge.id}>
                   {/* Async hops are dashed — "this one doesn't block" at a glance. */}
-                  <Path path={bezierPath(geometry)} color={EDGE_COLOR} style="stroke" strokeWidth={2}>
+                  <Path
+                    path={bezierPath(geometry)}
+                    color={EDGE_COLOR}
+                    style="stroke"
+                    strokeWidth={2}
+                  >
                     {edge.mode === "async" && <DashPathEffect intervals={[6, 4]} />}
                   </Path>
-                  <Path path={arrowheadPath(geometry)} color={EDGE_COLOR} />
+                  <Path
+                    path={arrowheadPath(geometry)}
+                    color={EDGE_COLOR}
+                  />
                 </Group>
               );
             })}
             {/* Free arrows and lines drawn on web: shown here, edited on web for now. */}
-            {nodes.filter((node) => node.type === "arrow").map((node) => {
-              const style = styleOf(node);
-              const color = colors[style.color];
-              const from = { x: node.x, y: node.y };
-              const to = { x: node.x2 ?? node.x, y: node.y2 ?? node.y };
-              return (
-                <Group key={node.id}>
-                  <Path path={`M ${from.x} ${from.y} L ${to.x} ${to.y}`} color={color} style="stroke" strokeWidth={2} strokeCap="round">
-                    {style.dashed && <DashPathEffect intervals={[7, 5]} />}
-                  </Path>
-                  {style.heads !== "none" && <Path path={trianglePath(headPoints(from, to))} color={color} />}
-                  {style.heads === "both" && <Path path={trianglePath(headPoints(to, from))} color={color} />}
-                </Group>
-              );
-            })}
+            {nodes
+              .filter((node) => node.type === "arrow")
+              .map((node) => {
+                const style = styleOf(node);
+                const color = colors[style.color];
+                const from = { x: node.x, y: node.y };
+                const to = { x: node.x2 ?? node.x, y: node.y2 ?? node.y };
+                return (
+                  <Group key={node.id}>
+                    <Path
+                      path={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
+                      color={color}
+                      style="stroke"
+                      strokeWidth={2}
+                      strokeCap="round"
+                    >
+                      {style.dashed && <DashPathEffect intervals={[7, 5]} />}
+                    </Path>
+                    {style.heads !== "none" && (
+                      <Path
+                        path={trianglePath(headPoints(from, to))}
+                        color={color}
+                      />
+                    )}
+                    {style.heads === "both" && (
+                      <Path
+                        path={trianglePath(headPoints(to, from))}
+                        color={color}
+                      />
+                    )}
+                  </Group>
+                );
+              })}
             {draft && (
-              <Path path={`M ${draft.x} ${draft.y} L ${draft.x2} ${draft.y2}`} color={colors.accent} style="stroke" strokeWidth={2}>
+              <Path
+                path={`M ${draft.x} ${draft.y} L ${draft.x2} ${draft.y2}`}
+                color={colors.accent}
+                style="stroke"
+                strokeWidth={2}
+              >
                 <DashPathEffect intervals={[6, 4]} />
               </Path>
             )}
@@ -437,75 +538,101 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
               />
             )}
             {pendingGeometry && (
-              <Path path={bezierPath(pendingGeometry)} color={colors.accent} style="stroke" strokeWidth={2}>
-                <DashPathEffect intervals={[10, 8]} phase={dashPhase} />
+              <Path
+                path={bezierPath(pendingGeometry)}
+                color={colors.accent}
+                style="stroke"
+                strokeWidth={2}
+              >
+                <DashPathEffect
+                  intervals={[10, 8]}
+                  phase={dashPhase}
+                />
               </Path>
             )}
           </Canvas>
 
-          {nodes.filter((node) => node.type !== "arrow").map((node) => (
-            <NodeView
-              key={node.id}
-              node={node}
-              canvasSize={CANVAS}
-              zoomScale={scale}
-              isConnectSource={connectFrom === node.id}
-              selected={selectedId === node.id}
-              onResize={onResizeNode}
-              onMove={onMoveNode}
-              onRemove={onRemoveNode}
-              onConnectTap={handleConnectTap}
-              onBodyTap={handleBodyTap}
-              onInspect={onInspectNode}
-              onConnectStart={(fromId) => setPending({ fromId, x: 0, y: 0 })}
-              onConnectMove={(x, y) => setPending((current) => (current ? { ...current, x, y } : current))}
-              onConnectEnd={handleConnectEnd}
-            />
-          ))}
-          {selectedArrow && (["start", "line", "end"] as const).map((part) => {
-            const p = pointsOf(selectedArrow);
-            const at = part === "start" ? { x: p.x, y: p.y } : part === "end" ? { x: p.x2, y: p.y2 } : { x: (p.x + p.x2) / 2, y: (p.y + p.y2) / 2 };
-            return (
-              <GestureDetector key={part} gesture={arrowHandle(part)}>
-                <View
-                  accessibilityElementsHidden
-                  importantForAccessibility="no"
-                  style={{
-                    position: "absolute",
-                    left: at.x - ARROW_HANDLE / 2,
-                    top: at.y - ARROW_HANDLE / 2,
-                    width: ARROW_HANDLE,
-                    height: ARROW_HANDLE,
-                    alignItems: "center",
-                    justifyContent: "center"
-                  }}
+          {nodes
+            .filter((node) => node.type !== "arrow")
+            .map((node) => (
+              <NodeView
+                key={node.id}
+                node={node}
+                canvasSize={CANVAS}
+                zoomScale={scale}
+                isConnectSource={connectFrom === node.id}
+                selected={selectedId === node.id}
+                onResize={onResizeNode}
+                onMove={onMoveNode}
+                onRemove={onRemoveNode}
+                onConnectTap={handleConnectTap}
+                onBodyTap={handleBodyTap}
+                onInspect={onInspectNode}
+                onConnectStart={(fromId) => setPending({ fromId, x: 0, y: 0 })}
+                onConnectMove={(x, y) => setPending((current) => (current ? { ...current, x, y } : current))}
+                onConnectEnd={handleConnectEnd}
+              />
+            ))}
+          {selectedArrow &&
+            (["start", "line", "end"] as const).map((part) => {
+              const p = pointsOf(selectedArrow);
+              const at =
+                part === "start"
+                  ? { x: p.x, y: p.y }
+                  : part === "end"
+                    ? { x: p.x2, y: p.y2 }
+                    : { x: (p.x + p.x2) / 2, y: (p.y + p.y2) / 2 };
+              return (
+                <GestureDetector
+                  key={part}
+                  gesture={arrowHandle(part)}
                 >
-                  <View style={{
-                      width: part === "line" ? 14 : 12,
-                      height: part === "line" ? 14 : 12,
-                      borderRadius: 7,
-                      borderWidth: 2,
-                      borderColor: colors.accent,
-                      backgroundColor: part === "line" ? colors.accent : colors.surface
-                    }} />
-                </View>
-              </GestureDetector>
-            );
-          })}
+                  <View
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                    style={{
+                      position: "absolute",
+                      left: at.x - ARROW_HANDLE / 2,
+                      top: at.y - ARROW_HANDLE / 2,
+                      width: ARROW_HANDLE,
+                      height: ARROW_HANDLE,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: part === "line" ? 14 : 12,
+                        height: part === "line" ? 14 : 12,
+                        borderRadius: 7,
+                        borderWidth: 2,
+                        borderColor: colors.accent,
+                        backgroundColor: part === "line" ? colors.accent : colors.surface,
+                      }}
+                    />
+                  </View>
+                </GestureDetector>
+              );
+            })}
         </Animated.View>
 
         {nodes.length === 0 && (
-          <View pointerEvents="none" style={{
+          <View
+            pointerEvents="none"
+            style={{
               flex: 1,
               alignItems: "center",
-              justifyContent: "center"
-            }}>
-            <Text style={{
+              justifyContent: "center",
+            }}
+          >
+            <Text
+              style={{
                 color: colors.textFaint,
                 fontSize: font.size.body,
                 textAlign: "center",
-                paddingHorizontal: 24
-              }}>
+                paddingHorizontal: 24,
+              }}
+            >
               Add components below, drag to arrange,{"\n"}tap a node's ● handle then a target to wire them up.
               {"\n"}Pinch to zoom · drag empty space to pan.
             </Text>
@@ -528,11 +655,13 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
               borderRadius: 20,
             }}
           >
-            <Text style={{
+            <Text
+              style={{
                 color: colors.textBright,
                 fontSize: font.size.small,
-                fontWeight: "600"
-              }}>
+                fontWeight: "600",
+              }}
+            >
               Tap a target to connect, tap elsewhere to cancel
             </Text>
           </View>
@@ -554,18 +683,28 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
             borderRadius: 20,
           }}
         >
-          <ZoomButton label="−" accessibilityLabel={t("board.zoomOut")} onPress={() => zoomBy(1 / ZOOM_STEP)} />
-          <Text style={{
+          <ZoomButton
+            label="−"
+            accessibilityLabel={t("board.zoomOut")}
+            onPress={() => zoomBy(1 / ZOOM_STEP)}
+          />
+          <Text
+            style={{
               minWidth: 44,
               textAlign: "center",
               color: colors.textDim,
               fontSize: font.size.small,
               fontWeight: "700",
-              fontVariant: ["tabular-nums"]
-            }}>
+              fontVariant: ["tabular-nums"],
+            }}
+          >
             {zoomPercent}%
           </Text>
-          <ZoomButton label="+" accessibilityLabel={t("board.zoomIn")} onPress={() => zoomBy(ZOOM_STEP)} />
+          <ZoomButton
+            label="+"
+            accessibilityLabel={t("board.zoomIn")}
+            onPress={() => zoomBy(ZOOM_STEP)}
+          />
           <TouchableOpacity
             onPress={fitAll}
             accessibilityRole="button"
@@ -576,17 +715,30 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
               alignItems: "center",
               gap: 5,
               paddingHorizontal: 10,
-              paddingVertical: 6
+              paddingVertical: 6,
             }}
           >
-            <BrandIcon name="fit" color={colors.textDim} size={16} />
+            <BrandIcon
+              name="fit"
+              color={colors.textDim}
+              size={16}
+            />
           </TouchableOpacity>
           {onZen && (
-            <TouchableOpacity onPress={onZen} accessibilityRole="button" accessibilityLabel={t("board.zen")} style={{
+            <TouchableOpacity
+              onPress={onZen}
+              accessibilityRole="button"
+              accessibilityLabel={t("board.zen")}
+              style={{
                 paddingHorizontal: 10,
-                paddingVertical: 6
-              }}>
-              <BrandIcon name="zen" color={colors.textDim} size={16} />
+                paddingVertical: 6,
+              }}
+            >
+              <BrandIcon
+                name="zen"
+                color={colors.textDim}
+                size={16}
+              />
             </TouchableOpacity>
           )}
         </View>
@@ -595,7 +747,15 @@ export function BoardCanvas({ nodes, edges, onMoveNode, onRemoveNode, onAddEdge,
   );
 }
 
-function ZoomButton({ label, accessibilityLabel, onPress }: { label: string; accessibilityLabel: string; onPress: () => void }) {
+function ZoomButton({
+  label,
+  accessibilityLabel,
+  onPress,
+}: {
+  label: string;
+  accessibilityLabel: string;
+  onPress: () => void;
+}) {
   const { colors } = useTheme();
   return (
     <TouchableOpacity
@@ -607,14 +767,18 @@ function ZoomButton({ label, accessibilityLabel, onPress }: { label: string; acc
         width: 32,
         height: 30,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
       }}
     >
-      <Text style={{
+      <Text
+        style={{
           color: colors.textBright,
           fontSize: font.size.titleLg,
-          fontWeight: "600"
-        }}>{label}</Text>
+          fontWeight: "600",
+        }}
+      >
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }

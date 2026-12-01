@@ -17,23 +17,42 @@ export type ContactActions = {
 };
 
 // A fixed-size summary of one contact (rule 8): details, retros and forms open in the focused view.
-export function ContactCard({ contact, error, onOpen, ...actions }: ContactActions & { contact: Contact; error?: string | null; onOpen: () => void }) {
+export function ContactCard({
+  contact,
+  error,
+  onOpen,
+  ...actions
+}: ContactActions & { contact: Contact; error?: string | null; onOpen: () => void }) {
   const retros = contact.retros?.length ?? 0;
   const hasPlan = contact.status === "Interviewing" && contact.postingTechs.length > 0;
   return (
-    <ContactPanel due={isDue(contact)} className={hover.hoverCard}>
-      <ContactSummary contact={contact} error={error} onOpen={onOpen} {...actions} />
-      <div style={{
+    <ContactPanel
+      due={isDue(contact)}
+      className={hover.hoverCard}
+    >
+      <ContactSummary
+        contact={contact}
+        error={error}
+        onOpen={onOpen}
+        {...actions}
+      />
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: 12,
           marginTop: 12,
           fontSize: font.size.small,
-          color: colors.textFaint
-        }}>
+          color: colors.textFaint,
+        }}
+      >
         {hasPlan && <span>{t("quest.hasPrepPlan")}</span>}
         {retros > 0 && <span>{t("contacts.retros", { count: retros })}</span>}
-        <button type="button" onClick={onOpen} style={linkButton}>
+        <button
+          type="button"
+          onClick={onOpen}
+          style={linkButton}
+        >
           {t("quest.open")} →
         </button>
       </div>
@@ -42,94 +61,156 @@ export function ContactCard({ contact, error, onOpen, ...actions }: ContactActio
 }
 
 // Header, actions, note and follow-up reminder: shared by the card and the focused view.
-export function ContactSummary({ contact: c, error, onOpen, onAdvance, onRetro, onEdit, onDelete, onClearAction }: ContactActions & { contact: Contact; error?: string | null; onOpen?: () => void }) {
+export function ContactSummary({
+  contact: c,
+  error,
+  onOpen,
+  onAdvance,
+  onRetro,
+  onEdit,
+  onDelete,
+  onClearAction,
+}: ContactActions & { contact: Contact; error?: string | null; onOpen?: () => void }) {
   const status = STATUS_STYLES[c.status] ?? STATUS_STYLES.Contacted ?? { color: "", bg: "" };
   const nextStatus = STATUSES[STATUSES.indexOf(c.status) + 1];
   const due = isDue(c);
 
   return (
     <>
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: 10,
           marginBottom: 8,
-          flexWrap: "wrap"
-        }}>
-        <span style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <span
+          style={{
             padding: "3px 10px",
             background: status.bg,
             borderRadius: 999,
             color: status.color,
             fontSize: font.size.label,
             fontWeight: 700,
-            letterSpacing: "0.04em"
-          }}>
+            letterSpacing: "0.04em",
+          }}
+        >
           {t(`enum.status.${c.status}` as Parameters<typeof t>[0]).toUpperCase()}
         </span>
-        {c.date && <span style={{
-            fontSize: font.size.label,
-            color: colors.textFaint
-          }}>{c.date}</span>}
-        <div style={{
+        {c.date && (
+          <span
+            style={{
+              fontSize: font.size.label,
+              color: colors.textFaint,
+            }}
+          >
+            {c.date}
+          </span>
+        )}
+        <div
+          style={{
             marginLeft: "auto",
             display: "flex",
             gap: 6,
-            flexWrap: "wrap"
-          }}>
+            flexWrap: "wrap",
+          }}
+        >
           {nextStatus && (
-            <ActionButton onClick={onAdvance} color={STATUS_STYLES[nextStatus]?.color ?? ""}>
+            <ActionButton
+              onClick={onAdvance}
+              color={STATUS_STYLES[nextStatus]?.color ?? ""}
+            >
               → {t(`enum.status.${nextStatus}` as Parameters<typeof t>[0])}
             </ActionButton>
           )}
-          <ActionButton onClick={onRetro} color={colors.accentBright}>{t("contacts.addRetro")}</ActionButton>
-          <ActionButton onClick={onEdit} color={colors.textDim}>{t("common.edit")}</ActionButton>
-          <ActionButton onClick={onDelete} color={colors.danger}>{t("common.delete")}</ActionButton>
+          <ActionButton
+            onClick={onRetro}
+            color={colors.accentBright}
+          >
+            {t("contacts.addRetro")}
+          </ActionButton>
+          <ActionButton
+            onClick={onEdit}
+            color={colors.textDim}
+          >
+            {t("common.edit")}
+          </ActionButton>
+          <ActionButton
+            onClick={onDelete}
+            color={colors.danger}
+          >
+            {t("common.delete")}
+          </ActionButton>
         </div>
       </div>
 
       {onOpen ? (
-        <button type="button" onClick={onOpen} style={{
+        <button
+          type="button"
+          onClick={onOpen}
+          style={{
             ...linkButton,
             display: "block",
             textDecoration: "none",
             color: colors.textBright,
             fontSize: font.size.bodyLg,
             fontWeight: 700,
-            marginBottom: 4
-          }}>
+            marginBottom: 4,
+          }}
+        >
           {c.name}
         </button>
       ) : (
-        <h2 style={{
+        <h2
+          style={{
             margin: "0 0 4px",
             fontSize: font.size.title,
             fontWeight: 800,
-            color: colors.textBright
-          }}>{c.name}</h2>
+            color: colors.textBright,
+          }}
+        >
+          {c.name}
+        </h2>
       )}
 
       {c.role && (
-        <div style={{
+        <div
+          style={{
             fontSize: font.size.body,
             color: colors.text,
-            marginBottom: 4
-          }}>
+            marginBottom: 4,
+          }}
+        >
           {c.link ? (
-            <a href={c.link} target="_blank" rel="noreferrer" style={{
+            <a
+              href={c.link}
+              target="_blank"
+              rel="noreferrer"
+              style={{
                 color: colors.accentBright,
-                textDecoration: "none"
-              }}>{c.role} ↗</a>
+                textDecoration: "none",
+              }}
+            >
+              {c.role} ↗
+            </a>
           ) : (
             c.role
           )}
         </div>
       )}
 
-      {c.note && <div style={{
-          fontSize: font.size.body,
-          color: colors.textDim
-        }}>{c.note}</div>}
+      {c.note && (
+        <div
+          style={{
+            fontSize: font.size.body,
+            color: colors.textDim,
+          }}
+        >
+          {c.note}
+        </div>
+      )}
 
       {c.nextAction && (
         // Informative box: the one place a light, coloured edge is allowed (rule 22).
@@ -147,7 +228,11 @@ export function ContactSummary({ contact: c, error, onOpen, onAdvance, onRetro, 
             color: due ? colors.dangerBright : colors.warningBright,
           }}
         >
-          <BrandIcon name={due ? "warning" : "calendar"} color={due ? colors.dangerBright : colors.warningBright} size={15} />
+          <BrandIcon
+            name={due ? "warning" : "calendar"}
+            color={due ? colors.dangerBright : colors.warningBright}
+            size={15}
+          />
           <span style={{ flex: 1 }}>
             {due && <span style={{ fontWeight: 600 }}>{t("contacts.due")} · </span>}
             {c.nextAction}
@@ -198,6 +283,13 @@ export function ContactPanel({ due, className, children }: { due: boolean; class
 }
 
 const linkButton = {
-  background: "transparent", border: "none", padding: 0, textAlign: "left" as const,
-  color: colors.accentBright, fontSize: font.size.small, fontWeight: 600, cursor: "pointer", textDecoration: "underline",
+  background: "transparent",
+  border: "none",
+  padding: 0,
+  textAlign: "left" as const,
+  color: colors.accentBright,
+  fontSize: font.size.small,
+  fontWeight: 600,
+  cursor: "pointer",
+  textDecoration: "underline",
 };

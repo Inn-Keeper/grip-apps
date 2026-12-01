@@ -3,7 +3,10 @@ import test from "node:test";
 import { anchorGradingStatus, gradingRefreshInterval } from "./gradingAvailability.js";
 
 test("provider retry duration becomes a deadline once, independent of later edits", () => {
-  const status = anchorGradingStatus({ grading: "unavailable", code: "provider_quota_exhausted", retry_after: 60 }, 1000);
+  const status = anchorGradingStatus(
+    { grading: "unavailable", code: "provider_quota_exhausted", retry_after: 60 },
+    1000,
+  );
   assert.equal(status.retryAt, 61000);
   assert.equal(gradingRefreshInterval(status, 60000), 1000);
   assert.equal(status.retryAt, 61000);

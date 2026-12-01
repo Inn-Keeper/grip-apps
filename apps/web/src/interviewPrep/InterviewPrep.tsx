@@ -3,7 +3,15 @@ import { techLinks } from "@grip/core/techLinks";
 import { recentStruggledTechs } from "@grip/core/contacts";
 import { PERFECT_QUIZ_BONUS, rankForXp } from "@grip/core/gamification";
 import { selectCategoryDrillTechs, selectDrillTechs, shuffle, shuffleOptions } from "@grip/core/quiz";
-import { advanceDrill, answerDrill, loadDrill, profileCategories, readinessFor, startDrillState, selectedCategory } from "@grip/core/drillSession";
+import {
+  advanceDrill,
+  answerDrill,
+  loadDrill,
+  profileCategories,
+  readinessFor,
+  startDrillState,
+  selectedCategory,
+} from "@grip/core/drillSession";
 import { difficultyByKey } from "@grip/core/difficulty";
 import { t } from "@grip/core/i18n";
 import type { NextUpKind } from "@grip/core/nextUp";
@@ -137,7 +145,13 @@ export default function InterviewPrep({ onOpenSetup }: { onOpenSetup?: () => voi
     profileCategory: githubCategory,
     goalsCategory,
     displayCategories,
-  } = profileCategories({ githubTechs, favoriteTechs, goalTechs: profile?.goalTechs ?? [], cvTechs: profile?.cvTechs ?? [], color: colors.accentBright });
+  } = profileCategories({
+    githubTechs,
+    favoriteTechs,
+    goalTechs: profile?.goalTechs ?? [],
+    cvTechs: profile?.cvTechs ?? [],
+    color: colors.accentBright,
+  });
 
   const filtered = search.trim()
     ? allItems.filter(
@@ -291,7 +305,6 @@ export default function InterviewPrep({ onOpenSetup }: { onOpenSetup?: () => voi
     setDrill(next);
   };
 
-
   const showAll = () => {
     endPrepFocus();
     setFocus(null);
@@ -316,7 +329,15 @@ export default function InterviewPrep({ onOpenSetup }: { onOpenSetup?: () => voi
     />
   );
 
-  if (focus && !drill) return <PrepFocus focus={focus} onShowAll={showAll}>{nextUp}</PrepFocus>;
+  if (focus && !drill)
+    return (
+      <PrepFocus
+        focus={focus}
+        onShowAll={showAll}
+      >
+        {nextUp}
+      </PrepFocus>
+    );
 
   return (
     <WorkspaceLayout

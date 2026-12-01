@@ -34,8 +34,7 @@ const COMMERCE = [
     id: "catalog",
     category: "Commerce",
     name: "Read-heavy product catalog",
-    brief:
-      "Millions of reads, few writes. Serve product pages fast and cheap worldwide without melting the database.",
+    brief: "Millions of reads, few writes. Serve product pages fast and cheap worldwide without melting the database.",
     checks: [
       node(["client"], "A client browses the catalog", 5),
       node(["cdn"], "A CDN exists for static assets", 10),
@@ -74,7 +73,8 @@ const COMMERCE = [
     ],
     warnings: [
       {
-        when: ({ hasNode, hasEdge }) => hasNode(["service"]) && hasEdge(["service"], ["sql", "nosql"]) && !hasNode(["queue"]),
+        when: ({ hasNode, hasEdge }) =>
+          hasNode(["service"]) && hasEdge(["service"], ["sql", "nosql"]) && !hasNode(["queue"]),
         text: "Synchronous writes straight to the database. At 100× load this is where it falls over. Buffer through a queue.",
       },
     ],
@@ -120,8 +120,7 @@ const COMMERCE = [
     id: "search-suggest",
     category: "Commerce",
     name: "Search autocomplete",
-    brief:
-      "Sub-50ms prefix suggestions on every keystroke. The database can't be allowed to see this traffic.",
+    brief: "Sub-50ms prefix suggestions on every keystroke. The database can't be allowed to see this traffic.",
     checks: [
       node(["client"], "A client types in the search box", 5),
       edge(["client"], ["gateway", "lb"], "Keystroke traffic is load-balanced", 10),
@@ -237,11 +236,21 @@ const FINTECH = [
       "Design checkout payment processing: accept a payment, call the provider, survive retries and webhooks, and keep records consistent. Card data must never touch your own database.",
     checks: [
       node(["client"], "A client initiates checkout", 5),
-      edge(["client"], ["gateway", "lb"], "Traffic enters through a gateway or load balancer. Clients never hit services directly", 10),
+      edge(
+        ["client"],
+        ["gateway", "lb"],
+        "Traffic enters through a gateway or load balancer. Clients never hit services directly",
+        10,
+      ),
       node(["auth"], "Authentication sits in front of money movement", 10),
       edge(["gateway", "lb", "auth"], ["service"], "Requests are routed to a payment service", 10),
       edge(["service"], ["psp"], "The service calls the payment provider. Your servers own that integration", 15),
-      edge(["psp"], ["service", "worker", "queue"], "A webhook path back from the provider for async confirmations and disputes", 15),
+      edge(
+        ["psp"],
+        ["service", "worker", "queue"],
+        "A webhook path back from the provider for async confirmations and disputes",
+        15,
+      ),
       node(["queue"], "A queue decouples confirmation and reconciliation work", 10),
       biEdge(["queue"], ["worker"], "Workers consume from the queue", 10),
       edge(["service", "worker"], ["sql", "nosql"], "Payment state is persisted durably", 10),
@@ -415,8 +424,7 @@ const FINTECH = [
     id: "spend-insights",
     category: "Fintech",
     name: "Spending insights",
-    brief:
-      "Monthly spending breakdowns computed from millions of transactions: offline aggregation, instant reads.",
+    brief: "Monthly spending breakdowns computed from millions of transactions: offline aggregation, instant reads.",
     checks: [
       node(["client"], "Users open their insights tab", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -462,8 +470,7 @@ const SOCIAL = [
     id: "follower-graph",
     category: "Social",
     name: "Follower graph reads",
-    brief:
-      "\"Who follows whom\" is read on every profile and feed render. Reads outnumber writes 1000:1.",
+    brief: '"Who follows whom" is read on every profile and feed render. Reads outnumber writes 1000:1.',
     checks: [
       node(["client"], "Every render asks the graph", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -499,8 +506,7 @@ const SOCIAL = [
     id: "profile-pages",
     category: "Social",
     name: "Public profile pages",
-    brief:
-      "Public profiles get scraped, embedded, and hot-linked. Avatars and bios should be globally fast and cheap.",
+    brief: "Public profiles get scraped, embedded, and hot-linked. Avatars and bios should be globally fast and cheap.",
     checks: [
       node(["client"], "Anyone loads a profile", 5),
       node(["cdn"], "Avatars and static assets sit on a CDN", 15),
@@ -536,8 +542,7 @@ const SOCIAL = [
     id: "comments",
     category: "Social",
     name: "Comment threads",
-    brief:
-      "Deep threads under viral posts: heavy reads, moderate writes, and pagination that can't melt the database.",
+    brief: "Deep threads under viral posts: heavy reads, moderate writes, and pagination that can't melt the database.",
     checks: [
       node(["client"], "Clients read and write comments", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -554,8 +559,7 @@ const SOCIAL = [
     id: "reactions",
     category: "Social",
     name: "Reaction counters",
-    brief:
-      "Millions of likes per minute on hot content. Counts can lag a few seconds but must not lose increments.",
+    brief: "Millions of likes per minute on hot content. Counts can lag a few seconds but must not lose increments.",
     checks: [
       node(["client"], "Clients tap reactions", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -590,8 +594,7 @@ const SOCIAL = [
     id: "media-tagging",
     category: "Social",
     name: "Photo tagging pipeline",
-    brief:
-      "Uploaded photos get faces and objects tagged by ML within a minute, entirely off the upload path.",
+    brief: "Uploaded photos get faces and objects tagged by ML within a minute, entirely off the upload path.",
     checks: [
       node(["client"], "Users upload photos", 5),
       edge(["client"], ["gateway", "lb"], "Uploads enter through a managed edge", 10),
@@ -609,8 +612,7 @@ const SOCIAL = [
     id: "people-search",
     category: "Social",
     name: "People search",
-    brief:
-      "Find-a-user by name with typo tolerance; the index lags profile edits by seconds at most.",
+    brief: "Find-a-user by name with typo tolerance; the index lags profile edits by seconds at most.",
     checks: [
       node(["client"], "Clients search for people", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -631,8 +633,7 @@ const REALTIME = [
     id: "chat",
     category: "Realtime",
     name: "Realtime chat delivery",
-    brief:
-      "1-on-1 and group messages with per-conversation ordering, offline catch-up, and delivery receipts.",
+    brief: "1-on-1 and group messages with per-conversation ordering, offline catch-up, and delivery receipts.",
     checks: [
       node(["client"], "Clients hold open connections", 5),
       edge(["client"], ["gateway"], "Persistent connections terminate at an edge gateway", 15),
@@ -735,8 +736,7 @@ const REALTIME = [
     id: "push-gateway",
     category: "Realtime",
     name: "Mobile push pipeline",
-    brief:
-      "Server events become APNs/FCM pushes. Provider rate limits and retries are your problem, not the callers'.",
+    brief: "Server events become APNs/FCM pushes. Provider rate limits and retries are your problem, not the callers'.",
     checks: [
       node(["client"], "Devices receive pushes", 5),
       edge(["client"], ["gateway", "lb"], "Registration traffic enters at the edge", 10),
@@ -754,8 +754,7 @@ const REALTIME = [
     id: "support-chat",
     category: "Realtime",
     name: "Support live chat",
-    brief:
-      "Customers queue for the next free agent; transcripts persist; abandonment is watched closely.",
+    brief: "Customers queue for the next free agent; transcripts persist; abandonment is watched closely.",
     checks: [
       node(["client"], "Customers and agents connect", 5),
       edge(["client"], ["gateway"], "Connections terminate at an edge gateway", 10),
@@ -815,8 +814,7 @@ const REALTIME = [
     id: "courier-stream",
     category: "Realtime",
     name: "Courier location stream",
-    brief:
-      "Courier apps ping GPS every 3 seconds; customers watch the dot move. Ingest must absorb rush hour.",
+    brief: "Courier apps ping GPS every 3 seconds; customers watch the dot move. Ingest must absorb rush hour.",
     checks: [
       node(["client"], "Couriers ping, customers watch", 5),
       edge(["client"], ["gateway", "lb"], "Pings enter through a managed edge", 10),
@@ -862,8 +860,7 @@ const CONTENT = [
     id: "video-playback",
     category: "Content & Media",
     name: "Premium video playback",
-    brief:
-      "Premium video: segments must be cheap to serve worldwide but playable only by entitled viewers.",
+    brief: "Premium video: segments must be cheap to serve worldwide but playable only by entitled viewers.",
     checks: [
       node(["client"], "Viewers stream video", 5),
       node(["cdn"], "Segments live on a CDN", 20),
@@ -880,8 +877,7 @@ const CONTENT = [
     id: "image-resize",
     category: "Content & Media",
     name: "Image resizing service",
-    brief:
-      "Every device wants a different size. Resize once, cache forever, serve from the edge.",
+    brief: "Every device wants a different size. Resize once, cache forever, serve from the edge.",
     checks: [
       node(["client"], "Clients request sized images", 5),
       node(["cdn"], "Variants are served from the edge", 15),
@@ -898,8 +894,7 @@ const CONTENT = [
     id: "podcast-feeds",
     category: "Content & Media",
     name: "Podcast feed delivery",
-    brief:
-      "RSS feeds polled relentlessly by apps; audio files are large and static. Origin should barely notice.",
+    brief: "RSS feeds polled relentlessly by apps; audio files are large and static. Origin should barely notice.",
     checks: [
       node(["client"], "Podcast apps poll feeds", 5),
       node(["cdn"], "Audio and feeds are served from the edge", 20),
@@ -934,8 +929,7 @@ const CONTENT = [
     id: "blog-platform",
     category: "Content & Media",
     name: "Multi-author blog",
-    brief:
-      "Classic read-heavy publishing: a post goes viral, the site stays up, the bill stays flat.",
+    brief: "Classic read-heavy publishing: a post goes viral, the site stays up, the bill stays flat.",
     checks: [
       node(["client"], "Readers load posts", 5),
       node(["cdn"], "Static assets ship from the edge", 15),
@@ -972,8 +966,7 @@ const CONTENT = [
     id: "ugc-gallery",
     category: "Content & Media",
     name: "UGC photo gallery",
-    brief:
-      "Public uploads with screening before visibility, thumbnails for every device, delivery from the edge.",
+    brief: "Public uploads with screening before visibility, thumbnails for every device, delivery from the edge.",
     checks: [
       node(["client"], "Users upload and browse", 5),
       edge(["client"], ["gateway", "lb"], "Uploads enter through a managed edge", 10),
@@ -991,8 +984,7 @@ const CONTENT = [
     id: "subtitles",
     category: "Content & Media",
     name: "Subtitle generation",
-    brief:
-      "Speech-to-text for every uploaded video, in 30+ languages, hours of audio per minute of wall clock.",
+    brief: "Speech-to-text for every uploaded video, in 30+ languages, hours of audio per minute of wall clock.",
     checks: [
       node(["client"], "Creators upload videos", 5),
       edge(["client"], ["gateway", "lb"], "Uploads enter through a managed edge", 10),
@@ -1009,8 +1001,7 @@ const CONTENT = [
     id: "downloads",
     category: "Content & Media",
     name: "Software download center",
-    brief:
-      "Multi-GB installers, release-day spikes, and signed URLs so leeches can't hotlink.",
+    brief: "Multi-GB installers, release-day spikes, and signed URLs so leeches can't hotlink.",
     checks: [
       node(["client"], "Users download releases", 5),
       node(["cdn"], "Binaries ship from the edge", 20),
@@ -1134,8 +1125,7 @@ const DATA = [
     id: "clickstream",
     category: "Data & Analytics",
     name: "Clickstream ingestion",
-    brief:
-      "Every page view and tap from every user, ingested without back-pressure on the apps emitting them.",
+    brief: "Every page view and tap from every user, ingested without back-pressure on the apps emitting them.",
     checks: [
       node(["client"], "Apps emit events", 5),
       edge(["client"], ["gateway", "lb"], "Events enter through a managed edge", 15),
@@ -1169,8 +1159,7 @@ const DATA = [
     id: "metrics-dash",
     category: "Data & Analytics",
     name: "Metrics dashboard",
-    brief:
-      "Engineers stare at dashboards all day; queries aggregate millions of points but the same charts repeat.",
+    brief: "Engineers stare at dashboards all day; queries aggregate millions of points but the same charts repeat.",
     checks: [
       node(["client"], "Engineers load dashboards", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -1205,8 +1194,7 @@ const DATA = [
     id: "recs-precompute",
     category: "Data & Analytics",
     name: "Recommendation pipeline",
-    brief:
-      "Models retrain nightly; serving must be a dumb, fast lookup.",
+    brief: "Models retrain nightly; serving must be a dumb, fast lookup.",
     checks: [
       node(["client"], "Apps request recommendations", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -1224,8 +1212,7 @@ const DATA = [
     id: "search-indexing",
     category: "Data & Analytics",
     name: "Search index pipeline",
-    brief:
-      "Catalog edits appear in search within seconds. Reindexing the world happens without downtime.",
+    brief: "Catalog edits appear in search within seconds. Reindexing the world happens without downtime.",
     checks: [
       node(["client"], "Users search the catalog", 5),
       edge(["client"], ["gateway", "lb"], "Search traffic is load-balanced", 10),
@@ -1242,8 +1229,7 @@ const DATA = [
     id: "gdpr-wipe",
     category: "Data & Analytics",
     name: "GDPR deletion pipeline",
-    brief:
-      "A deletion request must reach every store within 30 days, with proof. Partial completion is a lawsuit.",
+    brief: "A deletion request must reach every store within 30 days, with proof. Partial completion is a lawsuit.",
     checks: [
       node(["client"], "Users request deletion", 5),
       edge(["client"], ["gateway", "lb"], "Requests enter through a managed edge", 10),
@@ -1261,8 +1247,7 @@ const DATA = [
     id: "nightly-reports",
     category: "Data & Analytics",
     name: "Nightly reporting",
-    brief:
-      "Heavy aggregation runs at 2am; results are ready before the first coffee. Failures page someone.",
+    brief: "Heavy aggregation runs at 2am; results are ready before the first coffee. Failures page someone.",
     checks: [
       node(["queue"], "The job graph is orchestrated through a queue", 15),
       biEdge(["queue"], ["worker"], "Batch workers consume jobs", 10),
@@ -1279,8 +1264,7 @@ const DATA = [
     id: "anomaly-detect",
     category: "Data & Analytics",
     name: "Anomaly alerting",
-    brief:
-      "Streaming metrics watched for spikes; alert within a minute, don't cry wolf.",
+    brief: "Streaming metrics watched for spikes; alert within a minute, don't cry wolf.",
     checks: [
       node(["client"], "Systems emit metrics", 5),
       edge(["client"], ["gateway", "lb"], "Metrics enter through a managed edge", 5),
@@ -1320,8 +1304,7 @@ const INFRA = [
     id: "url-shortener",
     category: "Infrastructure",
     name: "URL shortener at scale",
-    brief:
-      "Billions of redirects, 100:1 read-to-write, p99 under 20ms. A mapping never changes once created.",
+    brief: "Billions of redirects, 100:1 read-to-write, p99 under 20ms. A mapping never changes once created.",
     checks: [
       node(["client"], "Clients follow short links", 5),
       edge(["client"], ["cdn", "lb", "gateway"], "Redirects are absorbed at the edge", 10),
@@ -1343,8 +1326,7 @@ const INFRA = [
     id: "rate-limited-api",
     category: "Infrastructure",
     name: "Rate-limited public API",
-    brief:
-      "A public API with per-key quotas enforced before requests ever reach your services.",
+    brief: "A public API with per-key quotas enforced before requests ever reach your services.",
     checks: [
       node(["client"], "Third parties call the API", 5),
       node(["gateway"], "A gateway fronts everything", 20),
@@ -1361,8 +1343,7 @@ const INFRA = [
     id: "api-keys",
     category: "Infrastructure",
     name: "API key management",
-    brief:
-      "Issue, rotate, and validate keys. Validation happens on every request; issuance is rare.",
+    brief: "Issue, rotate, and validate keys. Validation happens on every request; issuance is rare.",
     checks: [
       node(["client"], "Every API call presents a key", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through the edge", 10),
@@ -1379,8 +1360,7 @@ const INFRA = [
     id: "webhook-ingest",
     category: "Infrastructure",
     name: "Webhook ingestion",
-    brief:
-      "Partners fire webhooks in unpredictable bursts and expect a fast 2xx. Process later, never lose one.",
+    brief: "Partners fire webhooks in unpredictable bursts and expect a fast 2xx. Process later, never lose one.",
     checks: [
       node(["client"], "Partners fire webhooks", 5),
       edge(["client"], ["gateway", "lb"], "Webhooks enter through a managed edge", 15),
@@ -1402,8 +1382,7 @@ const INFRA = [
     id: "feature-flags",
     category: "Infrastructure",
     name: "Feature flag service",
-    brief:
-      "Every request everywhere asks \"is this flag on?\". Reads must be near-free; changes propagate in seconds.",
+    brief: 'Every request everywhere asks "is this flag on?". Reads must be near-free; changes propagate in seconds.',
     checks: [
       node(["client"], "Every surface evaluates flags", 5),
       edge(["client"], ["gateway", "lb"], "Flag traffic is load-balanced", 10),
@@ -1438,8 +1417,7 @@ const INFRA = [
     id: "session-store",
     category: "Infrastructure",
     name: "Stateless app sessions",
-    brief:
-      "Any instance can serve any user mid-session; deploys and instance death must not log anyone out.",
+    brief: "Any instance can serve any user mid-session; deploys and instance death must not log anyone out.",
     checks: [
       node(["client"], "Users carry sessions across requests", 5),
       edge(["client"], ["lb", "gateway"], "Requests spread across instances", 15),
@@ -1455,8 +1433,7 @@ const INFRA = [
     id: "status-page",
     category: "Infrastructure",
     name: "Public status page",
-    brief:
-      "When production burns, everyone loads this page at once. It must not share production's fate.",
+    brief: "When production burns, everyone loads this page at once. It must not share production's fate.",
     checks: [
       node(["client"], "Everyone checks at the same time", 5),
       node(["cdn"], "The page itself is static, on a CDN", 25),
@@ -1471,8 +1448,7 @@ const INFRA = [
     id: "file-transfer",
     category: "Infrastructure",
     name: "Resumable file transfer",
-    brief:
-      "Multi-GB uploads over flaky connections: chunked, resumable, and virus-scanned before anyone can download.",
+    brief: "Multi-GB uploads over flaky connections: chunked, resumable, and virus-scanned before anyone can download.",
     checks: [
       node(["client"], "Users upload and download files", 5),
       edge(["client"], ["gateway", "lb"], "Chunks enter through a managed edge", 10),
@@ -1491,8 +1467,7 @@ const INFRA = [
     id: "tenant-gateway",
     category: "Infrastructure",
     name: "Multi-tenant API gateway",
-    brief:
-      "Hundreds of tenants share one platform; one tenant's burst must not become everyone's outage.",
+    brief: "Hundreds of tenants share one platform; one tenant's burst must not become everyone's outage.",
     checks: [
       node(["client"], "Tenants call with their own keys", 5),
       node(["gateway"], "A gateway enforces per-tenant policy", 20),
@@ -1512,8 +1487,7 @@ const MOBILITY = [
     id: "ride-dispatch",
     category: "Mobility & Logistics",
     name: "Ride dispatch",
-    brief:
-      "Match riders to nearby drivers in seconds, under city-wide surge, without double-assigning a driver.",
+    brief: "Match riders to nearby drivers in seconds, under city-wide surge, without double-assigning a driver.",
     checks: [
       node(["client"], "Riders request, drivers accept", 5),
       edge(["client"], ["gateway", "lb"], "Requests enter through a managed edge", 10),
@@ -1549,8 +1523,7 @@ const MOBILITY = [
     id: "fleet-telemetry",
     category: "Mobility & Logistics",
     name: "Fleet telemetry ingest",
-    brief:
-      "Ten thousand vehicles report every few seconds. Ingest is relentless; queries are rare but heavy.",
+    brief: "Ten thousand vehicles report every few seconds. Ingest is relentless; queries are rare but heavy.",
     checks: [
       node(["client"], "Vehicles stream telemetry", 5),
       edge(["client"], ["gateway", "lb"], "Telemetry enters through a managed edge", 10),
@@ -1567,8 +1540,7 @@ const MOBILITY = [
     id: "eta-service",
     category: "Mobility & Logistics",
     name: "ETA computation",
-    brief:
-      "ETAs are expensive to compute and requested constantly; the same route segments repeat all day.",
+    brief: "ETAs are expensive to compute and requested constantly; the same route segments repeat all day.",
     checks: [
       node(["client"], "Every screen shows an ETA", 5),
       edge(["client"], ["gateway", "lb"], "Traffic is load-balanced", 10),
@@ -1585,8 +1557,7 @@ const MOBILITY = [
     id: "surge-pricing",
     category: "Mobility & Logistics",
     name: "Surge pricing",
-    brief:
-      "Demand signals stream in; multipliers update per zone every few seconds and are read on every fare quote.",
+    brief: "Demand signals stream in; multipliers update per zone every few seconds and are read on every fare quote.",
     checks: [
       node(["client"], "Every quote reads the multiplier", 5),
       edge(["client"], ["gateway", "lb"], "Quote traffic is load-balanced", 10),
@@ -1604,8 +1575,7 @@ const MOBILITY = [
     id: "slot-booking",
     category: "Mobility & Logistics",
     name: "Delivery slot booking",
-    brief:
-      "Limited delivery slots per neighborhood; everyone books Sunday evening. No overbooking, fair ordering.",
+    brief: "Limited delivery slots per neighborhood; everyone books Sunday evening. No overbooking, fair ordering.",
     checks: [
       node(["client"], "Customers book delivery slots", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -1639,8 +1609,7 @@ const MOBILITY = [
     id: "driver-onboarding",
     category: "Mobility & Logistics",
     name: "Driver onboarding",
-    brief:
-      "License checks, background checks, vehicle photos: a multi-day pipeline with humans in the loop.",
+    brief: "License checks, background checks, vehicle photos: a multi-day pipeline with humans in the loop.",
     checks: [
       node(["client"], "Applicants upload documents", 5),
       edge(["client"], ["gateway", "lb"], "Uploads enter through a managed edge", 10),
@@ -1658,8 +1627,7 @@ const MOBILITY = [
     id: "geofence-alerts",
     category: "Mobility & Logistics",
     name: "Geofence alerts",
-    brief:
-      "\"Your driver is nearby\": location events tested against thousands of fences, notifications within seconds.",
+    brief: '"Your driver is nearby": location events tested against thousands of fences, notifications within seconds.',
     checks: [
       node(["client"], "Drivers emit locations, customers get alerts", 5),
       edge(["client"], ["gateway", "lb"], "Locations enter through a managed edge", 10),
@@ -1677,8 +1645,7 @@ const MOBILITY = [
     id: "warehouse-scans",
     category: "Mobility & Logistics",
     name: "Warehouse scan bursts",
-    brief:
-      "Shift start floods the system with barcode scans. Each adjusts inventory exactly once, in order per SKU.",
+    brief: "Shift start floods the system with barcode scans. Each adjusts inventory exactly once, in order per SKU.",
     checks: [
       node(["client"], "Scanners fire at shift start", 5),
       edge(["client"], ["gateway", "lb"], "Scans enter through a managed edge", 10),
@@ -1716,8 +1683,7 @@ const GAMING = [
     id: "matchmaking",
     category: "Gaming",
     name: "Skill matchmaking",
-    brief:
-      "Players wait in a pool while the system finds fair matches. Wait time and fairness trade off in real time.",
+    brief: "Players wait in a pool while the system finds fair matches. Wait time and fairness trade off in real time.",
     checks: [
       node(["client"], "Players queue for matches", 5),
       edge(["client"], ["gateway"], "Connections terminate at an edge gateway", 10),
@@ -1753,8 +1719,7 @@ const GAMING = [
     id: "daily-rewards",
     category: "Gaming",
     name: "Daily reward claims",
-    brief:
-      "Reset at midnight; everyone claims at 00:00:01. Exactly one reward per player per day.",
+    brief: "Reset at midnight; everyone claims at 00:00:01. Exactly one reward per player per day.",
     checks: [
       node(["client"], "Players claim at midnight", 5),
       edge(["client"], ["gateway", "lb"], "The claim spike enters at the edge", 10),
@@ -1791,8 +1756,7 @@ const GAMING = [
     id: "anti-cheat",
     category: "Gaming",
     name: "Anti-cheat pipeline",
-    brief:
-      "Match events analyzed for impossible play; bans must be reviewable with full evidence.",
+    brief: "Match events analyzed for impossible play; bans must be reviewable with full evidence.",
     checks: [
       node(["client"], "Match servers stream events", 5),
       edge(["client"], ["gateway", "lb"], "Events enter through a managed edge", 10),
@@ -1828,8 +1792,7 @@ const GAMING = [
     id: "tournaments",
     category: "Gaming",
     name: "Tournament brackets",
-    brief:
-      "Bracket updates fan out to every spectator the moment a match ends.",
+    brief: "Bracket updates fan out to every spectator the moment a match ends.",
     checks: [
       node(["client"], "Spectators watch live brackets", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -1847,8 +1810,7 @@ const GAMING = [
     id: "lobby-chat",
     category: "Gaming",
     name: "In-game lobby chat",
-    brief:
-      "Low-stakes chat with moderation hooks and short retention.",
+    brief: "Low-stakes chat with moderation hooks and short retention.",
     checks: [
       node(["client"], "Players chat in lobbies", 5),
       edge(["client"], ["gateway"], "Connections terminate at an edge gateway", 15),
@@ -1866,8 +1828,7 @@ const GAMING = [
     id: "season-progress",
     category: "Gaming",
     name: "Season pass progression",
-    brief:
-      "XP events from every match update progression tracks; players check progress obsessively.",
+    brief: "XP events from every match update progression tracks; players check progress obsessively.",
     checks: [
       node(["client"], "Players earn and check progress", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -1888,8 +1849,7 @@ const SAAS = [
     id: "audit-log",
     category: "B2B SaaS",
     name: "Tenant audit log",
-    brief:
-      "Every admin action recorded append-only; auditors export years of history without affecting the product.",
+    brief: "Every admin action recorded append-only; auditors export years of history without affecting the product.",
     checks: [
       node(["client"], "Admin actions generate events", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -1907,8 +1867,7 @@ const SAAS = [
     id: "usage-metering",
     category: "B2B SaaS",
     name: "Usage metering",
-    brief:
-      "Billable events must be counted exactly once. Undercounting burns revenue, overcounting burns trust.",
+    brief: "Billable events must be counted exactly once. Undercounting burns revenue, overcounting burns trust.",
     checks: [
       node(["client"], "Product surfaces emit billable events", 5),
       edge(["client"], ["gateway", "lb"], "Events enter through a managed edge", 10),
@@ -1944,8 +1903,7 @@ const SAAS = [
     id: "job-scheduler",
     category: "B2B SaaS",
     name: "Scheduled jobs platform",
-    brief:
-      "Tenants schedule recurring tasks; missing a run is a support ticket, running twice is a bug report.",
+    brief: "Tenants schedule recurring tasks; missing a run is a support ticket, running twice is a bug report.",
     checks: [
       node(["client"], "Tenants manage schedules", 5),
       edge(["client"], ["gateway", "lb"], "The API sits behind a managed edge", 10),
@@ -1961,8 +1919,7 @@ const SAAS = [
     id: "doc-search",
     category: "B2B SaaS",
     name: "Tenant document search",
-    brief:
-      "Full-text search across each tenant's documents, isolated per tenant, index fresh within a minute.",
+    brief: "Full-text search across each tenant's documents, isolated per tenant, index fresh within a minute.",
     checks: [
       node(["client"], "Users search their documents", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),
@@ -1980,8 +1937,7 @@ const SAAS = [
     id: "scim-sync",
     category: "B2B SaaS",
     name: "SCIM user provisioning",
-    brief:
-      "Enterprise IdPs push joiner/mover/leaver events; access must revoke within minutes, with an audit trail.",
+    brief: "Enterprise IdPs push joiner/mover/leaver events; access must revoke within minutes, with an audit trail.",
     checks: [
       node(["client"], "IdPs push SCIM events", 5),
       edge(["client"], ["gateway", "lb"], "Events enter through a managed edge", 10),
@@ -1998,8 +1954,7 @@ const SAAS = [
     id: "email-campaigns",
     category: "B2B SaaS",
     name: "Email campaign sender",
-    brief:
-      "A million-recipient send is a marathon: throttled per provider, bounces handled, unsubscribes instant.",
+    brief: "A million-recipient send is a marathon: throttled per provider, bounces handled, unsubscribes instant.",
     checks: [
       node(["client"], "Marketers launch campaigns", 5),
       edge(["client"], ["gateway", "lb"], "The app sits behind a managed edge", 10),
@@ -2016,8 +1971,7 @@ const SAAS = [
     id: "tenant-billing",
     category: "B2B SaaS",
     name: "Tenant billing & invoicing",
-    brief:
-      "Metered usage becomes a monthly invoice and a card charge. Disputes need line-item provenance.",
+    brief: "Metered usage becomes a monthly invoice and a card charge. Disputes need line-item provenance.",
     checks: [
       node(["client"], "Tenants view invoices", 5),
       edge(["client"], ["gateway", "lb"], "The billing UI sits behind a managed edge", 10),
@@ -2035,8 +1989,7 @@ const SAAS = [
     id: "crm-sync",
     category: "B2B SaaS",
     name: "Two-way CRM sync",
-    brief:
-      "Your app and the customer's CRM both edit the same records; sync both ways without loops or lost updates.",
+    brief: "Your app and the customer's CRM both edit the same records; sync both ways without loops or lost updates.",
     checks: [
       node(["client"], "Both sides edit records", 5),
       edge(["client"], ["gateway", "lb"], "Webhooks and edits enter at the edge", 10),
@@ -2054,8 +2007,7 @@ const SAAS = [
     id: "tenant-analytics",
     category: "B2B SaaS",
     name: "Tenant analytics dashboards",
-    brief:
-      "Every tenant wants charts over their own data; one tenant's heavy query can't slow the others.",
+    brief: "Every tenant wants charts over their own data; one tenant's heavy query can't slow the others.",
     checks: [
       node(["client"], "Tenant admins load dashboards", 5),
       edge(["client"], ["gateway", "lb"], "Traffic enters through a managed edge", 10),

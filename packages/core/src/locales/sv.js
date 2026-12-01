@@ -99,7 +99,8 @@ export const sv = {
   "nextUp.altWeakest": "öva på svagaste",
   "nextUp.altWarmup": "värm upp",
   "prep.progressUnsaved": "Framsteg inte sparade: {count} svar. De finns kvar bara tills du laddar om eller loggar ut.",
-  "prep.progressUnsavedMobile": "Framsteg inte sparade: {count} svar. Försök igen innan du loggar ut, annars går de förlorade.",
+  "prep.progressUnsavedMobile":
+    "Framsteg inte sparade: {count} svar. Försök igen innan du loggar ut, annars går de förlorade.",
   "prep.progressRetry": "Försök igen",
   "prep.progressSaving": "Sparar framsteg…",
   "prep.bonusUnsaved": "Bonus-XP kanske inte sparades. Den skickas inte igen, så den räknas aldrig två gånger.",
@@ -109,7 +110,8 @@ export const sv = {
   "prep.readinessPracticed": "Genomsnittlig träffsäkerhet för övade tekniker",
   "prep.readinessHint": "{count} tekniker",
   "prep.readinessHint_one": "1 teknik",
-  "prep.readinessInfo": "Varje teknik väger lika: vi tar medelvärdet av andelen rätta svar per teknik. Tekniker i gruppen som inte har övats räknas som 0 %. Diagrammet ger i stället varje svar samma vikt.",
+  "prep.readinessInfo":
+    "Varje teknik väger lika: vi tar medelvärdet av andelen rätta svar per teknik. Tekniker i gruppen som inte har övats räknas som 0 %. Diagrammet ger i stället varje svar samma vikt.",
   "prep.practiceSettings": "Övningsinställningar",
   "prep.railLocked": "Avsluta eller lämna passet för att byta ämne.",
   "prep.levelNotice": "Nu på {tier} · +{xp} XP per rätt svar",
@@ -151,7 +153,8 @@ export const sv = {
   "quest.velocityLoading": "Laddar takt…",
   "quest.velocityError": "Takten är inte tillgänglig. Kontrollera anslutningen till pipelinetjänsten.",
   "quest.velocityEmpty": "Flytta kontakter mellan steg för att bygga upp takthistorik.",
-  "quest.velocityNoAverages": "Kontakter har flyttats mellan steg, men inga medelvärden kom tillbaka. Kontrollera pipelinetjänsten.",
+  "quest.velocityNoAverages":
+    "Kontakter har flyttats mellan steg, men inga medelvärden kom tillbaka. Kontrollera pipelinetjänsten.",
   "quest.activityTitle": "Aktivitet",
   "quest.activityDays": "Aktiva dagar: {count}",
   "quest.activitySummary": "Aktiva dagar de senaste {weeks} veckorna: {count}",
@@ -176,10 +179,12 @@ export const sv = {
   "quest.agendaOpenLink": "Öppna annonsen för {name}",
   "quest.importButton": "Importera lista",
   "quest.importTitle": "Importera dina ansökningar",
-  "quest.importIntro": "Välj en .docx- eller .md-fil, eller klistra in din lista. Vi visar ansökningarna innan något sparas.",
+  "quest.importIntro":
+    "Välj en .docx- eller .md-fil, eller klistra in din lista. Vi visar ansökningarna innan något sparas.",
   "quest.importChoose": "Välj fil",
   "quest.importLimits": "Endast .docx eller .md, högst 1 MB",
-  "quest.importPrivacy": "E-post, telefonnummer, länkar och löner tas bort innan AI läser din lista. Företagsnamn och resten av texten skickas till Google Gemini.",
+  "quest.importPrivacy":
+    "E-post, telefonnummer, länkar och löner tas bort innan AI läser din lista. Företagsnamn och resten av texten skickas till Google Gemini.",
   "quest.importPasteToggle": "Klistra in text",
   "quest.importPasteLabel": "Din lista",
   "quest.importRead": "Läs lista",
@@ -197,9 +202,11 @@ export const sv = {
   "quest.importColStage": "Steg",
   "quest.importColFollowUp": "Uppföljning",
   "quest.importTechs": "Krav på teknik",
-  "quest.importReadLinks": "Hitta teknik via upp till 10 annonslänkar. Grip öppnar sidorna före granskningen; sidtexten sparas inte.",
+  "quest.importReadLinks":
+    "Hitta teknik via upp till 10 annonslänkar. Grip öppnar sidorna före granskningen; sidtexten sparas inte.",
   "quest.importLinkFailed": "Kunde inte läsa annonsen.",
-  "quest.importReadingLinks": "Läser annonslänkar före granskningen. Om det tar för lång tid kan du avbryta och stänga av länkläsningen.",
+  "quest.importReadingLinks":
+    "Läser annonslänkar före granskningen. Om det tar för lång tid kan du avbryta och stänga av länkläsningen.",
   "quest.importInclude": "Ta med",
   "quest.importWarn.missing_role": "Ingen roll hittades",
   "quest.importWarn.missing_next_action_date": "Inget uppföljningsdatum",
@@ -215,7 +222,8 @@ export const sv = {
   "quest.importConfirmMissing": "Utan uppföljningsdatum: {count}",
   "quest.importConfirmSkipped": "Hoppas över: {count}",
   "quest.importSaving": "Importerar…",
-  "quest.importSaveFailed": "Vi kunde inte bekräfta importen. Försök igen utan att samma ansökningar läggs till två gånger.",
+  "quest.importSaveFailed":
+    "Vi kunde inte bekräfta importen. Försök igen utan att samma ansökningar läggs till två gånger.",
   "quest.importDone": "Ansökningar tillagda i Quest: {count}",
   "quest.importReviewTitle": "Granska ansökningar",
   "quest.importReviewAction": "Granska import ({count})",
@@ -264,7 +272,8 @@ export const sv = {
   "profile.sources.never": "aldrig",
   "profile.sources.syncNow": "Synka nu",
   "profile.sources.syncing": "Synkar…",
-  "profile.sources.usageHint": "Synken läser publika repon och föreslår tekniker att granska. Bara det du godkänner läggs till i din stack. Stänger du av detta döljs GitHub-tekniker i Prep; ta bort dem ur stacken under Redigera förberedelse.",
+  "profile.sources.usageHint":
+    "Synken läser publika repon och föreslår tekniker att granska. Bara det du godkänner läggs till i din stack. Stänger du av detta döljs GitHub-tekniker i Prep; ta bort dem ur stacken under Redigera förberedelse.",
   "profile.sources.syncFailed": "Synken misslyckades: {message}. Försök igen.",
   "profile.sources.reviewTitle": "Granska GitHub-förslag",
   "profile.sources.partial": "Vissa repon kunde inte läsas, så listan kan vara ofullständig.",
@@ -280,9 +289,11 @@ export const sv = {
   "profile.playbook.current.title": "Din playbook är klar",
   "profile.playbook.current.sub": "Byggd från din nuvarande förberedelse.",
   "profile.playbook.changed.title": "Din förberedelse har ändrats",
-  "profile.playbook.changed.sub": "Uppdatera playbooken för att använda din sparade roll, ditt fokus och dina tekniker.",
+  "profile.playbook.changed.sub":
+    "Uppdatera playbooken för att använda din sparade roll, ditt fokus och dina tekniker.",
   "profile.playbook.legacy.title": "Skapad innan förberedelsen spårades",
-  "profile.playbook.legacy.sub": "Dina berättelser och scenarier finns kvar. Uppdatera för att bygga en playbook från din sparade förberedelse.",
+  "profile.playbook.legacy.sub":
+    "Dina berättelser och scenarier finns kvar. Uppdatera för att bygga en playbook från din sparade förberedelse.",
   "profile.playbook.generating.title": "Uppdaterar din playbook",
   "profile.playbook.generating.sub": "Din tidigare playbook finns kvar. Stanna i Profil medan detta pågår.",
   "profile.playbook.failed.title": "Uppdateringen misslyckades",
@@ -331,12 +342,16 @@ export const sv = {
   "board.arrowNeedsMode": "Välj om anslutningen väntar på ett svar eller arbetar asynkront.",
   "board.arrowNeedsProtocol": "Välj ett protokoll, eller Ospecificerat om du inte har bestämt dig än.",
   "board.connectionsReady": "Dina anslutningar är beskrivna",
-  "board.connectionsReadyHint": "Utvärdera designen för att hitta den viktigaste förbättringen. Protokolletiketter ger inga checklistepoäng.",
+  "board.connectionsReadyHint":
+    "Utvärdera designen för att hitta den viktigaste förbättringen. Protokolletiketter ger inga checklistepoäng.",
   "board.describeAction": "Beskriv pil {n} av {total}",
   "edge.unspecified": "Ospecificerat",
-  "edge.protocolHint": "Protokolletiketter dokumenterar din design. Poäng ges för komponenter, anslutningar och nödvändiga inställningar.",
-  "board.feedbackMissing": "En nödvändig komponent saknas. Lägg till den från den öppna komponentväljaren och anslut den.",
-  "board.feedbackLocated": "Markerade komponenter: {nodes} · anslutningar: {edges}. Åtgärda kontrollen på tavlan eller i inspektören.",
+  "edge.protocolHint":
+    "Protokolletiketter dokumenterar din design. Poäng ges för komponenter, anslutningar och nödvändiga inställningar.",
+  "board.feedbackMissing":
+    "En nödvändig komponent saknas. Lägg till den från den öppna komponentväljaren och anslut den.",
+  "board.feedbackLocated":
+    "Markerade komponenter: {nodes} · anslutningar: {edges}. Åtgärda kontrollen på tavlan eller i inspektören.",
   "board.designChecksHint": "Checklistans träffsäkerhet för diagrammet. Resonemang bedöms separat.",
   "board.reasoningLabel": "Resonemang",
   "board.reasoningUnassessed": "Inte bedömt",
@@ -357,12 +372,13 @@ export const sv = {
   "board.storyLabel": "Berättelsen den här boarden gäller",
   "board.noStory": "Ingen berättelse",
   "board.storyTaken": "Har en board: {title}",
-  "board.storyTakenError": "Den berättelsen har redan en board. Välj en annan berättelse eller Ingen berättelse och spara.",
+  "board.storyTakenError":
+    "Den berättelsen har redan en board. Välj en annan berättelse eller Ingen berättelse och spara.",
   "board.showStory": "Visa berättelsen",
   "board.saved.story": "Berättelse: {title}",
   "board.scenarioCount": "{count} scenarier",
   "board.newScenario": "Nytt scenario",
-  "board.deleteScenarioConfirm": "Radera scenariot \"{name}\"?",
+  "board.deleteScenarioConfirm": 'Radera scenariot "{name}"?',
   "board.scenariosError": "Egna scenarier kunde inte laddas.",
   "board.statusSaving": "Sparar…",
   "board.statusDirty": "Osparade ändringar",
@@ -374,7 +390,8 @@ export const sv = {
   "board.viewEvaluation": "Visa utvärdering",
   "board.reviewBriefTooLong": "Korta scenariobeskrivningen till högst {max} tecken för att granska diagrammet.",
   "board.reviewTooLarge": "Diagrammet är för stort för att granska. Korta beskrivningen eller förenkla diagrammet.",
-  "board.reviewInvalid": "Diagrammet överskrider granskningsgränserna. Använd högst 100 komponenter och 200 kopplingar och korta långa etiketter.",
+  "board.reviewInvalid":
+    "Diagrammet överskrider granskningsgränserna. Använd högst 100 komponenter och 200 kopplingar och korta långa etiketter.",
   "board.reviewDiagram": "Granska diagrammet med AI",
   "board.reviewPending": "Granskar diagrammet…",
   "board.reviewStale": "Diagrammet har ändrats. Granska den här versionen igen.",
@@ -398,12 +415,15 @@ export const sv = {
   "board.railExplain": "Förklara",
   "board.railGrade": "Bedöm",
   "board.stepExplainTitle": "Förklara din design",
-  "board.stepExplainSub": "Börja med kraven som din design behöver uppfylla. Fyll sedan i resten av resonemanget som om du förklarade din lösning på en intervju.",
+  "board.stepExplainSub":
+    "Börja med kraven som din design behöver uppfylla. Fyll sedan i resten av resonemanget som om du förklarade din lösning på en intervju.",
   "board.stepGradedTitle": "{scenario}: bedömd",
-  "board.stepGradedDiagnosis": "{covered} av {total} avsnitt täckta. Tunnast är {section}, där en intervjuare skulle fråga: {question}",
+  "board.stepGradedDiagnosis":
+    "{covered} av {total} avsnitt täckta. Tunnast är {section}, där en intervjuare skulle fråga: {question}",
   "board.stepGradedClear": "Alla {total} avsnitt täckta. Spara och ta ett scenario du inte har designat än.",
   "board.answerAction": "Svara på det avsnittet",
-  "board.stepGradedSub": "Svara på intervjuarens fråga i ditt tunnaste avsnitt och bedöm igen. Att bedöma oförändrad text om kostar ingenting.",
+  "board.stepGradedSub":
+    "Svara på intervjuarens fråga i ditt tunnaste avsnitt och bedöm igen. Att bedöma oförändrad text om kostar ingenting.",
   "board.explainAction": "Skriv resonemanget",
   "board.stepAddTitle": "Lägg till komponenter",
   "board.stepAddSub": "Välj byggstenarna i paletten under det här kortet.",
@@ -465,8 +485,10 @@ export const sv = {
   "auth.subtitle": "Förbered dig för tekniska intervjuer och håll koll på dina ansökningar.",
   "auth.aiPlan": "AI skriver din stridsplan: en övning, exempelberättelser och en övningstavla för din roll.",
   "auth.aiDiagram": "AI granskar ditt arkitekturdiagram och föreslår förbättringar.",
-  "auth.aiProof": "AI läser ditt resonemang avsnitt för avsnitt och nämner frågan en intervjuare fortfarande skulle ställa.",
-  "auth.aiImport": "AI gör om dina röriga ansökningsanteckningar till en prydlig pipeline och visar raderna innan något sparas.",
+  "auth.aiProof":
+    "AI läser ditt resonemang avsnitt för avsnitt och nämner frågan en intervjuare fortfarande skulle ställa.",
+  "auth.aiImport":
+    "AI gör om dina röriga ansökningsanteckningar till en prydlig pipeline och visar raderna innan något sparas.",
   "auth.aiPoe": "Poe, korpen som guidar dig, svarar på frågor om hur du hittar i Grip.",
   "auth.or": "eller",
   "auth.emailLabel": "E-post",
@@ -499,7 +521,8 @@ export const sv = {
   "funnel.signal.healthy": "Tratten ser sund ut: fortsätt skicka ansökningar och lär dig av svaren.",
   "nextUp.altMock": "kör en mock-loop",
   "prep.settingsSummary": "{level} · {size} frågor per kort",
-  "board.canvasLabel": "Arbetsyta. Dra i tom yta för att panorera, nyp eller Ctrl + scrolla för att zooma. Med fokus: piltangenter panorerar, plus och minus zoomar, 0 anpassar tavlan.",
+  "board.canvasLabel":
+    "Arbetsyta. Dra i tom yta för att panorera, nyp eller Ctrl + scrolla för att zooma. Med fokus: piltangenter panorerar, plus och minus zoomar, 0 anpassar tavlan.",
   "board.help.title": "Så fungerar tavlan",
   "board.help.open": "Hjälp för tavlan",
   "board.help.close": "Dölj hjälpen",
@@ -561,7 +584,8 @@ export const sv = {
   "prep.signalEmpty": "Svara på några frågor för att bygga en signal.",
   "prep.gapsEmpty": "Alla övade ämnen ligger i gruppen med högre träffsäkerhet.",
   "prep.strengthEmpty": "Fortsätt öva för att hitta dina styrkor.",
-  "prep.signalHint": "Gruppen med högre träffsäkerhet börjar vid {pct} %. Detta är registrerade svar; små underlag kan ändras snabbt.",
+  "prep.signalHint":
+    "Gruppen med högre träffsäkerhet börjar vid {pct} %. Detta är registrerade svar; små underlag kan ändras snabbt.",
   "prep.answered": "{count} besvarade",
   "prep.topRank": "Högsta rank",
   "prep.xpEarned": "{xp} XP intjänade",
@@ -582,14 +606,15 @@ export const sv = {
   "stories.myStories": "Mina berättelser",
   "stories.drillPrompts": "Öva frågor",
   "stories.addStory": "+ Lägg till berättelse",
-  "stories.empty": "Inga berättelser ännu. Börja med din bästa \"impact\"-berättelse.",
+  "stories.empty": 'Inga berättelser ännu. Börja med din bästa "impact"-berättelse.',
   "stories.loadError": "Kunde inte ladda berättelser: {message}",
   "stories.deleteTitle": "Radera berättelse",
-  "stories.deleteMessage": "Radera \"{title}\"?",
+  "stories.deleteMessage": 'Radera "{title}"?',
   "stories.answerOutLoud": "Svara högt, sikta på 90 sekunder.",
   "stories.reveal": "Visa mina berättelser",
   "stories.nextPrompt": "Nästa →",
-  "stories.noStoryFor": "Ingen berättelse är taggad med \"{competency}\" ännu. Lägg till en från din egen erfarenhet för att öva på frågan.",
+  "stories.noStoryFor":
+    'Ingen berättelse är taggad med "{competency}" ännu. Lägg till en från din egen erfarenhet för att öva på frågan.',
   "stories.backToPrompt": "← Tillbaka till frågan",
   "stories.writeFor": "Skriv en berättelse om {competency}",
   "stories.fieldTitle": "Titel *",
@@ -620,7 +645,7 @@ export const sv = {
   "contacts.loadError": "Kunde inte ladda kontakter: {message}",
   "contacts.dueBanner": "{count} uppföljning{plural} förfallen. Dessa missar erbjudanden när de glöms.",
   "contacts.deleteTitle": "Radera kontakt",
-  "contacts.deleteMessage": "Radera \"{name}\"?",
+  "contacts.deleteMessage": 'Radera "{name}"?',
   "contacts.addRetro": "+ Retro",
   "contacts.retros": "Retros ({count})",
   "contacts.saveRetro": "Spara retro",
@@ -669,8 +694,9 @@ export const sv = {
   "board.boardMeta": "{scenario} · {nodes} noder · {edges} kopplingar",
   "board.draftTitle": "{scenario} utkast",
   "board.deleteTitle": "Radera sparad board",
-  "board.deleteMessage": "Radera \"{title}\"?",
-  "board.saveConflict": "Tavlan har ändrats någon annanstans. Dina ändringar är kvar här. Kopiera det du behöver innan du laddar den senaste versionen.",
+  "board.deleteMessage": 'Radera "{title}"?',
+  "board.saveConflict":
+    "Tavlan har ändrats någon annanstans. Dina ändringar är kvar här. Kopiera det du behöver innan du laddar den senaste versionen.",
   "board.clearSavedConfirm": "Rensa diagrammet och resonemanget? Ändringen sparas på tavlan.",
   "board.saveFailedTitle": "Misslyckades att spara",
   "board.boardsError": "Kunde inte ladda sparade boards: {message}",
@@ -711,7 +737,8 @@ export const sv = {
   "talk.gradeSignIn": "Din session har gått ut. Logga in igen för att bedöma.",
   "talk.gradeRetry": "Bedömningen blev inte klar. Försök igen om en stund.",
   "talk.gradeDivergence": "Din självskattning ligger {points} poäng över det här betyget.",
-  "talk.gradeDetailUnavailable": "Detaljerad återkoppling finns inte för det här betyget. Betygsätt igen för att se den.",
+  "talk.gradeDetailUnavailable":
+    "Detaljerad återkoppling finns inte för det här betyget. Betygsätt igen för att se den.",
   "talk.gradeFollowup": "Svåraste följdfrågan:",
   "talk.verdictCovered": "Täckt",
   "talk.verdictThin": "Tunt",
@@ -732,7 +759,8 @@ export const sv = {
   "talk.editSection": "Redigera avsnittet",
   "talk.reviewEmpty": "Betygsätt ditt resonemang för att se feedback för varje avsnitt här.",
   "followups.title": "Försvara det skriftligt",
-  "followups.hint": "Svara på följdfrågorna en intervjuare skulle ställa härnäst. Varje svar får ett omdöme. Det här betyget är skilt från tavlans beredskap.",
+  "followups.hint":
+    "Svara på följdfrågorna en intervjuare skulle ställa härnäst. Varje svar får ett omdöme. Det här betyget är skilt från tavlans beredskap.",
   "followups.gradeAction": "Bedöm mina svar",
   "followups.score": "Betyg för följdfrågor: {score} %",
   "followups.progress": "Fråga {n} av {total}",
@@ -778,7 +806,8 @@ export const sv = {
   "node.desc.ssai": "Syr in annonser i strömmen på servern, så spelaren ser en enda tidslinje.",
   "node.desc.adserver": "Bestämmer vilken annons som spelas i varje break och returnerar spårnings-URL:er.",
   "node.desc.monitor": "Mätvärden, loggar och larm som visar om systemet mår bra.",
-  "node.desc.box": "Din egen ruta: döp den till vad som helst och koppla den som vilken komponent som helst. Bedöms inte.",
+  "node.desc.box":
+    "Din egen ruta: döp den till vad som helst och koppla den som vilken komponent som helst. Bedöms inte.",
   "node.desc.text": "En fri anteckning på tavlan. Bedöms inte och tar inga pilar.",
   "board.boxPlaceholder": "Namnge den här rutan",
   "board.textPlaceholder": "Skriv en anteckning",
@@ -787,7 +816,8 @@ export const sv = {
   "board.deleteSelected": "Ta bort markerat",
   "board.freeBriefLabel": "Vad designar du?",
   "board.freeBriefPlaceholder": "En intern URL-förkortare för 2 000 anställda…",
-  "board.freeBriefHint": "En fri tavla har ingen checklista. AI-bedömaren läser ditt talmanus mot den här beskrivningen.",
+  "board.freeBriefHint":
+    "En fri tavla har ingen checklista. AI-bedömaren läser ditt talmanus mot den här beskrivningen.",
   "board.gradeNeedsBrief": "Skriv vad du designar innan du bedömer.",
   "board.arrowLabel": "Pil",
   "board.lineLabel": "Linje",
@@ -864,8 +894,10 @@ export const sv = {
   "profile.profileCompletion": "Profil",
   "profile.profileSubtitle": "Valfria uppgifter hjälper till att hålla din jobbsökning grundad.",
   "profile.connections": "Anslutningar",
-  "profile.githubLinkedBlurb": "GitHub är kopplat till denna skyddade arbetsyta. Profilbaserad prep kan använda dina offentliga repo-tekniker.",
-  "profile.githubUnlinkedBlurb": "Koppla GitHub medan du är inloggad för att behålla samma skyddade arbetsyta och låsa upp profilbaserad prep.",
+  "profile.githubLinkedBlurb":
+    "GitHub är kopplat till denna skyddade arbetsyta. Profilbaserad prep kan använda dina offentliga repo-tekniker.",
+  "profile.githubUnlinkedBlurb":
+    "Koppla GitHub medan du är inloggad för att behålla samma skyddade arbetsyta och låsa upp profilbaserad prep.",
   "profile.githubConnectedButton": "GitHub anslutet",
   "profile.githubConnectButton": "Anslut GitHub",
   "profile.githubOpening": "Öppnar GitHub...",
@@ -873,18 +905,22 @@ export const sv = {
   "profile.useGithubLabel": "Använd för prep-rekommendationer",
   "profile.useGithubSub": "Visa kategorin GitHub-tekniker i Prep.",
   "profile.cvSection": "Anpassa prep utifrån ditt CV",
-  "profile.cvSubtitle": "Ladda upp ditt CV så identifierar vi teknikerna i det och anpassar Interview Prep därefter. Ditt CV läses i webbläsaren och laddas aldrig upp. Endast de identifierade teknikerna sparas.",
+  "profile.cvSubtitle":
+    "Ladda upp ditt CV så identifierar vi teknikerna i det och anpassar Interview Prep därefter. Ditt CV läses i webbläsaren och laddas aldrig upp. Endast de identifierade teknikerna sparas.",
   "profile.favoriteTechs": "Favorittekniker",
   "profile.favoriteTechsBlurb": "Välj de tekniker du gillar mest.",
   "profile.cvDropTitle": "Släpp ditt CV här, eller klicka för att välja",
   "profile.cvDropHint": "PDF eller TXT, upp till 5MB",
   "profile.cvImportButton": "Importera tekniker från mitt CV",
-  "profile.cvSubtitleMobile": "Importera ett CV i TXT-format så identifierar vi teknikerna och anpassar Interview Prep. För PDF:er, importera i webbappen.",
-  "profile.cvPdfMobile": "PDF-import stöds inte i mobilen ännu. Använd en TXT-fil, eller importera din PDF i webbappen. Dina tekniker synkas hit automatiskt.",
+  "profile.cvSubtitleMobile":
+    "Importera ett CV i TXT-format så identifierar vi teknikerna och anpassar Interview Prep. För PDF:er, importera i webbappen.",
+  "profile.cvPdfMobile":
+    "PDF-import stöds inte i mobilen ännu. Använd en TXT-fil, eller importera din PDF i webbappen. Dina tekniker synkas hit automatiskt.",
   "profile.cvReading": "Läser ditt CV...",
   "profile.cvDetected": "Identifierade tekniker",
   "profile.cvClear": "Rensa",
-  "profile.cvNoTechs": "Inga kända tekniker hittades i det CV:t. Prova en annan fil, eller lägg till tekniker via GitHub.",
+  "profile.cvNoTechs":
+    "Inga kända tekniker hittades i det CV:t. Prova en annan fil, eller lägg till tekniker via GitHub.",
   "profile.cvReadError": "Kunde inte läsa filen. Prova en annan PDF eller TXT.",
   "profile.preferences": "Inställningar",
   "profile.poeLabel": "Poe-assistent",
@@ -989,12 +1025,14 @@ export const sv = {
   "footer.product": "Produkt",
   "footer.menu": "Utforska",
   "footer.location": "Stockholm, Sverige",
-  "footer.promiseSuffix": "Öva på intervjuer, designa system under verkliga begränsningar och repetera dina berättelser. AI bedömer hur du förklarar ditt resonemang, inte bara om det var rätt. På webben och i mobilen.",
+  "footer.promiseSuffix":
+    "Öva på intervjuer, designa system under verkliga begränsningar och repetera dina berättelser. AI bedömer hur du förklarar ditt resonemang, inte bara om det var rätt. På webben och i mobilen.",
   "footer.builtBy": "Byggd av InnKeeper Forge © {year}",
 
   "about.kicker": "Fly Me",
   "about.title": "Fly Me: en rundtur i Grip",
-  "about.intro": "En vänlig genomgång för att göra Grip till din jobbsökningsyta: öva tekniska frågor, forma STAR-berättelser, skissa system, spåra möjligheter och håll profilkontexten synkad.",
+  "about.intro":
+    "En vänlig genomgång för att göra Grip till din jobbsökningsyta: öva tekniska frågor, forma STAR-berättelser, skissa system, spåra möjligheter och håll profilkontexten synkad.",
   "about.startTour": "Starta guidad tur",
   "about.startPrep": "Börja med Prep",
   "about.profileLinkTitle": "Fly Me: en rundtur i Grip",
@@ -1014,24 +1052,32 @@ export const sv = {
   "tour.prev": "← Föregående",
   "tour.done": "Klar",
   "tour.welcomeTitle": "Hej, jag är Grip...",
-  "tour.welcomeBody": "Grip är ditt allt-i-ett-verktyg för jobbsökning: intervjuförberedelse, berättelsebank, systemdesign och pipelinespårning på ett ställe. Den här snabba rundturen täcker varje sektion.",
+  "tour.welcomeBody":
+    "Grip är ditt allt-i-ett-verktyg för jobbsökning: intervjuförberedelse, berättelsebank, systemdesign och pipelinespårning på ett ställe. Den här snabba rundturen täcker varje sektion.",
   "tour.prepTitle": "Prep: Intervjuflashcards",
-  "tour.prepBody": "Cirka 50 teknologier grupperade efter intervjuområde, var och en med anteckningar och ett quiz. Next Up väljer ditt pass, från förfallna repetitioner till dina svagaste teknologier, och ett beredskapsvärde visar hur redo du är på din stack. XP och rang följer din utveckling.",
+  "tour.prepBody":
+    "Cirka 50 teknologier grupperade efter intervjuområde, var och en med anteckningar och ett quiz. Next Up väljer ditt pass, från förfallna repetitioner till dina svagaste teknologier, och ett beredskapsvärde visar hur redo du är på din stack. XP och rang följer din utveckling.",
   "tour.storiesTitle": "Berättelser: STAR-berättelsebank",
-  "tour.storiesBody": "Skriv och spara dina beteendeberättelser i STAR format. Åtta kompetenser (Konflikt, Ledarskap, Påverkan…) med täckningsuppföljning, och varje berättelse kan kopplas till systemet bakom den och dess board.",
+  "tour.storiesBody":
+    "Skriv och spara dina beteendeberättelser i STAR format. Åtta kompetenser (Konflikt, Ledarskap, Påverkan…) med täckningsuppföljning, och varje berättelse kan kopplas till systemet bakom den och dess board.",
   "tour.boardTitle": "Arch Board: Övning i systemdesign",
-  "tour.boardBody": "104 scenarier inom Commerce, Fintech, Social med mera. Fem steg: lägg till och koppla komponenter, beskriv dem, förklara din design i ett talk track och låt AI bedöma ditt resonemang avsnitt för avsnitt.",
+  "tour.boardBody":
+    "104 scenarier inom Commerce, Fintech, Social med mera. Fem steg: lägg till och koppla komponenter, beskriv dem, förklara din design i ett talk track och låt AI bedöma ditt resonemang avsnitt för avsnitt.",
   "tour.questTitle": "Quest: Rekryteringspipeline",
-  "tour.questBody": "Spåra varje rekryterare och ansökan genom Kontaktad → Ansökt → Intervjuar → Erbjudande → Avvisad. Uppföljningsdatum lyfter förfallna åtgärder först. Lägg till intervjuretros per kontakt för att fånga vad som gick bra och vad som kan förbättras.",
+  "tour.questBody":
+    "Spåra varje rekryterare och ansökan genom Kontaktad → Ansökt → Intervjuar → Erbjudande → Avvisad. Uppföljningsdatum lyfter förfallna åtgärder först. Lägg till intervjuretros per kontakt för att fånga vad som gick bra och vad som kan förbättras.",
   "tour.profileTitle": "Profil: Dina inställningar och rang",
-  "tour.profileBody": "Koppla GitHub och importera ditt CV för att anpassa studierna till din stack. Din XP rang (Hatchling → Nevermore) visas här, och dina uppgifter sparas när du lämnar varje fält.",
+  "tour.profileBody":
+    "Koppla GitHub och importera ditt CV för att anpassa studierna till din stack. Din XP rang (Hatchling → Nevermore) visas här, och dina uppgifter sparas när du lämnar varje fält.",
   "tour.aboutTitle": "Fly Me: Du är här",
-  "tour.aboutBody": "Den här sidan. Kom tillbaka när som helst för att starta om rundturen eller se hur varje sektion passar i ditt jobbsökningsflöde.",
+  "tour.aboutBody":
+    "Den här sidan. Kom tillbaka när som helst för att starta om rundturen eller se hur varje sektion passar i ditt jobbsökningsflöde.",
 
   "about.prep.title": "Prep",
   "about.prep.tagline": "Adaptiva flashcards och drillar",
   "about.prep.b1": "Cirka 50 teknologier i 10 kategorier, var och en med studieanteckningar och ett quiz",
-  "about.prep.b2": "Svårighetsnivåer från Clear Skies till Thunderstorm. Svar i Thunderstorm tävlar mot en 20s klocka för ×1.5 XP",
+  "about.prep.b2":
+    "Svårighetsnivåer från Clear Skies till Thunderstorm. Svar i Thunderstorm tävlar mot en 20s klocka för ×1.5 XP",
   "about.prep.b3": "Frågor du inte har sett ännu kommer först, och Auto-next håller takten uppe",
   "about.prep.b4": "Next Up väljer ditt pass: förfallna repetitioner, din studieplan eller dina svagaste teknologier",
   "about.prep.b5": "Mock loop: ett snabbquiz, en systemdesign och en beteendefråga, poängsatta som en intervju",
@@ -1041,8 +1087,10 @@ export const sv = {
   "about.stories.title": "Berättelser",
   "about.stories.tagline": "STAR-berättelsebank för beteendeintervjuer",
   "about.stories.b1": "Skriv Situation / Uppgift / Handling / Resultat-berättelser för 8 kompetenser",
-  "about.stories.b2": "Kompetenser: Konflikt, Misslyckande, Ledarskap, Påverkan, Tvetydighet, Inflytande, Mentorskap, Leverans",
-  "about.stories.b3": "Täckningen visar vilka kompetenser som saknar berättelse, och Next Up pekar på den första luckan",
+  "about.stories.b2":
+    "Kompetenser: Konflikt, Misslyckande, Ledarskap, Påverkan, Tvetydighet, Inflytande, Mentorskap, Leverans",
+  "about.stories.b3":
+    "Täckningen visar vilka kompetenser som saknar berättelse, och Next Up pekar på den första luckan",
   "about.stories.b4": "Drill-läge: slumpmässig intervjufråga → visa dina matchande berättelser",
   "about.stories.b5": "Berättelser visas i varje Quest-kontaktkort så du vet vad du ska förbereda per roll",
   "about.stories.b6": "Koppla en berättelse till scenariot för systemet bakom den och designa dess board i Arch Board",
@@ -1052,7 +1100,8 @@ export const sv = {
   "about.board.b1": "100 färdiga scenarier inom Commerce, Fintech, Social, Realtime, Data och mer",
   "about.board.b2": "Dra och koppla 21 nodtyper (API, DB, Cache, Queue, CDN…) på en interaktiv canvas",
   "about.board.b3": "Fem steg (Lägg till, Koppla, Beskriv, Förklara, Bedöm) med en nästa åtgärd i taget",
-  "about.board.b4": "Utvärdera mot scenariots checklista: vad som saknas, designvarningar och intervjuarens följdfrågor",
+  "about.board.b4":
+    "Utvärdera mot scenariots checklista: vad som saknas, designvarningar och intervjuarens följdfrågor",
   "about.board.b5": "En skalbrief med siffrorna att uppskatta, direkt in i ditt talk track",
   "about.board.b6": "AI bedömer ditt talk track avsnitt för avsnitt och citerar det som gav varje poäng",
   "about.board.b7": "Egna scenarier, scenariosök, helskärm och delningslänkar för sparade boards",
@@ -1131,7 +1180,8 @@ export const sv = {
   "plan.readinessStories": "Kompetenser med berättelser",
   "plan.readinessBoards": "Bedömd design",
   "plan.readinessBoardsSplit": "(lådor {design}% · bedömt resonemang {talk})",
-  "plan.readinessBoardsSplitHint": "Talmanusets täckning och självskattning är övningsanteckningar. Resonemangsberedskap visas efter en separat bedömning.",
+  "plan.readinessBoardsSplitHint":
+    "Talmanusets täckning och självskattning är övningsanteckningar. Resonemangsberedskap visas efter en separat bedömning.",
   "plan.readinessPrepHint": "Rätta svar på annonsens tekniker. Oprövade räknas som 0 %.",
   "plan.readinessStoriesHint": "Kompetenser med minst en STAR-berättelse. Mäter täckning, inte kvalitet.",
   "plan.readinessBoardsHint": "Snitt av Arch Boards med en resonemangsbedömning. Diagram ensamma bedöms inte.",
@@ -1194,7 +1244,8 @@ export const sv = {
   "firstRun.experience.cv": "Ladda upp ditt CV",
   "firstRun.experience.cvReading": "Läser ditt CV…",
   "firstRun.experience.cvPreview": "Det här ser AI:n",
-  "firstRun.experience.cvNote": "E-post, telefonnummer och länkar togs bort. Kolla om något mer ska hållas privat, som ditt namn.",
+  "firstRun.experience.cvNote":
+    "E-post, telefonnummer och länkar togs bort. Kolla om något mer ska hållas privat, som ditt namn.",
   "firstRun.experience.cvTrimmed": "Bara de första {max} tecknen sparas.",
   "firstRun.experience.notes": "Några saker du har gjort",
   "firstRun.experience.note": "Erfarenhet {n}",
@@ -1212,7 +1263,8 @@ export const sv = {
   "firstRun.review.notesAdded": "{count} erfarenheter",
   "firstRun.review.notesAdded_one": "1 erfarenhet",
   "firstRun.review.edit": "Ändra {section}",
-  "firstRun.review.provider": "För att skriva din stridsplan skickas dina svar, annonstext och CV-text till {provider}, enligt deras villkor. Grip sparar dem inte.",
+  "firstRun.review.provider":
+    "För att skriva din stridsplan skickas dina svar, annonstext och CV-text till {provider}, enligt deras villkor. Grip sparar dem inte.",
   "firstRun.review.provider.gemini": "Google Gemini",
   "firstRun.review.provider.ollama": "en lokal modell",
   "firstRun.review.start.technical": "Bygg planen och öva",
@@ -1223,9 +1275,11 @@ export const sv = {
   "firstRun.generate.errorTitle": "Din plan kunde inte skapas",
   "firstRun.generate.saveErrorTitle": "Din plan kunde inte sparas",
   "firstRun.generate.retryAt": "Försök igen efter {time}",
-  "firstRun.error.quota": "AI-leverantörens dagliga kvot är slut. Försök när den återställts eller börja öva nu. Du kan skapa din plan senare i Profil → Din förberedelse.",
+  "firstRun.error.quota":
+    "AI-leverantörens dagliga kvot är slut. Försök när den återställts eller börja öva nu. Du kan skapa din plan senare i Profil → Din förberedelse.",
   "firstRun.error.unavailable": "AI-tjänsten är inte tillgänglig. Försök igen eller börja öva nu.",
-  "firstRun.error.save": "Din plan skapades men kunde inte sparas. Försök igen för att spara den utan att skapa den på nytt.",
+  "firstRun.error.save":
+    "Din plan skapades men kunde inte sparas. Försök igen för att spara den utan att skapa den på nytt.",
   "firstRun.generate.title": "Förbereder allt!",
   "firstRun.generate.reading": "Läser rollen",
   "firstRun.generate.writing": "Skriver din stridsplan",
@@ -1234,19 +1288,22 @@ export const sv = {
   "firstRun.generate.instead": "Börja öva i stället",
   "firstRun.generate.waitHint": "Det kan ta några minuter. Din övning öppnas när planen är klar.",
   "firstRun.generate.finishing": "Slutför sparandet innan du fortsätter, så att berättelserna och tavlan hålls ihop.",
-  "firstRun.error.timeout": "Det här tar för lång tid. Inga genererade objekt har sparats. Försök igen eller börja öva nu.",
+  "firstRun.error.timeout":
+    "Det här tar för lång tid. Inga genererade objekt har sparats. Försök igen eller börja öva nu.",
   "firstRun.generate.retry": "Försök igen",
   "firstRun.generate.retryIn": "Försök igen om {seconds} s",
   "firstRun.generate.partial": "Sparade {saved} av {total} berättelser. Försök igen för att spara resten.",
   "firstRun.error.playbook_daily_limit": "Dagens stridsplaner är använda. Försök i morgon, eller börja öva nu.",
   "firstRun.error.busy": "Grip skriver andra stridsplaner just nu. Försök igen om en stund.",
-  "firstRun.error.limited": "AI-leverantören har nått en tillfällig gräns. Vänta tills du kan försöka igen eller börja öva nu.",
+  "firstRun.error.limited":
+    "AI-leverantören har nått en tillfällig gräns. Vänta tills du kan försöka igen eller börja öva nu.",
   "firstRun.error.invalid": "AI:n gav något Grip inte kunde använda. Försök igen.",
   "firstRun.error.generic": "Kunde inte bygga din stridsplan. Försök igen, eller börja öva nu.",
   "firstRun.stories.generate": "Skapa min stridsplan",
   "firstRun.stories.sample": "Exempel",
   "firstRun.stories.sampleHint": "Ett exempel som visar formatet. Skriv om med dina egna fakta.",
-  "board.setupNote": "Din plan är klar. Den här tavlan ritades för den. Din övning finns i Prep och dina exempelberättelser i Stories.",
+  "board.setupNote":
+    "Din plan är klar. Den här tavlan ritades för den. Din övning finns i Prep och dina exempelberättelser i Stories.",
   "board.setupNoteDismiss": "Stäng",
   "firstRun.stories.playbook": "Stridsplan: {name}",
   "firstRun.profile.setup": "Ställ in din träning",
@@ -1255,14 +1312,16 @@ export const sv = {
   "firstRun.experience.cvReplace": "Ladda upp ett annat CV",
   "firstRun.experience.cvHint": "PDF eller TXT. Det läses här, i din webbläsare.",
   "nextUp.setupTitle": "Skaffa din stridsplan för intervjuer",
-  "nextUp.setupSub": "2 minuter: din stack, ditt mål, din roll. Grip skriver de troliga frågorna och en tavla att öva på.",
+  "nextUp.setupSub":
+    "2 minuter: din stack, ditt mål, din roll. Grip skriver de troliga frågorna och en tavla att öva på.",
   "nextUp.setupAction": "Ställ in",
   "nextUp.setupWebHint": "Öppnar Grip på webben.",
   "nextUp.altSetup": "ställa in din stridsplan",
   "nextUp.new": "Nytt",
   "firstRun.profile.reset": "Återställ mål",
   "firstRun.profile.resetting": "Återställer…",
-  "firstRun.profile.resetConfirm": "Det raderar dina mål, alla berättelser som inställningen skapade (även redigerade), dess scenarier och deras tavlor, och startar inställningen igen. Dina egna berättelser, tavlor, svar och XP finns kvar. Det går inte att ångra.",
+  "firstRun.profile.resetConfirm":
+    "Det raderar dina mål, alla berättelser som inställningen skapade (även redigerade), dess scenarier och deras tavlor, och startar inställningen igen. Dina egna berättelser, tavlor, svar och XP finns kvar. Det går inte att ångra.",
   "firstRun.profile.resetTitle": "Återställa dina mål?",
 
   // Poe guide chat

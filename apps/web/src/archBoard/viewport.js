@@ -33,8 +33,18 @@ export function centeringShift(nodes, size, nodeSize, world, scale) {
     return Math.round(Math.max(0, half - mid) - Math.max(0, mid - (length - half)));
   };
   return {
-    dx: axis(nodes.map((n) => n.x), nodes.map((n) => n.x + sizeOf(n).width), size.width, world.width),
-    dy: axis(nodes.map((n) => n.y), nodes.map((n) => n.y + sizeOf(n).height), size.height, world.height),
+    dx: axis(
+      nodes.map((n) => n.x),
+      nodes.map((n) => n.x + sizeOf(n).width),
+      size.width,
+      world.width,
+    ),
+    dy: axis(
+      nodes.map((n) => n.y),
+      nodes.map((n) => n.y + sizeOf(n).height),
+      size.height,
+      world.height,
+    ),
   };
 }
 

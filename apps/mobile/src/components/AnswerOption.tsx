@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { alpha, font, useTheme } from "@/theme";
 import { BrandIcon } from "@/components/BrandIcon";
 
@@ -14,11 +20,11 @@ const PRESS_SPRING = { damping: 18, stiffness: 320 };
 function useLook() {
   const { colors, tints } = useTheme();
   return {
-  idle: { bg: colors.surfaceHi, border: colors.border, text: colors.text },
-  dimmed: { bg: colors.surfaceHi, border: colors.border, text: colors.textDim },
-  correct: { bg: tints.successSoft, border: alpha(colors.success, 0.5), text: colors.successBright },
-  wrong: { bg: tints.dangerSoft, border: alpha(colors.danger, 0.5), text: colors.dangerBright },
-};
+    idle: { bg: colors.surfaceHi, border: colors.border, text: colors.text },
+    dimmed: { bg: colors.surfaceHi, border: colors.border, text: colors.textDim },
+    correct: { bg: tints.successSoft, border: alpha(colors.success, 0.5), text: colors.successBright },
+    wrong: { bg: tints.dangerSoft, border: alpha(colors.danger, 0.5), text: colors.dangerBright },
+  };
 }
 
 // One answer: shrinks while pressed, pops when it is the right answer, shakes when it was a wrong pick.
@@ -34,7 +40,7 @@ export function AnswerOption({ letter, text, state, color, onPress }: Props) {
         withTiming(-6, { duration: 50 }),
         withTiming(6, { duration: 60 }),
         withTiming(-4, { duration: 60 }),
-        withTiming(0, { duration: 50 })
+        withTiming(0, { duration: 50 }),
       );
     }
   }, [state, scale, shift]);
@@ -78,21 +84,33 @@ export function AnswerOption({ letter, text, state, color, onPress }: Props) {
           }}
         >
           {state === "correct" || state === "wrong" ? (
-            <BrandIcon name={state === "correct" ? "check" : "close"} color={look.text} size={12} />
+            <BrandIcon
+              name={state === "correct" ? "check" : "close"}
+              color={look.text}
+              size={12}
+            />
           ) : (
-            <Text style={{
+            <Text
+              style={{
                 fontSize: font.size.label,
                 fontWeight: "700",
-                color: answered ? look.text : color
-              }}>{letter}</Text>
+                color: answered ? look.text : color,
+              }}
+            >
+              {letter}
+            </Text>
           )}
         </View>
-        <Text style={{
+        <Text
+          style={{
             flex: 1,
             fontSize: font.size.body,
             lineHeight: 18,
-            color: look.text
-          }}>{text}</Text>
+            color: look.text,
+          }}
+        >
+          {text}
+        </Text>
       </Pressable>
     </Animated.View>
   );

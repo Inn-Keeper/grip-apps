@@ -35,12 +35,14 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
 
   return (
     <div style={stackCol()}>
-      <div style={{
+      <div
+        style={{
           display: "flex",
           alignItems: "center",
           gap: space.md,
-          flexWrap: "wrap"
-        }}>
+          flexWrap: "wrap",
+        }}
+      >
         <button
           type="button"
           disabled={reading}
@@ -48,7 +50,7 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
           style={{
             ...ghostBtn,
             border: `1px solid ${colors.border}`,
-            color: colors.text
+            color: colors.text,
           }}
         >
           {state.cvText ? t("firstRun.experience.cvReplace") : t("firstRun.experience.cv")}
@@ -65,7 +67,14 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
           }}
         />
       </div>
-      {reading && <p role="status" style={dimText}>{t("firstRun.experience.cvReading")}</p>}
+      {reading && (
+        <p
+          role="status"
+          style={dimText}
+        >
+          {t("firstRun.experience.cvReading")}
+        </p>
+      )}
       {error && <ErrorText>{error}</ErrorText>}
       {state.cvText !== "" && (
         <Field label={t("firstRun.experience.cvPreview")}>
@@ -76,7 +85,7 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
             onChange={(e) => dispatch({ type: "setField", field: "cvText", value: e.target.value })}
             style={{
               ...textareaFieldStyle,
-              minHeight: 200
+              minHeight: 200,
             }}
           />
           <span style={dimText}>
@@ -85,16 +94,22 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
           </span>
         </Field>
       )}
-      <fieldset style={{
+      <fieldset
+        style={{
           border: 0,
           padding: 0,
           margin: 0,
-          ...stackCol(space.md)
-        }}>
-        <legend style={{
+          ...stackCol(space.md),
+        }}
+      >
+        <legend
+          style={{
             ...dimText,
-            marginBottom: space.sm
-          }}>{t("firstRun.experience.notes")}</legend>
+            marginBottom: space.sm,
+          }}
+        >
+          {t("firstRun.experience.notes")}
+        </legend>
         {state.notes.map((note, index) => (
           <textarea
             key={index}
@@ -105,7 +120,7 @@ export function StepExperience({ state, dispatch, displayName }: StepProps & { d
             onChange={(e) => dispatch({ type: "setNote", index, value: e.target.value })}
             style={{
               ...textareaFieldStyle,
-              minHeight: 64
+              minHeight: 64,
             }}
           />
         ))}

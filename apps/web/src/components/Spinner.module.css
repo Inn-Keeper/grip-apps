@@ -12,12 +12,18 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Rule 35: no effect at all when the system asks for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .spinner { animation: none; border-top-color: currentColor; opacity: 0.5; }
+  .spinner {
+    animation: none;
+    border-top-color: currentColor;
+    opacity: 0.5;
+  }
 }
 
 /* A button that shows the spinner beside its label. */

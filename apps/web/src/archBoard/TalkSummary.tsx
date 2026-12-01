@@ -17,11 +17,23 @@ type Props = {
 
 // The talk track's status at a glance: drafted, graded and self-rated, then one segment per section.
 export function TalkSummary({ answered, grade, rating, gradeDetail, onOpen }: Props) {
-  const gradeColor = grade === null ? undefined : grade >= SHIP_SCORE ? colors.successBright : grade >= REVIEW_SCORE ? colors.warningBright : colors.dangerBright;
+  const gradeColor =
+    grade === null
+      ? undefined
+      : grade >= SHIP_SCORE
+        ? colors.successBright
+        : grade >= REVIEW_SCORE
+          ? colors.warningBright
+          : colors.dangerBright;
   const tile = (label: string, value: string | null, color?: string) => (
     <div className={styles.tile}>
       <dt>{label}</dt>
-      <dd data-empty={value === null || undefined} style={value === null ? undefined : { color }}>{value ?? t("talk.tileEmpty")}</dd>
+      <dd
+        data-empty={value === null || undefined}
+        style={value === null ? undefined : { color }}
+      >
+        {value ?? t("talk.tileEmpty")}
+      </dd>
     </div>
   );
   return (
@@ -37,7 +49,8 @@ export function TalkSummary({ answered, grade, rating, gradeDetail, onOpen }: Pr
           const drafted = answered.includes(section.id);
           // Before grading a segment only says whether the section has text.
           const tealed = !verdict && drafted;
-          const color = verdict && verdict !== "missing" ? VERDICTS[verdict].color : tealed ? undefined : colors.borderSoft;
+          const color =
+            verdict && verdict !== "missing" ? VERDICTS[verdict].color : tealed ? undefined : colors.borderSoft;
           const status = verdict ? t(VERDICTS[verdict].key) : t(drafted ? "talk.statusDrafted" : "talk.statusEmpty");
           return (
             <button

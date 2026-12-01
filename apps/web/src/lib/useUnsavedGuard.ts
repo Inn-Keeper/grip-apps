@@ -9,9 +9,14 @@ export function useUnsavedGuard(isDirty: boolean, message: string = t("common.di
   useEffect(() => {
     if (!isDirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    const guard = (event: Event) => { if (!window.confirm(message)) event.preventDefault(); };
+    const guard = (event: Event) => {
+      if (!window.confirm(message)) event.preventDefault();
+    };
     window.addEventListener("beforeunload", warn);
     window.addEventListener("grip:navigate", guard);
-    return () => { window.removeEventListener("beforeunload", warn); window.removeEventListener("grip:navigate", guard); };
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      window.removeEventListener("grip:navigate", guard);
+    };
   }, [isDirty, message]);
 }

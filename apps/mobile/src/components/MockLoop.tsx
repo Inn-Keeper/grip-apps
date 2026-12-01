@@ -29,7 +29,7 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
   const { colors, tints, dataColor } = useTheme();
   const [stage, setStage] = useState<Stage>("quiz");
   const [{ scenario, prompt }] = useState(
-    () => composeMockLoop({ scenarios: SCENARIOS, prompts: PROMPTS }) as { scenario: Scenario; prompt: Prompt }
+    () => composeMockLoop({ scenarios: SCENARIOS, prompts: PROMPTS }) as { scenario: Scenario; prompt: Prompt },
   );
   const [archScore, setArchScore] = useState("");
   const [archSkipped, setArchSkipped] = useState(false);
@@ -51,39 +51,65 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
     return (
       <View style={{ gap: 10 }}>
         <StageLabel text={t("mock.stageQuiz")} />
-        <DrillSession drill={drill} onAnswer={onAnswer} onNext={onNextQuestion} onExit={onExit} />
+        <DrillSession
+          drill={drill}
+          onAnswer={onAnswer}
+          onNext={onNextQuestion}
+          onExit={onExit}
+        />
       </View>
     );
   }
 
   if (stage === "arch") {
     return (
-      <StageCard label={t("mock.stageArch")} onExit={onExit}>
-        <Text style={{
+      <StageCard
+        label={t("mock.stageArch")}
+        onExit={onExit}
+      >
+        <Text
+          style={{
             fontSize: font.size.title,
             fontWeight: "700",
-            color: colors.textBright
-          }}>{scenario.name}</Text>
-        <Text style={{
+            color: colors.textBright,
+          }}
+        >
+          {scenario.name}
+        </Text>
+        <Text
+          style={{
             fontSize: font.size.body,
             lineHeight: 19,
-            color: colors.text
-          }}>{scenario.brief}</Text>
-        <Text style={{
+            color: colors.text,
+          }}
+        >
+          {scenario.brief}
+        </Text>
+        <Text
+          style={{
             fontSize: font.size.body,
             lineHeight: 19,
-            color: colors.textDim
-          }}>{t("mock.archInstruction")}</Text>
-        <View style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("mock.archInstruction")}
+        </Text>
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 10
-          }}>
-          <Text style={{
+            gap: 10,
+          }}
+        >
+          <Text
+            style={{
               flex: 1,
               fontSize: font.size.small,
-              color: colors.textDim
-            }}>{t("mock.archScoreLabel")}</Text>
+              color: colors.textDim,
+            }}
+          >
+            {t("mock.archScoreLabel")}
+          </Text>
           <TextInput
             value={archScore}
             onChangeText={(value) => setArchScore(value.replace(/\D/g, "").slice(0, 3))}
@@ -93,18 +119,34 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
           />
         </View>
         <Actions>
-          <Button label={t("mock.skip")} variant="ghost" onPress={() => { setArchSkipped(true); setStage("story"); }} />
-          <Button label={t("common.next")} onPress={() => setStage("story")} disabled={archScore === ""} />
+          <Button
+            label={t("mock.skip")}
+            variant="ghost"
+            onPress={() => {
+              setArchSkipped(true);
+              setStage("story");
+            }}
+          />
+          <Button
+            label={t("common.next")}
+            onPress={() => setStage("story")}
+            disabled={archScore === ""}
+          />
         </Actions>
       </StageCard>
     );
   }
 
   if (stage === "story") {
-    const competencyColor = dataColor(COMPETENCY_COLORS[prompt.competency as keyof typeof COMPETENCY_COLORS]) ?? colors.accent;
+    const competencyColor =
+      dataColor(COMPETENCY_COLORS[prompt.competency as keyof typeof COMPETENCY_COLORS]) ?? colors.accent;
     return (
-      <StageCard label={t("mock.stageStory")} onExit={onExit}>
-        <Text style={{
+      <StageCard
+        label={t("mock.stageStory")}
+        onExit={onExit}
+      >
+        <Text
+          style={{
             alignSelf: "flex-start",
             paddingHorizontal: 10,
             paddingVertical: 3,
@@ -113,28 +155,43 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
             backgroundColor: alpha(competencyColor, 0.13),
             color: competencyColor,
             fontSize: font.size.label,
-            fontWeight: "700"
-          }}>
+            fontWeight: "700",
+          }}
+        >
           {t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0])}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.bodyLg,
             fontWeight: "700",
             lineHeight: 22,
-            color: colors.text
-          }}>{prompt.text}</Text>
-        <Text style={{
+            color: colors.text,
+          }}
+        >
+          {prompt.text}
+        </Text>
+        <Text
+          style={{
             fontSize: font.size.body,
-            color: colors.textDim
-          }}>{t("mock.storyInstruction")}</Text>
-        <Text style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("mock.storyInstruction")}
+        </Text>
+        <Text
+          style={{
             fontSize: font.size.small,
-            color: colors.textDim
-          }}>{t("mock.storyRateLabel")}</Text>
-        <View style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("mock.storyRateLabel")}
+        </Text>
+        <View
+          style={{
             flexDirection: "row",
-            gap: 8
-          }}>
+            gap: 8,
+          }}
+        >
           {Array.from({ length: STORY_RATING_MAX }, (_, i) => i + 1).map((rating) => {
             const active = storyRating === rating;
             return (
@@ -151,21 +208,33 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
                   justifyContent: "center",
                   borderWidth: 1,
                   borderColor: active ? colors.accent : colors.borderSoft,
-                  backgroundColor: active ? tints.accentSoft : "transparent"
+                  backgroundColor: active ? tints.accentSoft : "transparent",
                 }}
               >
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.bodyMd,
                     fontWeight: "700",
-                    color: active ? colors.accentBright : colors.textDim
-                  }}>{rating}</Text>
+                    color: active ? colors.accentBright : colors.textDim,
+                  }}
+                >
+                  {rating}
+                </Text>
               </TouchableOpacity>
             );
           })}
         </View>
         <Actions>
-          <Button label={t("mock.skip")} variant="ghost" onPress={finish} />
-          <Button label={t("mock.finish")} onPress={finish} disabled={storyRating === null} />
+          <Button
+            label={t("mock.skip")}
+            variant="ghost"
+            onPress={finish}
+          />
+          <Button
+            label={t("mock.finish")}
+            onPress={finish}
+            disabled={storyRating === null}
+          />
         </Actions>
       </StageCard>
     );
@@ -181,47 +250,73 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
   const seconds = Math.floor((elapsedMs % 60_000) / 1000);
 
   return (
-    <View style={{
+    <View
+      style={{
         ...cardStyle,
-        alignItems: "center"
-      }}>
+        alignItems: "center",
+      }}
+    >
       <StageLabel text={t("mock.summaryTitle")} />
-      <Text style={{
+      <Text
+        style={{
           fontSize: font.size.heroLg,
           fontWeight: "800",
-          color: colors.textBright
-        }}>{result.overall === null ? "--" : `${result.overall}%`}</Text>
-      <Text style={{
+          color: colors.textBright,
+        }}
+      >
+        {result.overall === null ? "--" : `${result.overall}%`}
+      </Text>
+      <Text
+        style={{
           fontSize: font.size.small,
-          color: colors.textFaint
-        }}>{t("mock.elapsed", { minutes, seconds })}</Text>
-      <View style={{
+          color: colors.textFaint,
+        }}
+      >
+        {t("mock.elapsed", { minutes, seconds })}
+      </Text>
+      <View
+        style={{
           flexDirection: "row",
-          gap: 22
-        }}>
+          gap: 22,
+        }}
+      >
         {[
           { label: t("mock.summaryQuiz"), value: result.quiz },
           { label: t("mock.summaryArch"), value: result.arch },
           { label: t("mock.summaryStory"), value: result.story },
         ].map(({ label, value }) => (
-          <View key={label} style={{
+          <View
+            key={label}
+            style={{
               alignItems: "center",
-              gap: 2
-            }}>
-            <Text style={{
+              gap: 2,
+            }}
+          >
+            <Text
+              style={{
                 fontSize: font.size.label,
                 fontWeight: "700",
-                color: colors.textFaint
-              }}>{label}</Text>
-            <Text style={{
+                color: colors.textFaint,
+              }}
+            >
+              {label}
+            </Text>
+            <Text
+              style={{
                 fontSize: font.size.lead,
                 fontWeight: "700",
-                color: value === null ? colors.textFaint : colors.text
-              }}>{value === null ? "--" : `${value}%`}</Text>
+                color: value === null ? colors.textFaint : colors.text,
+              }}
+            >
+              {value === null ? "--" : `${value}%`}
+            </Text>
           </View>
         ))}
       </View>
-      <Button label={t("prep.backToCards")} onPress={onExit} />
+      <Button
+        label={t("prep.backToCards")}
+        onPress={onExit}
+      />
     </View>
   );
 }
@@ -229,24 +324,30 @@ export function MockLoop({ drill, onAnswer, onNextQuestion, onExit }: Props) {
 function useCardStyle() {
   const { colors, shadow } = useTheme();
   return {
-  backgroundColor: colors.surface,
-  borderWidth: 1,
-  borderColor: colors.borderSoft,
-  borderRadius: 14,
-  boxShadow: shadow.card,
-  padding: 18,
-  gap: 12,
-} as const;
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.borderSoft,
+    borderRadius: 14,
+    boxShadow: shadow.card,
+    padding: 18,
+    gap: 12,
+  } as const;
 }
 
 function StageLabel({ text }: { text: string }) {
   const { colors } = useTheme();
-  return <Text style={{
-      fontSize: font.size.label,
-      fontWeight: "700",
-      letterSpacing: 0.9,
-      color: colors.accentBright
-    }}>{text.toUpperCase()}</Text>;
+  return (
+    <Text
+      style={{
+        fontSize: font.size.label,
+        fontWeight: "700",
+        letterSpacing: 0.9,
+        color: colors.accentBright,
+      }}
+    >
+      {text.toUpperCase()}
+    </Text>
+  );
 }
 
 function StageCard({ label, onExit, children }: { label: string; onExit: () => void; children: ReactNode }) {
@@ -254,24 +355,35 @@ function StageCard({ label, onExit, children }: { label: string; onExit: () => v
   const { colors } = useTheme();
   return (
     <View style={cardStyle}>
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
-          justifyContent: "space-between"
-        }}>
+          justifyContent: "space-between",
+        }}
+      >
         <StageLabel text={label} />
-        <TouchableOpacity onPress={onExit} accessibilityRole="button" hitSlop={8} style={{
+        <TouchableOpacity
+          onPress={onExit}
+          accessibilityRole="button"
+          hitSlop={8}
+          style={{
             paddingHorizontal: 10,
             paddingVertical: 3,
             borderRadius: 8,
             borderWidth: 1,
-            borderColor: colors.borderSoft
-          }}>
-          <Text style={{
+            borderColor: colors.borderSoft,
+          }}
+        >
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "600",
-              color: colors.textFaint
-            }}>{t("prep.exit")}</Text>
+              color: colors.textFaint,
+            }}
+          >
+            {t("prep.exit")}
+          </Text>
         </TouchableOpacity>
       </View>
       {children}
@@ -280,9 +392,15 @@ function StageCard({ label, onExit, children }: { label: string; onExit: () => v
 }
 
 function Actions({ children }: { children: ReactNode }) {
-  return <View style={{
-      flexDirection: "row",
-      justifyContent: "flex-end",
-      gap: 8
-    }}>{children}</View>;
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        justifyContent: "flex-end",
+        gap: 8,
+      }}
+    >
+      {children}
+    </View>
+  );
 }

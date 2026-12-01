@@ -4,18 +4,42 @@ import { CORRECT_XP } from "./gamification.js";
 import { difficultyByKey } from "./difficulty.js";
 import type { Scores } from "./api";
 
-export type RecordArgs = { scope: string; requestId: string; tech: string; isCorrect: boolean; source: string; difficulty: string | null; retry?: boolean };
+export type RecordArgs = {
+  scope: string;
+  requestId: string;
+  tech: string;
+  isCorrect: boolean;
+  source: string;
+  difficulty: string | null;
+  retry?: boolean;
+};
 // Failed writes, kept in the query cache so a sign-out or account switch (queryClient.clear) drops them.
 export type Unsaved = { scope: string; answers: RecordArgs[]; bonusFailed: number };
-export type SaveStatus = { pending: number; failed: number; bonusFailed: number; loadFailed: boolean; retry: () => void };
+export type SaveStatus = {
+  pending: number;
+  failed: number;
+  bonusFailed: number;
+  loadFailed: boolean;
+  retry: () => void;
+};
 export type ScoreApi = {
   getScores: () => Promise<Scores>;
-  recordAnswer: (tech: string, isCorrect: boolean, source: string, difficulty: string | null, requestId: string) => Promise<unknown>;
+  recordAnswer: (
+    tech: string,
+    isCorrect: boolean,
+    source: string,
+    difficulty: string | null,
+    requestId: string,
+  ) => Promise<unknown>;
   addXp: (points: number) => Promise<unknown>;
 };
 
 // The QueryClient methods the store uses, typed structurally so core needs no query dependency.
-type MutationEvent = { type: string; action?: { type: string }; mutation?: { options: { mutationKey?: readonly unknown[] }; state: { variables?: unknown } } };
+type MutationEvent = {
+  type: string;
+  action?: { type: string };
+  mutation?: { options: { mutationKey?: readonly unknown[] }; state: { variables?: unknown } };
+};
 export type ScoreClient = {
   getQueryData: <T>(key: readonly unknown[]) => T | undefined;
   setQueryData: (key: readonly unknown[], updater: (old: any) => any) => unknown;
@@ -35,7 +59,10 @@ export const WRITE_KEY = ["score-write"] as const;
 export const newRequestId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 /** Scores after one answer: XP by difficulty when correct, and the tech's tally. */
-export const applyAnswer = (s: Scores, { tech, isCorrect, difficulty }: Pick<RecordArgs, "tech" | "isCorrect" | "difficulty">): Scores => ({
+export const applyAnswer = (
+  s: Scores,
+  { tech, isCorrect, difficulty }: Pick<RecordArgs, "tech" | "isCorrect" | "difficulty">,
+): Scores => ({
   xp: s.xp + (isCorrect ? (difficultyByKey(difficulty ?? "")?.xp ?? CORRECT_XP) : 0),
   answers: {
     ...s.answers,
@@ -82,7 +109,7 @@ export function scoreMutations(client: ScoreClient, api: ScoreApi) {
     if (isCurrent(scope)) client.setQueryData(SCORES_KEY, (old?: Scores) => updater(old ?? EMPTY_SCORES));
   };
   const setUnsaved = (scope: string, updater: (u: Unsaved) => Unsaved) =>
-    client.setQueryData(UNSAVED_KEY, (old?: Unsaved) => old?.scope === scope ? updater(old) : undefined);
+    client.setQueryData(UNSAVED_KEY, (old?: Unsaved) => (old?.scope === scope ? updater(old) : undefined));
   return {
     record: {
       mutationKey: WRITE_KEY,
@@ -98,7 +125,8 @@ export function scoreMutations(client: ScoreClient, api: ScoreApi) {
         setUnsaved(args.scope, (u) => ({ ...u, answers: u.answers.filter((a) => a.requestId !== args.requestId) }));
         if (!args.retry) patch(args.scope, (s) => applyAnswer(s, args));
       },
-      onError: (_error: unknown, args: RecordArgs) => setUnsaved(args.scope, (u) => ({ ...u, answers: [...u.answers, { ...args, retry: true }] })),
+      onError: (_error: unknown, args: RecordArgs) =>
+        setUnsaved(args.scope, (u) => ({ ...u, answers: [...u.answers, { ...args, retry: true }] })),
       onSettled: (_data: unknown, _error: unknown, args: RecordArgs) => {
         if (!isCurrent(args.scope)) return;
         client.invalidateQueries({ queryKey: ["accuracy-timeline"] });
@@ -118,7 +146,8 @@ export function scoreMutations(client: ScoreClient, api: ScoreApi) {
         requireCurrent(args.scope);
         patch(args.scope, (s) => ({ ...s, xp: s.xp + args.points }));
       },
-      onError: (_error: unknown, args: { points: number; scope: string }) => setUnsaved(args.scope, (u) => ({ ...u, bonusFailed: u.bonusFailed + 1 })),
+      onError: (_error: unknown, args: { points: number; scope: string }) =>
+        setUnsaved(args.scope, (u) => ({ ...u, bonusFailed: u.bonusFailed + 1 })),
     },
     // Resends failed answers and clears the bonus notice.
     retry: (unsaved: Unsaved, record: (args: RecordArgs) => void) => {

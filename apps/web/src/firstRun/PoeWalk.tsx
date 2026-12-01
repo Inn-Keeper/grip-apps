@@ -18,24 +18,40 @@ export function PoeWalk({ saving }: { saving: boolean }) {
   const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
   return (
-    <div style={{
+    <div
+      style={{
         display: "flex",
         flexDirection: "column",
-        gap: space.lg
-      }}>
-      <div className={styles.track} style={{ borderBottom: `2px dashed ${colors.border}` }}>
-        <span className={styles.poe} aria-hidden="true" />
+        gap: space.lg,
+      }}
+    >
+      <div
+        className={styles.track}
+        style={{ borderBottom: `2px dashed ${colors.border}` }}
+      >
+        <span
+          className={styles.poe}
+          aria-hidden="true"
+        />
       </div>
-      <p role="status" style={{
+      <p
+        role="status"
+        style={{
           margin: 0,
           color: colors.textDim,
-          fontSize: font.size.body
-        }}>
+          fontSize: font.size.body,
+        }}
+      >
         {t(saving ? "firstRun.generate.saving" : (STATUS[index] ?? STATUS[0]))}
-        <span aria-hidden="true" style={{
+        <span
+          aria-hidden="true"
+          style={{
             marginLeft: space.sm,
-            fontVariantNumeric: "tabular-nums"
-          }}>{clock}</span>
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          {clock}
+        </span>
       </p>
     </div>
   );

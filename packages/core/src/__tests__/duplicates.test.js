@@ -14,8 +14,12 @@ describe("findDuplicate", () => {
   });
 
   test("same link is a duplicate whatever the name", () => {
-    expect(findDuplicate({ name: "Other", role: "", link: "https://www.jobs.lever.co/spotify/abc?utm_source=x" }, quest)).toEqual({ kind: "duplicate", contact: quest[1] });
-    expect(findDuplicate({ name: "X", role: "", link: "https://se.indeed.com/viewjob?jk=b58" }, quest)?.contact).toBe(quest[2]);
+    expect(
+      findDuplicate({ name: "Other", role: "", link: "https://www.jobs.lever.co/spotify/abc?utm_source=x" }, quest),
+    ).toEqual({ kind: "duplicate", contact: quest[1] });
+    expect(findDuplicate({ name: "X", role: "", link: "https://se.indeed.com/viewjob?jk=b58" }, quest)?.contact).toBe(
+      quest[2],
+    );
   });
 
   test("indeed jobs differ by jk", () => {
@@ -23,7 +27,9 @@ describe("findDuplicate", () => {
   });
 
   test("name ignores case, brackets, markdown and company suffixes", () => {
-    expect(findDuplicate({ name: "Gazella *(via Bravura)*", role: "product engineer", link: "" }, quest)?.kind).toBe("duplicate");
+    expect(findDuplicate({ name: "Gazella *(via Bravura)*", role: "product engineer", link: "" }, quest)?.kind).toBe(
+      "duplicate",
+    );
     expect(findDuplicate({ name: "spotify", role: "Frontend Engineer", link: "" }, quest)?.kind).toBe("duplicate");
   });
 
@@ -33,7 +39,10 @@ describe("findDuplicate", () => {
   });
 
   test("same company, different role is only possible", () => {
-    expect(findDuplicate({ name: "Spotify", role: "Full Stack Engineer", link: "" }, quest)).toEqual({ kind: "possible", contact: quest[1] });
+    expect(findDuplicate({ name: "Spotify", role: "Full Stack Engineer", link: "" }, quest)).toEqual({
+      kind: "possible",
+      contact: quest[1],
+    });
   });
 
   test("a contact being edited is not its own duplicate", () => {

@@ -13,7 +13,7 @@ source of truth for how he looks. Tone and voice stay in `BRAND.md`.
 
 Never varies between renders, poses, or media.
 
-- **Species:** common raven (*Corvus corax*). Heavy beak, shaggy throat
+- **Species:** common raven (_Corvus corax_). Heavy beak, shaggy throat
   hackles, wedge tail. Not a crow — the hackles are the tell.
 - **Plumage:** black base with cool **teal-green** structural iridescence on
   the nape, scapulars, and wing coverts. Never blue-violet.
@@ -26,12 +26,12 @@ Never varies between renders, poses, or media.
 
 ### Palette
 
-| Role | Hex | Use |
-|---|---|---|
-| Base | `#0A0F0F` | feathers, background void |
-| Teal accent | `#14B8A6` | iridescence, collar |
+| Role        | Hex       | Use                         |
+| ----------- | --------- | --------------------------- |
+| Base        | `#0A0F0F` | feathers, background void   |
+| Teal accent | `#14B8A6` | iridescence, collar         |
 | Teal bright | `#2DD4BF` | rim light, celebration glow |
-| Poe Gold | `#D4A574` | locket, collar trim only |
+| Poe Gold    | `#D4A574` | locket, collar trim only    |
 
 Gold appears only on metal. Tinting anything else gold breaks the read.
 
@@ -119,21 +119,21 @@ to a single gold dot. Must read at 16px. Ships as SVG.
 One line each, appended to the base identity. Matches the four panels in the
 reference art.
 
-| Pose | Description |
-|---|---|
-| Neutral / wise | Perched on a stack of old books, wings folded, head level. |
-| Rank-up | Wings spread wide, beak open, teal arrow and paper confetti behind. |
-| Analytical | Leaning over a parchment map, teal quill held in one claw, books beside. |
-| Supportive | Head tilted down and inward, softened posture, broken teal arrow on the ground. |
+| Pose           | Description                                                                     |
+| -------------- | ------------------------------------------------------------------------------- |
+| Neutral / wise | Perched on a stack of old books, wings folded, head level.                      |
+| Rank-up        | Wings spread wide, beak open, teal arrow and paper confetti behind.             |
+| Analytical     | Leaning over a parchment map, teal quill held in one claw, books beside.        |
+| Supportive     | Head tilted down and inward, softened posture, broken teal arrow on the ground. |
 
 ---
 
 ## 5. Version history
 
-| Version | Date | Change |
-|---|---|---|
-| 2.0.0 | 2026-09-10 | Photoreal Blender build becomes the primary treatment. Split the icon mark into its own asset. Dropped "not photo-real", "modern minimalism", and the single-prompt-serves-all-sizes constraint from v1 — all three contradicted the reference art. |
-| 1.0.0 | — | Original Midjourney mascot prompt, `BRAND.md` Phase 3. Illustrated, minimalist, explicitly non-photoreal. |
+| Version | Date       | Change                                                                                                                                                                                                                                              |
+| ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.0.0   | 2026-09-10 | Photoreal Blender build becomes the primary treatment. Split the icon mark into its own asset. Dropped "not photo-real", "modern minimalism", and the single-prompt-serves-all-sizes constraint from v1 — all three contradicted the reference art. |
+| 1.0.0   | —          | Original Midjourney mascot prompt, `BRAND.md` Phase 3. Illustrated, minimalist, explicitly non-photoreal.                                                                                                                                           |
 
 Bump minor for a new pose or treatment. Bump major when the canonical identity
 in section 1 changes, since that invalidates existing renders.
@@ -145,4 +145,3 @@ The playbook generation screen shows Poe walking in a 90s video game pixel-art s
 transparent background, drawn at 2x with `image-rendering: pixelated`. The current file is a
 generated placeholder; replace it with hand-drawn art in the same sheet layout. Body in the
 dark surface tones, eye in Poe Gold `#D4A574`.
-

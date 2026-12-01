@@ -23,56 +23,77 @@ export function HeadlineMetric({ label, value, unit = "", decimals = 0, pct, hin
   const scale = 10 ** decimals;
   const shown = (useCountUp(Math.round(value * scale), 1100) / scale).toFixed(decimals);
   return (
-    <div style={{
+    <div
+      style={{
         marginBottom: 16,
         paddingBottom: 16,
-        borderBottom: `1px solid ${colors.borderSoft}`
-      }}>
-      <div style={{
+        borderBottom: `1px solid ${colors.borderSoft}`,
+      }}
+    >
+      <div
+        style={{
           display: "flex",
           alignItems: "baseline",
           flexWrap: "wrap",
           justifyContent: "space-between",
-          gap: 10
-        }}>
-        <span style={{
+          gap: 10,
+        }}
+      >
+        <span
+          style={{
             color: colors.textDim,
             fontSize: font.size.small,
-            fontWeight: 700
-          }}>{label}</span>
+            fontWeight: 700,
+          }}
+        >
+          {label}
+        </span>
         <span
           className={styles.landNumber}
-          style={{
-            // Teal gradient text; the deep end stops short so the bottom edge keeps contrast.
-            background: `linear-gradient(180deg, ${colors.accent} 35%, ${colors.accentDeep} 140%)`,
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-            fontSize: font.size.hero,
-            fontWeight: 800,
-            lineHeight: 1,
-            fontVariantNumeric: "tabular-nums",
-            whiteSpace: "nowrap",
-            "--land-glow": alpha(colors.accentBright, 0.6),
-          } as CSSProperties}
+          style={
+            {
+              // Teal gradient text; the deep end stops short so the bottom edge keeps contrast.
+              background: `linear-gradient(180deg, ${colors.accent} 35%, ${colors.accentDeep} 140%)`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              fontSize: font.size.hero,
+              fontWeight: 800,
+              lineHeight: 1,
+              fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
+              "--land-glow": alpha(colors.accentBright, 0.6),
+            } as CSSProperties
+          }
         >
           {shown}
           {unit}
         </span>
       </div>
-      <GlowBar pct={pct} marginTop={12} />
+      <GlowBar
+        pct={pct}
+        marginTop={12}
+      />
       {(hint || info) && (
-        <div style={{
+        <div
+          style={{
             display: "flex",
             alignItems: "center",
             gap: 2,
-            marginTop: 6
-          }}>
-          {hint && <p style={{
-              margin: 0,
-              color: colors.textFaint,
-              fontSize: font.size.label
-            }}>{hint}</p>}
+            marginTop: 6,
+          }}
+        >
+          {hint && (
+            <p
+              style={{
+                margin: 0,
+                color: colors.textFaint,
+                fontSize: font.size.label,
+              }}
+            >
+              {hint}
+            </p>
+          )}
           {info && <InfoTip>{info}</InfoTip>}
         </div>
       )}

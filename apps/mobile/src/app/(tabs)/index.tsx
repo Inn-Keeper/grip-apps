@@ -12,7 +12,16 @@ import type { NextUpKind } from "@grip/core/nextUp";
 import { useLocale } from "@/lib/useLocale";
 import { DEFAULT_QUIZ_SIZE } from "@grip/core/quizPrefs";
 import { selectCategoryDrillTechs, selectDrillTechs } from "@grip/core/quiz";
-import { advanceDrill, allTechs, answerDrill, loadDrill, profileCategories, readinessFor, startDrillState, selectedCategory } from "@grip/core/drillSession";
+import {
+  advanceDrill,
+  allTechs,
+  answerDrill,
+  loadDrill,
+  profileCategories,
+  readinessFor,
+  startDrillState,
+  selectedCategory,
+} from "@grip/core/drillSession";
 import { getAutoNext, getQuizSize, setAutoNext, setQuizSize } from "@/lib/quizPrefs";
 import { useScores } from "@/lib/useScores";
 import { setPrepPlan, usePrepPlan } from "@/lib/uiStore";
@@ -88,12 +97,20 @@ export default function PrepScreen() {
   const { data: profile = null } = usePrepProfileQuery();
   const githubPrepEnabled = !!profile?.useGithubTechsForPrep;
   const githubUsername = githubPrepEnabled ? githubUsernameFromUrl(profile?.githubUrl) : "";
-  const { data: githubTechs = [] } = useGithubTechsQuery(githubUsername, allTechs, githubPrepEnabled && !!githubUsername);
+  const { data: githubTechs = [] } = useGithubTechsQuery(
+    githubUsername,
+    allTechs,
+    githubPrepEnabled && !!githubUsername,
+  );
   const { fetchTierQuestions, loadCardQuiz } = usePrepQuestionFetchers(level, quizSize, setPoolSize);
 
   useEffect(() => {
-    getQuizSize().then(setQuizSizeState).catch(() => setQuizSizeState(DEFAULT_QUIZ_SIZE));
-    getAutoNext().then(setAutoNextState).catch(() => undefined);
+    getQuizSize()
+      .then(setQuizSizeState)
+      .catch(() => setQuizSizeState(DEFAULT_QUIZ_SIZE));
+    getAutoNext()
+      .then(setAutoNextState)
+      .catch(() => undefined);
   }, []);
 
   const updateAutoNext = (value: boolean) => {
@@ -121,14 +138,20 @@ export default function PrepScreen() {
   const query = search.trim().toLowerCase();
   const searchResults = query
     ? (allItems as unknown as (PrepItem & { color: string })[]).filter(
-        (item) => item.tech.toLowerCase().includes(query) || item.oneliner.toLowerCase().includes(query)
+        (item) => item.tech.toLowerCase().includes(query) || item.oneliner.toLowerCase().includes(query),
       )
     : null;
-  const visibleItems = searchResults ?? category.items.map((item: PrepItem) => ({ ...item, color: item.color ?? category.color }));
+  const visibleItems =
+    searchResults ?? category.items.map((item: PrepItem) => ({ ...item, color: item.color ?? category.color }));
 
-  const readiness = readinessFor({ plan: prepPlan, stackTechs: signals.map((signal: { tech: string }) => signal.tech), answers: scores.answers });
+  const readiness = readinessFor({
+    plan: prepPlan,
+    stackTechs: signals.map((signal: { tech: string }) => signal.tech),
+    answers: scores.answers,
+  });
   // Mastery, not coverage: average accuracy across a category, untested techs as 0.
-  const mastery = (items: { tech: string }[]) => computeReadiness({ postingTechs: items.map((item) => item.tech), answers: scores.answers }).prep ?? 0;
+  const mastery = (items: { tech: string }[]) =>
+    computeReadiness({ postingTechs: items.map((item) => item.tech), answers: scores.answers }).prep ?? 0;
 
   // Starts from the loaded score, not the empty placeholder, so opening the app isn't a rank-up.
   useEffect(() => {
@@ -148,7 +171,10 @@ export default function PrepScreen() {
     lastDrillRef.current = { difficulty, techs, fallbackToAll };
     setDrillLoading(true);
     setDrillError(null);
-    const loaded = await loadDrill(fetchTierQuestions, difficulty, techs, { fallbackToAll, fallbackColor: colors.accent });
+    const loaded = await loadDrill(fetchTierQuestions, difficulty, techs, {
+      fallbackToAll,
+      fallbackColor: colors.accent,
+    });
     setDrillLoading(false);
     if ("error" in loaded) {
       setDrillError(loaded.error);
@@ -158,7 +184,8 @@ export default function PrepScreen() {
     return true;
   };
 
-  const weakestTechs = () => selectDrillTechs(displayCategories, scores.answers, { techCount: 5, boost: struggleBoost });
+  const weakestTechs = () =>
+    selectDrillTechs(displayCategories, scores.answers, { techCount: 5, boost: struggleBoost });
   const startDrill = (difficulty: string) => runDrill(difficulty, weakestTechs(), { fallbackToAll: true });
 
   // Round 1 of the mock loop is a weakest drill, as on web.
@@ -203,7 +230,7 @@ export default function PrepScreen() {
         [
           { text: "Cancel", style: "cancel" },
           { text: "Switch & reload", style: "destructive", onPress: () => setLevel(key) },
-        ]
+        ],
       );
     } else {
       setLevel(key);
@@ -239,7 +266,10 @@ export default function PrepScreen() {
     <Screen key={locale}>
       <ProgressSaveStatus status={saveStatus} />
       {!drill && (
-        <ScreenHeader title={t("tabs.prep")} subtitle={t("screen.prepSubtitle")}>
+        <ScreenHeader
+          title={t("tabs.prep")}
+          subtitle={t("screen.prepSubtitle")}
+        >
           <TextInput
             value={search}
             onChangeText={setSearch}
@@ -289,15 +319,21 @@ export default function PrepScreen() {
               />
             )}
             {!drill && !searchResults && readiness && (
-              <ReadinessCard label={readiness.label} pct={readiness.pct} count={readiness.count} />
+              <ReadinessCard
+                label={readiness.label}
+                pct={readiness.pct}
+                count={readiness.count}
+              />
             )}
             {!searchResults && <StatsBar scores={scores} />}
             {!drill && searchResults && (
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.small,
                   fontWeight: "700",
-                  color: colors.textDim
-                }}>
+                  color: colors.textDim,
+                }}
+              >
                 {`${t("prep.searchResults")} · ${searchResults.length}`}
               </Text>
             )}
@@ -315,11 +351,13 @@ export default function PrepScreen() {
                   opacity: drillLoading ? 0.5 : 1,
                 }}
               >
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.small,
                     fontWeight: "700",
-                    color: dataColor(category.color)
-                  }}>
+                    color: dataColor(category.color),
+                  }}
+                >
                   Drill {category.name}
                 </Text>
               </TouchableOpacity>
@@ -336,15 +374,24 @@ export default function PrepScreen() {
               />
             )}
             {drillError && !drill && (
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.label,
                   color: colors.warning,
-                  paddingHorizontal: 2
-                }}>{drillError}</Text>
+                  paddingHorizontal: 2,
+                }}
+              >
+                {drillError}
+              </Text>
             )}
 
             {drill && mockActive && (
-              <MockLoop drill={drill} onAnswer={answer} onNextQuestion={nextDrill} onExit={exitSession} />
+              <MockLoop
+                drill={drill}
+                onAnswer={answer}
+                onNextQuestion={nextDrill}
+                onExit={exitSession}
+              />
             )}
             {drill && !mockActive && (
               <DrillSession
@@ -364,7 +411,11 @@ export default function PrepScreen() {
         // Progress history sits below the cards so the cards stay near the top.
         ListFooterComponent={drill ? null : <AccuracyChart points={accuracy} />}
         renderItem={({ item, index }) => (
-          <Animated.View entering={FadeInDown.delay(Math.min(index * 60, 360)).springify().damping(18)}>
+          <Animated.View
+            entering={FadeInDown.delay(Math.min(index * 60, 360))
+              .springify()
+              .damping(18)}
+          >
             <PrepCard
               item={item}
               level={level}

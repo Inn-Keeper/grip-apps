@@ -23,9 +23,14 @@ describe("stepState", () => {
 
 describe("boardStepCopy", () => {
   const base = { scenarioName: "S", verdict: null, weakestLabel: "" };
-  it("uses the tap wording on touch", () => expect(boardStepCopy({ ...base, step: 1, touch: true }).sub).toBe(t("board.stepAddSubTouch")));
+  it("uses the tap wording on touch", () =>
+    expect(boardStepCopy({ ...base, step: 1, touch: true }).sub).toBe(t("board.stepAddSubTouch")));
   it("names the source node only off touch", () => {
-    expect(boardStepCopy({ ...base, step: 2, connectFromName: "API" }).sub).toBe(t("board.stepConnectTarget", { name: "API" }));
-    expect(boardStepCopy({ ...base, step: 2, connectFromName: "API", touch: true }).sub).toBe(t("board.stepConnectSubTouch"));
+    expect(boardStepCopy({ ...base, step: 2, connectFromName: "API" }).sub).toBe(
+      t("board.stepConnectTarget", { name: "API" }),
+    );
+    expect(boardStepCopy({ ...base, step: 2, connectFromName: "API", touch: true }).sub).toBe(
+      t("board.stepConnectSubTouch"),
+    );
   });
 });

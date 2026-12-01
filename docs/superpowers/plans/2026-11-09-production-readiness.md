@@ -30,14 +30,14 @@
 
 ## Delivery order and gates
 
-| Order | Deliverable | Depends on | Gate |
-| --- | --- | --- | --- |
-| 1 | Account recovery | Existing Supabase Auth | Recovery works with delivered email and expired links |
-| 2 | Data lifecycle and disclosures | Account identity, data inventory | Complete export; verified isolated deletion; accurate copy |
-| 3 | AI admission controls | Existing API authentication | Bounded consumption under concurrency/restart |
-| 4 | Monitoring and operating runbook | Deployed service inventory | A synthetic failure reaches the operator |
-| 5 | Database release/recovery checks | Isolated database environment | Migrations, isolation and restore verified |
-| 6 | Release acceptance | Tasks 1–5 | Real-service core journeys pass |
+| Order | Deliverable                      | Depends on                       | Gate                                                       |
+| ----- | -------------------------------- | -------------------------------- | ---------------------------------------------------------- |
+| 1     | Account recovery                 | Existing Supabase Auth           | Recovery works with delivered email and expired links      |
+| 2     | Data lifecycle and disclosures   | Account identity, data inventory | Complete export; verified isolated deletion; accurate copy |
+| 3     | AI admission controls            | Existing API authentication      | Bounded consumption under concurrency/restart              |
+| 4     | Monitoring and operating runbook | Deployed service inventory       | A synthetic failure reaches the operator                   |
+| 5     | Database release/recovery checks | Isolated database environment    | Migrations, isolation and restore verified                 |
+| 6     | Release acceptance               | Tasks 1–5                        | Real-service core journeys pass                            |
 
 Tasks 1–6 gate a controlled beta. Calibration and observed user success gate broader launch claims. Each task ends with scoped checks and a reviewable diff; implementation is not part of this documentation request.
 

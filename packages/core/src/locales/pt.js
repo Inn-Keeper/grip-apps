@@ -98,8 +98,10 @@ export const pt = {
   "nextUp.altPlan": "treinar o plano",
   "nextUp.altWeakest": "treinar pontos fracos",
   "nextUp.altWarmup": "fazer um aquecimento",
-  "prep.progressUnsaved": "Progresso não salvo: {count} respostas. Elas ficam guardadas só até você recarregar ou sair.",
-  "prep.progressUnsavedMobile": "Progresso não salvo: {count} respostas. Tente de novo antes de sair, ou elas se perdem.",
+  "prep.progressUnsaved":
+    "Progresso não salvo: {count} respostas. Elas ficam guardadas só até você recarregar ou sair.",
+  "prep.progressUnsavedMobile":
+    "Progresso não salvo: {count} respostas. Tente de novo antes de sair, ou elas se perdem.",
   "prep.progressRetry": "Tentar de novo",
   "prep.progressSaving": "Salvando progresso…",
   "prep.bonusUnsaved": "O XP bônus pode não ter sido salvo. Ele não é reenviado, para nunca contar duas vezes.",
@@ -109,7 +111,8 @@ export const pt = {
   "prep.readinessPracticed": "Média de acerto entre tecnologias praticadas",
   "prep.readinessHint": "{count} techs",
   "prep.readinessHint_one": "1 tech",
-  "prep.readinessInfo": "Cada tecnologia tem o mesmo peso: calculamos a média das suas porcentagens de acerto. Tecnologias deste grupo ainda não praticadas contam como 0%. Já o gráfico dá o mesmo peso a cada resposta.",
+  "prep.readinessInfo":
+    "Cada tecnologia tem o mesmo peso: calculamos a média das suas porcentagens de acerto. Tecnologias deste grupo ainda não praticadas contam como 0%. Já o gráfico dá o mesmo peso a cada resposta.",
   "prep.practiceSettings": "Configurações de prática",
   "prep.railLocked": "Termine ou saia da sessão para trocar de tema.",
   "prep.levelNotice": "Agora em {tier} · +{xp} XP por acerto",
@@ -151,7 +154,8 @@ export const pt = {
   "quest.velocityLoading": "Carregando velocidade…",
   "quest.velocityError": "Velocidade indisponível. Verifique a conexão com o serviço do pipeline.",
   "quest.velocityEmpty": "Mova contatos entre etapas para criar histórico de velocidade.",
-  "quest.velocityNoAverages": "Os contatos mudaram de etapa, mas nenhuma média foi retornada. Verifique o serviço do pipeline.",
+  "quest.velocityNoAverages":
+    "Os contatos mudaram de etapa, mas nenhuma média foi retornada. Verifique o serviço do pipeline.",
   "quest.activityTitle": "Atividade",
   "quest.activityDays": "Dias ativos: {count}",
   "quest.activitySummary": "Dias ativos nas últimas {weeks} semanas: {count}",
@@ -176,10 +180,12 @@ export const pt = {
   "quest.agendaOpenLink": "Abrir a vaga de {name}",
   "quest.importButton": "Importar lista",
   "quest.importTitle": "Importe suas candidaturas",
-  "quest.importIntro": "Escolha um arquivo .docx ou .md, ou cole sua lista. Mostraremos as candidaturas antes de salvar qualquer coisa.",
+  "quest.importIntro":
+    "Escolha um arquivo .docx ou .md, ou cole sua lista. Mostraremos as candidaturas antes de salvar qualquer coisa.",
   "quest.importChoose": "Escolher arquivo",
   "quest.importLimits": "Apenas .docx ou .md, até 1 MB",
-  "quest.importPrivacy": "E-mails, telefones, links e salários são removidos antes de a IA ler sua lista. Nomes de empresas e o resto do texto são enviados ao Google Gemini.",
+  "quest.importPrivacy":
+    "E-mails, telefones, links e salários são removidos antes de a IA ler sua lista. Nomes de empresas e o resto do texto são enviados ao Google Gemini.",
   "quest.importPasteToggle": "Colar texto",
   "quest.importPasteLabel": "Sua lista",
   "quest.importRead": "Ler lista",
@@ -197,9 +203,11 @@ export const pt = {
   "quest.importColStage": "Etapa",
   "quest.importColFollowUp": "Acompanhamento",
   "quest.importTechs": "Tecnologias obrigatórias",
-  "quest.importReadLinks": "Buscar tecnologias em até 10 links de vagas. O Grip abre essas páginas antes da revisão; o texto das páginas não é armazenado.",
+  "quest.importReadLinks":
+    "Buscar tecnologias em até 10 links de vagas. O Grip abre essas páginas antes da revisão; o texto das páginas não é armazenado.",
   "quest.importLinkFailed": "Não foi possível ler a vaga.",
-  "quest.importReadingLinks": "Lendo os links das vagas antes da revisão. Se demorar, cancele e desative a leitura dos links.",
+  "quest.importReadingLinks":
+    "Lendo os links das vagas antes da revisão. Se demorar, cancele e desative a leitura dos links.",
   "quest.importInclude": "Incluir",
   "quest.importWarn.missing_role": "Cargo não encontrado",
   "quest.importWarn.missing_next_action_date": "Sem data de acompanhamento",
@@ -215,13 +223,15 @@ export const pt = {
   "quest.importConfirmMissing": "Sem data de acompanhamento: {count}",
   "quest.importConfirmSkipped": "Ignoradas: {count}",
   "quest.importSaving": "Importando…",
-  "quest.importSaveFailed": "Não foi possível confirmar a importação. Tente novamente sem duplicar as mesmas candidaturas.",
+  "quest.importSaveFailed":
+    "Não foi possível confirmar a importação. Tente novamente sem duplicar as mesmas candidaturas.",
   "quest.importDone": "Candidaturas adicionadas ao Quest: {count}",
   "quest.importReviewTitle": "Revisar candidaturas",
   "quest.importReviewAction": "Revisar importação ({count})",
   "quest.importBackToReview": "Voltar à revisão",
   "quest.importConfirmUnplaced": "Linhas não reconhecidas deixadas de fora: {count}",
-  "quest.importConfirmHelp": "Apenas as candidaturas selecionadas serão adicionadas. As existentes não serão alteradas.",
+  "quest.importConfirmHelp":
+    "Apenas as candidaturas selecionadas serão adicionadas. As existentes não serão alteradas.",
   "quest.importIncludeNamed": "Incluir {name}",
   "quest.importWarn.missing_name": "Informe o nome da empresa",
   "quest.importWarn.invalid_follow_up": "Informe uma data válida (DD-MM-AAAA)",
@@ -247,7 +257,8 @@ export const pt = {
   "profile.preparation.removeTech": "Remover {tech}",
   "profile.preparation.addTech": "Adicionar uma tecnologia",
   "profile.preparation.add": "Adicionar",
-  "profile.preparation.preferredHint": "Escolha o que priorizar na prática. Importações e sincronização nunca mudam isso.",
+  "profile.preparation.preferredHint":
+    "Escolha o que priorizar na prática. Importações e sincronização nunca mudam isso.",
   "profile.preparation.unsavedHint": "Alterações não salvas",
   "profile.preparation.summary": "Resumo da preparação",
   "profile.preparation.edit": "Editar preparação",
@@ -264,7 +275,8 @@ export const pt = {
   "profile.sources.never": "nunca",
   "profile.sources.syncNow": "Sincronizar agora",
   "profile.sources.syncing": "Sincronizando…",
-  "profile.sources.usageHint": "A sincronização lê repositórios públicos e sugere tecnologias para revisão. Só o que você aceitar entra no seu stack. Desligar isto oculta as techs do GitHub no Prep; remova-as do stack em Editar preparação.",
+  "profile.sources.usageHint":
+    "A sincronização lê repositórios públicos e sugere tecnologias para revisão. Só o que você aceitar entra no seu stack. Desligar isto oculta as techs do GitHub no Prep; remova-as do stack em Editar preparação.",
   "profile.sources.syncFailed": "A sincronização falhou: {message}. Tente de novo.",
   "profile.sources.reviewTitle": "Revise as sugestões do GitHub",
   "profile.sources.partial": "Alguns repositórios não puderam ser lidos, então a lista pode estar incompleta.",
@@ -282,7 +294,8 @@ export const pt = {
   "profile.playbook.changed.title": "Sua preparação mudou",
   "profile.playbook.changed.sub": "Atualize o playbook para usar o cargo, foco e tecnologias salvos.",
   "profile.playbook.legacy.title": "Criado antes do acompanhamento da preparação",
-  "profile.playbook.legacy.sub": "Suas histórias e cenários continuam. Atualize para criar um playbook a partir da preparação salva.",
+  "profile.playbook.legacy.sub":
+    "Suas histórias e cenários continuam. Atualize para criar um playbook a partir da preparação salva.",
   "profile.playbook.generating.title": "Atualizando seu playbook",
   "profile.playbook.generating.sub": "Seu playbook anterior continua disponível. Fique no Perfil enquanto isso roda.",
   "profile.playbook.failed.title": "A atualização do playbook falhou",
@@ -331,12 +344,15 @@ export const pt = {
   "board.arrowNeedsMode": "Escolha se esta conexão espera uma resposta ou funciona de forma assíncrona.",
   "board.arrowNeedsProtocol": "Escolha um protocolo ou Não especificado se ainda não decidiu.",
   "board.connectionsReady": "Suas conexões estão descritas",
-  "board.connectionsReadyHint": "Avalie o projeto para encontrar a melhoria mais útil. Rótulos de protocolo não somam pontos.",
+  "board.connectionsReadyHint":
+    "Avalie o projeto para encontrar a melhoria mais útil. Rótulos de protocolo não somam pontos.",
   "board.describeAction": "Descrever seta {n} de {total}",
   "edge.unspecified": "Não especificado",
-  "edge.protocolHint": "Os rótulos de protocolo documentam o projeto. Os pontos vêm dos componentes, conexões e configurações exigidas.",
+  "edge.protocolHint":
+    "Os rótulos de protocolo documentam o projeto. Os pontos vêm dos componentes, conexões e configurações exigidas.",
   "board.feedbackMissing": "Falta um componente necessário. Adicione-o pelo seletor aberto e conecte-o.",
-  "board.feedbackLocated": "Componentes destacados: {nodes} · conexões: {edges}. Atenda a este critério no quadro ou no inspetor.",
+  "board.feedbackLocated":
+    "Componentes destacados: {nodes} · conexões: {edges}. Atenda a este critério no quadro ou no inspetor.",
   "board.designChecksHint": "Precisão dos critérios deste diagrama. O raciocínio é avaliado separadamente.",
   "board.reasoningLabel": "Raciocínio",
   "board.reasoningUnassessed": "Não avaliado",
@@ -348,7 +364,8 @@ export const pt = {
   "talk.gradeRateLimited": "A IA atingiu um limite temporário. Tente avaliar após {time}.",
   "talk.gradeUnavailable": "A avaliação por IA está indisponível. Você pode continuar editando e salvar seu quadro.",
   "board.eval.title": "Revisão do projeto",
-  "board.eval.change": "Variação da nota: {points} pontos · {gained} novos critérios atendidos · {lost} deixaram de ser atendidos",
+  "board.eval.change":
+    "Variação da nota: {points} pontos · {gained} novos critérios atendidos · {lost} deixaram de ser atendidos",
   "board.eval.locate": "Localizar",
   "board.eval.locateHint": "Selecione um critério para localizar seus componentes e conexões ou ver o que falta.",
   "board.title": "Arch Board",
@@ -362,7 +379,7 @@ export const pt = {
   "board.saved.story": "História: {title}",
   "board.scenarioCount": "{count} cenários",
   "board.newScenario": "Novo cenário",
-  "board.deleteScenarioConfirm": "Excluir o cenário \"{name}\"?",
+  "board.deleteScenarioConfirm": 'Excluir o cenário "{name}"?',
   "board.scenariosError": "Não foi possível carregar os cenários personalizados.",
   "board.statusSaving": "Salvando…",
   "board.statusDirty": "Alterações não salvas",
@@ -374,7 +391,8 @@ export const pt = {
   "board.viewEvaluation": "Ver avaliação",
   "board.reviewBriefTooLong": "Reduza o resumo do cenário a {max} caracteres para revisar este diagrama.",
   "board.reviewTooLarge": "Este diagrama é grande demais para revisar. Reduza o resumo ou simplifique o diagrama.",
-  "board.reviewInvalid": "Este diagrama excede os limites de revisão. Use até 100 componentes e 200 conexões e encurte os rótulos longos.",
+  "board.reviewInvalid":
+    "Este diagrama excede os limites de revisão. Use até 100 componentes e 200 conexões e encurte os rótulos longos.",
   "board.reviewDiagram": "Revisar diagrama com IA",
   "board.reviewPending": "Revisando diagrama…",
   "board.reviewStale": "O diagrama mudou. Solicite uma nova revisão para esta versão.",
@@ -398,12 +416,15 @@ export const pt = {
   "board.railExplain": "Explicar",
   "board.railGrade": "Avaliar",
   "board.stepExplainTitle": "Explique seu design",
-  "board.stepExplainSub": "Comece pelos requisitos que seu design precisa atender. Depois, complete o roteiro como se estivesse explicando sua solução em uma entrevista.",
+  "board.stepExplainSub":
+    "Comece pelos requisitos que seu design precisa atender. Depois, complete o roteiro como se estivesse explicando sua solução em uma entrevista.",
   "board.stepGradedTitle": "{scenario}: avaliado",
-  "board.stepGradedDiagnosis": "{covered} de {total} seções cobertas. A mais fraca é {section}, onde um entrevistador perguntaria: {question}",
+  "board.stepGradedDiagnosis":
+    "{covered} de {total} seções cobertas. A mais fraca é {section}, onde um entrevistador perguntaria: {question}",
   "board.stepGradedClear": "Todas as {total} seções cobertas. Salve e pegue um cenário que você ainda não projetou.",
   "board.answerAction": "Responder essa seção",
-  "board.stepGradedSub": "Responda a pergunta do entrevistador na sua seção mais fraca e avalie de novo. Reavaliar texto inalterado não custa nada.",
+  "board.stepGradedSub":
+    "Responda a pergunta do entrevistador na sua seção mais fraca e avalie de novo. Reavaliar texto inalterado não custa nada.",
   "board.explainAction": "Escrever o roteiro",
   "board.stepAddTitle": "Adicione componentes",
   "board.stepAddSub": "Escolha os blocos na paleta abaixo deste card.",
@@ -463,10 +484,12 @@ export const pt = {
   "nav.home": "Início",
   "auth.github": "Continuar com GitHub",
   "auth.subtitle": "Prepare-se para entrevistas técnicas e acompanhe suas candidaturas.",
-  "auth.aiPlan": "A IA escreve seu plano de batalha: um treino, histórias de exemplo e um quadro de prática para sua vaga.",
+  "auth.aiPlan":
+    "A IA escreve seu plano de batalha: um treino, histórias de exemplo e um quadro de prática para sua vaga.",
   "auth.aiDiagram": "A IA revisa seu diagrama de arquitetura e sugere melhorias.",
   "auth.aiProof": "A IA lê seu roteiro seção por seção e aponta a pergunta que um entrevistador ainda faria.",
-  "auth.aiImport": "A IA transforma suas anotações bagunçadas de candidaturas em um pipeline organizado e mostra as linhas antes de salvar.",
+  "auth.aiImport":
+    "A IA transforma suas anotações bagunçadas de candidaturas em um pipeline organizado e mostra as linhas antes de salvar.",
   "auth.aiPoe": "Poe, o corvo guia, responde dúvidas sobre como se achar no Grip.",
   "auth.or": "ou",
   "auth.emailLabel": "E-mail",
@@ -499,7 +522,8 @@ export const pt = {
   "funnel.signal.healthy": "O funil está saudável: continue enviando candidaturas e aprendendo com as respostas.",
   "nextUp.altMock": "rodar um loop simulado",
   "prep.settingsSummary": "{level} · {size} perguntas por card",
-  "board.canvasLabel": "Quadro. Arraste o espaço vazio para mover, faça pinça ou Ctrl + rolagem para zoom. Com foco: setas movem, mais e menos dão zoom, 0 enquadra o quadro.",
+  "board.canvasLabel":
+    "Quadro. Arraste o espaço vazio para mover, faça pinça ou Ctrl + rolagem para zoom. Com foco: setas movem, mais e menos dão zoom, 0 enquadra o quadro.",
   "board.help.title": "Como o quadro funciona",
   "board.help.open": "Ajuda do quadro",
   "board.help.close": "Ocultar ajuda do quadro",
@@ -561,7 +585,8 @@ export const pt = {
   "prep.signalEmpty": "Responda algumas perguntas para construir um sinal.",
   "prep.gapsEmpty": "Todos os tópicos praticados estão no grupo de maior acerto.",
   "prep.strengthEmpty": "Continue praticando para identificar seus pontos fortes.",
-  "prep.signalHint": "O grupo de maior acerto começa em {pct}%. São respostas registradas; amostras pequenas podem mudar rapidamente.",
+  "prep.signalHint":
+    "O grupo de maior acerto começa em {pct}%. São respostas registradas; amostras pequenas podem mudar rapidamente.",
   "prep.answered": "{count} respondidas",
   "prep.topRank": "Rank máximo",
   "prep.xpEarned": "{xp} XP ganhos",
@@ -582,14 +607,15 @@ export const pt = {
   "stories.myStories": "Minhas histórias",
   "stories.drillPrompts": "Praticar perguntas",
   "stories.addStory": "+ Adicionar história",
-  "stories.empty": "Nenhuma história ainda. Comece com sua melhor história de \"impacto\".",
+  "stories.empty": 'Nenhuma história ainda. Comece com sua melhor história de "impacto".',
   "stories.loadError": "Não foi possível carregar histórias: {message}",
   "stories.deleteTitle": "Excluir história",
-  "stories.deleteMessage": "Excluir \"{title}\"?",
+  "stories.deleteMessage": 'Excluir "{title}"?',
   "stories.answerOutLoud": "Responda em voz alta, mire em 90 segundos.",
   "stories.reveal": "Revelar minhas histórias",
   "stories.nextPrompt": "Próximo →",
-  "stories.noStoryFor": "Ainda não há história marcada como \"{competency}\". Adicione uma experiência sua para praticar esta pergunta.",
+  "stories.noStoryFor":
+    'Ainda não há história marcada como "{competency}". Adicione uma experiência sua para praticar esta pergunta.',
   "stories.backToPrompt": "← Voltar à pergunta",
   "stories.writeFor": "Escrever uma história de {competency}",
   "stories.fieldTitle": "Título *",
@@ -620,7 +646,7 @@ export const pt = {
   "contacts.loadError": "Não foi possível carregar contatos: {message}",
   "contacts.dueBanner": "{count} acompanhamento{plural} pendente. Esses perdem ofertas quando escapam.",
   "contacts.deleteTitle": "Excluir contato",
-  "contacts.deleteMessage": "Excluir \"{name}\"?",
+  "contacts.deleteMessage": 'Excluir "{name}"?',
   "contacts.addRetro": "+ Retro",
   "contacts.retros": "Retros ({count})",
   "contacts.saveRetro": "Salvar retro",
@@ -656,7 +682,8 @@ export const pt = {
   "board.fullscreen": "Tela cheia",
   "board.exitFullscreen": "Sair (Esc)",
   "board.fullscreenBar": "Controles do quadro",
-  "board.fullscreenBlocked": "O navegador não permitiu a tela cheia. Tente de novo ou use a tela cheia do próprio navegador.",
+  "board.fullscreenBlocked":
+    "O navegador não permitiu a tela cheia. Tente de novo ou use a tela cheia do próprio navegador.",
   "board.floatingMove": "Mover {label}",
   "board.floatingMoveHint": "Arraste ou use as setas do teclado",
   "board.floatingClose": "Fechar {label}",
@@ -669,8 +696,9 @@ export const pt = {
   "board.boardMeta": "{scenario} · {nodes} nós · {edges} conexões",
   "board.draftTitle": "Rascunho de {scenario}",
   "board.deleteTitle": "Excluir board salvo",
-  "board.deleteMessage": "Excluir \"{title}\"?",
-  "board.saveConflict": "Este quadro mudou em outro lugar. Suas alterações continuam abertas. Copie o que precisar antes de carregar a versão mais recente.",
+  "board.deleteMessage": 'Excluir "{title}"?',
+  "board.saveConflict":
+    "Este quadro mudou em outro lugar. Suas alterações continuam abertas. Copie o que precisar antes de carregar a versão mais recente.",
   "board.clearSavedConfirm": "Limpar o diagrama e o roteiro? Esta alteração será salva neste quadro.",
   "board.saveFailedTitle": "Falha ao salvar",
   "board.boardsError": "Não foi possível carregar boards salvos: {message}",
@@ -707,7 +735,8 @@ export const pt = {
   "talk.gradeNeedsText": "Escreva algum raciocínio primeiro.",
   "talk.gradeLimited": "A cota gratuita de IA acabou. A avaliação volta às {time}.",
   "talk.gradeFailed": "Falha na avaliação",
-  "talk.gradeUnreachable": "Não foi possível acessar o serviço de avaliação. Seu texto foi mantido; tente de novo em instantes.",
+  "talk.gradeUnreachable":
+    "Não foi possível acessar o serviço de avaliação. Seu texto foi mantido; tente de novo em instantes.",
   "talk.gradeSignIn": "Sua sessão terminou. Entre de novo para avaliar.",
   "talk.gradeRetry": "A avaliação não terminou. Tente de novo em instantes.",
   "talk.gradeDivergence": "Sua autoavaliação está {points} pontos acima desta nota.",
@@ -732,7 +761,8 @@ export const pt = {
   "talk.editSection": "Editar esta seção",
   "talk.reviewEmpty": "Avalie seu raciocínio para ver o feedback de cada seção aqui.",
   "followups.title": "Defenda por escrito",
-  "followups.hint": "Responda às perguntas que um entrevistador faria em seguida. Cada resposta recebe um veredito. Esta nota é separada da prontidão do quadro.",
+  "followups.hint":
+    "Responda às perguntas que um entrevistador faria em seguida. Cada resposta recebe um veredito. Esta nota é separada da prontidão do quadro.",
   "followups.gradeAction": "Avaliar minhas respostas",
   "followups.score": "Nota das respostas: {score}%",
   "followups.progress": "Pergunta {n} de {total}",
@@ -787,7 +817,8 @@ export const pt = {
   "board.deleteSelected": "Excluir selecionado",
   "board.freeBriefLabel": "O que você está projetando?",
   "board.freeBriefPlaceholder": "Um encurtador de URLs interno para 2.000 funcionários…",
-  "board.freeBriefHint": "Um quadro livre não tem checklist. O avaliador de IA lê seu roteiro com base nesta descrição.",
+  "board.freeBriefHint":
+    "Um quadro livre não tem checklist. O avaliador de IA lê seu roteiro com base nesta descrição.",
   "board.gradeNeedsBrief": "Escreva o que você está projetando antes de avaliar.",
   "board.arrowLabel": "Seta",
   "board.lineLabel": "Linha",
@@ -864,8 +895,10 @@ export const pt = {
   "profile.profileCompletion": "Perfil",
   "profile.profileSubtitle": "Detalhes opcionais que ajudam a manter seu espaço de busca de emprego contextualizado.",
   "profile.connections": "Conexões",
-  "profile.githubLinkedBlurb": "O GitHub está vinculado a este espaço de trabalho protegido. O prep baseado em perfil pode usar suas tecnologias de repos públicos.",
-  "profile.githubUnlinkedBlurb": "Vincule o GitHub enquanto estiver logado para manter este mesmo espaço protegido e desbloquear o prep baseado em perfil.",
+  "profile.githubLinkedBlurb":
+    "O GitHub está vinculado a este espaço de trabalho protegido. O prep baseado em perfil pode usar suas tecnologias de repos públicos.",
+  "profile.githubUnlinkedBlurb":
+    "Vincule o GitHub enquanto estiver logado para manter este mesmo espaço protegido e desbloquear o prep baseado em perfil.",
   "profile.githubConnectedButton": "GitHub conectado",
   "profile.githubConnectButton": "Conectar GitHub",
   "profile.githubOpening": "Abrindo GitHub...",
@@ -873,18 +906,22 @@ export const pt = {
   "profile.useGithubLabel": "Usar para recomendações de prep",
   "profile.useGithubSub": "Mostrar a categoria de techs do GitHub no Prep.",
   "profile.cvSection": "Personalizar o prep a partir do seu CV",
-  "profile.cvSubtitle": "Envie o seu CV e vamos detetar as tecnologias nele, adaptando o Interview Prep ao seu perfil. O CV é lido no seu navegador e nunca é enviado. Só as techs detetadas são guardadas.",
+  "profile.cvSubtitle":
+    "Envie o seu CV e vamos detetar as tecnologias nele, adaptando o Interview Prep ao seu perfil. O CV é lido no seu navegador e nunca é enviado. Só as techs detetadas são guardadas.",
   "profile.favoriteTechs": "Techs favoritas",
   "profile.favoriteTechsBlurb": "Escolha as tecnologias de que mais gosta.",
   "profile.cvDropTitle": "Largue o seu CV aqui, ou clique para escolher",
   "profile.cvDropHint": "PDF ou TXT, até 5MB",
   "profile.cvImportButton": "Importar techs do meu CV",
-  "profile.cvSubtitleMobile": "Importe um CV em TXT e vamos detetar as tecnologias para adaptar o Interview Prep. Para PDFs, importe na aplicação web.",
-  "profile.cvPdfMobile": "A importação de PDF ainda não é suportada no telemóvel. Use um ficheiro TXT, ou importe o PDF na aplicação web. As suas techs sincronizam aqui automaticamente.",
+  "profile.cvSubtitleMobile":
+    "Importe um CV em TXT e vamos detetar as tecnologias para adaptar o Interview Prep. Para PDFs, importe na aplicação web.",
+  "profile.cvPdfMobile":
+    "A importação de PDF ainda não é suportada no telemóvel. Use um ficheiro TXT, ou importe o PDF na aplicação web. As suas techs sincronizam aqui automaticamente.",
   "profile.cvReading": "A ler o seu CV...",
   "profile.cvDetected": "Tecnologias detetadas",
   "profile.cvClear": "Limpar",
-  "profile.cvNoTechs": "Nenhuma tecnologia conhecida encontrada nesse CV. Tente outro ficheiro, ou adicione techs via GitHub.",
+  "profile.cvNoTechs":
+    "Nenhuma tecnologia conhecida encontrada nesse CV. Tente outro ficheiro, ou adicione techs via GitHub.",
   "profile.cvReadError": "Não foi possível ler esse ficheiro. Tente outro PDF ou TXT.",
   "profile.preferences": "Preferências",
   "profile.poeLabel": "Assistente Poe",
@@ -989,12 +1026,14 @@ export const pt = {
   "footer.product": "Produto",
   "footer.menu": "Explorar",
   "footer.location": "Estocolmo, Suécia",
-  "footer.promiseSuffix": "Pratique entrevistas, projete sistemas com restrições reais e ensaie suas histórias. A IA avalia como você explica seu raciocínio, não apenas se estava certo. Na web e no celular.",
+  "footer.promiseSuffix":
+    "Pratique entrevistas, projete sistemas com restrições reais e ensaie suas histórias. A IA avalia como você explica seu raciocínio, não apenas se estava certo. Na web e no celular.",
   "footer.builtBy": "Feito por InnKeeper Forge © {year}",
 
   "about.kicker": "Fly Me",
   "about.title": "Fly Me: um tour pelo Grip",
-  "about.intro": "Um guia amigável para transformar o Grip no seu espaço de busca de emprego: pratique perguntas técnicas, molde histórias STAR, desenhe sistemas, acompanhe oportunidades e mantenha o contexto do perfil sincronizado.",
+  "about.intro":
+    "Um guia amigável para transformar o Grip no seu espaço de busca de emprego: pratique perguntas técnicas, molde histórias STAR, desenhe sistemas, acompanhe oportunidades e mantenha o contexto do perfil sincronizado.",
   "about.startTour": "Iniciar tour guiado",
   "about.startPrep": "Começar pelo Prep",
   "about.profileLinkTitle": "Fly Me: um tour pelo Grip",
@@ -1002,9 +1041,11 @@ export const pt = {
   "about.step": "Passo {number}",
   "about.quickStartTitle": "Comece aqui",
   "about.quickStart.prepLabel": "Crie ritmo de entrevista",
-  "about.quickStart.prepDetail": "Abra Prep, escolha uma tecnologia, leia as notas e responda algumas perguntas do quiz.",
+  "about.quickStart.prepDetail":
+    "Abra Prep, escolha uma tecnologia, leia as notas e responda algumas perguntas do quiz.",
   "about.quickStart.storiesLabel": "Salve respostas reutilizáveis",
-  "about.quickStart.storiesDetail": "Adicione histórias STAR para perguntas comportamentais e evite montar respostas ao vivo.",
+  "about.quickStart.storiesDetail":
+    "Adicione histórias STAR para perguntas comportamentais e evite montar respostas ao vivo.",
   "about.quickStart.questLabel": "Acompanhe a busca",
   "about.quickStart.questDetail": "Use Quest para contatos, acompanhamentos, retros de entrevista e próximas ações.",
   "about.open": "Abrir →",
@@ -1014,35 +1055,47 @@ export const pt = {
   "tour.prev": "← Anterior",
   "tour.done": "Concluir",
   "tour.welcomeTitle": "Oi, eu sou o Grip...",
-  "tour.welcomeBody": "O Grip é seu kit completo de busca de emprego: preparação para entrevistas, banco de histórias, system design e acompanhamento de pipeline em um só lugar. Este tour rápido cobre cada seção.",
+  "tour.welcomeBody":
+    "O Grip é seu kit completo de busca de emprego: preparação para entrevistas, banco de histórias, system design e acompanhamento de pipeline em um só lugar. Este tour rápido cobre cada seção.",
   "tour.prepTitle": "Prep: Flashcards de entrevista",
-  "tour.prepBody": "Cerca de 50 tecnologias agrupadas por tema de entrevista, cada uma com notas e um quiz. O Next Up escolhe sua sessão, de revisões pendentes às tecnologias mais fracas, e uma pontuação de prontidão mostra o quanto você está pronto na sua stack. XP e rank acompanham seu ritmo.",
+  "tour.prepBody":
+    "Cerca de 50 tecnologias agrupadas por tema de entrevista, cada uma com notas e um quiz. O Next Up escolhe sua sessão, de revisões pendentes às tecnologias mais fracas, e uma pontuação de prontidão mostra o quanto você está pronto na sua stack. XP e rank acompanham seu ritmo.",
   "tour.storiesTitle": "Histórias: Banco de histórias STAR",
-  "tour.storiesBody": "Escreva e guarde suas histórias de entrevista comportamental no formato STAR. Oito competências (Conflito, Liderança, Impacto…) com acompanhamento de cobertura, e cada história pode se ligar ao sistema por trás dela e ao board dele.",
+  "tour.storiesBody":
+    "Escreva e guarde suas histórias de entrevista comportamental no formato STAR. Oito competências (Conflito, Liderança, Impacto…) com acompanhamento de cobertura, e cada história pode se ligar ao sistema por trás dela e ao board dele.",
   "tour.boardTitle": "Arch Board: Prática de system design",
-  "tour.boardBody": "104 cenários em Commerce, Fintech, Social e mais. Cinco etapas: adicione e conecte componentes, descreva-os, explique seu design em um talk track e deixe a IA avaliar seu raciocínio seção por seção.",
+  "tour.boardBody":
+    "104 cenários em Commerce, Fintech, Social e mais. Cinco etapas: adicione e conecte componentes, descreva-os, explique seu design em um talk track e deixe a IA avaliar seu raciocínio seção por seção.",
   "tour.questTitle": "Quest: Pipeline de contratação",
-  "tour.questBody": "Acompanhe cada recrutador e candidatura por Contatado → Candidatado → Entrevistando → Oferta → Rejeitado. Datas de acompanhamento destacam ações pendentes primeiro. Adicione retros de entrevista por contato para registrar o que foi bem e o que melhorar.",
+  "tour.questBody":
+    "Acompanhe cada recrutador e candidatura por Contatado → Candidatado → Entrevistando → Oferta → Rejeitado. Datas de acompanhamento destacam ações pendentes primeiro. Adicione retros de entrevista por contato para registrar o que foi bem e o que melhorar.",
   "tour.profileTitle": "Perfil: Suas configurações e rank",
-  "tour.profileBody": "Vincule o GitHub e importe seu CV para adaptar o estudo à sua stack. Seu rank de XP (Hatchling → Nevermore) aparece aqui, e seus dados salvam ao sair de cada campo.",
+  "tour.profileBody":
+    "Vincule o GitHub e importe seu CV para adaptar o estudo à sua stack. Seu rank de XP (Hatchling → Nevermore) aparece aqui, e seus dados salvam ao sair de cada campo.",
   "tour.aboutTitle": "Fly Me: Você está aqui",
-  "tour.aboutBody": "Esta página. Volte quando quiser para reiniciar o tour ou revisar como cada seção se encaixa no seu fluxo de busca de emprego.",
+  "tour.aboutBody":
+    "Esta página. Volte quando quiser para reiniciar o tour ou revisar como cada seção se encaixa no seu fluxo de busca de emprego.",
 
   "about.prep.title": "Prep",
   "about.prep.tagline": "Flashcards e treinos adaptativos",
   "about.prep.b1": "Cerca de 50 tecnologias em 10 categorias, cada uma com notas de estudo e um quiz",
-  "about.prep.b2": "Níveis de dificuldade de Clear Skies a Thunderstorm. Respostas em Thunderstorm correm contra um relógio de 20s por ×1.5 XP",
+  "about.prep.b2":
+    "Níveis de dificuldade de Clear Skies a Thunderstorm. Respostas em Thunderstorm correm contra um relógio de 20s por ×1.5 XP",
   "about.prep.b3": "Perguntas que você ainda não viu vêm primeiro, e o Auto-next mantém o ritmo",
-  "about.prep.b4": "O Next Up escolhe sua sessão: revisões pendentes, seu plano de estudo ou suas tecnologias mais fracas",
-  "about.prep.b5": "Mock loop: um quiz rápido, um system design e uma pergunta comportamental, pontuados como uma entrevista",
-  "about.prep.b6": "Uma pontuação de prontidão para seu plano ou stack; as tecnologias do GitHub e do CV ganham categoria própria",
+  "about.prep.b4":
+    "O Next Up escolhe sua sessão: revisões pendentes, seu plano de estudo ou suas tecnologias mais fracas",
+  "about.prep.b5":
+    "Mock loop: um quiz rápido, um system design e uma pergunta comportamental, pontuados como uma entrevista",
+  "about.prep.b6":
+    "Uma pontuação de prontidão para seu plano ou stack; as tecnologias do GitHub e do CV ganham categoria própria",
   "about.prep.b7": "XP e rank (Hatchling → Nevermore) acompanham seu ritmo ao longo do tempo",
 
   "about.stories.title": "Histórias",
   "about.stories.tagline": "Banco de histórias STAR para entrevistas comportamentais",
   "about.stories.b1": "Escreva histórias Situação / Tarefa / Ação / Resultado para 8 competências",
   "about.stories.b2": "Competências: Conflito, Falha, Liderança, Impacto, Ambiguidade, Influência, Mentoria, Entrega",
-  "about.stories.b3": "A cobertura mostra quais competências ainda não têm história, e o Next Up aponta a primeira lacuna",
+  "about.stories.b3":
+    "A cobertura mostra quais competências ainda não têm história, e o Next Up aponta a primeira lacuna",
   "about.stories.b4": "Modo praticar perguntas: pergunta aleatória → revele suas histórias correspondentes",
   "about.stories.b5": "Histórias aparecem em cada card de contato do Quest para você saber o que preparar por vaga",
   "about.stories.b6": "Vincule uma história ao cenário do sistema por trás dela e desenhe o board dela no Arch Board",
@@ -1052,10 +1105,12 @@ export const pt = {
   "about.board.b1": "104 cenários prontos em Commerce, Fintech, Social, Realtime, Data e mais",
   "about.board.b2": "Arraste e conecte 21 tipos de nós (API, DB, Cache, Queue, CDN…) em um canvas interativo",
   "about.board.b3": "Cinco etapas (Adicionar, Conectar, Descrever, Explicar, Avaliar) com uma próxima ação por vez",
-  "about.board.b4": "Avalie contra a checklist do cenário: o que ainda falta, alertas de design e as perguntas do entrevistador",
+  "about.board.b4":
+    "Avalie contra a checklist do cenário: o que ainda falta, alertas de design e as perguntas do entrevistador",
   "about.board.b5": "Um briefing de escala com os números a estimar, levado direto para o seu talk track",
   "about.board.b6": "A IA avalia seu talk track seção por seção e cita o trecho que rendeu cada crédito",
-  "about.board.b7": "Cenários personalizados, busca de cenários, tela cheia e links de compartilhamento para boards salvos",
+  "about.board.b7":
+    "Cenários personalizados, busca de cenários, tela cheia e links de compartilhamento para boards salvos",
 
   "about.quest.title": "Quest",
   "about.quest.tagline": "Rastreador de pipeline de contratação",
@@ -1063,7 +1118,8 @@ export const pt = {
   "about.quest.b2": "Next Up e filtros por etapa colocam os follow-ups pendentes primeiro para nada escapar",
   "about.quest.b3": "Retros de entrevista por contato: perguntas feitas, o que foi bem, o que melhorar",
   "about.quest.b4": "Painel do funil: alcance, ritmo (candidaturas/semana), taxas de conversão e tempo em cada etapa",
-  "about.quest.b5": "Correspondência de histórias: veja quais histórias STAR estão prontas para as lacunas de cada contato",
+  "about.quest.b5":
+    "Correspondência de histórias: veja quais histórias STAR estão prontas para as lacunas de cada contato",
   "about.quest.b6": "Treinar no Prep: envie as tecnologias da vaga de um contato ao Prep como um plano",
 
   "about.profile.title": "Perfil",
@@ -1117,7 +1173,8 @@ export const pt = {
   "mock.elapsed": "{minutes}m {seconds}s",
 
   "contacts.fieldPosting": "Vaga",
-  "contacts.postingPlaceholder": "Cole a descrição da vaga. A stack é detectada localmente; o texto nunca é armazenado.",
+  "contacts.postingPlaceholder":
+    "Cole a descrição da vaga. A stack é detectada localmente; o texto nunca é armazenado.",
   "contacts.postingDetected": "Stack detectada",
   "contacts.addTech": "Adicionar tecnologia",
   "contacts.duplicateWarn": "Já está no Quest como {name}",
@@ -1131,10 +1188,12 @@ export const pt = {
   "plan.readinessStories": "Competências com histórias",
   "plan.readinessBoards": "Design avaliado",
   "plan.readinessBoardsSplit": "(caixas {design}% · raciocínio avaliado {talk})",
-  "plan.readinessBoardsSplitHint": "A conclusão do roteiro e a autoavaliação são notas de prática. A prontidão de raciocínio aparece após uma avaliação separada.",
+  "plan.readinessBoardsSplitHint":
+    "A conclusão do roteiro e a autoavaliação são notas de prática. A prontidão de raciocínio aparece após uma avaliação separada.",
   "plan.readinessPrepHint": "Respostas certas nas tecnologias desta vaga. As não tentadas contam como 0%.",
   "plan.readinessStoriesHint": "Competências com pelo menos uma história STAR. Mede cobertura, não qualidade.",
-  "plan.readinessBoardsHint": "Média dos Arch Boards com avaliação de raciocínio. Diagramas sozinhos não são avaliados.",
+  "plan.readinessBoardsHint":
+    "Média dos Arch Boards com avaliação de raciocínio. Diagramas sozinhos não são avaliados.",
   "plan.storyCount": "{covered} de {total}",
   "plan.notAssessed": "Não avaliado",
   "plan.addRoleTechs": "Adicione as tecnologias da vaga",
@@ -1194,7 +1253,8 @@ export const pt = {
   "firstRun.experience.cv": "Enviar seu CV",
   "firstRun.experience.cvReading": "Lendo seu CV…",
   "firstRun.experience.cvPreview": "O que a IA vai ver",
-  "firstRun.experience.cvNote": "E-mails, telefones e links foram removidos. Confira se há algo mais que prefira manter privado, como seu nome.",
+  "firstRun.experience.cvNote":
+    "E-mails, telefones e links foram removidos. Confira se há algo mais que prefira manter privado, como seu nome.",
   "firstRun.experience.cvTrimmed": "Só os primeiros {max} caracteres são mantidos.",
   "firstRun.experience.notes": "Algumas coisas que você fez",
   "firstRun.experience.note": "Experiência {n}",
@@ -1212,7 +1272,8 @@ export const pt = {
   "firstRun.review.notesAdded": "{count} experiências",
   "firstRun.review.notesAdded_one": "1 experiência",
   "firstRun.review.edit": "Editar {section}",
-  "firstRun.review.provider": "Para escrever seu plano de batalha, suas respostas, a vaga e o CV são enviados para {provider}, nos termos dele. O Grip não guarda nada disso.",
+  "firstRun.review.provider":
+    "Para escrever seu plano de batalha, suas respostas, a vaga e o CV são enviados para {provider}, nos termos dele. O Grip não guarda nada disso.",
   "firstRun.review.provider.gemini": "Google Gemini",
   "firstRun.review.provider.ollama": "um modelo local",
   "firstRun.review.start.technical": "Montar plano e treinar",
@@ -1223,9 +1284,11 @@ export const pt = {
   "firstRun.generate.errorTitle": "Não foi possível gerar seu plano",
   "firstRun.generate.saveErrorTitle": "Não foi possível salvar seu plano",
   "firstRun.generate.retryAt": "Tente de novo após {time}",
-  "firstRun.error.quota": "A cota diária do provedor de IA acabou. Tente após a renovação ou comece a praticar agora. Você pode gerar seu plano depois em Perfil → Sua preparação.",
+  "firstRun.error.quota":
+    "A cota diária do provedor de IA acabou. Tente após a renovação ou comece a praticar agora. Você pode gerar seu plano depois em Perfil → Sua preparação.",
   "firstRun.error.unavailable": "O serviço de IA está indisponível. Tente de novo ou comece a praticar agora.",
-  "firstRun.error.save": "Seu plano foi gerado, mas não pôde ser salvo. Tente de novo para salvá-lo sem gerar novamente.",
+  "firstRun.error.save":
+    "Seu plano foi gerado, mas não pôde ser salvo. Tente de novo para salvá-lo sem gerar novamente.",
   "firstRun.generate.title": "Preparando tudo!",
   "firstRun.generate.reading": "Lendo a vaga",
   "firstRun.generate.writing": "Escrevendo seu plano de batalha",
@@ -1233,20 +1296,25 @@ export const pt = {
   "firstRun.generate.saving": "Salvando suas histórias",
   "firstRun.generate.instead": "Começar a praticar agora",
   "firstRun.generate.waitHint": "Isso pode levar alguns minutos. Sua prática abre quando o plano estiver pronto.",
-  "firstRun.generate.finishing": "Concluindo o salvamento antes de continuar, para manter suas histórias e o quadro juntos.",
-  "firstRun.error.timeout": "Está demorando demais. Nenhum item gerado foi salvo. Tente novamente ou comece a praticar agora.",
+  "firstRun.generate.finishing":
+    "Concluindo o salvamento antes de continuar, para manter suas histórias e o quadro juntos.",
+  "firstRun.error.timeout":
+    "Está demorando demais. Nenhum item gerado foi salvo. Tente novamente ou comece a praticar agora.",
   "firstRun.generate.retry": "Tentar de novo",
   "firstRun.generate.retryIn": "Tente de novo em {seconds}s",
   "firstRun.generate.partial": "{saved} de {total} histórias salvas. Tente de novo para salvar o resto.",
-  "firstRun.error.playbook_daily_limit": "Você já usou os planos de batalha de hoje. Tente amanhã ou comece a praticar agora.",
+  "firstRun.error.playbook_daily_limit":
+    "Você já usou os planos de batalha de hoje. Tente amanhã ou comece a praticar agora.",
   "firstRun.error.busy": "O Grip está ocupado com outros planos de batalha. Tente de novo em instantes.",
-  "firstRun.error.limited": "O provedor de IA atingiu um limite temporário. Aguarde até poder tentar de novo ou comece a praticar agora.",
+  "firstRun.error.limited":
+    "O provedor de IA atingiu um limite temporário. Aguarde até poder tentar de novo ou comece a praticar agora.",
   "firstRun.error.invalid": "A IA retornou algo que o Grip não conseguiu usar. Tente de novo.",
   "firstRun.error.generic": "Não foi possível montar seu plano de batalha. Tente de novo ou comece a praticar agora.",
   "firstRun.stories.generate": "Gerar meu plano de batalha",
   "firstRun.stories.sample": "Exemplo",
   "firstRun.stories.sampleHint": "Um exemplo para mostrar o formato. Reescreva com os seus fatos.",
-  "board.setupNote": "Seu plano está pronto. Este quadro foi desenhado para ele. Seu treino está em Prep e suas histórias de exemplo em Stories.",
+  "board.setupNote":
+    "Seu plano está pronto. Este quadro foi desenhado para ele. Seu treino está em Prep e suas histórias de exemplo em Stories.",
   "board.setupNoteDismiss": "Fechar",
   "firstRun.stories.playbook": "Plano de batalha: {name}",
   "firstRun.profile.setup": "Configurar sua prática",
@@ -1255,14 +1323,16 @@ export const pt = {
   "firstRun.experience.cvReplace": "Enviar outro CV",
   "firstRun.experience.cvHint": "PDF ou TXT. A leitura acontece aqui, no seu navegador.",
   "nextUp.setupTitle": "Monte seu plano de batalha para entrevistas",
-  "nextUp.setupSub": "2 minutos: sua stack, seu objetivo, sua vaga. O Grip escreve as perguntas prováveis e um quadro para praticar.",
+  "nextUp.setupSub":
+    "2 minutos: sua stack, seu objetivo, sua vaga. O Grip escreve as perguntas prováveis e um quadro para praticar.",
   "nextUp.setupAction": "Configurar",
   "nextUp.setupWebHint": "Abre o Grip na web.",
   "nextUp.altSetup": "montar seu plano de batalha",
   "nextUp.new": "Novo",
   "firstRun.profile.reset": "Redefinir objetivos",
   "firstRun.profile.resetting": "Redefinindo…",
-  "firstRun.profile.resetConfirm": "Isso apaga seus objetivos, todas as histórias geradas pela configuração (mesmo as editadas), seus cenários e os quadros deles, e começa a configuração de novo. Suas próprias histórias, quadros, respostas e XP ficam. Não dá para desfazer.",
+  "firstRun.profile.resetConfirm":
+    "Isso apaga seus objetivos, todas as histórias geradas pela configuração (mesmo as editadas), seus cenários e os quadros deles, e começa a configuração de novo. Suas próprias histórias, quadros, respostas e XP ficam. Não dá para desfazer.",
   "firstRun.profile.resetTitle": "Redefinir seus objetivos?",
 
   // Poe guide chat

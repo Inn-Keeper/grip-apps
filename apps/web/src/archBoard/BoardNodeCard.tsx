@@ -1,6 +1,17 @@
 import type React from "react";
 import { useState } from "react";
-import { FILL_ALPHA, MIN_CARD, STATEFUL_TYPES, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf, textDecorationOf } from "@grip/core/arch";
+import {
+  FILL_ALPHA,
+  MIN_CARD,
+  STATEFUL_TYPES,
+  TEXT_FONT_TOKEN,
+  TYPE_COLORS,
+  nodeLabel,
+  nodeSize,
+  resizeRect,
+  styleOf,
+  textDecorationOf,
+} from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { alpha, colors, font, shadow } from "../lib/tokens";
 import { nodeIconName } from "../components/brandIconNames";
@@ -41,7 +52,23 @@ type Props = {
 // and drag a corner handle or Alt+arrows to resize. The border, icon and faint tint keep the type colour (node identity);
 // fill and label follow the style panel. Neither size nor style changes the grade.
 // Free shapes are BoardShape, free text is BoardTextNote.
-export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlighted = false, drag, connect, onActivate, onNudge, onRemove, onToggleInspect, toBoard, onResize, onSelect, connectedSides = NO_SIDES }: Props) {
+export function BoardNodeCard({
+  node: n,
+  selected,
+  isSource,
+  inspecting,
+  highlighted = false,
+  drag,
+  connect,
+  onActivate,
+  onNudge,
+  onRemove,
+  onToggleInspect,
+  toBoard,
+  onResize,
+  onSelect,
+  connectedSides = NO_SIDES,
+}: Props) {
   const name = nodeLabel(n);
   const color = TYPE_COLORS[n.type] ?? colors.textDim;
   const size = nodeSize(n, { width: NODE_W, height: NODE_H });
@@ -64,12 +91,25 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
       aria-keyshortcuts="Alt+ArrowRight Alt+ArrowLeft Alt+ArrowUp Alt+ArrowDown"
       onFocus={onSelect}
       onKeyDown={(event) => {
-        if (event.key === "Enter") { event.preventDefault(); onActivate(); }
+        if (event.key === "Enter") {
+          event.preventDefault();
+          onActivate();
+        }
         const grow = resizeFromKey(event);
-        if (grow) { event.preventDefault(); onResize(resizeRect(rect, "se", ...grow, MIN_CARD)); return; }
+        if (grow) {
+          event.preventDefault();
+          onResize(resizeRect(rect, "se", ...grow, MIN_CARD));
+          return;
+        }
         const nudge = nudgeFromKey(event);
-        if (nudge) { event.preventDefault(); onNudge(...nudge); }
-        if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); onRemove(); }
+        if (nudge) {
+          event.preventDefault();
+          onNudge(...nudge);
+        }
+        if (event.key === "Delete" || event.key === "Backspace") {
+          event.preventDefault();
+          onRemove();
+        }
       }}
       style={{
         position: "absolute",
@@ -78,8 +118,11 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
         width: rect.w,
         height: rect.h,
         boxSizing: "border-box",
-        background: style.fill === "none" ? `color-mix(in srgb, ${color} 7%, ${colors.surface})` : alpha(colors[style.fill], parseInt(FILL_ALPHA, 16) / 255),
-        border: `1px solid ${isSource ? colors.textBright : (selected || highlighted ? colors.accentBright : alpha(color, 0.45))}`,
+        background:
+          style.fill === "none"
+            ? `color-mix(in srgb, ${color} 7%, ${colors.surface})`
+            : alpha(colors[style.fill], parseInt(FILL_ALPHA, 16) / 255),
+        border: `1px solid ${isSource ? colors.textBright : selected || highlighted ? colors.accentBright : alpha(color, 0.45)}`,
         borderRadius: 10,
         cursor: "grab",
         touchAction: "none",
@@ -88,35 +131,52 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
         alignItems: "center",
         gap: 7,
         padding: "0 9px",
-        boxShadow: selected || highlighted ? `0 0 0 3px ${alpha(colors.accent, 0.16)}, ${shadow.card}` : isSource ? `0 0 0 3px ${alpha(color, 0.19)}, ${shadow.card}` : shadow.card,
+        boxShadow:
+          selected || highlighted
+            ? `0 0 0 3px ${alpha(colors.accent, 0.16)}, ${shadow.card}`
+            : isSource
+              ? `0 0 0 3px ${alpha(color, 0.19)}, ${shadow.card}`
+              : shadow.card,
       }}
     >
-      <BrandIcon name={nodeIconName(n.type)} color={color} size={15} />
-      <span style={{
+      <BrandIcon
+        name={nodeIconName(n.type)}
+        color={color}
+        size={15}
+      />
+      <span
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 1,
           flex: 1,
           minWidth: 0,
-          textAlign: style.align
-        }}>
-        <span style={{
+          textAlign: style.align,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size[TEXT_FONT_TOKEN.card[style.size] as keyof typeof font.size],
             fontWeight: style.bold ? 700 : 600,
             fontStyle: style.italic ? "italic" : undefined,
             textDecoration: textDecorationOf(style),
             color: colors[style.color],
             lineHeight: 1.3,
-            overflowWrap: "anywhere"
-          }}>{name}</span>
+            overflowWrap: "anywhere",
+          }}
+        >
+          {name}
+        </span>
         {(n.partitionKey?.trim() || n.replicas) && (
-          <span style={{
+          <span
+            style={{
               fontSize: font.size.label,
               color: colors.textFaint,
               whiteSpace: "nowrap",
               overflow: "hidden",
-              textOverflow: "ellipsis"
-            }}>
+              textOverflow: "ellipsis",
+            }}
+          >
             {[n.partitionKey?.trim(), n.replicas ? `×${n.replicas}` : null].filter(Boolean).join(" · ")}
           </span>
         )}
@@ -124,7 +184,10 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
       {STATEFUL_TYPES.includes(n.type) && (
         <button
           onPointerDown={(ev) => ev.stopPropagation()}
-          onClick={(ev) => { ev.stopPropagation(); onToggleInspect(); }}
+          onClick={(ev) => {
+            ev.stopPropagation();
+            onToggleInspect();
+          }}
           title={t("node.inspect")}
           className={styles.corner}
           data-on={inspecting || undefined}
@@ -133,16 +196,35 @@ export function BoardNodeCard({ node: n, selected, isSource, inspecting, highlig
             bottom: -12,
             // Selected, the corner is a resize handle: step inside it.
             right: selected ? 10 : -12,
-            background: inspecting ? colors.accent : colors.borderSoft
+            background: inspecting ? colors.accent : colors.borderSoft,
           }}
         >
-          <BrandIcon name="maintenance" color={inspecting ? colors.onAccent : colors.textDim} size={10} />
+          <BrandIcon
+            name="maintenance"
+            color={inspecting ? colors.onAccent : colors.textDim}
+            size={10}
+          />
         </button>
       )}
       {/* Selected, the style panel's trash bin takes over, and the corner is a resize handle. */}
       {!selected && <RemoveButton onRemove={onRemove} />}
-      {CONNECT_SIDES.map((side) => <ConnectHandle key={side} side={side} connected={connectedSides.has(side)} {...handle} />)}
-      {selected && <ResizeHandles rect={rect} min={MIN_CARD} toBoard={toBoard} onDraft={setDraft} onResize={onResize} />}
+      {CONNECT_SIDES.map((side) => (
+        <ConnectHandle
+          key={side}
+          side={side}
+          connected={connectedSides.has(side)}
+          {...handle}
+        />
+      ))}
+      {selected && (
+        <ResizeHandles
+          rect={rect}
+          min={MIN_CARD}
+          toBoard={toBoard}
+          onDraft={setDraft}
+          onResize={onResize}
+        />
+      )}
     </div>
   );
 }

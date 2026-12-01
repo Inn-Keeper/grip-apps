@@ -60,7 +60,6 @@ Files: `ScorePanel.tsx`, `TalkTrack.tsx`, `BoardToolbar.tsx`, locales, changelog
 - Existing save/reopen passed the prior regular-user journey; preserve its mechanics.
 - Live AI grading is quota-blocked; verify error/recovery with fixtures and report live acceptance as untested.
 
-
 ## Verification and decisions
 
 - Kept the five existing workflow steps; arrow description is coaching, with evaluation still available as a secondary action.

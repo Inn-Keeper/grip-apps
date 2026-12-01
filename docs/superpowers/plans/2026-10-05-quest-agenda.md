@@ -10,16 +10,16 @@ retros) are already loaded by Quest.
 
 ## Files
 
-| File | Change |
-| --- | --- |
-| `packages/core/src/agenda.js` | new: `buildAgenda` |
-| `packages/core/package.json` | add `"./agenda": "./src/agenda.js"` to `exports` |
-| `packages/core/src/__tests__/agenda.test.js` | new |
-| `packages/core/src/locales/{en,pt,sv}.js` | 12 keys |
-| `apps/web/src/quest/QuestAgenda.tsx` | new panel |
-| `apps/web/src/quest/QuestLeftRail.tsx` | render the panel above the stage filters |
-| `apps/web/src/quest/Quest.tsx` | pass contacts state and `onOpen` to the left rail |
-| `CHANGELOG.md` | entry under the existing 2026-10-05 Added |
+| File                                         | Change                                            |
+| -------------------------------------------- | ------------------------------------------------- |
+| `packages/core/src/agenda.js`                | new: `buildAgenda`                                |
+| `packages/core/package.json`                 | add `"./agenda": "./src/agenda.js"` to `exports`  |
+| `packages/core/src/__tests__/agenda.test.js` | new                                               |
+| `packages/core/src/locales/{en,pt,sv}.js`    | 12 keys                                           |
+| `apps/web/src/quest/QuestAgenda.tsx`         | new panel                                         |
+| `apps/web/src/quest/QuestLeftRail.tsx`       | render the panel above the stage filters          |
+| `apps/web/src/quest/Quest.tsx`               | pass contacts state and `onOpen` to the left rail |
+| `CHANGELOG.md`                               | entry under the existing 2026-10-05 Added         |
 
 ## Task 1: core helper (TDD)
 
@@ -30,12 +30,12 @@ on overdue items), and `isEmpty`.
 Rules (dates are `DD-MM-YYYY`, parsed with the existing `parseDDMMYYYY`, compared as
 local days):
 
-| Section | Rule | Order |
-| --- | --- | --- |
-| `today` | non-terminal, `nextActionDate` is today | by name |
-| `overdue` | non-terminal, `nextActionDate` before today; `daysLate` = whole days | most late first |
-| `prep` | status `Interviewing`; adds `techs` (`postingTechs`) and `lastToImprove` (the last retro's `toImprove`, retros arrive sorted by `created_at`) | by name |
-| `week` | non-terminal, `nextActionDate` 1 to 7 days ahead | soonest first |
+| Section   | Rule                                                                                                                                          | Order           |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `today`   | non-terminal, `nextActionDate` is today                                                                                                       | by name         |
+| `overdue` | non-terminal, `nextActionDate` before today; `daysLate` = whole days                                                                          | most late first |
+| `prep`    | status `Interviewing`; adds `techs` (`postingTechs`) and `lastToImprove` (the last retro's `toImprove`, retros arrive sorted by `created_at`) | by name         |
+| `week`    | non-terminal, `nextActionDate` 1 to 7 days ahead                                                                                              | soonest first   |
 
 - Terminal is Offer or Rejected, from a shared `TERMINAL_STATUSES` constant added to
   `contacts.js` (the Java service uses the same pair).
@@ -60,19 +60,19 @@ Run: `pnpm --filter @grip/core test`
 
 ## Task 2: copy
 
-| Key | en |
-| --- | --- |
-| `quest.agendaTitle` | Agenda |
-| `quest.agendaToday` | Today |
-| `quest.agendaOverdue` | Overdue |
-| `quest.agendaPrep` | Interview prep |
-| `quest.agendaWeek` | This week |
-| `quest.agendaDaysLate` | Late: {days} d |
-| `quest.agendaLastRetro` | Last retro: {note} |
-| `quest.agendaNoAction` | No action set |
-| `quest.agendaEmpty` | Nothing on your agenda. Add a follow-up date to a contact to plan your week. |
-| `quest.agendaLoading` | Loading agenda… |
-| `quest.agendaError` | Agenda unavailable. Try again later. |
+| Key                     | en                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `quest.agendaTitle`     | Agenda                                                                       |
+| `quest.agendaToday`     | Today                                                                        |
+| `quest.agendaOverdue`   | Overdue                                                                      |
+| `quest.agendaPrep`      | Interview prep                                                               |
+| `quest.agendaWeek`      | This week                                                                    |
+| `quest.agendaDaysLate`  | Late: {days} d                                                               |
+| `quest.agendaLastRetro` | Last retro: {note}                                                           |
+| `quest.agendaNoAction`  | No action set                                                                |
+| `quest.agendaEmpty`     | Nothing on your agenda. Add a follow-up date to a contact to plan your week. |
+| `quest.agendaLoading`   | Loading agenda…                                                              |
+| `quest.agendaError`     | Agenda unavailable. Try again later.                                         |
 
 Plurals avoided ("Late: 3 d"), as with the heatmap. Weekday names in This week come from
 `Intl.DateTimeFormat(locale, { weekday: "short" })`. No em or en dashes.

@@ -1,5 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { FREE_SCENARIO, SCENARIOS, TYPE_COLORS, evaluate, isFreeScenario, isFreeType, meta, nodeLabel, styleOf } from "@grip/core/arch";
+import {
+  FREE_SCENARIO,
+  SCENARIOS,
+  TYPE_COLORS,
+  evaluate,
+  isFreeScenario,
+  isFreeType,
+  meta,
+  nodeLabel,
+  styleOf,
+} from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { brand, colors, font } from "../lib/tokens";
 import { getSharedBoard } from "../lib/api";
@@ -28,12 +38,22 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
         maxHeight: 520,
         background: colors.bgDeep,
         borderRadius: 14,
-        border: `1px solid ${colors.borderSoft}`
+        border: `1px solid ${colors.borderSoft}`,
       }}
     >
       <defs>
-        <marker id="share-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-          <path d="M0,0 L8,4 L0,8 z" style={{ fill: colors.textFaint }} />
+        <marker
+          id="share-arrow"
+          markerWidth="8"
+          markerHeight="8"
+          refX="7"
+          refY="4"
+          orient="auto"
+        >
+          <path
+            d="M0,0 L8,4 L0,8 z"
+            style={{ fill: colors.textFaint }}
+          />
         </marker>
       </defs>
       {edges.map((edge) => {
@@ -48,7 +68,8 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
             x2={to.x + NODE_W / 2}
             y2={to.y + NODE_H / 2}
             strokeWidth={1.5}
-            markerEnd="url(#share-arrow)" style={{ stroke: colors.textFaint }}
+            markerEnd="url(#share-arrow)"
+            style={{ stroke: colors.textFaint }}
           />
         );
       })}
@@ -62,9 +83,27 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
           const stroke = colors[style.color];
           return (
             <g key={node.id}>
-              <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} strokeWidth={1.5} strokeDasharray={style.dashed ? "6 4" : undefined} style={{ stroke: stroke }} />
-              {style.heads !== "none" && <polygon points={headPoints(from, to, 8, 4)} style={{ fill: stroke }} />}
-              {style.heads === "both" && <polygon points={headPoints(to, from, 8, 4)} style={{ fill: stroke }} />}
+              <line
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                strokeWidth={1.5}
+                strokeDasharray={style.dashed ? "6 4" : undefined}
+                style={{ stroke: stroke }}
+              />
+              {style.heads !== "none" && (
+                <polygon
+                  points={headPoints(from, to, 8, 4)}
+                  style={{ fill: stroke }}
+                />
+              )}
+              {style.heads === "both" && (
+                <polygon
+                  points={headPoints(to, from, 8, 4)}
+                  style={{ fill: stroke }}
+                />
+              )}
             </g>
           );
         }
@@ -73,12 +112,27 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
           return (
             <g key={node.id}>
               {node.type === "box" && (
-                <rect x={node.x} y={node.y} width={NODE_W} height={NODE_H} rx={10} strokeWidth={1.5} style={{
+                <rect
+                  x={node.x}
+                  y={node.y}
+                  width={NODE_W}
+                  height={NODE_H}
+                  rx={10}
+                  strokeWidth={1.5}
+                  style={{
                     fill: colors.surface,
-                    stroke: colors.textFaint
-                  }} />
+                    stroke: colors.textFaint,
+                  }}
+                />
               )}
-              <text x={node.x + NODE_W / 2} y={node.y + NODE_H / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={600} style={{ fill: colors.text }}>
+              <text
+                x={node.x + NODE_W / 2}
+                y={node.y + NODE_H / 2 + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={600}
+                style={{ fill: colors.text }}
+              >
                 {nodeLabel(node)}
               </text>
             </g>
@@ -92,12 +146,18 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
               width={NODE_W}
               height={NODE_H}
               rx={10}
-              strokeWidth={1.5} style={{
+              strokeWidth={1.5}
+              style={{
                 fill: colors.surface,
-                stroke: color
+                stroke: color,
               }}
             />
-            <text x={node.x + NODE_W / 2} y={node.y + 19} textAnchor="middle" fontSize={13}>
+            <text
+              x={node.x + NODE_W / 2}
+              y={node.y + 19}
+              textAnchor="middle"
+              fontSize={13}
+            >
               {spec.emoji}
             </text>
             <text
@@ -105,7 +165,8 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
               y={node.y + 34}
               textAnchor="middle"
               fontSize={9}
-              fontWeight={700} style={{ fill: colors.text }}
+              fontWeight={700}
+              style={{ fill: colors.text }}
             >
               {spec.label}
             </text>
@@ -117,7 +178,11 @@ function BoardSnapshot({ nodes, edges }: { nodes: BoardNode[]; edges: BoardEdge[
 }
 
 export function SharedBoardPage({ token }: { token: string }) {
-  const { data: board, isLoading, error } = useQuery({
+  const {
+    data: board,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["shared-board", token],
     queryFn: () => getSharedBoard(token),
     retry: false,
@@ -125,13 +190,13 @@ export function SharedBoardPage({ token }: { token: string }) {
 
   const free = isFreeScenario(board?.scenarioId);
   const scenario = board
-    ? ((free ? FREE_SCENARIO : SCENARIOS.find((s: { id: string }) => s.id === board.scenarioId)) as AugmentedScenario | undefined)
+    ? ((free ? FREE_SCENARIO : SCENARIOS.find((s: { id: string }) => s.id === board.scenarioId)) as
+        | AugmentedScenario
+        | undefined)
     : undefined;
   // A free board has no checklist, so there is nothing to score.
   const result =
-    board && scenario && !free
-      ? evaluate(scenario as Parameters<typeof evaluate>[0], board.nodes, board.edges)
-      : null;
+    board && scenario && !free ? evaluate(scenario as Parameters<typeof evaluate>[0], board.nodes, board.edges) : null;
 
   return (
     <div
@@ -147,82 +212,119 @@ export function SharedBoardPage({ token }: { token: string }) {
         boxSizing: "border-box",
       }}
     >
-      <div style={{
+      <div
+        style={{
           width: "min(100%, 960px)",
           display: "flex",
           flexDirection: "column",
-          gap: 16
-        }}>
-        <div style={{
+          gap: 16,
+        }}
+      >
+        <div
+          style={{
             display: "flex",
             alignItems: "center",
-            gap: 10
-          }}>
+            gap: 10,
+          }}
+        >
           <BrandMark size={24} />
-          <span style={{
+          <span
+            style={{
               fontSize: font.size.bodyLg,
               fontWeight: 800,
-              color: colors.textBright
-            }}>{brand.productName}</span>
-          <span style={{
+              color: colors.textBright,
+            }}
+          >
+            {brand.productName}
+          </span>
+          <span
+            style={{
               fontSize: font.size.small,
-              color: colors.textFaint
-            }}>· {t("board.sharedTitle")}</span>
+              color: colors.textFaint,
+            }}
+          >
+            · {t("board.sharedTitle")}
+          </span>
         </div>
 
-        {isLoading && <p style={{
-            color: colors.textFaint,
-            fontSize: font.size.body
-          }}>{t("common.loading")}</p>}
+        {isLoading && (
+          <p
+            style={{
+              color: colors.textFaint,
+              fontSize: font.size.body,
+            }}
+          >
+            {t("common.loading")}
+          </p>
+        )}
 
         {!isLoading && (error || !board) && (
-          <p style={{
+          <p
+            style={{
               color: colors.dangerBright,
-              fontSize: font.size.body
-            }}>{t("board.sharedNotFound")}</p>
+              fontSize: font.size.body,
+            }}
+          >
+            {t("board.sharedNotFound")}
+          </p>
         )}
 
         {board && (
           <>
             <div>
-              <h1 style={{
+              <h1
+                style={{
                   margin: "0 0 4px",
                   fontSize: font.size.heading,
                   fontWeight: 700,
-                  color: colors.textBright
-                }}>
+                  color: colors.textBright,
+                }}
+              >
                 {board.title}
               </h1>
-              <p style={{
+              <p
+                style={{
                   margin: 0,
                   fontSize: font.size.body,
-                  color: colors.textFaint
-                }}>
+                  color: colors.textFaint,
+                }}
+              >
                 {scenario ? scenario.name : board.scenarioId} · {t("board.sharedReadOnly")}
               </p>
               {scenario && (
-                <p style={{
+                <p
+                  style={{
                     margin: "10px 0 0",
                     fontSize: font.size.body,
                     lineHeight: 1.6,
                     color: colors.textDim,
-                    maxWidth: 720
-                  }}>
+                    maxWidth: 720,
+                  }}
+                >
                   {scenario.brief}
                 </p>
               )}
             </div>
 
-            <BoardSnapshot nodes={board.nodes} edges={board.edges} />
+            <BoardSnapshot
+              nodes={board.nodes}
+              edges={board.edges}
+            />
 
             {result && scenario ? (
               <EvalResults result={result} />
-            ) : !free && (
-              <p style={{
-                  margin: 0,
-                  fontSize: font.size.body,
-                  color: colors.textFaint
-                }}>{t("board.sharedScenarioMissing")}</p>
+            ) : (
+              !free && (
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: font.size.body,
+                    color: colors.textFaint,
+                  }}
+                >
+                  {t("board.sharedScenarioMissing")}
+                </p>
+              )
             )}
           </>
         )}

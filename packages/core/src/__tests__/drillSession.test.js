@@ -131,7 +131,12 @@ describe("profileCategories goals", () => {
   });
 
   it("has no goals category before the wizard ran", () => {
-    const { displayCategories } = profileCategories({ githubTechs: [], cvTechs: [], favoriteTechs: [], color: "#2DD4BF" });
+    const { displayCategories } = profileCategories({
+      githubTechs: [],
+      cvTechs: [],
+      favoriteTechs: [],
+      color: "#2DD4BF",
+    });
     expect(displayCategories.some((c) => c.name === "From My Goals")).toBe(false);
   });
 });

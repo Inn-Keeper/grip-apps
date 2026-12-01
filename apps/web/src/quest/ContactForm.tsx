@@ -69,7 +69,12 @@ export function ContactForm({
     >
       <div className={formRows.row}>
         <Field label={t("contacts.fieldName")}>
-          <input style={inputStyle} value={form.name} onChange={set("name")} autoFocus />
+          <input
+            style={inputStyle}
+            value={form.name}
+            onChange={set("name")}
+            autoFocus
+          />
         </Field>
         <Combobox
           label={t("contacts.fieldStatus")}
@@ -83,12 +88,17 @@ export function ContactForm({
         />
       </div>
       {duplicate && (
-        <p role="status" style={{
+        <p
+          role="status"
+          style={{
             margin: 0,
             fontSize: font.size.label,
-            color: colors.warningBright
-          }}>
-          {t(duplicate.kind === "duplicate" ? "contacts.duplicateWarn" : "contacts.possibleDuplicateWarn", { name: duplicate.contact.name })}
+            color: colors.warningBright,
+          }}
+        >
+          {t(duplicate.kind === "duplicate" ? "contacts.duplicateWarn" : "contacts.possibleDuplicateWarn", {
+            name: duplicate.contact.name,
+          })}
         </p>
       )}
       <Combobox
@@ -100,7 +110,12 @@ export function ContactForm({
         options={ROLE_POSITIONS.map((role) => ({ value: role, label: role }))}
       />
       <Field label={t("contacts.fieldLink")}>
-        <input style={inputStyle} value={form.link} onChange={set("link")} placeholder="https://..." />
+        <input
+          style={inputStyle}
+          value={form.link}
+          onChange={set("link")}
+          placeholder="https://..."
+        />
       </Field>
       <Field label={t("contacts.fieldPosting")}>
         <textarea
@@ -118,10 +133,17 @@ export function ContactForm({
       />
       <div className={formRows.row}>
         <Field label={t("contacts.fieldNote")}>
-          <input style={inputStyle} value={form.note} onChange={set("note")} />
+          <input
+            style={inputStyle}
+            value={form.note}
+            onChange={set("note")}
+          />
         </Field>
         <Field label={t("contacts.fieldDate")}>
-          <DateInput value={form.date} onChange={(date) => setForm((current) => ({ ...current, date }))} />
+          <DateInput
+            value={form.date}
+            onChange={(date) => setForm((current) => ({ ...current, date }))}
+          />
         </Field>
       </div>
       <div className={formRows.row}>
@@ -141,7 +163,13 @@ export function ContactForm({
         </Field>
       </div>
 
-      <FormActions canSave={!!form.name.trim()} saving={saving} error={error} onSave={() => onSave(form)} onCancel={() => mayLeave() && onCancel()} />
+      <FormActions
+        canSave={!!form.name.trim()}
+        saving={saving}
+        error={error}
+        onSave={() => onSave(form)}
+        onCancel={() => mayLeave() && onCancel()}
+      />
     </fieldset>
   );
 }

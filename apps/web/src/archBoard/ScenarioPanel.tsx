@@ -24,29 +24,58 @@ type Props = {
 };
 
 // Left rail: the scenario you are designing for and its brief (rule 4).
-export function ScenarioPanel({ scenario, scenarioCount, scenarioOptions, onSwitch, board, onNewScenario, onDeleteScenario, errors, freeBrief }: Props) {
+export function ScenarioPanel({
+  scenario,
+  scenarioCount,
+  scenarioOptions,
+  onSwitch,
+  board,
+  onNewScenario,
+  onDeleteScenario,
+  errors,
+  freeBrief,
+}: Props) {
   return (
     <WorkspacePanel>
       <WorkspaceTitle
-        icon={<BrandIcon name={CATEGORY_ICONS[scenario.category ?? ""] ?? "board"} color={colors.accentBright} size={17} />}
+        icon={
+          <BrandIcon
+            name={CATEGORY_ICONS[scenario.category ?? ""] ?? "board"}
+            color={colors.accentBright}
+            size={17}
+          />
+        }
         title={t("board.context")}
         subtitle={t("board.scenarioCount", { count: scenarioCount })}
       />
       <div style={{ marginTop: 12 }}>
-        <Combobox filterable value={scenario.id} options={scenarioOptions} onChange={onSwitch} style={{ width: "100%" }} triggerStyle={{ fontWeight: 600 }} />
+        <Combobox
+          filterable
+          value={scenario.id}
+          options={scenarioOptions}
+          onChange={onSwitch}
+          style={{ width: "100%" }}
+          triggerStyle={{ fontWeight: 600 }}
+        />
       </div>
       {freeBrief && (
-        <label style={{
+        <label
+          style={{
             display: "flex",
             flexDirection: "column",
             gap: 5,
-            marginTop: 12
-          }}>
-          <span style={{
+            marginTop: 12,
+          }}
+        >
+          <span
+            style={{
               fontSize: font.size.label,
               fontWeight: 600,
-              color: colors.textFaint
-            }}>{t("board.freeBriefLabel")}</span>
+              color: colors.textFaint,
+            }}
+          >
+            {t("board.freeBriefLabel")}
+          </span>
           <textarea
             value={freeBrief.value}
             onChange={(event) => freeBrief.onChange(event.target.value)}
@@ -62,76 +91,120 @@ export function ScenarioPanel({ scenario, scenarioCount, scenarioOptions, onSwit
               font: "inherit",
               fontSize: font.size.body,
               lineHeight: 1.5,
-              resize: "vertical"
+              resize: "vertical",
             }}
           />
-          <span style={{
+          <span
+            style={{
               fontSize: font.size.label,
-              color: colors.textFaint
-            }}>{t("board.freeBriefHint")}</span>
+              color: colors.textFaint,
+            }}
+          >
+            {t("board.freeBriefHint")}
+          </span>
         </label>
       )}
       {/* The problem every check and figure is judged against; recessed inside its card (rule 24). */}
       {scenario.brief && (
-        <div style={{
+        <div
+          style={{
             display: "flex",
             gap: 10,
             marginTop: 12,
             padding: "11px 12px",
             background: colors.bgDeep,
             border: `1px solid ${colors.borderSoft}`,
-            borderRadius: 8
-          }}>
-          <span style={{
+            borderRadius: 8,
+          }}
+        >
+          <span
+            style={{
               flex: "0 0 auto",
-              marginTop: 1
-            }}>
-            <BrandIcon name="prompt" color={colors.accentBright} size={15} />
+              marginTop: 1,
+            }}
+          >
+            <BrandIcon
+              name="prompt"
+              color={colors.accentBright}
+              size={15}
+            />
           </span>
           <div style={{ minWidth: 0 }}>
-            <h3 style={{
+            <h3
+              style={{
                 margin: "0 0 5px",
                 fontSize: font.size.label,
                 fontWeight: 700,
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: colors.textFaint
-              }}>
+                color: colors.textFaint,
+              }}
+            >
               {t("board.briefLabel")}
             </h3>
-            <p style={{
+            <p
+              style={{
                 margin: 0,
                 fontSize: font.size.body,
                 lineHeight: 1.6,
-                color: colors.text
-              }}>{scenario.brief}</p>
+                color: colors.text,
+              }}
+            >
+              {scenario.brief}
+            </p>
           </div>
         </div>
       )}
-      <BoardStory boardId={board.id} scenarioId={scenario.id} storyId={board.storyId} onChange={board.onStoryChange} />
-      <div style={{
+      <BoardStory
+        boardId={board.id}
+        scenarioId={scenario.id}
+        storyId={board.storyId}
+        onChange={board.onStoryChange}
+      />
+      <div
+        style={{
           display: "flex",
           gap: 8,
           marginTop: 10,
-          flexWrap: "wrap"
-        }}>
-        <button type="button" className={styles.toolbarButton} onClick={onNewScenario} style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          type="button"
+          className={styles.toolbarButton}
+          onClick={onNewScenario}
+          style={{
             display: "flex",
             alignItems: "center",
             gap: 5,
-            color: colors.accentBright
-          }}>
-          <BrandIcon name="board" color={colors.accentBright} size={13} />
+            color: colors.accentBright,
+          }}
+        >
+          <BrandIcon
+            name="board"
+            color={colors.accentBright}
+            size={13}
+          />
           {t("board.newScenario")}
         </button>
         {scenario.custom && (
-          <button type="button" className={styles.toolbarButton} onClick={onDeleteScenario} style={{ color: colors.dangerBright }}>
+          <button
+            type="button"
+            className={styles.toolbarButton}
+            onClick={onDeleteScenario}
+            style={{ color: colors.dangerBright }}
+          >
             {t("common.delete")}
           </button>
         )}
       </div>
       {errors.filter(Boolean).map((message) => (
-        <ErrorText key={message} margin="10px 0 0">{message}</ErrorText>
+        <ErrorText
+          key={message}
+          margin="10px 0 0"
+        >
+          {message}
+        </ErrorText>
       ))}
     </WorkspacePanel>
   );

@@ -12,7 +12,21 @@ import styles from "./InterviewPrep.module.css";
 import { SpeedClock } from "./SpeedClock";
 import { AUTO_NEXT_MS } from "./quizPrefs";
 
-export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoNext = false }: { drill: DrillState; onAnswer: (i: number) => void; onNext: () => void; onExit: () => void; onRestart?: () => void; autoNext?: boolean }) {
+export function DrillSession({
+  drill,
+  onAnswer,
+  onNext,
+  onExit,
+  onRestart,
+  autoNext = false,
+}: {
+  drill: DrillState;
+  onAnswer: (i: number) => void;
+  onNext: () => void;
+  onExit: () => void;
+  onRestart?: () => void;
+  autoNext?: boolean;
+}) {
   const { questions, index, answered, correctCount, done } = drill;
   const tier = difficultyByKey(drill.difficulty);
   const perAnswerXp = tier?.xp ?? CORRECT_XP;
@@ -62,69 +76,79 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
             size={25}
           />
         </div>
-        <div style={{
+        <div
+          style={{
             fontSize: font.size.heading,
             fontWeight: 700,
             color: colors.textBright,
-            marginBottom: 6
-          }}>
+            marginBottom: 6,
+          }}
+        >
           {shownCorrect} / {questions.length}
         </div>
-        <p style={{
+        <p
+          style={{
             margin: "0 0 20px",
             fontSize: font.size.body,
-            color: colors.textDim
-          }}>
+            color: colors.textDim,
+          }}
+        >
           {t("prep.drillResult", {
             xp: sessionXp,
             bonus: perfect ? t("prep.perfectBonusSuffix", { bonus: PERFECT_QUIZ_BONUS }) : "",
           })}
         </p>
         {correctCount * 2 < questions.length && (
-          <p style={{
+          <p
+            style={{
               margin: "-12px 0 20px",
               fontSize: font.size.body,
-              color: colors.textFaint
-            }}>{t("prep.drillEncourage")}</p>
+              color: colors.textFaint,
+            }}
+          >
+            {t("prep.drillEncourage")}
+          </p>
         )}
-        <div style={{
+        <div
+          style={{
             display: "flex",
             gap: 8,
             justifyContent: "center",
-            flexWrap: "wrap"
-          }}>
-        {onRestart && (
+            flexWrap: "wrap",
+          }}
+        >
+          {onRestart && (
+            <button
+              onClick={onRestart}
+              style={{
+                padding: "9px 18px",
+                background: "transparent",
+                border: `1px solid ${alpha(colors.accent, 0.38)}`,
+                borderRadius: 8,
+                color: colors.accentBright,
+                fontSize: font.size.body,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {t("prep.drillAgain")}
+            </button>
+          )}
           <button
-            onClick={onRestart}
+            onClick={onExit}
             style={{
               padding: "9px 18px",
-              background: "transparent",
-              border: `1px solid ${alpha(colors.accent, 0.38)}`,
+              background: colors.accent,
+              border: "none",
               borderRadius: 8,
-              color: colors.accentBright,
+              color: colors.onAccent,
               fontSize: font.size.body,
               fontWeight: 600,
               cursor: "pointer",
             }}
           >
-            {t("prep.drillAgain")}
+            {t("prep.backToCards")}
           </button>
-        )}
-        <button
-          onClick={onExit}
-          style={{
-            padding: "9px 18px",
-            background: colors.accent,
-            border: "none",
-            borderRadius: 8,
-            color: colors.onAccent,
-            fontSize: font.size.body,
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          {t("prep.backToCards")}
-        </button>
         </div>
       </div>
     );
@@ -149,14 +173,17 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
     >
       {/* Wraps as two groups on narrow cards. The label group fills its line, which puts the
           difficulty pill at its right edge. Question position lives in the progress bar below. */}
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: "8px 12px"
-        }}>
-        <span style={{
+          gap: "8px 12px",
+        }}
+      >
+        <span
+          style={{
             flex: "1 1 auto",
             display: "flex",
             flexWrap: "wrap",
@@ -165,19 +192,27 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
             fontSize: font.size.caption,
             fontWeight: 700,
             color: cur.color,
-            letterSpacing: "0.08em"
-          }}>
-          <span style={{
+            letterSpacing: "0.08em",
+          }}
+        >
+          <span
+            style={{
               display: "flex",
               alignItems: "center",
               gap: 5,
-              whiteSpace: "nowrap"
-            }}>
-            <BrandIcon name="drill" color={cur.color} size={13} />
+              whiteSpace: "nowrap",
+            }}
+          >
+            <BrandIcon
+              name="drill"
+              color={cur.color}
+              size={13}
+            />
             {drill.source === "card" ? "QUIZ" : "DRILL"} · {cur.tech}
           </span>
           {tier && (
-            <span style={{
+            <span
+              style={{
                 marginLeft: "auto",
                 display: "inline-flex",
                 alignItems: "center",
@@ -187,30 +222,48 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
                 background: alpha(tier.color, 0.1),
                 border: `1px solid ${alpha(tier.color, 0.38)}`,
                 color: tier.color,
-                letterSpacing: "0.04em"
-              }}>
-              <DifficultyIcon tier={tier} size={13} /> {tier.label.toUpperCase()}
+                letterSpacing: "0.04em",
+              }}
+            >
+              <DifficultyIcon
+                tier={tier}
+                size={13}
+              />{" "}
+              {tier.label.toUpperCase()}
             </span>
           )}
         </span>
-        <span className={styles.sessionMeta} style={{
+        <span
+          className={styles.sessionMeta}
+          style={{
             marginLeft: "auto",
             display: "flex",
             alignItems: "center",
             gap: 12,
-            whiteSpace: "nowrap"
-          }}>
+            whiteSpace: "nowrap",
+          }}
+        >
           {correctCount > 0 && (
             // XP earned this run; keyed so it bumps each time it grows.
-            <span key={correctCount} className={styles.sessionXp} title={t("prep.sessionXpHint")} style={{
+            <span
+              key={correctCount}
+              className={styles.sessionXp}
+              title={t("prep.sessionXpHint")}
+              style={{
                 color: colors.successBright,
                 background: tints.successSoft,
-                fontSize: font.size.label
-              }}>
+                fontSize: font.size.label,
+              }}
+            >
               +{sessionXp} XP
             </span>
           )}
-          {isTimedTier(drill.difficulty) && answered === null && <SpeedClock key={`clock-${index}`} shownAt={drill.shownAt} />}
+          {isTimedTier(drill.difficulty) && answered === null && (
+            <SpeedClock
+              key={`clock-${index}`}
+              shownAt={drill.shownAt}
+            />
+          )}
           <button
             onClick={onExit}
             style={{
@@ -228,7 +281,11 @@ export function DrillSession({ drill, onAnswer, onNext, onExit, onRestart, autoN
             }}
           >
             {t("prep.exit")}
-            <BrandIcon name="close" color={colors.textFaint} size={11} />
+            <BrandIcon
+              name="close"
+              color={colors.textFaint}
+              size={11}
+            />
           </button>
         </span>
       </div>

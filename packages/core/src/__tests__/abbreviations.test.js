@@ -19,10 +19,7 @@ describe("splitAbbreviations", () => {
   });
 
   it("matches a term carrying a slash", () => {
-    expect(splitAbbreviations("in req/s")).toEqual([
-      { text: "in " },
-      { text: "req/s", term: "req/s" },
-    ]);
+    expect(splitAbbreviations("in req/s")).toEqual([{ text: "in " }, { text: "req/s", term: "req/s" }]);
   });
 
   it("handles empty and missing input", () => {

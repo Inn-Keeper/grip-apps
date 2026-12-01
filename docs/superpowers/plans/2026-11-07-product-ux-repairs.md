@@ -30,11 +30,11 @@ For grading feedback, store an optional assessment with the saved document. Do n
 
 ## Delivery order
 
-| Phase | Tasks | Exit condition |
-| --- | --- | --- |
-| Now: protect trust | 1 to 3 | Failed saves preserve drafts; displayed metrics mean what they say; progress-write failures are visible |
+| Phase                     | Tasks  | Exit condition                                                                                                |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Now: protect trust        | 1 to 3 | Failed saves preserve drafts; displayed metrics mean what they say; progress-write failures are visible       |
 | Next: complete and resume | 4 to 6 | Explanation edits preserve topology results; phone tasks are usable; saved assessments retain their diagnosis |
-| Then: clarify entry | 7 | Sign-in promise matches first destination; an empty board offers a usable first action |
+| Then: clarify entry       | 7      | Sign-in promise matches first destination; an empty board offers a usable first action                        |
 
 Task 6 builds on Task 4's invalidation rules. Tasks 5 and 7 share Arch Board surfaces and should follow those state changes. Other tasks do not require each other's interfaces.
 
@@ -51,6 +51,7 @@ Task 6 builds on Task 4's invalidation rules. Tasks 5 and 7 share Arch Board sur
 **Finding:** 1, high. Include the related unsaved-navigation path so leaving a form cannot silently erase writing.
 
 **Files:**
+
 - Web: `apps/web/src/storyBank/{StoryBank,StoryForm}.tsx`, `apps/web/src/quest/{Quest,ContactForm,RetroForm}.tsx`.
 - Mobile: `apps/mobile/src/app/(tabs)/{stories,quest}.tsx`, their form components and `apps/mobile/src/queries/{stories,contacts}.ts` as needed.
 - Existing navigation guard pattern: `apps/web/src/archBoard/useBoardShortcuts.ts` and `apps/web/src/lib/usePageRoute.ts`.
@@ -161,7 +162,6 @@ Task 6 builds on Task 4's invalidation rules. Tasks 5 and 7 share Arch Board sur
 - [ ] Report files changed, checks run, skipped checks, migration order and remaining device/manual checks. Passing CI does not establish browser or native acceptance.
 
 **Done:** All seven findings have their stated acceptance evidence; any unreproduced finding is documented with the actual observation rather than changed speculatively. No implementation, deployment or commit is authorized by this planning document alone.
-
 
 ### Breaking-change review follow-up, 2026-11-07
 

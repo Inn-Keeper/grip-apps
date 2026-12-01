@@ -41,7 +41,11 @@ export function miniBtn(color: string): CSSProperties {
 
 // A focused view (a quiz, a form, a detail) in the main column: capped for readable
 // lines and centered, so wide screens don't leave all the spare room on one side.
-export const workspaceFocusStyle: CSSProperties = { width: "min(100%, 860px)", marginInline: "auto", paddingBottom: 48 };
+export const workspaceFocusStyle: CSSProperties = {
+  width: "min(100%, 860px)",
+  marginInline: "auto",
+  paddingBottom: 48,
+};
 
 // Visually hidden, still read by screen readers.
 export const srOnly: CSSProperties = {

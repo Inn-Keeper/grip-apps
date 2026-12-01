@@ -19,7 +19,9 @@ export function ProgressSaveStatus({ status }: { status: SaveStatus }) {
 
   if (!failed && !bonusFailed && !loadFailed) return null;
   return (
-    <div role="alert" style={{
+    <div
+      role="alert"
+      style={{
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
@@ -30,20 +32,28 @@ export function ProgressSaveStatus({ status }: { status: SaveStatus }) {
         border: `1px solid ${alpha(colors.danger, 0.38)}`,
         borderRadius: 8,
         color: colors.dangerBright,
-        fontSize: font.size.body
-      }}>
-      <div style={{
+        fontSize: font.size.body,
+      }}
+    >
+      <div
+        style={{
           flex: "1 1 260px",
           display: "flex",
           flexDirection: "column",
-          gap: 4
-        }}>
+          gap: 4,
+        }}
+      >
         {loadFailed && <span>{t("prep.scoresLoadError")}</span>}
         {failed > 0 && <span>{t("prep.progressUnsaved", { count: failed })}</span>}
         {bonusFailed > 0 && <span>{t("prep.bonusUnsaved")}</span>}
       </div>
       {failed > 0 && (
-        <button type="button" onClick={retry} disabled={pending > 0} style={miniBtn(colors.dangerBright ?? "")}>
+        <button
+          type="button"
+          onClick={retry}
+          disabled={pending > 0}
+          style={miniBtn(colors.dangerBright ?? "")}
+        >
           {pending > 0 ? t("prep.progressSaving") : t("prep.progressRetry")}
         </button>
       )}

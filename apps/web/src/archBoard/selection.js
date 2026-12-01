@@ -9,7 +9,12 @@ export function boundsOf(node, base) {
   if (node.type === "arrow") {
     const x2 = node.x2 ?? node.x;
     const y2 = node.y2 ?? node.y;
-    return { left: Math.min(node.x, x2), top: Math.min(node.y, y2), right: Math.max(node.x, x2), bottom: Math.max(node.y, y2) };
+    return {
+      left: Math.min(node.x, x2),
+      top: Math.min(node.y, y2),
+      right: Math.max(node.x, x2),
+      bottom: Math.max(node.y, y2),
+    };
   }
   const { width, height } = typeof base === "function" ? base(node) : nodeSize(node, base);
   return { left: node.x, top: node.y, right: node.x + width, bottom: node.y + height };
@@ -25,7 +30,12 @@ export const idsInRect = (nodes, rect, base) =>
     .map((n) => n.id);
 
 /** A rectangle from two corners dragged in any direction. */
-export const rectFrom = (a, b) => ({ left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), right: Math.max(a.x, b.x), bottom: Math.max(a.y, b.y) });
+export const rectFrom = (a, b) => ({
+  left: Math.min(a.x, b.x),
+  top: Math.min(a.y, b.y),
+  right: Math.max(a.x, b.x),
+  bottom: Math.max(a.y, b.y),
+});
 
 /** The move a group may make: the whole block stops when any member reaches a board edge. */
 export function clampGroupDelta(nodes, dx, dy, world, base) {

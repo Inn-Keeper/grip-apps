@@ -20,20 +20,34 @@ describe("buildGradeFacts", () => {
 });
 
 describe("createTalkGradeApi", () => {
-  afterEach(() => { delete global.fetch; });
+  afterEach(() => {
+    delete global.fetch;
+  });
   const ok = (body) => ({ ok: true, status: 200, json: async () => body });
 
   it("posts the talk track and the follow-ups to their own endpoints", async () => {
     global.fetch = jest.fn().mockResolvedValue(ok({ score: 50 }));
     const api = createTalkGradeApi(async () => "token", "http://ai/");
     await api.gradeTalkTrack({ boardId: "b1", facts: { name: "n" }, sections: { scale: "17k/s" }, selfRating: 4 });
-    await api.gradeFollowups({ boardId: "b1", facts: { name: "n" }, followups: [{ question: "Why?", answer: "Because." }] });
+    await api.gradeFollowups({
+      boardId: "b1",
+      facts: { name: "n" },
+      followups: [{ question: "Why?", answer: "Because." }],
+    });
 
     const [[talkUrl, talkInit], [followUrl, followInit]] = global.fetch.mock.calls;
     expect(talkUrl).toBe("http://ai/api/v1/ai/grade-talk-track");
-    expect(JSON.parse(talkInit.body)).toMatchObject({ board_id: "b1", self_rating: 4, sections: { scale: "17k/s", api: "" } });
+    expect(JSON.parse(talkInit.body)).toMatchObject({
+      board_id: "b1",
+      self_rating: 4,
+      sections: { scale: "17k/s", api: "" },
+    });
     expect(followUrl).toBe("http://ai/api/v1/ai/grade-followups");
-    expect(JSON.parse(followInit.body)).toEqual({ board_id: "b1", facts: { name: "n" }, followups: [{ question: "Why?", answer: "Because." }] });
+    expect(JSON.parse(followInit.body)).toEqual({
+      board_id: "b1",
+      facts: { name: "n" },
+      followups: [{ question: "Why?", answer: "Because." }],
+    });
   });
 
   it("posts the diagram snapshot and exposes a quota retry deadline", async () => {
@@ -53,8 +67,15 @@ describe("createTalkGradeApi", () => {
   });
 
   it("turns a service error body into a TalkGradeError", async () => {
-    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 503, json: async () => ({ error: { code: "provider_busy", message: "Busy." } }) });
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({ error: { code: "provider_busy", message: "Busy." } }),
+    });
     const api = createTalkGradeApi(async () => "token", "http://ai");
-    await expect(api.gradeFollowups({ boardId: "b1", facts: {}, followups: [] })).rejects.toMatchObject({ code: "provider_busy", status: 503 });
+    await expect(api.gradeFollowups({ boardId: "b1", facts: {}, followups: [] })).rejects.toMatchObject({
+      code: "provider_busy",
+      status: 503,
+    });
   });
 });

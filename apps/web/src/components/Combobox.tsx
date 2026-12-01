@@ -137,7 +137,7 @@ export function Combobox({
         flexDirection: "column",
         gap: 4,
         minWidth: 0,
-        ...style
+        ...style,
       }}
     >
       {label && <span style={labelStyle}>{label}</span>}
@@ -161,7 +161,7 @@ export function Combobox({
             style={{
               ...controlStyle,
               cursor: "text",
-              ...triggerOverrides
+              ...triggerOverrides,
             }}
           />
         ) : (
@@ -181,30 +181,42 @@ export function Combobox({
               ...triggerOverrides,
             }}
           >
-            <span style={{
+            <span
+              style={{
                 display: "flex",
                 alignItems: "center",
                 gap: 8,
-                minWidth: 0
-              }}>
-              {selected?.color && <span style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 4,
-                  background: selected.color,
-                  flex: "0 0 auto"
-                }} />}
-              <span style={{
+                minWidth: 0,
+              }}
+            >
+              {selected?.color && (
+                <span
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 4,
+                    background: selected.color,
+                    flex: "0 0 auto",
+                  }}
+                />
+              )}
+              <span
+                style={{
                   flex: 1,
                   minWidth: 0,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
-                  textAlign: "left"
-                }}>
+                  textAlign: "left",
+                }}
+              >
                 {selected?.label ?? placeholder}
               </span>
-              <BrandIcon name="arrowDown" color={colors.textFaint} size={12} />
+              <BrandIcon
+                name="arrowDown"
+                color={colors.textFaint}
+                size={12}
+              />
             </span>
           </button>
         )}
@@ -242,33 +254,43 @@ export function Combobox({
                   minHeight: 34,
                   padding: "6px 10px",
                   marginBottom: 4,
-                  cursor: "text"
+                  cursor: "text",
                 }}
               />
             )}
             {filterable && visibleOptions.length === 0 && (
-              <p style={{
+              <p
+                style={{
                   margin: 0,
                   padding: "8px 10px",
                   fontSize: font.size.small,
-                  color: colors.textFaint
-                }}>{t("common.noMatches")}</p>
+                  color: colors.textFaint,
+                }}
+              >
+                {t("common.noMatches")}
+              </p>
             )}
-            <div id={listboxId} role="listbox" style={{
+            <div
+              id={listboxId}
+              role="listbox"
+              style={{
                 maxHeight,
-                overflowY: "auto"
-              }}>
+                overflowY: "auto",
+              }}
+            >
               {groups.map((group) => (
                 <div key={group.label ?? "options"}>
                   {group.label && (
-                    <div style={{
+                    <div
+                      style={{
                         padding: "7px 10px 5px",
                         color: colors.textFaint,
                         fontSize: font.size.caption,
                         fontWeight: 700,
                         letterSpacing: "0.07em",
-                        textTransform: "uppercase"
-                      }}>
+                        textTransform: "uppercase",
+                      }}
+                    >
                       {group.label}
                     </div>
                   )}
@@ -306,18 +328,26 @@ export function Combobox({
                           opacity: option.disabled ? 0.5 : 1,
                         }}
                       >
-                        {option.color && <span style={{
-                            width: 8,
-                            height: 8,
-                            borderRadius: 4,
-                            background: option.color,
-                            flex: "0 0 auto"
-                          }} />}
-                        <span style={{
+                        {option.color && (
+                          <span
+                            style={{
+                              width: 8,
+                              height: 8,
+                              borderRadius: 4,
+                              background: option.color,
+                              flex: "0 0 auto",
+                            }}
+                          />
+                        )}
+                        <span
+                          style={{
                             overflow: "hidden",
                             textOverflow: "ellipsis",
-                            whiteSpace: "nowrap"
-                          }}>{option.label}</span>
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {option.label}
+                        </span>
                       </button>
                     );
                   })}

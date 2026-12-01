@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { clearAttempt, orderedTechs, preparationRequest, readAttempt, writeAttempt } from "./playbookState.js";
 
-const snapshot = { version: 1, role: "SRE", goal: "design", brief: "b", techs: ["go", "k8s", "rust"], favoriteTechs: ["rust", "Elixir", "Kafka"], locale: "en" };
+const snapshot = {
+  version: 1,
+  role: "SRE",
+  goal: "design",
+  brief: "b",
+  techs: ["go", "k8s", "rust"],
+  favoriteTechs: ["rust", "Elixir", "Kafka"],
+  locale: "en",
+};
 
 test("preferred techs go first, then the rest of the stack, deduplicated", () => {
   assert.deepEqual(orderedTechs(snapshot, ["go", "k8s", "rust", "Kafka"]), ["rust", "Kafka", "go", "k8s"]);
@@ -28,7 +36,11 @@ test("the request carries no private context", () => {
 
 function memoryStorage() {
   const data = new Map();
-  return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)), removeItem: (k) => data.delete(k) };
+  return {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => data.set(k, String(v)),
+    removeItem: (k) => data.delete(k),
+  };
 }
 
 test("attempt markers are per account and hold no playbook content", () => {

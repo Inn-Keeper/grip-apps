@@ -67,72 +67,72 @@ export function WorkflowSteps({
         background: colors.bg,
       }}
     >
-    <ol
-      aria-label={t("board.railLabel")}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-        flexWrap: "wrap",
-        // Keep the steps together when they wrap beneath the main action.
-        flex: "1 1 270px",
-        minWidth: 0,
-        margin: 0,
-        padding: 0,
-        listStyle: "none",
-      }}
-    >
-      {WORKFLOW_STEPS.map(({ step, labelKey }) => {
-        const state = stepState(step, activeStep);
-        const done = state === "done";
-        const current = state === "current";
-        return (
-          <li
-            key={step}
-            aria-current={current ? "step" : undefined}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              minHeight: 24,
-              padding: "3px 10px 3px 6px",
-              borderRadius: 999,
-              // Only the current step gets a light edge (rule 22).
-              border: `1px solid ${current ? colors.accent : "transparent"}`,
-              background: current ? alpha(colors.accent, 0.1) : "transparent",
-            }}
-          >
-            <span
-              aria-hidden="true"
+      <ol
+        aria-label={t("board.railLabel")}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          flexWrap: "wrap",
+          // Keep the steps together when they wrap beneath the main action.
+          flex: "1 1 270px",
+          minWidth: 0,
+          margin: 0,
+          padding: 0,
+          listStyle: "none",
+        }}
+      >
+        {WORKFLOW_STEPS.map(({ step, labelKey }) => {
+          const state = stepState(step, activeStep);
+          const done = state === "done";
+          const current = state === "current";
+          return (
+            <li
+              key={step}
+              aria-current={current ? "step" : undefined}
               style={{
-                display: "grid",
-                placeItems: "center",
-                width: 18,
-                height: 18,
-                borderRadius: "50%",
-                background: done ? colors.successBright : current ? colors.accent : "transparent",
-                border: done || current ? "none" : `1px solid ${colors.borderSoft}`,
-                color: done || current ? colors.onAccent : colors.textFaint,
-                fontSize: font.size.caption,
-                fontWeight: 700,
-                lineHeight: 1,
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                minHeight: 24,
+                padding: "3px 10px 3px 6px",
+                borderRadius: 999,
+                // Only the current step gets a light edge (rule 22).
+                border: `1px solid ${current ? colors.accent : "transparent"}`,
+                background: current ? alpha(colors.accent, 0.1) : "transparent",
               }}
             >
-              {done ? "✓" : step}
-            </span>
-            <span
-              style={{
-                fontSize: font.size.label,
-                fontWeight: current ? 800 : 600,
-                color: current ? colors.textBright : done ? colors.textDim : colors.textFaint,
-              }}
-            >
-              {t(labelKey as Parameters<typeof t>[0])}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
+              <span
+                aria-hidden="true"
+                style={{
+                  display: "grid",
+                  placeItems: "center",
+                  width: 18,
+                  height: 18,
+                  borderRadius: "50%",
+                  background: done ? colors.successBright : current ? colors.accent : "transparent",
+                  border: done || current ? "none" : `1px solid ${colors.borderSoft}`,
+                  color: done || current ? colors.onAccent : colors.textFaint,
+                  fontSize: font.size.caption,
+                  fontWeight: 700,
+                  lineHeight: 1,
+                }}
+              >
+                {done ? "✓" : step}
+              </span>
+              <span
+                style={{
+                  fontSize: font.size.label,
+                  fontWeight: current ? 800 : 600,
+                  color: current ? colors.textBright : done ? colors.textDim : colors.textFaint,
+                }}
+              >
+                {t(labelKey as Parameters<typeof t>[0])}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
       {round && (
         <span
           aria-label={round.overrun ? t("timer.overtime") : round.phase.label}
@@ -148,16 +148,16 @@ export function WorkflowSteps({
             fontSize: font.size.label,
           }}
         >
-          <span style={{
+          <span
+            style={{
               fontWeight: 700,
               color: round.overrun ? colors.dangerBright : colors.textBright,
-              fontVariantNumeric: "tabular-nums"
-            }}>
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
             {round.overrun ? formatClock(-round.overrunMs) : formatClock(round.remainingMs)}
           </span>
-          <span style={{ color: colors.textFaint }}>
-            {round.overrun ? t("timer.overtime") : round.phase.label}
-          </span>
+          <span style={{ color: colors.textFaint }}>{round.overrun ? t("timer.overtime") : round.phase.label}</span>
         </span>
       )}
       {action && (
@@ -166,24 +166,30 @@ export function WorkflowSteps({
           className={`${styles.railAction}${action.highlight && primary.disabled ? ` ${styles.railActionShine}` : ""}`}
           onClick={action.onClick}
           disabled={action.disabled}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            flex: "0 0 auto",
-            padding: "6px 14px",
-            background: primary.disabled ? colors.accent : colors.surface,
-            border: `1px solid ${primary.disabled ? "transparent" : colors.borderSoft}`,
-            borderRadius: 8,
-            color: primary.disabled ? colors.onAccent : colors.textDim,
-            fontSize: font.size.small,
-            fontWeight: 700,
-            cursor: action.disabled ? "default" : "pointer",
-            opacity: action.disabled ? 0.6 : 1,
-            ["--twinkle-color" as string]: colors.accentBright,
-          } as CSSProperties}
+          style={
+            {
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              flex: "0 0 auto",
+              padding: "6px 14px",
+              background: primary.disabled ? colors.accent : colors.surface,
+              border: `1px solid ${primary.disabled ? "transparent" : colors.borderSoft}`,
+              borderRadius: 8,
+              color: primary.disabled ? colors.onAccent : colors.textDim,
+              fontSize: font.size.small,
+              fontWeight: 700,
+              cursor: action.disabled ? "default" : "pointer",
+              opacity: action.disabled ? 0.6 : 1,
+              ["--twinkle-color" as string]: colors.accentBright,
+            } as CSSProperties
+          }
         >
-          <BrandIcon name={action.icon} color={primary.disabled ? colors.onAccent : colors.textDim} size={13} />
+          <BrandIcon
+            name={action.icon}
+            color={primary.disabled ? colors.onAccent : colors.textDim}
+            size={13}
+          />
           {action.label}
         </button>
       )}
@@ -198,7 +204,11 @@ export function WorkflowSteps({
           fontSize: font.size.bodyLg,
         }}
       >
-        <BrandIcon name={primary.icon} color={colors.onAccent} size={18} />
+        <BrandIcon
+          name={primary.icon}
+          color={colors.onAccent}
+          size={18}
+        />
         {primary.label}
       </button>
     </div>

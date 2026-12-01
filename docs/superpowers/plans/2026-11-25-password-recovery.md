@@ -34,10 +34,12 @@
 ### Task 1: Read recovery state from the URL
 
 **Files:**
+
 - Modify: `apps/web/src/lib/navigation.js`
 - Test: `apps/web/src/lib/navigation.test.js`
 
 **Interfaces:**
+
 - Produces: `recoveryFromUrl(pathname: string, search: string, hash: string): "set" | "expired" | null`
 
 - [ ] **Step 1: Write the failing test**
@@ -76,21 +78,23 @@ git commit -m "Recognise password reset links"
 ### Task 2: "Forgot password?" on the sign-in card
 
 **Files:**
+
 - Modify: `apps/web/src/SignIn.tsx`
 - Modify: `packages/core/src/locales/en.js`, `pt.js`, `sv.js`
 
 **Interfaces:**
+
 - Produces: `SignIn(props: { initialMode?: "signin" | "signup" | "reset"; message?: string })`. `message` shows as an error line above the form when given. Defaults keep today's behaviour.
 
 - [ ] **Step 1: Add copy keys** (en / pt / sv)
 
-| Key | en | pt | sv |
-| --- | --- | --- | --- |
-| `auth.forgotPassword` | Forgot password? | Esqueceu a senha? | Glömt lösenordet? |
-| `auth.sendResetLink` | Send reset link | Enviar link de redefinição | Skicka återställningslänk |
-| `auth.resetLinkSent` | If that email has an account, a reset link is on its way. | Se esse email tiver uma conta, um link de redefinição está a caminho. | Om e-postadressen har ett konto är en återställningslänk på väg. |
-| `auth.backToSignIn` | Back to sign in | Voltar para entrar | Tillbaka till inloggning |
-| `auth.resetExpired` | This reset link has expired or was already used. Send a new one. | Este link expirou ou já foi usado. Envie um novo. | Länken har gått ut eller redan använts. Skicka en ny. |
+| Key                   | en                                                               | pt                                                                    | sv                                                               |
+| --------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `auth.forgotPassword` | Forgot password?                                                 | Esqueceu a senha?                                                     | Glömt lösenordet?                                                |
+| `auth.sendResetLink`  | Send reset link                                                  | Enviar link de redefinição                                            | Skicka återställningslänk                                        |
+| `auth.resetLinkSent`  | If that email has an account, a reset link is on its way.        | Se esse email tiver uma conta, um link de redefinição está a caminho. | Om e-postadressen har ett konto är en återställningslänk på väg. |
+| `auth.backToSignIn`   | Back to sign in                                                  | Voltar para entrar                                                    | Tillbaka till inloggning                                         |
+| `auth.resetExpired`   | This reset link has expired or was already used. Send a new one. | Este link expirou ou já foi usado. Envie um novo.                     | Länken har gått ut eller redan använts. Skicka en ny.            |
 
 - [ ] **Step 2: Implement reset mode in `SignIn.tsx`**
 
@@ -116,22 +120,24 @@ git commit -m "Add forgot password to sign in"
 ### Task 3: Set a new password at /reset-password
 
 **Files:**
+
 - Create: `apps/web/src/lib/usePasswordRecovery.ts`
 - Create: `apps/web/src/ResetPassword.tsx`
 - Modify: `apps/web/src/App.tsx` (signOut at ~line 109, content gate at ~line 256)
 - Modify: `packages/core/src/locales/en.js`, `pt.js`, `sv.js`
 
 **Interfaces:**
+
 - Consumes: `recoveryFromUrl` (Task 1); `SignIn({ initialMode, message })` (Task 2).
 - Produces: `usePasswordRecovery(session: Session | null | undefined): { recovery: "none" | "set" | "expired"; finish: () => void }`; `ResetPassword(props: { onSaved: () => void })`.
 
 - [ ] **Step 1: Add copy keys**
 
-| Key | en | pt | sv |
-| --- | --- | --- | --- |
+| Key                     | en                 | pt                    | sv                     |
+| ----------------------- | ------------------ | --------------------- | ---------------------- |
 | `auth.newPasswordTitle` | Set a new password | Defina uma nova senha | Välj ett nytt lösenord |
-| `auth.newPasswordLabel` | New password | Nova senha | Nytt lösenord |
-| `auth.savePassword` | Save password | Salvar senha | Spara lösenord |
+| `auth.newPasswordLabel` | New password       | Nova senha            | Nytt lösenord          |
+| `auth.savePassword`     | Save password      | Salvar senha          | Spara lösenord         |
 
 - [ ] **Step 2: Implement `usePasswordRecovery`**
 
@@ -155,6 +161,7 @@ Same card and classes as `SignIn.module.css` (`page`, `card`, `form`, `field`, `
 - [ ] **Step 5: Check it in the browser**
 
 With `http://localhost:5173/reset-password` allowed in Supabase Redirect URLs and your own email:
+
 1. Request a link, open it: the form shows. Reload: the form still shows.
 2. Save a 7 character password: blocked by the field. Save a valid one: Prep, signed in. Sign out and sign in with the new password.
 3. Open the same link again: expired message with "Send reset link".
@@ -171,6 +178,7 @@ git commit -m "Add the reset password page"
 ### Task 4: Changelog and full checks
 
 **Files:**
+
 - Modify: `CHANGELOG.md` (today's 2026-11-25 entry, Added)
 
 - [ ] **Step 1: Add the entry**

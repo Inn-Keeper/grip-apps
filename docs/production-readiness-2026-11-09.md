@@ -52,14 +52,14 @@ Vercel Analytics is integrated, but no custom activation funnel was found in ins
 
 ## Journey and evidence coverage
 
-| Stage | Current source-backed capability | Remaining acceptance |
-| --- | --- | --- |
-| Arrival and account | Email/password, GitHub and guest entry | Email delivery, recovery, redirects, understandable promise |
-| Setup and first value | Personalized playbook and preparation profile | Live generation, useful outputs, interruption/retry |
-| Practice | Prep, Stories and Arch Board | Comprehension, keyboard/small-screen completion, feedback quality |
-| Save and return | Persisted preparation and practice records | Failed saves, refresh/resume, account isolation |
-| Hiring workflow | Quest, due dates and analytics | Real-service behavior and clear expectations for reminders |
-| Exit and trust | Individual deletion and score reset | Full export, account deletion, accurate disclosures and support |
+| Stage                 | Current source-backed capability              | Remaining acceptance                                              |
+| --------------------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| Arrival and account   | Email/password, GitHub and guest entry        | Email delivery, recovery, redirects, understandable promise       |
+| Setup and first value | Personalized playbook and preparation profile | Live generation, useful outputs, interruption/retry               |
+| Practice              | Prep, Stories and Arch Board                  | Comprehension, keyboard/small-screen completion, feedback quality |
+| Save and return       | Persisted preparation and practice records    | Failed saves, refresh/resume, account isolation                   |
+| Hiring workflow       | Quest, due dates and analytics                | Real-service behavior and clear expectations for reminders        |
+| Exit and trust        | Individual deletion and score reset           | Full export, account deletion, accurate disclosures and support   |
 
 Value, intuition, flow, feedback, trust and completion were assessed from source, not observed user behavior. Inclusive use, perceived responsiveness and live end-to-end completion remain untested in this review.
 

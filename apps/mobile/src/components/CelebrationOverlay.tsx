@@ -50,17 +50,20 @@ type ParticleProps = {
 
 /** One confetti dot: position and radius derive from the shared burst progress on the UI thread. */
 function Particle({ progress, center, angle, distance, size, delay, color }: ParticleProps) {
-  const local = useDerivedValue(() =>
-    Math.max(0, Math.min(1, (progress.value - delay) / (1 - delay)))
-  );
+  const local = useDerivedValue(() => Math.max(0, Math.min(1, (progress.value - delay) / (1 - delay))));
   const cx = useDerivedValue(() => center.x + Math.cos(angle) * distance * easeOutCubic(local.value));
   const cy = useDerivedValue(
-    () => center.y + Math.sin(angle) * distance * easeOutCubic(local.value) + local.value * 42
+    () => center.y + Math.sin(angle) * distance * easeOutCubic(local.value) + local.value * 42,
   );
-  const r = useDerivedValue(() =>
-    local.value <= 0 || local.value >= 1 ? 0 : size * (1 - local.value * 0.35)
+  const r = useDerivedValue(() => (local.value <= 0 || local.value >= 1 ? 0 : size * (1 - local.value * 0.35)));
+  return (
+    <Circle
+      cx={cx}
+      cy={cy}
+      r={r}
+      color={color}
+    />
   );
-  return <Circle cx={cx} cy={cy} r={r} color={color} />;
 }
 
 export function CelebrationOverlay({ title, subtitle, accent: accentProp, onDone }: Props) {
@@ -89,12 +92,21 @@ export function CelebrationOverlay({ title, subtitle, accent: accentProp, onDone
       {layout.width > 0 && (
         <Canvas style={StyleSheet.absoluteFill}>
           {PARTICLES.map((particle, index) => (
-            <Particle key={String(index)} progress={progress} center={center} {...particle} color={colors[particle.colorKey]} />
+            <Particle
+              key={String(index)}
+              progress={progress}
+              center={center}
+              {...particle}
+              color={colors[particle.colorKey]}
+            />
           ))}
         </Canvas>
       )}
 
-      <Animated.View entering={ZoomIn.springify().damping(12)} style={[styles.badge, { borderColor: alpha(accent, 0.56) }]}>
+      <Animated.View
+        entering={ZoomIn.springify().damping(12)}
+        style={[styles.badge, { borderColor: alpha(accent, 0.56) }]}
+      >
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.subtitle}>{subtitle}</Text>
       </Animated.View>
@@ -105,35 +117,35 @@ export function CelebrationOverlay({ title, subtitle, accent: accentProp, onDone
 function useStyles() {
   const { colors } = useTheme();
   return StyleSheet.create({
-  root: {
-    ...StyleSheet.absoluteFill,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: alpha(colors.bg, 0.66),
-    zIndex: 20,
-  },
-  badge: {
-    minWidth: 240,
-    maxWidth: 320,
-    paddingHorizontal: 22,
-    paddingVertical: 18,
-    borderRadius: 14,
-    borderWidth: 1,
-    backgroundColor: alpha(colors.surface, 0.95),
-    alignItems: "center",
-    gap: 6,
-  },
-  title: {
-    color: colors.textBright,
-    fontSize: font.size.headingLg,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  subtitle: {
-    color: colors.textDim,
-    fontSize: font.size.body,
-    lineHeight: 18,
-    textAlign: "center",
-  },
-});
+    root: {
+      ...StyleSheet.absoluteFill,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: alpha(colors.bg, 0.66),
+      zIndex: 20,
+    },
+    badge: {
+      minWidth: 240,
+      maxWidth: 320,
+      paddingHorizontal: 22,
+      paddingVertical: 18,
+      borderRadius: 14,
+      borderWidth: 1,
+      backgroundColor: alpha(colors.surface, 0.95),
+      alignItems: "center",
+      gap: 6,
+    },
+    title: {
+      color: colors.textBright,
+      fontSize: font.size.headingLg,
+      fontWeight: "700",
+      textAlign: "center",
+    },
+    subtitle: {
+      color: colors.textDim,
+      fontSize: font.size.body,
+      lineHeight: 18,
+      textAlign: "center",
+    },
+  });
 }

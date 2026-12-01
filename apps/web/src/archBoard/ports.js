@@ -29,14 +29,15 @@ export function projectToBorder(node, size, point) {
     right: Math.abs(point.x - (node.x + size.width)),
   };
   const side = Object.keys(distances).reduce((best, s) => (distances[s] < distances[best] ? s : best), "top");
-  const along = side === "top" || side === "bottom" ? (point.x - node.x) / size.width : (point.y - node.y) / size.height;
+  const along =
+    side === "top" || side === "bottom" ? (point.x - node.x) / size.width : (point.y - node.y) / size.height;
   return { side, t: clampT(along) };
 }
 
 /** The sides an edge without stored ports uses: the facing sides, as edges always have. */
 function autoSides(a, b, sizeA, sizeB) {
   const g = edgeGeometry(a, b, sizeA, sizeB);
-  const from = g.vertical ? (g.dir > 0 ? "bottom" : "top") : (g.dir > 0 ? "right" : "left");
+  const from = g.vertical ? (g.dir > 0 ? "bottom" : "top") : g.dir > 0 ? "right" : "left";
   const opposite = { top: "bottom", bottom: "top", left: "right", right: "left" };
   return { from, to: opposite[from] };
 }

@@ -1,4 +1,13 @@
-import { cleanJobText, createPlaybookApi, needsSetup, FIRST_RUN_LIMITS, formatCvText, landingFor, playbookLabel, redactCv } from "../firstRun.js";
+import {
+  cleanJobText,
+  createPlaybookApi,
+  needsSetup,
+  FIRST_RUN_LIMITS,
+  formatCvText,
+  landingFor,
+  playbookLabel,
+  redactCv,
+} from "../firstRun.js";
 
 describe("redactCv", () => {
   test("stays linear on long runs of email characters", () => {
@@ -8,17 +17,26 @@ describe("redactCv", () => {
   });
 
   test("removes redacted fields and empty separators from a contact header", () => {
-    const text = "Stockholm, Sweden | +46 (70) 123-45 67 | ada@example.com https://ada.dev | linkedin.com/in/ada github.com/ada";
+    const text =
+      "Stockholm, Sweden | +46 (70) 123-45 67 | ada@example.com https://ada.dev | linkedin.com/in/ada github.com/ada";
     expect(redactCv(text, "Ada Lovelace")).toBe("Stockholm, Sweden");
   });
 
   test("drops redaction-only lines and keeps experience, dates, bullets and useful separators", () => {
-    const text = "Ada Lovelace\nada@example.com | +46 (70) 123-45 67\nStorgatan 12, Stockholm\nReact | TypeScript\n- Built Node.js services, 2019-2023\nLed a team of 12.";
-    expect(redactCv(text, "Ada Lovelace")).toBe("React | TypeScript\n- Built Node.js services, 2019-2023\nLed a team of 12.");
+    const text =
+      "Ada Lovelace\nada@example.com | +46 (70) 123-45 67\nStorgatan 12, Stockholm\nReact | TypeScript\n- Built Node.js services, 2019-2023\nLed a team of 12.";
+    expect(redactCv(text, "Ada Lovelace")).toBe(
+      "React | TypeScript\n- Built Node.js services, 2019-2023\nLed a team of 12.",
+    );
   });
 
   test("cleans existing redaction placeholders without changing unrelated bracketed content", () => {
-    expect(redactCv("Stockholm, Sweden | [phone] | [email] [link] | [link] [link]\n[name]\n[address]\nBuilt [internal] tools.", "")).toBe("Stockholm, Sweden\nBuilt [internal] tools.");
+    expect(
+      redactCv(
+        "Stockholm, Sweden | [phone] | [email] [link] | [link] [link]\n[name]\n[address]\nBuilt [internal] tools.",
+        "",
+      ),
+    ).toBe("Stockholm, Sweden\nBuilt [internal] tools.");
   });
 
   test("redacts email, phone, url and address", () => {
@@ -42,7 +60,7 @@ describe("redactCv", () => {
 
   test("keeps company names and tech words", () => {
     expect(redactCv("Engineer at Spotify 2019-2023, React and Node.js", "Ada Lovelace")).toBe(
-      "Engineer at Spotify 2019-2023, React and Node.js"
+      "Engineer at Spotify 2019-2023, React and Node.js",
     );
   });
 });
@@ -96,16 +114,26 @@ describe("createPlaybookApi", () => {
 
 describe("cleanJobText", () => {
   test("drops short navigation lines and duplicates so the description comes first", () => {
-    const page = ["Accept", "Reject", "Sign in", "We build Europe's legal AI and need a frontend developer.", "We build Europe's legal AI and need a frontend developer.", "- Ship React and TypeScript", "Show more"].join("\n");
-    expect(cleanJobText(page)).toBe("We build Europe's legal AI and need a frontend developer.\n- Ship React and TypeScript");
+    const page = [
+      "Accept",
+      "Reject",
+      "Sign in",
+      "We build Europe's legal AI and need a frontend developer.",
+      "We build Europe's legal AI and need a frontend developer.",
+      "- Ship React and TypeScript",
+      "Show more",
+    ].join("\n");
+    expect(cleanJobText(page)).toBe(
+      "We build Europe's legal AI and need a frontend developer.\n- Ship React and TypeScript",
+    );
   });
 });
 
 describe("formatCvText", () => {
   test("turns PDF double spaces and inline bullets into lines", () => {
-    expect(formatCvText("PROFILE  Senior engineer.  EXPERIENCE  Nooga - Built extensions. - Improved dashboards.")).toBe(
-      "PROFILE\nSenior engineer.\nEXPERIENCE\nNooga\n- Built extensions.\n- Improved dashboards."
-    );
+    expect(
+      formatCvText("PROFILE  Senior engineer.  EXPERIENCE  Nooga - Built extensions. - Improved dashboards."),
+    ).toBe("PROFILE\nSenior engineer.\nEXPERIENCE\nNooga\n- Built extensions.\n- Improved dashboards.");
   });
 });
 
@@ -129,7 +157,12 @@ describe("publishablePlaybook", () => {
   it("trims checks and lays out the starter board", () => {
     const { publishablePlaybook } = require("../firstRun.js");
     const out = publishablePlaybook({
-      scenario: { name: "Pay", brief: "b", checks: [{ kind: "node", type: "db", label: "DB", points: 2, extra: 1 }], starter: ["api", "db"] },
+      scenario: {
+        name: "Pay",
+        brief: "b",
+        checks: [{ kind: "node", type: "db", label: "DB", points: 2, extra: 1 }],
+        starter: ["api", "db"],
+      },
       stories: [{ title: "T", competency: "c", technical: true }],
     });
     expect(out.scenario.checks).toEqual([{ kind: "node", type: "db", label: "DB", points: 2 }]);

@@ -15,13 +15,24 @@ export function ActionButton({
   children: React.ReactNode;
 }) {
   return (
-    <button onClick={onClick} style={miniBtn(color ?? "")}>
+    <button
+      onClick={onClick}
+      style={miniBtn(color ?? "")}
+    >
       {children}
     </button>
   );
 }
 
-export function DateInput({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
+export function DateInput({
+  value,
+  onChange,
+  invalid,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  invalid?: boolean;
+}) {
   return (
     <input
       style={inputStyle}

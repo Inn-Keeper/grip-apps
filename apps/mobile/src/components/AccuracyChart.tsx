@@ -43,51 +43,87 @@ export function AccuracyChart({ points }: Props) {
         gap: 8,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 8
-        }}>
+          gap: 8,
+        }}
+      >
         <View style={{ flex: 1 }}>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.small,
               fontWeight: "700",
-              color: colors.textBright
-            }}>{t("accuracy.title")}</Text>
-          <Text style={{
+              color: colors.textBright,
+            }}
+          >
+            {t("accuracy.title")}
+          </Text>
+          <Text
+            style={{
               fontSize: font.size.captionLg,
-              color: colors.textFaint
-            }}>{t("accuracy.subtitle")}</Text>
+              color: colors.textFaint,
+            }}
+          >
+            {t("accuracy.subtitle")}
+          </Text>
         </View>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.body,
             fontWeight: "700",
-            color: latest && latest.accuracy >= 0.7 ? colors.success : colors.warning
-          }}>
+            color: latest && latest.accuracy >= 0.7 ? colors.success : colors.warning,
+          }}
+        >
           {latest ? `${Math.round(latest.accuracy * 100)}%` : "--"}
         </Text>
       </View>
 
       {points.length < 2 ? (
-        <View style={{
+        <View
+          style={{
             height: HEIGHT,
             alignItems: "center",
-            justifyContent: "center"
-          }}>
-          <Text style={{
+            justifyContent: "center",
+          }}
+        >
+          <Text
+            style={{
               color: colors.textFaint,
-              fontSize: font.size.label
-            }}>{t("accuracy.empty")}</Text>
+              fontSize: font.size.label,
+            }}
+          >
+            {t("accuracy.empty")}
+          </Text>
         </View>
       ) : (
-        <Canvas style={{
+        <Canvas
+          style={{
             width: "100%",
-            height: HEIGHT
-          }}>
-          <Path path={`M ${PAD_X} ${PAD_Y} L ${PAD_X} ${HEIGHT - PAD_Y} L ${Math.max(PAD_X, width - PAD_X)} ${HEIGHT - PAD_Y}`} color={colors.border} style="stroke" strokeWidth={1} />
-          <Path path={chart.path} color={colors.accent} style="stroke" strokeWidth={3} />
+            height: HEIGHT,
+          }}
+        >
+          <Path
+            path={`M ${PAD_X} ${PAD_Y} L ${PAD_X} ${HEIGHT - PAD_Y} L ${Math.max(PAD_X, width - PAD_X)} ${HEIGHT - PAD_Y}`}
+            color={colors.border}
+            style="stroke"
+            strokeWidth={1}
+          />
+          <Path
+            path={chart.path}
+            color={colors.accent}
+            style="stroke"
+            strokeWidth={3}
+          />
           {chart.dots.map((dot, index) => (
-            <Circle key={dot.key} cx={dot.x} cy={dot.y} r={index === chart.dots.length - 1 ? 4 : 2.5} color={index === chart.dots.length - 1 ? colors.success : colors.accent} />
+            <Circle
+              key={dot.key}
+              cx={dot.x}
+              cy={dot.y}
+              r={index === chart.dots.length - 1 ? 4 : 2.5}
+              color={index === chart.dots.length - 1 ? colors.success : colors.accent}
+            />
           ))}
         </Canvas>
       )}

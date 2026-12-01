@@ -6,10 +6,23 @@ import type { Contact } from "./types";
 
 // Quest's one main action (rule 1). Priority: a due follow-up (time-sensitive) → an
 // interview with a prep plan → adding the next contact.
-export function QuestNextUp({ contacts, onOpen, onAdd }: { contacts: Contact[]; onOpen: (id: string) => void; onAdd: () => void }) {
+export function QuestNextUp({
+  contacts,
+  onOpen,
+  onAdd,
+}: {
+  contacts: Contact[];
+  onOpen: (id: string) => void;
+  onAdd: () => void;
+}) {
   const due = contacts.find(isDue);
   const interview = contacts.find((c) => c.status === "Interviewing" && c.postingTechs.length > 0);
-  const addLink = <NextUpLink label={t("quest.addContactLink")} onClick={onAdd} />;
+  const addLink = (
+    <NextUpLink
+      label={t("quest.addContactLink")}
+      onClick={onAdd}
+    />
+  );
 
   if (due?.id) {
     const id = due.id;

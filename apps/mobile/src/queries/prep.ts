@@ -47,7 +47,7 @@ export function useGithubTechsQuery(githubUsername: string, allTechs: string[], 
 export function usePrepQuestionFetchers(
   level: string,
   quizSize: number | null,
-  onCardPoolSize?: (size: number) => void
+  onCardPoolSize?: (size: number) => void,
 ) {
   const queryClient = useQueryClient();
 
@@ -70,9 +70,13 @@ export function usePrepQuestionFetchers(
       if (rows.length) {
         onCardPoolSize?.(rows.length);
         const cap = questionCapForPool(quizSize ?? DEFAULT_QUIZ_SIZE, rows.length);
-        return (await drawUnseen(level, rows, cap)).map((r) => shuffleOptions({ question: r.prompt, options: r.options, correct: r.correct }));
+        return (await drawUnseen(level, rows, cap)).map((r) =>
+          shuffleOptions({ question: r.prompt, options: r.options, correct: r.correct }),
+        );
       }
-      console.warn(`No ${level} questions in the DB for "${tech}". Falling back to static prep questions (these don't vary by level). Run the questions seed.`);
+      console.warn(
+        `No ${level} questions in the DB for "${tech}". Falling back to static prep questions (these don't vary by level). Run the questions seed.`,
+      );
     } catch (err) {
       console.error(`Failed to load ${level} questions for "${tech}"; using static prep questions.`, err);
     }

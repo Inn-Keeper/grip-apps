@@ -59,11 +59,13 @@ function Action({
         { backgroundColor: primary ? colors.accent : colors.surfaceHi, opacity: disabled ? 0.5 : 1 },
       ]}
     >
-      <Text style={{
+      <Text
+        style={{
           color: primary ? colors.onAccent : colors.text,
           fontSize: font.size.body,
-          fontWeight: "600"
-        }}>
+          fontWeight: "600",
+        }}
+      >
         {label}
       </Text>
     </Pressable>
@@ -253,13 +255,15 @@ export function ImportModal({
                   }}
                   style={{
                     minHeight: 44,
-                    justifyContent: "center"
+                    justifyContent: "center",
                   }}
                 >
-                  <Text style={{
+                  <Text
+                    style={{
                       color: colors.accentBright,
-                      fontSize: font.size.body
-                    }}>
+                      fontSize: font.size.body,
+                    }}
+                  >
                     {pasting ? t("quest.importChoose") : t("quest.importPasteToggle")}
                   </Text>
                 </Pressable>
@@ -286,11 +290,13 @@ export function ImportModal({
               </>
             )}
             {step === "reading" && (
-              <View style={{
+              <View
+                style={{
                   alignItems: "center",
                   gap: space.lg,
-                  paddingVertical: space.xl
-                }}>
+                  paddingVertical: space.xl,
+                }}
+              >
                 <ActivityIndicator
                   size="large"
                   color={colors.accent}
@@ -447,25 +453,25 @@ export function ImportModal({
 function useStyles() {
   const { colors } = useTheme();
   return StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.surface },
-  header: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.lg },
-  title: { flex: 1, color: colors.textBright, fontSize: font.size.heading, fontWeight: "700" },
-  body: { padding: space.lg, gap: space.lg },
-  text: { color: colors.textDim, fontSize: font.size.body, lineHeight: 20 },
-  hint: { color: colors.textDim, fontSize: font.size.small, lineHeight: 18 },
-  error: { color: colors.dangerBright, fontSize: font.size.body },
-  toggle: { flexDirection: "row", alignItems: "flex-start", gap: space.sm },
-  fileChoice: { padding: space.lg, gap: space.sm, backgroundColor: colors.well, borderRadius: radius.sm },
-  footer: { borderTopWidth: 1, borderColor: colors.borderSoft, padding: space.lg, gap: space.sm },
-  actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: space.sm },
-  action: {
-    minHeight: 44,
-    paddingVertical: space.sm,
-    paddingHorizontal: space.lg,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: radius.sm,
-    flexShrink: 1,
-  },
-});
+    screen: { flex: 1, backgroundColor: colors.surface },
+    header: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.lg },
+    title: { flex: 1, color: colors.textBright, fontSize: font.size.heading, fontWeight: "700" },
+    body: { padding: space.lg, gap: space.lg },
+    text: { color: colors.textDim, fontSize: font.size.body, lineHeight: 20 },
+    hint: { color: colors.textDim, fontSize: font.size.small, lineHeight: 18 },
+    error: { color: colors.dangerBright, fontSize: font.size.body },
+    toggle: { flexDirection: "row", alignItems: "flex-start", gap: space.sm },
+    fileChoice: { padding: space.lg, gap: space.sm, backgroundColor: colors.well, borderRadius: radius.sm },
+    footer: { borderTopWidth: 1, borderColor: colors.borderSoft, padding: space.lg, gap: space.sm },
+    actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: space.sm },
+    action: {
+      minHeight: 44,
+      paddingVertical: space.sm,
+      paddingHorizontal: space.lg,
+      justifyContent: "center",
+      alignItems: "center",
+      borderRadius: radius.sm,
+      flexShrink: 1,
+    },
+  });
 }

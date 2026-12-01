@@ -48,7 +48,15 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
   const [result, setResult] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [quizLoading, setQuizLoading] = useState(false);
   // shownAt, lastBonus and bonusXp drive the Thunderstorm speed bonus, as in drills.
-  const [quiz, setQuiz] = useState<{ questions: Item["quiz"]; index: number; answered: number | null; runCorrect: number; shownAt: number; lastBonus: number; bonusXp: number } | null>(null);
+  const [quiz, setQuiz] = useState<{
+    questions: Item["quiz"];
+    index: number;
+    answered: number | null;
+    runCorrect: number;
+    shownAt: number;
+    lastBonus: number;
+    bonusXp: number;
+  } | null>(null);
 
   // Signal active while the quiz is open; the cleanup also fires on unmount (e.g. tier remount).
   useEffect(() => {
@@ -78,7 +86,13 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
     if (!quiz || quiz.answered !== null) return;
     const isCorrect = i === quiz.questions[quiz.index].correct;
     const bonus = isCorrect ? speedBonusXp(level, Date.now() - quiz.shownAt) : 0;
-    setQuiz({ ...quiz, answered: i, runCorrect: quiz.runCorrect + (isCorrect ? 1 : 0), lastBonus: bonus, bonusXp: quiz.bonusXp + bonus });
+    setQuiz({
+      ...quiz,
+      answered: i,
+      runCorrect: quiz.runCorrect + (isCorrect ? 1 : 0),
+      lastBonus: bonus,
+      bonusXp: quiz.bonusXp + bonus,
+    });
     record(item.tech, isCorrect, "card", level);
     if (bonus) addXp(bonus);
   };
@@ -134,18 +148,28 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
           padding: 16,
         }}
       >
-        <BrandIcon name={perfect ? "rank" : "spark"} color={tone} size={24} />
-        <Text style={{
+        <BrandIcon
+          name={perfect ? "rank" : "spark"}
+          color={tone}
+          size={24}
+        />
+        <Text
+          style={{
             fontSize: font.size.titleLg,
             fontWeight: "700",
-            color: colors.textBright
-          }}>
+            color: colors.textBright,
+          }}
+        >
           {t("prep.cardResult", { correct: result.correct, total: result.total, xp: result.xp })}
         </Text>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.labelLg,
-            color: colors.textFaint
-          }}>{item.tech}</Text>
+            color: colors.textFaint,
+          }}
+        >
+          {item.tech}
+        </Text>
       </Animated.View>
     );
   }
@@ -165,13 +189,16 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
         }}
       >
         {/* Same header as a drill: what kind of run this is, and a way out before the end. */}
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             justifyContent: "space-between",
-            alignItems: "center"
-          }}>
+            alignItems: "center",
+          }}
+        >
           {tier ? (
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 3,
@@ -180,28 +207,52 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
                 borderRadius: 999,
                 backgroundColor: alpha(dataColor(tier.color), 0.1),
                 borderWidth: 1,
-                borderColor: alpha(dataColor(tier.color), 0.38)
-              }}>
-              <DifficultyIcon tier={tier} size={11} />
-              <Text style={{
+                borderColor: alpha(dataColor(tier.color), 0.38),
+              }}
+            >
+              <DifficultyIcon
+                tier={tier}
+                size={11}
+              />
+              <Text
+                style={{
                   fontSize: font.size.tier,
                   fontWeight: "700",
                   color: dataColor(tier.color),
-                  letterSpacing: 0.3
-                }}>{tier.label.toUpperCase()}</Text>
+                  letterSpacing: 0.3,
+                }}
+              >
+                {tier.label.toUpperCase()}
+              </Text>
             </View>
-          ) : <View />}
-          <TouchableOpacity onPress={backToCard} accessibilityRole="button" hitSlop={10}>
-            <View style={{
+          ) : (
+            <View />
+          )}
+          <TouchableOpacity
+            onPress={backToCard}
+            accessibilityRole="button"
+            hitSlop={10}
+          >
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
-                gap: 4
-              }}>
-              <Text style={{
+                gap: 4,
+              }}
+            >
+              <Text
+                style={{
                   fontSize: font.size.label,
-                  color: colors.textFaint
-                }}>{t("prep.exit")}</Text>
-              <BrandIcon name="close" color={colors.textFaint} size={11} />
+                  color: colors.textFaint,
+                }}
+              >
+                {t("prep.exit")}
+              </Text>
+              <BrandIcon
+                name="close"
+                color={colors.textFaint}
+                size={11}
+              />
             </View>
           </TouchableOpacity>
         </View>
@@ -241,28 +292,37 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
           padding: 18,
         }}
       >
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
             gap: 8,
-            marginBottom: 10
-          }}>
-          <View style={{
+            marginBottom: 10,
+          }}
+        >
+          <View
+            style={{
               paddingHorizontal: 10,
               paddingVertical: 3,
               backgroundColor: alpha(dataColor(item.color), 0.13),
-              borderRadius: 20
-            }}>
-            <Text style={{
+              borderRadius: 20,
+            }}
+          >
+            <Text
+              style={{
                 color: dataColor(item.color),
                 fontSize: font.size.label,
                 fontWeight: "700",
-                letterSpacing: 0.4
-              }}>{item.tech}</Text>
+                letterSpacing: 0.4,
+              }}
+            >
+              {item.tech}
+            </Text>
           </View>
           {tier && (
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 3,
@@ -271,80 +331,111 @@ export function PrepCard({ item, level, stat, record, addXp, loadQuiz, onQuizAct
                 borderRadius: 999,
                 backgroundColor: alpha(dataColor(tier.color), 0.1),
                 borderWidth: 1,
-                borderColor: alpha(dataColor(tier.color), 0.33)
-              }}>
-              <DifficultyIcon tier={tier} size={11} />
-              <Text style={{
+                borderColor: alpha(dataColor(tier.color), 0.33),
+              }}
+            >
+              <DifficultyIcon
+                tier={tier}
+                size={11}
+              />
+              <Text
+                style={{
                   fontSize: font.size.tier,
                   fontWeight: "700",
-                  color: dataColor(tier.color)
-                }}>{tier.label}</Text>
+                  color: dataColor(tier.color),
+                }}
+              >
+                {tier.label}
+              </Text>
             </View>
           )}
         </View>
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.bodyMd,
             lineHeight: 21,
-            color: colors.text
-          }}>{item.oneliner}</Text>
+            color: colors.text,
+          }}
+        >
+          {item.oneliner}
+        </Text>
         {/* Quiet reference text: smaller and dimmer than the one-liner, as on web. */}
-        <View style={{
+        <View
+          style={{
             gap: 4,
-            marginTop: 10
-          }}>
+            marginTop: 10,
+          }}
+        >
           {item.prep.map((point) => (
-            <Text key={point} style={{
+            <Text
+              key={point}
+              style={{
                 fontSize: font.size.small,
                 lineHeight: 17,
-                color: alpha(colors.textDim, 0.8)
-              }}>
+                color: alpha(colors.textDim, 0.8),
+              }}
+            >
               {"•"} {point}
             </Text>
           ))}
         </View>
         {accuracy !== null && (
           // A bar reads at a glance; the number stays for the exact value.
-          <View style={{
+          <View
+            style={{
               height: 3,
               backgroundColor: colors.well,
               borderRadius: 2,
               overflow: "hidden",
-              marginTop: 12
-            }}>
-            <View style={{
+              marginTop: 12,
+            }}
+          >
+            <View
+              style={{
                 width: `${accuracy}%`,
                 height: "100%",
-                backgroundColor: accuracy >= 70 ? colors.success : colors.warning
-              }} />
+                backgroundColor: accuracy >= 70 ? colors.success : colors.warning,
+              }}
+            />
           </View>
         )}
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
             gap: 10,
-            marginTop: 10
-          }}>
-          <Text style={{
+            marginTop: 10,
+          }}
+        >
+          <Text
+            style={{
               fontSize: font.size.label,
-              color: accuracy !== null && accuracy >= 70 ? colors.success : colors.warning
-            }}>
+              color: accuracy !== null && accuracy >= 70 ? colors.success : colors.warning,
+            }}
+          >
             {accuracy === null ? "" : t("prep.accuracyStat", { pct: accuracy, count: attempts })}
           </Text>
-          <View style={{
+          <View
+            style={{
               paddingHorizontal: 14,
               paddingVertical: 7,
               backgroundColor: alpha(dataColor(item.color), 0.15),
               borderWidth: 1,
               borderColor: alpha(dataColor(item.color), 0.38),
               borderRadius: 8,
-              opacity: quizLoading ? 0.6 : 1
-            }}>
-            <Text style={{
+              opacity: quizLoading ? 0.6 : 1,
+            }}
+          >
+            <Text
+              style={{
                 fontSize: font.size.small,
                 fontWeight: "700",
-                color: dataColor(item.color)
-              }}>{quizLoading ? t("common.loading") : t("prep.takeQuiz")}</Text>
+                color: dataColor(item.color),
+              }}
+            >
+              {quizLoading ? t("common.loading") : t("prep.takeQuiz")}
+            </Text>
           </View>
         </View>
       </Pressable>

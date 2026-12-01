@@ -18,7 +18,7 @@ function parseEnv(text) {
       .map((line) => {
         const [key, ...rest] = line.split("=");
         return [key, rest.join("=").replace(/^['"]|['"]$/g, "")];
-      })
+      }),
   );
 }
 
@@ -65,7 +65,9 @@ function createCdp(wsUrl) {
         send(method, params = {}) {
           const callId = ++id;
           ws.send(JSON.stringify({ id: callId, method, params }));
-          return new Promise((callResolve, callReject) => pending.set(callId, { resolve: callResolve, reject: callReject }));
+          return new Promise((callResolve, callReject) =>
+            pending.set(callId, { resolve: callResolve, reject: callReject }),
+          );
         },
         onEvent(eventName, handler) {
           eventHandlers.set(eventName, handler);
@@ -171,16 +173,17 @@ function restPayload(url, headers) {
   // come back empty or the caller keeps asking for more.
   const offset = Number(searchParams.get("offset") ?? (headers.Range ?? headers.range ?? "0-").split("-")[0]);
 
-  const rows = {
-    profiles: [fixtures.profile],
-    contacts: fixtures.contacts,
-    stories: fixtures.stories,
-    answer_events: fixtures.answerEvents,
-    status_events: fixtures.statusEvents,
-    arch_boards: fixtures.boards,
-    custom_scenarios: fixtures.customScenarios,
-    questions: [],
-  }[table] ?? [];
+  const rows =
+    {
+      profiles: [fixtures.profile],
+      contacts: fixtures.contacts,
+      stories: fixtures.stories,
+      answer_events: fixtures.answerEvents,
+      status_events: fixtures.statusEvents,
+      arch_boards: fixtures.boards,
+      custom_scenarios: fixtures.customScenarios,
+      questions: [],
+    }[table] ?? [];
 
   // arch_boards is read both as a list and as one board by id.
   const id = searchParams.get("id")?.replace("eq.", "");
@@ -246,7 +249,14 @@ try {
       payload = fixtures.velocity;
     } else if (url.includes("/rest/v1/")) {
       payload = restPayload(url, headers);
-      if (process.env.DEBUG_REST) console.log("REST", params.request.method, url.split("/rest/v1/")[1]?.slice(0, 110), "->", Array.isArray(payload) ? payload.length + " rows" : typeof payload);
+      if (process.env.DEBUG_REST)
+        console.log(
+          "REST",
+          params.request.method,
+          url.split("/rest/v1/")[1]?.slice(0, 110),
+          "->",
+          Array.isArray(payload) ? payload.length + " rows" : typeof payload,
+        );
     } else {
       payload = { message: "ok" };
     }

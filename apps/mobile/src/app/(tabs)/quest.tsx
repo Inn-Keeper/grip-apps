@@ -53,7 +53,11 @@ export default function QuestScreen() {
   const confirmDelete = (contact: Contact) =>
     Alert.alert(t("contacts.deleteTitle"), t("contacts.deleteMessage", { name: contact.name }), [
       { text: t("common.cancel"), style: "cancel" },
-      { text: t("common.delete"), style: "destructive", onPress: () => contact.id && deleteMutation.mutate(contact.id) },
+      {
+        text: t("common.delete"),
+        style: "destructive",
+        onPress: () => contact.id && deleteMutation.mutate(contact.id),
+      },
     ]);
 
   // The form stays open until the save lands, so a failure keeps the draft.
@@ -61,38 +65,77 @@ export default function QuestScreen() {
     if (!form.name.trim() || saveMutation.isPending) return;
     saveMutation.mutate({ ...form, date: form.date || todayDDMMYYYY() }, { onSuccess: () => setEditing(null) });
   };
-  const openForm = (contact: Contact | null) => { saveMutation.reset(); setEditing(contact); };
-  const toggleRetro = (id: string | null) => { addRetroMutation.reset(); setRetroFor(id); };
+  const openForm = (contact: Contact | null) => {
+    saveMutation.reset();
+    setEditing(contact);
+  };
+  const toggleRetro = (id: string | null) => {
+    addRetroMutation.reset();
+    setRetroFor(id);
+  };
 
   const advanceStatus = (contact: Contact) => {
     const next = STATUSES[STATUSES.indexOf(contact.status) + 1];
     if (next) saveMutation.mutate({ ...contact, status: next, date: todayDDMMYYYY() });
   };
 
-  const clearNextAction = (contact: Contact) =>
-    saveMutation.mutate({ ...contact, nextAction: "", nextActionDate: "" });
+  const clearNextAction = (contact: Contact) => saveMutation.mutate({ ...contact, nextAction: "", nextActionDate: "" });
 
   if (editing) {
     return (
       <Screen key={locale}>
-        <ContactForm initial={editing} saving={saveMutation.isPending} error={saveMutation.error ? t("quest.saveError", { message: saveMutation.error.message }) : null} onSave={handleSave} onCancel={() => openForm(null)} />
+        <ContactForm
+          initial={editing}
+          saving={saveMutation.isPending}
+          error={saveMutation.error ? t("quest.saveError", { message: saveMutation.error.message }) : null}
+          onSave={handleSave}
+          onCancel={() => openForm(null)}
+        />
       </Screen>
     );
   }
 
   return (
     <Screen key={locale}>
-      {importOpen && <ImportModal contacts={contacts ?? []} onClose={() => setImportOpen(false)} onImported={(count) => setImportMessage(t("quest.importDone", { count }))} />}
+      {importOpen && (
+        <ImportModal
+          contacts={contacts ?? []}
+          onClose={() => setImportOpen(false)}
+          onImported={(count) => setImportMessage(t("quest.importDone", { count }))}
+        />
+      )}
       <ScreenHeader
         title={t("tabs.quest")}
         subtitle={t("screen.questSubtitle")}
-        right={<HeaderAction icon="contact" label={t("contacts.addContact")} onPress={() => openForm({ ...EMPTY_CONTACT_FORM, date: todayDDMMYYYY() })} />}
+        right={
+          <HeaderAction
+            icon="contact"
+            label={t("contacts.addContact")}
+            onPress={() => openForm({ ...EMPTY_CONTACT_FORM, date: todayDDMMYYYY() })}
+          />
+        }
       >
-        {ledgerImport && <Button label={t("quest.importButton")} variant="ghost" onPress={() => { setImportMessage(""); setImportOpen(true); }} />}
-        {!!importMessage && <Text accessibilityLiveRegion="polite" style={{
-            color: colors.accentBright,
-            fontSize: font.size.body
-          }}>{importMessage}</Text>}
+        {ledgerImport && (
+          <Button
+            label={t("quest.importButton")}
+            variant="ghost"
+            onPress={() => {
+              setImportMessage("");
+              setImportOpen(true);
+            }}
+          />
+        )}
+        {!!importMessage && (
+          <Text
+            accessibilityLiveRegion="polite"
+            style={{
+              color: colors.accentBright,
+              fontSize: font.size.body,
+            }}
+          >
+            {importMessage}
+          </Text>
+        )}
       </ScreenHeader>
       <FlatList
         data={sorted}
@@ -100,10 +143,16 @@ export default function QuestScreen() {
         contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + layout.tabBarClearance }}
         ListHeaderComponent={
           <View style={{ gap: 12 }}>
-            {error && <Text style={{
-                color: colors.dangerBright,
-                fontSize: font.size.body
-              }}>{t("contacts.loadError", { message: error.message })}</Text>}
+            {error && (
+              <Text
+                style={{
+                  color: colors.dangerBright,
+                  fontSize: font.size.body,
+                }}
+              >
+                {t("contacts.loadError", { message: error.message })}
+              </Text>
+            )}
 
             <QuestFunnel summary={funnel} />
 
@@ -117,11 +166,13 @@ export default function QuestScreen() {
                   borderRadius: 10,
                 }}
               >
-                <Text style={{
+                <Text
+                  style={{
                     color: colors.dangerBright,
                     fontSize: font.size.body,
-                    fontWeight: "600"
-                  }}>
+                    fontWeight: "600",
+                  }}
+                >
                   {t("contacts.dueBanner", { count: dueCount, plural: dueCount > 1 ? "s" : "" })}
                 </Text>
               </View>
@@ -142,7 +193,9 @@ export default function QuestScreen() {
             onAdvance={() => advanceStatus(item)}
             onClearAction={() => clearNextAction(item)}
             retroSaving={addRetroMutation.isPending}
-            retroError={addRetroMutation.error ? t("quest.saveError", { message: addRetroMutation.error.message }) : null}
+            retroError={
+              addRetroMutation.error ? t("quest.saveError", { message: addRetroMutation.error.message }) : null
+            }
             onToggleRetroForm={() => toggleRetro(retroFor === item.id ? null : item.id!)}
             onAddRetro={(retro) => {
               if (addRetroMutation.isPending) return;

@@ -4,12 +4,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "What does HLS stand for?",
-    "options": [
-      "HTTP Live Streaming",
-      "High-Latency Segmenting",
-      "HTML Layered Streams",
-      "Hybrid Linear Service"
-    ],
+    "options": ["HTTP Live Streaming", "High-Latency Segmenting", "HTML Layered Streams", "Hybrid Linear Service"],
     "correct": 0,
     "explanation": "HLS is Apple's HTTP Live Streaming protocol, specified in RFC 8216."
   },
@@ -18,12 +13,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which file extension does an HLS playlist use?",
-    "options": [
-      ".m3u8",
-      ".mpd",
-      ".ism",
-      ".f4m"
-    ],
+    "options": [".m3u8", ".mpd", ".ism", ".f4m"],
     "correct": 0,
     "explanation": "HLS playlists are UTF-8 M3U files with the .m3u8 extension. .mpd is DASH."
   },
@@ -46,12 +36,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which company created HLS?",
-    "options": [
-      "Apple",
-      "Google",
-      "Microsoft",
-      "Netflix"
-    ],
+    "options": ["Apple", "Google", "Microsoft", "Netflix"],
     "correct": 0,
     "explanation": "Apple introduced HLS in 2009 for iPhone OS 3."
   },
@@ -158,12 +143,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which DRM system does Apple use?",
-    "options": [
-      "FairPlay Streaming",
-      "Widevine",
-      "PlayReady",
-      "Marlin"
-    ],
+    "options": ["FairPlay Streaming", "Widevine", "PlayReady", "Marlin"],
     "correct": 0,
     "explanation": "Apple platforms use FairPlay Streaming."
   },
@@ -172,12 +152,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which DRM system is Google's?",
-    "options": [
-      "Widevine",
-      "FairPlay Streaming",
-      "PlayReady",
-      "PrimeTime"
-    ],
+    "options": ["Widevine", "FairPlay Streaming", "PlayReady", "PrimeTime"],
     "correct": 0,
     "explanation": "Widevine is Google's DRM, used in Chrome, Android and many TVs."
   },
@@ -186,12 +161,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which DRM system is Microsoft's?",
-    "options": [
-      "PlayReady",
-      "Widevine",
-      "FairPlay Streaming",
-      "ClearKey"
-    ],
+    "options": ["PlayReady", "Widevine", "FairPlay Streaming", "ClearKey"],
     "correct": 0,
     "explanation": "PlayReady is Microsoft's DRM, common on Edge, Xbox and smart TVs."
   },
@@ -256,12 +226,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which browser has supported HLS natively in the video element since HLS launched?",
-    "options": [
-      "Safari",
-      "Chrome",
-      "Firefox",
-      "Opera"
-    ],
+    "options": ["Safari", "Chrome", "Firefox", "Opera"],
     "correct": 0,
     "explanation": "Safari has played HLS natively from the start; other browsers long needed an MSE library such as hls.js."
   },
@@ -284,12 +249,7 @@
     "category": "Streaming",
     "difficulty": "easy",
     "prompt": "Which subtitle format is standard for web video tracks?",
-    "options": [
-      "WebVTT",
-      "SRT only",
-      "SCC",
-      "TTML only"
-    ],
+    "options": ["WebVTT", "SRT only", "SCC", "TTML only"],
     "correct": 0,
     "explanation": "WebVTT is the format of the HTML track element and HLS subtitle renditions."
   },
@@ -620,12 +580,7 @@
     "category": "Streaming",
     "difficulty": "mid",
     "prompt": "Which adaptive streaming format does AVPlayer support natively?",
-    "options": [
-      "HTTP Live Streaming (HLS)",
-      "MPEG-DASH",
-      "Microsoft Smooth Streaming",
-      "Adobe HTTP Dynamic Streaming"
-    ],
+    "options": ["HTTP Live Streaming (HLS)", "MPEG-DASH", "Microsoft Smooth Streaming", "Adobe HTTP Dynamic Streaming"],
     "correct": 0,
     "explanation": "Apple's AVFoundation plays HLS natively; DASH requires a custom solution."
   },
@@ -1278,12 +1233,7 @@
     "category": "Streaming",
     "difficulty": "ultra",
     "prompt": "When sampling playback telemetry, what should never be sampled away?",
-    "options": [
-      "Fatal error and startup failure events",
-      "Heartbeat events",
-      "Bitrate switch events",
-      "Pause events"
-    ],
+    "options": ["Fatal error and startup failure events", "Heartbeat events", "Bitrate switch events", "Pause events"],
     "correct": 0,
     "explanation": "Rare, high-signal events must be kept at 100%."
   },
@@ -1306,12 +1256,7 @@
     "category": "Streaming",
     "difficulty": "ultra",
     "prompt": "Which EME session type supports offline downloads?",
-    "options": [
-      "persistent-license",
-      "temporary",
-      "offline-temporary-license",
-      "cached-license"
-    ],
+    "options": ["persistent-license", "temporary", "offline-temporary-license", "cached-license"],
     "correct": 0,
     "explanation": "Persistent licenses are stored for later playback where supported."
   },

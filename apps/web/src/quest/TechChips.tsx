@@ -17,20 +17,24 @@ export function TechChips({
 }) {
   return (
     <div>
-      <div style={{
+      <div
+        style={{
           fontSize: font.size.label,
           fontWeight: 700,
           color: colors.textDim,
           letterSpacing: "0.06em",
-          marginBottom: 6
-        }}>
+          marginBottom: 6,
+        }}
+      >
         {label.toUpperCase()}
       </div>
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexWrap: "wrap",
-          gap: 6
-        }}>
+          gap: 6,
+        }}
+      >
         {techs.map((tech) => {
           const off = dimmed.includes(tech);
           return (

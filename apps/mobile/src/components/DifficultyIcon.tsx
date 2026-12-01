@@ -23,15 +23,17 @@ export function DifficultyIcon({ tier, size = 18 }: Props) {
           width: size,
           height: size,
           alignItems: "center",
-          justifyContent: "center"
+          justifyContent: "center",
         }}
       >
-        <View style={{
+        <View
+          style={{
             width: 12 * scale,
             height: 4 * scale,
             borderRadius: 2 * scale,
-            backgroundColor: color
-          }} />
+            backgroundColor: color,
+          }}
+        />
       </View>
     );
   }
@@ -47,29 +49,35 @@ export function DifficultyIcon({ tier, size = 18 }: Props) {
           flexDirection: "row",
           alignItems: "flex-end",
           justifyContent: "center",
-          gap: 1.4 * scale
+          gap: 1.4 * scale,
         }}
       >
-        <View style={{
+        <View
+          style={{
             width: 4 * scale,
             height: 5 * scale,
             borderRadius: 1.2 * scale,
             backgroundColor: color,
-            opacity: 0.55
-          }} />
-        <View style={{
+            opacity: 0.55,
+          }}
+        />
+        <View
+          style={{
             width: 4 * scale,
             height: 8.5 * scale,
             borderRadius: 1.2 * scale,
             backgroundColor: color,
-            opacity: 0.78
-          }} />
-        <View style={{
+            opacity: 0.78,
+          }}
+        />
+        <View
+          style={{
             width: 4 * scale,
             height: 13 * scale,
             borderRadius: 1.2 * scale,
-            backgroundColor: color
-          }} />
+            backgroundColor: color,
+          }}
+        />
       </View>
     );
   }
@@ -83,7 +91,7 @@ export function DifficultyIcon({ tier, size = 18 }: Props) {
           width: size,
           height: size,
           alignItems: "center",
-          justifyContent: "center"
+          justifyContent: "center",
         }}
       >
         <View
@@ -124,7 +132,7 @@ export function DifficultyIcon({ tier, size = 18 }: Props) {
         width: size,
         height: size,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
       }}
     >
       <View
@@ -137,22 +145,26 @@ export function DifficultyIcon({ tier, size = 18 }: Props) {
           transform: [{ rotate: "45deg" }],
         }}
       />
-      <View style={{
+      <View
+        style={{
           position: "absolute",
           width: 9 * scale,
           height: 1.5 * scale,
           borderRadius: scale,
           backgroundColor: color,
-          transform: [{ rotate: "45deg" }]
-        }} />
-      <View style={{
+          transform: [{ rotate: "45deg" }],
+        }}
+      />
+      <View
+        style={{
           position: "absolute",
           width: 9 * scale,
           height: 1.5 * scale,
           borderRadius: scale,
           backgroundColor: color,
-          transform: [{ rotate: "-45deg" }]
-        }} />
+          transform: [{ rotate: "-45deg" }],
+        }}
+      />
     </View>
   );
 }

@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
-import { ARROW_HEADS, FILL_COLORS, TEXT_ALIGNS, TEXT_COLORS, TEXT_SIZES, styleOf, type FreeStyle } from "@grip/core/arch";
+import {
+  ARROW_HEADS,
+  FILL_COLORS,
+  TEXT_ALIGNS,
+  TEXT_COLORS,
+  TEXT_SIZES,
+  styleOf,
+  type FreeStyle,
+} from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { alpha, colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
@@ -33,11 +41,28 @@ function moveFocus(event: React.KeyboardEvent<HTMLDivElement>) {
   buttons[(index + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length]?.focus();
 }
 
-type OptionProps = { pressed: boolean; label: string; title?: string; shortcut?: string; onClick: () => void; children: React.ReactNode; style?: React.CSSProperties };
+type OptionProps = {
+  pressed: boolean;
+  label: string;
+  title?: string;
+  shortcut?: string;
+  onClick: () => void;
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+};
 
 function Option({ pressed, label, title, shortcut, onClick, children, style }: OptionProps) {
   return (
-    <button type="button" className={styles.styleButton} aria-pressed={pressed} aria-label={label} title={title ?? label} aria-keyshortcuts={shortcut} onClick={onClick} style={style}>
+    <button
+      type="button"
+      className={styles.styleButton}
+      aria-pressed={pressed}
+      aria-label={label}
+      title={title ?? label}
+      aria-keyshortcuts={shortcut}
+      onClick={onClick}
+      style={style}
+    >
       {children}
     </button>
   );
@@ -45,19 +70,36 @@ function Option({ pressed, label, title, shortcut, onClick, children, style }: O
 
 function Swatch({ color }: { color: string | null | undefined }) {
   // null: "no fill", drawn as an empty ring.
-  return <span className={styles.swatch} style={{ background: color ?? "transparent" }} />;
+  return (
+    <span
+      className={styles.swatch}
+      style={{ background: color ?? "transparent" }}
+    />
+  );
 }
 
 type Choice = { key: string; label: string; content: React.ReactNode };
 
 // One button showing the current choice; the rest open in a popover, so the panel fits beside the tools.
-function ChoiceMenu({ label, value, choices, onPick }: { label: string; value: string; choices: Choice[]; onPick: (key: string) => void }) {
+function ChoiceMenu({
+  label,
+  value,
+  choices,
+  onPick,
+}: {
+  label: string;
+  value: string;
+  choices: Choice[];
+  onPick: (key: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const current = choices.find((choice) => choice.key === value) ?? { key: value, label: value, content: value };
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const closeOutside = (event: PointerEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false); };
+    const closeOutside = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
     window.addEventListener("pointerdown", closeOutside);
     return () => window.removeEventListener("pointerdown", closeOutside);
   }, [open]);
@@ -65,7 +107,12 @@ function ChoiceMenu({ label, value, choices, onPick }: { label: string; value: s
     <div
       ref={ref}
       className={styles.colorMenu}
-      onKeyDown={(event) => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(false); } }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          setOpen(false);
+        }
+      }}
     >
       <button
         type="button"
@@ -77,12 +124,28 @@ function ChoiceMenu({ label, value, choices, onPick }: { label: string; value: s
         onClick={() => setOpen(!open)}
       >
         {current.content}
-        <BrandIcon name="arrowDown" color="currentColor" size={10} />
+        <BrandIcon
+          name="arrowDown"
+          color="currentColor"
+          size={10}
+        />
       </button>
       {open && (
-        <div role="group" aria-label={label} className={`${styles.stylePanel} ${styles.colorMenuList}`}>
+        <div
+          role="group"
+          aria-label={label}
+          className={`${styles.stylePanel} ${styles.colorMenuList}`}
+        >
           {choices.map((choice) => (
-            <Option key={choice.key} pressed={choice.key === current.key} label={choice.label} onClick={() => { onPick(choice.key); setOpen(false); }}>
+            <Option
+              key={choice.key}
+              pressed={choice.key === current.key}
+              label={choice.label}
+              onClick={() => {
+                onPick(choice.key);
+                setOpen(false);
+              }}
+            >
               {choice.content}
             </Option>
           ))}
@@ -98,12 +161,30 @@ function ChoiceMenu({ label, value, choices, onPick }: { label: string; value: s
 export function StylePanel({ node, onChange, onDelete }: Props) {
   const style = styleOf(node);
   const arrow = node.type === "arrow";
-  const colorChoices = TEXT_COLORS.map((color) => ({ key: color, label: t(`board.style.color.${color}` as Key), content: <Swatch color={colors[color as keyof typeof colors]} /> }));
+  const colorChoices = TEXT_COLORS.map((color) => ({
+    key: color,
+    label: t(`board.style.color.${color}` as Key),
+    content: <Swatch color={colors[color as keyof typeof colors]} />,
+  }));
   const alignChoices = TEXT_ALIGNS.map((align) => {
     const a = align as keyof typeof ALIGN_ICONS;
-    return { key: align, label: t(`board.style.align.${align}` as Key), content: <BrandIcon name={ALIGN_ICONS[a]} color="currentColor" size={16} /> };
+    return {
+      key: align,
+      label: t(`board.style.align.${align}` as Key),
+      content: (
+        <BrandIcon
+          name={ALIGN_ICONS[a]}
+          color="currentColor"
+          size={16}
+        />
+      ),
+    };
   });
-  const sizeChoices = TEXT_SIZES.map((size) => ({ key: size, label: SIZE_LABELS[size] ?? size, content: SIZE_LABELS[size] ?? size }));
+  const sizeChoices = TEXT_SIZES.map((size) => ({
+    key: size,
+    label: SIZE_LABELS[size] ?? size,
+    content: SIZE_LABELS[size] ?? size,
+  }));
   const fillChoices = FILL_COLORS.map((fill) => ({
     key: fill,
     label: fill === "none" ? t("board.style.fill.none") : t(`board.style.color.${fill}` as Key),
@@ -118,27 +199,62 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
       onMouseDown={(event) => event.preventDefault()}
     >
       {!arrow && (
-        <div className={styles.styleGroup} title={t("board.style.sizeHint")}>
-          <ChoiceMenu label={t("board.style.size")} value={style.size} choices={sizeChoices} onPick={(size) => onChange({ size: size as FreeStyle["size"] })} />
+        <div
+          className={styles.styleGroup}
+          title={t("board.style.sizeHint")}
+        >
+          <ChoiceMenu
+            label={t("board.style.size")}
+            value={style.size}
+            choices={sizeChoices}
+            onPick={(size) => onChange({ size: size as FreeStyle["size"] })}
+          />
         </div>
       )}
       <div className={styles.styleGroup}>
-        <ChoiceMenu label={t("board.style.color")} value={style.color} choices={colorChoices} onPick={(color) => onChange({ color: color as FreeStyle["color"] })} />
+        <ChoiceMenu
+          label={t("board.style.color")}
+          value={style.color}
+          choices={colorChoices}
+          onPick={(color) => onChange({ color: color as FreeStyle["color"] })}
+        />
         {!arrow && node.type !== "text" && (
-          <ChoiceMenu label={t("board.style.fill")} value={style.fill} choices={fillChoices} onPick={(fill) => onChange({ fill: fill as FreeStyle["fill"] })} />
+          <ChoiceMenu
+            label={t("board.style.fill")}
+            value={style.fill}
+            choices={fillChoices}
+            onPick={(fill) => onChange({ fill: fill as FreeStyle["fill"] })}
+          />
         )}
       </div>
       {!arrow && (
         <div className={styles.styleGroup}>
-          <ChoiceMenu label={t("board.style.align")} value={style.align} choices={alignChoices} onPick={(align) => onChange({ align: align as FreeStyle["align"] })} />
+          <ChoiceMenu
+            label={t("board.style.align")}
+            value={style.align}
+            choices={alignChoices}
+            onPick={(align) => onChange({ align: align as FreeStyle["align"] })}
+          />
         </div>
       )}
       {!arrow && (
-        <div role="group" aria-label={t("board.style.text")} className={styles.styleGroup}>
+        <div
+          role="group"
+          aria-label={t("board.style.text")}
+          className={styles.styleGroup}
+        >
           {TEXT_TOGGLES.map(({ key, glyph, css, shortcut }) => {
             const label = t(`board.style.${key}`);
             return (
-              <Option key={key} pressed={style[key]} label={label} title={`${label} (${shortcut})`} shortcut={STYLE_SHORTCUTS[key]} onClick={() => onChange({ [key]: !style[key] })} style={css}>
+              <Option
+                key={key}
+                pressed={style[key]}
+                label={label}
+                title={`${label} (${shortcut})`}
+                shortcut={STYLE_SHORTCUTS[key]}
+                onClick={() => onChange({ [key]: !style[key] })}
+                style={css}
+              >
                 {glyph}
               </Option>
             );
@@ -147,15 +263,42 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
       )}
       {arrow && (
         <div className={styles.styleGroup}>
-          <Option pressed={style.dashed} label={t("board.style.dashed")} onClick={() => onChange({ dashed: !style.dashed })}>
-            <svg width="18" height="4" aria-hidden="true"><line x1="0" y1="2" x2="18" y2="2" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" /></svg>
+          <Option
+            pressed={style.dashed}
+            label={t("board.style.dashed")}
+            onClick={() => onChange({ dashed: !style.dashed })}
+          >
+            <svg
+              width="18"
+              height="4"
+              aria-hidden="true"
+            >
+              <line
+                x1="0"
+                y1="2"
+                x2="18"
+                y2="2"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeDasharray="4 3"
+              />
+            </svg>
           </Option>
         </div>
       )}
       {arrow && (
-        <div role="group" aria-label={t("board.style.heads")} className={styles.styleGroup}>
+        <div
+          role="group"
+          aria-label={t("board.style.heads")}
+          className={styles.styleGroup}
+        >
           {ARROW_HEADS.map((heads) => (
-            <Option key={heads} pressed={style.heads === heads} label={t(`board.style.heads.${heads}` as Key)} onClick={() => onChange({ heads: heads as FreeStyle["heads"] })}>
+            <Option
+              key={heads}
+              pressed={style.heads === heads}
+              label={t(`board.style.heads.${heads}` as Key)}
+              onClick={() => onChange({ heads: heads as FreeStyle["heads"] })}
+            >
               {HEAD_GLYPHS[heads]}
             </Option>
           ))}
@@ -163,8 +306,19 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
       )}
       {/* Last, set apart: the one action here that removes rather than restyles. */}
       <div className={styles.styleGroup}>
-        <button type="button" className={`${styles.styleButton} ${styles.deleteButton}`} aria-label={t("board.deleteSelected")} aria-keyshortcuts="Delete Backspace" title={`${t("board.deleteSelected")} (Delete)`} onClick={onDelete}>
-          <BrandIcon name="trash" color="currentColor" size={16} />
+        <button
+          type="button"
+          className={`${styles.styleButton} ${styles.deleteButton}`}
+          aria-label={t("board.deleteSelected")}
+          aria-keyshortcuts="Delete Backspace"
+          title={`${t("board.deleteSelected")} (Delete)`}
+          onClick={onDelete}
+        >
+          <BrandIcon
+            name="trash"
+            color="currentColor"
+            size={16}
+          />
         </button>
       </div>
     </div>

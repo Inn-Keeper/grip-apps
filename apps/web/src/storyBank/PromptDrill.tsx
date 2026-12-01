@@ -11,7 +11,12 @@ import { miniBtn } from "../components/fieldStyles";
 type Prompt = { text: string; competency: string };
 type PromptState = { promptIdx: number; revealed: boolean };
 
-export function PromptDrill({ stories, state, onChange, onAddStory }: {
+export function PromptDrill({
+  stories,
+  state,
+  onChange,
+  onAddStory,
+}: {
   stories: Story[];
   state: PromptState;
   onChange: (state: PromptState) => void;
@@ -43,27 +48,33 @@ export function PromptDrill({ stories, state, onChange, onAddStory }: {
         <div style={{ marginBottom: 14 }}>
           <CompetencyBadge competency={prompt?.competency ?? ""} />
         </div>
-        <p style={{
+        <p
+          style={{
             margin: "0 0 8px",
             fontSize: font.size.title,
             fontWeight: 600,
             lineHeight: 1.5,
-            color: colors.textBright
-          }}>
+            color: colors.textBright,
+          }}
+        >
           "{prompt?.text}"
         </p>
-        <p style={{
+        <p
+          style={{
             margin: "0 0 20px",
             fontSize: font.size.small,
-            color: colors.textFaint
-          }}>
+            color: colors.textFaint,
+          }}
+        >
           {t("stories.answerOutLoud")}
         </p>
-        <div style={{
+        <div
+          style={{
             display: "flex",
             gap: 10,
-            justifyContent: "center"
-          }}>
+            justifyContent: "center",
+          }}
+        >
           <button
             onClick={() => onChange({ promptIdx, revealed: true })}
             disabled={revealed}
@@ -100,12 +111,14 @@ export function PromptDrill({ stories, state, onChange, onAddStory }: {
       </div>
 
       {revealed && (
-        <div style={{
+        <div
+          style={{
             marginTop: 16,
             display: "flex",
             flexDirection: "column",
-            gap: 12
-          }}>
+            gap: 12,
+          }}
+        >
           {matching.length === 0 ? (
             <div role="status">
               <p
@@ -119,17 +132,39 @@ export function PromptDrill({ stories, state, onChange, onAddStory }: {
                   textAlign: "center",
                 }}
               >
-                <BrandIcon name="warning" color={colors.warningBright} size={14} />
+                <BrandIcon
+                  name="warning"
+                  color={colors.warningBright}
+                  size={14}
+                />
                 <span>
-                  {t("stories.noStoryFor", { competency: prompt?.competency ? t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0]) : "" })}
+                  {t("stories.noStoryFor", {
+                    competency: prompt?.competency
+                      ? t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0])
+                      : "",
+                  })}
                 </span>
               </p>
-              {prompt && <button type="button" onClick={() => onAddStory(prompt.competency)} style={miniBtn(colors.accentBright ?? "")}>
-                {t("stories.writeFor", { competency: t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0]) })}
-              </button>}
+              {prompt && (
+                <button
+                  type="button"
+                  onClick={() => onAddStory(prompt.competency)}
+                  style={miniBtn(colors.accentBright ?? "")}
+                >
+                  {t("stories.writeFor", {
+                    competency: t(`enum.competency.${prompt.competency}` as Parameters<typeof t>[0]),
+                  })}
+                </button>
+              )}
             </div>
           ) : (
-            matching.map((s) => <StoryCard key={s.id} story={s} readOnly />)
+            matching.map((s) => (
+              <StoryCard
+                key={s.id}
+                story={s}
+                readOnly
+              />
+            ))
           )}
         </div>
       )}

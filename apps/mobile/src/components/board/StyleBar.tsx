@@ -1,6 +1,15 @@
 import type { ReactNode } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
-import { ARROW_HEADS, FILL_COLORS, TEXT_ALIGNS, TEXT_COLORS, TEXT_SIZES, styleOf, type BoardNode, type FreeStyle } from "@grip/core/arch";
+import {
+  ARROW_HEADS,
+  FILL_COLORS,
+  TEXT_ALIGNS,
+  TEXT_COLORS,
+  TEXT_SIZES,
+  styleOf,
+  type BoardNode,
+  type FreeStyle,
+} from "@grip/core/arch";
 import { t } from "@grip/core/i18n";
 import { alpha, font, useTheme } from "@/theme";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -12,7 +21,17 @@ const SIZE_LABELS: Record<string, string> = { s: "S", m: "M", l: "L", xl: "XL" }
 const ALIGN_ICONS = { left: "alignLeft", center: "alignCenter", right: "alignRight" } as const;
 const HEAD_GLYPHS: Record<string, string> = { end: "→", both: "↔", none: "—" };
 
-function Option({ label, pressed, onPress, children }: { label: string; pressed: boolean; onPress: () => void; children: ReactNode }) {
+function Option({
+  label,
+  pressed,
+  onPress,
+  children,
+}: {
+  label: string;
+  pressed: boolean;
+  onPress: () => void;
+  children: ReactNode;
+}) {
   const { colors } = useTheme();
   return (
     <TouchableOpacity
@@ -28,7 +47,7 @@ function Option({ label, pressed, onPress, children }: { label: string; pressed:
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: pressed ? alpha(colors.accent, 0.25) : "transparent"
+        backgroundColor: pressed ? alpha(colors.accent, 0.25) : "transparent",
       }}
     >
       {children}
@@ -38,25 +57,33 @@ function Option({ label, pressed, onPress, children }: { label: string; pressed:
 
 function Swatch({ color }: { color: string | undefined }) {
   const { colors } = useTheme();
-  return <View style={{
-      width: 16,
-      height: 16,
-      borderRadius: 8,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: color ?? "transparent"
-    }} />;
+  return (
+    <View
+      style={{
+        width: 16,
+        height: 16,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: color ?? "transparent",
+      }}
+    />
+  );
 }
 
 const Divider = () => {
   const { colors } = useTheme();
-  return <View style={{
-    width: 1,
-    alignSelf: "stretch",
-    marginVertical: 6,
-    marginHorizontal: 2,
-    backgroundColor: colors.border
-  }} />;
+  return (
+    <View
+      style={{
+        width: 1,
+        alignSelf: "stretch",
+        marginVertical: 6,
+        marginHorizontal: 2,
+        backgroundColor: colors.border,
+      }}
+    />
+  );
 };
 
 // The selected item's style, floating at the top of the canvas (web's style panel): size,
@@ -67,11 +94,15 @@ export function StyleBar({ node, onChange, onDelete }: Props) {
   const style = styleOf(node);
   const arrow = node.type === "arrow";
   const text = (value: string, bold = false) => (
-    <Text style={{
+    <Text
+      style={{
         fontSize: font.size.small,
         fontWeight: bold ? "800" : "600",
-        color: colors.text
-      }}>{value}</Text>
+        color: colors.text,
+      }}
+    >
+      {value}
+    </Text>
   );
   return (
     <View
@@ -85,21 +116,36 @@ export function StyleBar({ node, onChange, onDelete }: Props) {
         backgroundColor: alpha(colors.surface, 0.95),
         borderWidth: 1,
         borderColor: colors.border,
-        borderRadius: 12
+        borderRadius: 12,
       }}
     >
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{
           alignItems: "center",
-          padding: 3
-        }}>
-        {!arrow && TEXT_SIZES.map((size) => (
-          <Option key={size} label={t("board.style.sizeOption", { size: SIZE_LABELS[size] ?? size })} pressed={style.size === size} onPress={() => onChange({ size: size as FreeStyle["size"] })}>
-            {text(SIZE_LABELS[size] ?? size)}
-          </Option>
-        ))}
+          padding: 3,
+        }}
+      >
+        {!arrow &&
+          TEXT_SIZES.map((size) => (
+            <Option
+              key={size}
+              label={t("board.style.sizeOption", { size: SIZE_LABELS[size] ?? size })}
+              pressed={style.size === size}
+              onPress={() => onChange({ size: size as FreeStyle["size"] })}
+            >
+              {text(SIZE_LABELS[size] ?? size)}
+            </Option>
+          ))}
         {!arrow && <Divider />}
         {TEXT_COLORS.map((color) => (
-          <Option key={color} label={t(`board.style.color.${color}` as Key)} pressed={style.color === color} onPress={() => onChange({ color: color as FreeStyle["color"] })}>
+          <Option
+            key={color}
+            label={t(`board.style.color.${color}` as Key)}
+            pressed={style.color === color}
+            onPress={() => onChange({ color: color as FreeStyle["color"] })}
+          >
             <Swatch color={colors[color as keyof typeof colors] as string} />
           </Option>
         ))}
@@ -109,7 +155,12 @@ export function StyleBar({ node, onChange, onDelete }: Props) {
             {FILL_COLORS.map((fill) => {
               const name = fill === "none" ? t("board.style.fill.none") : t(`board.style.color.${fill}` as Key);
               return (
-                <Option key={fill} label={t("board.style.fillOption", { color: name })} pressed={style.fill === fill} onPress={() => onChange({ fill: fill as FreeStyle["fill"] })}>
+                <Option
+                  key={fill}
+                  label={t("board.style.fillOption", { color: name })}
+                  pressed={style.fill === fill}
+                  onPress={() => onChange({ fill: fill as FreeStyle["fill"] })}
+                >
                   <Swatch color={fill === "none" ? undefined : alpha(colors[fill as keyof typeof colors], 0.4)} />
                 </Option>
               );
@@ -120,11 +171,24 @@ export function StyleBar({ node, onChange, onDelete }: Props) {
           <>
             <Divider />
             {TEXT_ALIGNS.map((align) => (
-              <Option key={align} label={t(`board.style.align.${align}` as Key)} pressed={style.align === align} onPress={() => onChange({ align: align as FreeStyle["align"] })}>
-                <BrandIcon name={ALIGN_ICONS[align as keyof typeof ALIGN_ICONS]} color={colors.text} size={16} />
+              <Option
+                key={align}
+                label={t(`board.style.align.${align}` as Key)}
+                pressed={style.align === align}
+                onPress={() => onChange({ align: align as FreeStyle["align"] })}
+              >
+                <BrandIcon
+                  name={ALIGN_ICONS[align as keyof typeof ALIGN_ICONS]}
+                  color={colors.text}
+                  size={16}
+                />
               </Option>
             ))}
-            <Option label={t("board.style.bold")} pressed={style.bold} onPress={() => onChange({ bold: !style.bold })}>
+            <Option
+              label={t("board.style.bold")}
+              pressed={style.bold}
+              onPress={() => onChange({ bold: !style.bold })}
+            >
               {text("B", true)}
             </Option>
           </>
@@ -132,19 +196,36 @@ export function StyleBar({ node, onChange, onDelete }: Props) {
         {arrow && (
           <>
             <Divider />
-            <Option label={t("board.style.dashed")} pressed={style.dashed} onPress={() => onChange({ dashed: !style.dashed })}>
+            <Option
+              label={t("board.style.dashed")}
+              pressed={style.dashed}
+              onPress={() => onChange({ dashed: !style.dashed })}
+            >
               {text("- -")}
             </Option>
             {ARROW_HEADS.map((heads) => (
-              <Option key={heads} label={t(`board.style.heads.${heads}` as Key)} pressed={style.heads === heads} onPress={() => onChange({ heads: heads as FreeStyle["heads"] })}>
+              <Option
+                key={heads}
+                label={t(`board.style.heads.${heads}` as Key)}
+                pressed={style.heads === heads}
+                onPress={() => onChange({ heads: heads as FreeStyle["heads"] })}
+              >
                 {text(HEAD_GLYPHS[heads] ?? heads)}
               </Option>
             ))}
           </>
         )}
         <Divider />
-        <Option label={t("board.deleteSelected")} pressed={false} onPress={onDelete}>
-          <BrandIcon name="trash" color={colors.dangerBright} size={16} />
+        <Option
+          label={t("board.deleteSelected")}
+          pressed={false}
+          onPress={onDelete}
+        >
+          <BrandIcon
+            name="trash"
+            color={colors.dangerBright}
+            size={16}
+          />
         </Option>
       </ScrollView>
     </View>

@@ -9,7 +9,18 @@ import Animated, {
   withSpring,
   type SharedValue,
 } from "react-native-reanimated";
-import { FILL_ALPHA, MIN_CARD, MIN_SHAPE, TEXT_FONT_TOKEN, TYPE_COLORS, nodeLabel, nodeSize, resizeRect, styleOf, textDecorationOf } from "@grip/core/arch";
+import {
+  FILL_ALPHA,
+  MIN_CARD,
+  MIN_SHAPE,
+  TEXT_FONT_TOKEN,
+  TYPE_COLORS,
+  nodeLabel,
+  nodeSize,
+  resizeRect,
+  styleOf,
+  textDecorationOf,
+} from "@grip/core/arch";
 import type { BoardNode } from "@grip/core/arch";
 import { alpha, font, useTheme } from "@/theme";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -51,30 +62,83 @@ type Props = {
 };
 
 // A free shape's outline and fill, drawn in Skia so diamonds and ellipses get a real border, as on web.
-function ShapeOutline({ shape, w, h, fill, stroke }: { shape: string; w: number; h: number; fill: string; stroke: string }) {
+function ShapeOutline({
+  shape,
+  w,
+  h,
+  fill,
+  stroke,
+}: {
+  shape: string;
+  w: number;
+  h: number;
+  fill: string;
+  stroke: string;
+}) {
   const diamond = `M ${w / 2} 1 L ${w - 1} ${h / 2} L ${w / 2} ${h - 1} L 1 ${h / 2} Z`;
   return (
-    <Canvas pointerEvents="none" style={{
+    <Canvas
+      pointerEvents="none"
+      style={{
         position: "absolute",
         left: 0,
         top: 0,
         width: w,
-        height: h
-      }}>
+        height: h,
+      }}
+    >
       {shape === "ellipse" ? (
         <>
-          <Oval x={1} y={1} width={w - 2} height={h - 2} color={fill} />
-          <Oval x={1} y={1} width={w - 2} height={h - 2} color={stroke} style="stroke" strokeWidth={2} />
+          <Oval
+            x={1}
+            y={1}
+            width={w - 2}
+            height={h - 2}
+            color={fill}
+          />
+          <Oval
+            x={1}
+            y={1}
+            width={w - 2}
+            height={h - 2}
+            color={stroke}
+            style="stroke"
+            strokeWidth={2}
+          />
         </>
       ) : shape === "diamond" ? (
         <>
-          <Path path={diamond} color={fill} />
-          <Path path={diamond} color={stroke} style="stroke" strokeWidth={2} />
+          <Path
+            path={diamond}
+            color={fill}
+          />
+          <Path
+            path={diamond}
+            color={stroke}
+            style="stroke"
+            strokeWidth={2}
+          />
         </>
       ) : (
         <>
-          <RoundedRect x={1} y={1} width={w - 2} height={h - 2} r={shape === "note" ? 4 : 10} color={fill} />
-          <RoundedRect x={1} y={1} width={w - 2} height={h - 2} r={shape === "note" ? 4 : 10} color={stroke} style="stroke" strokeWidth={2} />
+          <RoundedRect
+            x={1}
+            y={1}
+            width={w - 2}
+            height={h - 2}
+            r={shape === "note" ? 4 : 10}
+            color={fill}
+          />
+          <RoundedRect
+            x={1}
+            y={1}
+            width={w - 2}
+            height={h - 2}
+            r={shape === "note" ? 4 : 10}
+            color={stroke}
+            style="stroke"
+            strokeWidth={2}
+          />
         </>
       )}
     </Canvas>
@@ -188,19 +252,23 @@ export function NodeView({
 
   // Corner handles on the selected node resize it; the arithmetic is core's, shared with web.
   const resizeStart = useRef<Rect | null>(null);
-  const beginResize = () => { resizeStart.current = { x: node.x, y: node.y, w: size.width, h: size.height }; };
-  const resizeBy = (dir: string, dx: number, dy: number) => {
-    if (resizeStart.current) onResize(node.id, resizeRect(resizeStart.current, dir, dx, dy, isShape ? MIN_SHAPE : MIN_CARD));
+  const beginResize = () => {
+    resizeStart.current = { x: node.x, y: node.y, w: size.width, h: size.height };
   };
-  const resizeFor = (dir: (typeof CORNERS)[number]) => Gesture.Pan()
-    .minDistance(2)
-    .onStart(() => {
-      runOnJS(beginResize)();
-    })
-    .onUpdate((event) => {
-      const s = zoomScale.value;
-      runOnJS(resizeBy)(dir, event.translationX / s, event.translationY / s);
-    });
+  const resizeBy = (dir: string, dx: number, dy: number) => {
+    if (resizeStart.current)
+      onResize(node.id, resizeRect(resizeStart.current, dir, dx, dy, isShape ? MIN_SHAPE : MIN_CARD));
+  };
+  const resizeFor = (dir: (typeof CORNERS)[number]) =>
+    Gesture.Pan()
+      .minDistance(2)
+      .onStart(() => {
+        runOnJS(beginResize)();
+      })
+      .onUpdate((event) => {
+        const s = zoomScale.value;
+        runOnJS(resizeBy)(dir, event.translationX / s, event.translationY / s);
+      });
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: x.value }, { translateY: y.value }, { scale: scale.value }],
@@ -254,92 +322,109 @@ export function NodeView({
           accessibilityLabel={`Board node ${name}`}
         >
           {/* A free node shows only what was typed (an empty box stays empty); a component shows its name. */}
-          <Text style={{
+          <Text
+            style={{
               textAlign: style.align,
               fontSize,
               fontWeight: style.bold ? "700" : isText ? "400" : "600",
               fontStyle: style.italic ? "italic" : "normal",
               textDecorationLine: textDecorationOf(style),
               color: colors[style.color],
-              lineHeight: Math.round(fontSize * 1.3)
-            }}>
+              lineHeight: Math.round(fontSize * 1.3),
+            }}
+          >
             {isText || isShape ? node.label : name}
           </Text>
         </View>
 
         {!selected && (
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel={`Remove ${name}`}
-          onPress={() => onRemove(node.id)}
-          hitSlop={8}
-          // Inside the node's bounds: iOS drops touches on children that overflow their parent.
-          style={{
-            position: "absolute",
-            top: 3,
-            right: 3,
-            width: 18,
-            height: 18,
-            borderRadius: 9,
-            backgroundColor: colors.border,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <BrandIcon name="close" color={colors.textDim} size={10} />
-        </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={`Remove ${name}`}
+            onPress={() => onRemove(node.id)}
+            hitSlop={8}
+            // Inside the node's bounds: iOS drops touches on children that overflow their parent.
+            style={{
+              position: "absolute",
+              top: 3,
+              right: 3,
+              width: 18,
+              height: 18,
+              borderRadius: 9,
+              backgroundColor: colors.border,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <BrandIcon
+              name="close"
+              color={colors.textDim}
+              size={10}
+            />
+          </TouchableOpacity>
         )}
 
-        {!isText && SIDES.map((side) => (
-          <GestureDetector key={side} gesture={connectFor(side)}>
-            <View
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel={`Connect from ${name}`}
-              hitSlop={12}
-              style={{
-                position: "absolute",
-                // Overlaps the edge but keeps its center inside, so the tap lands (see above).
-                ...(side === "left" || side === "right"
-                  ? { [side]: -HANDLE_SIZE / 4, top: size.height / 2 - HANDLE_SIZE / 2 }
-                  : { [side]: -HANDLE_SIZE / 4, left: size.width / 2 - HANDLE_SIZE / 2 }),
-                width: HANDLE_SIZE,
-                height: HANDLE_SIZE,
-                borderRadius: HANDLE_SIZE / 2,
-                backgroundColor: isConnectSource ? colors.textBright : isShape ? colors.textDim : color,
-                borderWidth: 3,
-                borderColor: isConnectSource ? color : colors.bg,
-              }}
-            />
-          </GestureDetector>
-        ))}
-
-        {selected && !isText && CORNERS.map((dir) => (
-          <GestureDetector key={dir} gesture={resizeFor(dir)}>
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no"
-              style={{
-                position: "absolute",
-                [dir.includes("n") ? "top" : "bottom"]: -RESIZE_SIZE / 4,
-                [dir.includes("w") ? "left" : "right"]: -RESIZE_SIZE / 4,
-                width: RESIZE_SIZE,
-                height: RESIZE_SIZE,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+        {!isText &&
+          SIDES.map((side) => (
+            <GestureDetector
+              key={side}
+              gesture={connectFor(side)}
             >
-              <View style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 2,
-                  borderWidth: 2,
-                  borderColor: colors.accent,
-                  backgroundColor: colors.surface
-                }} />
-            </View>
-          </GestureDetector>
-        ))}
+              <View
+                accessible
+                accessibilityRole="button"
+                accessibilityLabel={`Connect from ${name}`}
+                hitSlop={12}
+                style={{
+                  position: "absolute",
+                  // Overlaps the edge but keeps its center inside, so the tap lands (see above).
+                  ...(side === "left" || side === "right"
+                    ? { [side]: -HANDLE_SIZE / 4, top: size.height / 2 - HANDLE_SIZE / 2 }
+                    : { [side]: -HANDLE_SIZE / 4, left: size.width / 2 - HANDLE_SIZE / 2 }),
+                  width: HANDLE_SIZE,
+                  height: HANDLE_SIZE,
+                  borderRadius: HANDLE_SIZE / 2,
+                  backgroundColor: isConnectSource ? colors.textBright : isShape ? colors.textDim : color,
+                  borderWidth: 3,
+                  borderColor: isConnectSource ? color : colors.bg,
+                }}
+              />
+            </GestureDetector>
+          ))}
+
+        {selected &&
+          !isText &&
+          CORNERS.map((dir) => (
+            <GestureDetector
+              key={dir}
+              gesture={resizeFor(dir)}
+            >
+              <View
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+                style={{
+                  position: "absolute",
+                  [dir.includes("n") ? "top" : "bottom"]: -RESIZE_SIZE / 4,
+                  [dir.includes("w") ? "left" : "right"]: -RESIZE_SIZE / 4,
+                  width: RESIZE_SIZE,
+                  height: RESIZE_SIZE,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <View
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 2,
+                    borderWidth: 2,
+                    borderColor: colors.accent,
+                    backgroundColor: colors.surface,
+                  }}
+                />
+              </View>
+            </GestureDetector>
+          ))}
       </Animated.View>
     </GestureDetector>
   );

@@ -1,6 +1,11 @@
 import { createPoeChatApi, POE_LIMITS } from "../poeChat.js";
 
-const ok = (reply) => async () => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => ({ reply }) });
+const ok = (reply) => async () => ({
+  ok: true,
+  status: 200,
+  headers: { get: () => null },
+  json: async () => ({ reply }),
+});
 
 describe("createPoeChatApi", () => {
   afterEach(() => {

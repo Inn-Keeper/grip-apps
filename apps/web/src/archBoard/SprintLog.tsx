@@ -13,8 +13,16 @@ export function SprintLog({ sprints, saveError }: { sprints: DesignSprint[]; sav
   const stats = sprintStats(sprints);
   if (stats.count === 0 && !saveError) return null;
   return (
-    <section className={styles.log} aria-labelledby="sprint-log-title">
-      <h3 id="sprint-log-title" className={styles.title}>{t("sprint.logTitle")}</h3>
+    <section
+      className={styles.log}
+      aria-labelledby="sprint-log-title"
+    >
+      <h3
+        id="sprint-log-title"
+        className={styles.title}
+      >
+        {t("sprint.logTitle")}
+      </h3>
       {saveError && <ErrorText>{t("sprint.saveFailed", { message: saveError.message })}</ErrorText>}
       {stats.count > 0 && (
         <>
@@ -25,7 +33,11 @@ export function SprintLog({ sprints, saveError }: { sprints: DesignSprint[]; sav
               finished: stats.finishedPct ?? 0,
             })}
           </p>
-          <div className={styles.bars} role="img" aria-label={t("sprint.logChart")}>
+          <div
+            className={styles.bars}
+            role="img"
+            aria-label={t("sprint.logChart")}
+          >
             {sprints.slice(-BARS).map((sprint, i) => (
               <span
                 key={sprint.id ?? i}
@@ -39,7 +51,11 @@ export function SprintLog({ sprints, saveError }: { sprints: DesignSprint[]; sav
             <>
               <p className={styles.missedTitle}>{t("sprint.logMissed")}</p>
               <ul className={styles.missed}>
-                {stats.topMissed.map((item) => <li key={item.label}>{item.count}× {item.label}</li>)}
+                {stats.topMissed.map((item) => (
+                  <li key={item.label}>
+                    {item.count}× {item.label}
+                  </li>
+                ))}
               </ul>
             </>
           )}

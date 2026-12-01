@@ -27,7 +27,8 @@ const ALIGN_CODES = { KeyL: "left", KeyC: "center", KeyR: "right" };
 export function styleShortcut(event, style) {
   const mod = event.metaKey || event.ctrlKey;
   const step = TEXT_SIZES.indexOf(style.size);
-  if (mod && event.shiftKey && event.code === "Period") return step < TEXT_SIZES.length - 1 ? { size: TEXT_SIZES[step + 1] } : {};
+  if (mod && event.shiftKey && event.code === "Period")
+    return step < TEXT_SIZES.length - 1 ? { size: TEXT_SIZES[step + 1] } : {};
   if (mod && event.shiftKey && event.code === "Comma") return step > 0 ? { size: TEXT_SIZES[step - 1] } : {};
   if (mod && !event.shiftKey && !event.altKey && event.code === "KeyB") return { bold: !style.bold };
   if (mod && !event.shiftKey && !event.altKey && event.code === "KeyI") return { italic: !style.italic };

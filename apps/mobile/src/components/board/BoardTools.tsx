@@ -27,7 +27,19 @@ const TOOLS: { tool: Tool; icon: BrandIconName }[] = [
   { tool: "text", icon: "text" },
 ];
 
-function ToolButton({ label, hint, active, onPress, children }: { label: string; hint?: string; active?: boolean; onPress: () => void; children: ReactNode }) {
+function ToolButton({
+  label,
+  hint,
+  active,
+  onPress,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  active?: boolean;
+  onPress: () => void;
+  children: ReactNode;
+}) {
   const { colors } = useTheme();
   return (
     <TouchableOpacity
@@ -45,7 +57,7 @@ function ToolButton({ label, hint, active, onPress, children }: { label: string;
         alignItems: "center",
         justifyContent: "center",
         gap: 6,
-        backgroundColor: active ? alpha(colors.accent, 0.25) : "transparent"
+        backgroundColor: active ? alpha(colors.accent, 0.25) : "transparent",
       }}
     >
       {children}
@@ -59,7 +71,8 @@ function ToolButton({ label, hint, active, onPress, children }: { label: string;
 export function BoardTools({ onOpenComponents, onAddShape, tool, onTool }: Props) {
   const { colors } = useTheme();
   return (
-    <View style={{
+    <View
+      style={{
         position: "absolute",
         bottom: 8,
         left: 8,
@@ -67,38 +80,66 @@ export function BoardTools({ onOpenComponents, onAddShape, tool, onTool }: Props
         backgroundColor: alpha(colors.bgDeep, 0.9),
         borderWidth: 1,
         borderColor: colors.border,
-        borderRadius: 12
-      }}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{
+        borderRadius: 12,
+      }}
+    >
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{
           alignItems: "center",
           gap: 2,
-          padding: 4
-        }}>
-        <ToolButton label={t("board.components")} onPress={onOpenComponents}>
-          <BrandIcon name="layers" color={colors.textDim} size={16} />
-          <Text style={{
+          padding: 4,
+        }}
+      >
+        <ToolButton
+          label={t("board.components")}
+          onPress={onOpenComponents}
+        >
+          <BrandIcon
+            name="layers"
+            color={colors.textDim}
+            size={16}
+          />
+          <Text
+            style={{
               fontSize: font.size.small,
               fontWeight: "600",
-              color: colors.text
-            }}>{t("board.components")}</Text>
+              color: colors.text,
+            }}
+          >
+            {t("board.components")}
+          </Text>
         </ToolButton>
-        <View style={{
+        <View
+          style={{
             width: 1,
             alignSelf: "stretch",
             marginVertical: 6,
-            backgroundColor: colors.border
-          }} />
+            backgroundColor: colors.border,
+          }}
+        />
         {SHAPES.map(({ shape, icon }) => (
-          <ToolButton key={shape} label={t(`board.shape.${shape}` as Key)} onPress={() => onAddShape(shape)}>
-            <BrandIcon name={icon} color={colors.textDim} size={18} />
+          <ToolButton
+            key={shape}
+            label={t(`board.shape.${shape}` as Key)}
+            onPress={() => onAddShape(shape)}
+          >
+            <BrandIcon
+              name={icon}
+              color={colors.textDim}
+              size={18}
+            />
           </ToolButton>
         ))}
-        <View style={{
+        <View
+          style={{
             width: 1,
             alignSelf: "stretch",
             marginVertical: 6,
-            backgroundColor: colors.border
-          }} />
+            backgroundColor: colors.border,
+          }}
+        />
         {TOOLS.map(({ tool: name, icon }) => (
           <ToolButton
             key={name}
@@ -107,7 +148,11 @@ export function BoardTools({ onOpenComponents, onAddShape, tool, onTool }: Props
             active={tool === name}
             onPress={() => onTool(name)}
           >
-            <BrandIcon name={icon} color={tool === name ? colors.accentBright : colors.textDim} size={18} />
+            <BrandIcon
+              name={icon}
+              color={tool === name ? colors.accentBright : colors.textDim}
+              size={18}
+            />
           </ToolButton>
         ))}
       </ScrollView>

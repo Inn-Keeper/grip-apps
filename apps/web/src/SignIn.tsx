@@ -18,7 +18,12 @@ const AI_PROOF = ["auth.aiPlan", "auth.aiDiagram", "auth.aiProof", "auth.aiImpor
 type Mode = "signin" | "signup" | "reset";
 
 // message: shown above the form, e.g. when a reset link has expired.
-export function SignIn({ locale, onLocaleChange, initialMode = "signin", message }: {
+export function SignIn({
+  locale,
+  onLocaleChange,
+  initialMode = "signin",
+  message,
+}: {
   locale: string;
   onLocaleChange: (locale: string) => void;
   initialMode?: Mode;
@@ -125,22 +130,45 @@ export function SignIn({ locale, onLocaleChange, initialMode = "signin", message
     <main className={styles.page}>
       <div className={styles.card}>
         {/* Poe's raven, the same mark as the favicon and header. */}
-        <BrandMark size={88} className={styles.mark} />
+        <BrandMark
+          size={88}
+          className={styles.mark}
+        />
         <h1 className={styles.title}>{brand.productName}</h1>
         {/* The promise reads at the same weight as the form labels. */}
         <p className={styles.subtitle}>{t("auth.subtitle")}</p>
 
         <div className={styles.language}>
           <Field label={t("profile.language")}>
-            <select className={styles.field} value={locale} onChange={(event) => onLocaleChange(event.target.value)} aria-label={t("profile.language")}>
-              {Object.entries(LOCALE_LABELS).map(([code, label]) => <option key={code} value={code} lang={code}>{label}</option>)}
+            <select
+              className={styles.field}
+              value={locale}
+              onChange={(event) => onLocaleChange(event.target.value)}
+              aria-label={t("profile.language")}
+            >
+              {Object.entries(LOCALE_LABELS).map(([code, label]) => (
+                <option
+                  key={code}
+                  value={code}
+                  lang={code}
+                >
+                  {label}
+                </option>
+              ))}
             </select>
           </Field>
         </div>
 
-        <form onSubmit={submit} className={styles.form} data-busy={busy || undefined}>
+        <form
+          onSubmit={submit}
+          className={styles.form}
+          data-busy={busy || undefined}
+        >
           {message && mode === initialMode && (
-            <p className={styles.error} role="alert">
+            <p
+              className={styles.error}
+              role="alert"
+            >
               {message}
             </p>
           )}
@@ -152,7 +180,11 @@ export function SignIn({ locale, onLocaleChange, initialMode = "signin", message
                 disabled={busy}
                 className={`${styles.action} ${styles.github}`}
               >
-                <BrandIcon name="code" color={colors.accentBright} size={15} />
+                <BrandIcon
+                  name="code"
+                  color={colors.accentBright}
+                  size={15}
+                />
                 {t("auth.github")}
               </button>
               <button
@@ -199,33 +231,74 @@ export function SignIn({ locale, onLocaleChange, initialMode = "signin", message
               />
             </Field>
           )}
-          <Turnstile key={captchaKey} onToken={onToken} />
+          <Turnstile
+            key={captchaKey}
+            onToken={onToken}
+          />
           <button
             type="submit"
             disabled={busy || waitingForCaptcha}
             className={`${styles.action} ${styles.submit}`}
           >
-            {busy ? "…" : mode === "reset" ? t("auth.sendResetLink") : mode === "signin" ? t("auth.signIn") : t("auth.createAccount")}
+            {busy
+              ? "…"
+              : mode === "reset"
+                ? t("auth.sendResetLink")
+                : mode === "signin"
+                  ? t("auth.signIn")
+                  : t("auth.createAccount")}
           </button>
-          {error && <p className={styles.error} role="alert">{error}</p>}
-          {notice && <p className={styles.notice} role="status">{notice}</p>}
+          {error && (
+            <p
+              className={styles.error}
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
+          {notice && (
+            <p
+              className={styles.notice}
+              role="status"
+            >
+              {notice}
+            </p>
+          )}
           {mode === "signin" && PASSWORD_RESET_ENABLED && (
-            <button type="button" onClick={() => switchMode("reset")} className={styles.modeSwitch}>
+            <button
+              type="button"
+              onClick={() => switchMode("reset")}
+              className={styles.modeSwitch}
+            >
               {t("auth.forgotPassword")}
             </button>
           )}
         </form>
 
-        <button onClick={() => switchMode(mode === "signin" ? "signup" : "signin")} className={styles.modeSwitch}>
-          {mode === "reset" ? t("auth.backToSignIn") : mode === "signin" ? t("auth.switchToSignUp") : t("auth.switchToSignIn")}
+        <button
+          onClick={() => switchMode(mode === "signin" ? "signup" : "signin")}
+          className={styles.modeSwitch}
+        >
+          {mode === "reset"
+            ? t("auth.backToSignIn")
+            : mode === "signin"
+              ? t("auth.switchToSignUp")
+              : t("auth.switchToSignIn")}
         </button>
 
         {/* Under the form so the main action stays at the top (rule 1). */}
         <ul className={styles.proofList}>
           {AI_PROOF.map((key) => (
-            <li key={key} className={styles.proof}>
+            <li
+              key={key}
+              className={styles.proof}
+            >
               <span className={styles.proofIcon}>
-                <BrandIcon name="spark" color={colors.accentBright} size={14} />
+                <BrandIcon
+                  name="spark"
+                  color={colors.accentBright}
+                  size={14}
+                />
               </span>
               {t(key)}
             </li>

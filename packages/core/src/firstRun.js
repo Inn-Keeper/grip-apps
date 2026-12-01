@@ -39,11 +39,18 @@ export function redactCv(text, displayName) {
   return out
     .replace(/\[(?:email|phone|link|address|name)\]/gi, "")
     .split(/\r?\n/)
-    .map((line) => line
-      .split("|")
-      .map((part) => part.replace(/[ \t]+/g, " ").replace(/\s+([,;:.!?])/g, "$1").trim())
-      .filter((part) => /[\p{L}\p{N}]/u.test(part))
-      .join(" | "))
+    .map((line) =>
+      line
+        .split("|")
+        .map((part) =>
+          part
+            .replace(/[ \t]+/g, " ")
+            .replace(/\s+([,;:.!?])/g, "$1")
+            .trim(),
+        )
+        .filter((part) => /[\p{L}\p{N}]/u.test(part))
+        .join(" | "),
+    )
     .filter(Boolean)
     .join("\n");
 }

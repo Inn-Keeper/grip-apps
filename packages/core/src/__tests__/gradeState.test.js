@@ -16,24 +16,27 @@ describe("gradeBlockedKey", () => {
 it("resumeTime adds the wait to now", () => {
   const now = Date.UTC(2026, 8, 22, 12, 0);
   expect(resumeTime(3600, now)).toBe(
-    new Date(now + 3600_000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    new Date(now + 3600_000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
   );
 });
 
 describe("gradeVerdict", () => {
   const withVerdicts = (...verdicts) => ({
-    suggestion: { sections: verdicts.map(([section, verdict], i) => ({ section, verdict, evidence: "", gap: `gap ${i}` })) },
+    suggestion: {
+      sections: verdicts.map(([section, verdict], i) => ({ section, verdict, evidence: "", gap: `gap ${i}` })),
+    },
   });
   const IDS = ["a", "b", "c"];
 
-  it("is null without detail, as on a legacy score-only board", () =>
-    expect(gradeVerdict(null, IDS)).toBeNull());
+  it("is null without detail, as on a legacy score-only board", () => expect(gradeVerdict(null, IDS)).toBeNull());
   it("counts only the sections that earned credit", () => {
     const v = gradeVerdict(withVerdicts(["a", "covered"], ["b", "thin"], ["c", "covered"]), IDS);
     expect([v.covered, v.total]).toEqual([2, 3]);
   });
   it("picks a missing section first, even after a thin one", () =>
-    expect(gradeVerdict(withVerdicts(["a", "thin"], ["b", "missing"], ["c", "covered"]), IDS).weakest.section).toBe("b"));
+    expect(gradeVerdict(withVerdicts(["a", "thin"], ["b", "missing"], ["c", "covered"]), IDS).weakest.section).toBe(
+      "b",
+    ));
   it("falls back to the first thin section", () =>
     expect(gradeVerdict(withVerdicts(["a", "covered"], ["b", "thin"], ["c", "thin"]), IDS).weakest.section).toBe("b"));
   it("leaves nothing to fix when all are covered", () => {

@@ -22,7 +22,9 @@ export function useBoardHistory(doc: Doc, resetKey: number, onRestore: (doc: Doc
       return;
     }
     timer.current = setTimeout(() => setHistory((h) => commitSnapshot(h, doc)), SETTLE_MS);
-    return () => { if (timer.current) clearTimeout(timer.current); };
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
   }, [doc.nodes, doc.edges, resetKey]);
 
   // Commits a pending change first, so an undo right after a drag undoes that drag.

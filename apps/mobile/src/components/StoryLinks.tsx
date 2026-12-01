@@ -26,44 +26,65 @@ export function StoryLinks({ story }: { story: Story }) {
   const scenarioMissing = story.scenarioId && !scenario && !isFetching;
   const boardScenario = board ? allScenarios.find((item) => item.id === board.scenarioId) : undefined;
   // A free board has no checklist, so it has no design score to show.
-  const score = board && boardScenario && !isFreeScenario(boardScenario.id) ? evaluate(boardScenario, board.nodes, board.edges).score : null;
+  const score =
+    board && boardScenario && !isFreeScenario(boardScenario.id)
+      ? evaluate(boardScenario, board.nodes, board.edges).score
+      : null;
 
   if (!scenario && !scenarioMissing && !board) return null;
 
   return (
-    <View style={{
+    <View
+      style={{
         gap: 10,
         paddingTop: 10,
         borderTopWidth: 1,
-        borderTopColor: colors.borderSoft
-      }}>
-      {scenarioMissing && <Text style={{
-          fontSize: font.size.small,
-          color: colors.textFaint
-        }}>{t("stories.scenarioMissing")}</Text>}
+        borderTopColor: colors.borderSoft,
+      }}
+    >
+      {scenarioMissing && (
+        <Text
+          style={{
+            fontSize: font.size.small,
+            color: colors.textFaint,
+          }}
+        >
+          {t("stories.scenarioMissing")}
+        </Text>
+      )}
       {scenario && (
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             alignItems: "center",
-            gap: 10
-          }}>
-          <View style={{
+            gap: 10,
+          }}
+        >
+          <View
+            style={{
               flex: 1,
-              gap: 2
-            }}>
+              gap: 2,
+            }}
+          >
             <Text style={captionStyle}>{t("stories.scenario").toUpperCase()}</Text>
-            <Text style={{
+            <Text
+              style={{
                 fontSize: font.size.body,
                 fontWeight: "600",
-                color: colors.text
-              }}>{scenario.name}</Text>
+                color: colors.text,
+              }}
+            >
+              {scenario.name}
+            </Text>
           </View>
           {/* One board per story: once it exists, its Open below is the way in. */}
           {!board && (
             <MiniButton
               label={t("stories.newBoard")}
               color={colors.accentBright}
-              onPress={() => router.navigate({ pathname: "/board", params: { scenarioId: scenario.id, storyId: story.id } })}
+              onPress={() =>
+                router.navigate({ pathname: "/board", params: { scenarioId: scenario.id, storyId: story.id } })
+              }
             />
           )}
         </View>
@@ -71,32 +92,44 @@ export function StoryLinks({ story }: { story: Story }) {
       {board && (
         <View style={{ gap: 4 }}>
           <Text style={captionStyle}>{t("stories.board").toUpperCase()}</Text>
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
               gap: 10,
               padding: 10,
               borderRadius: 8,
               borderWidth: 1,
-              borderColor: colors.borderSoft
-            }}>
-            <View style={{
+              borderColor: colors.borderSoft,
+            }}
+          >
+            <View
+              style={{
                 flex: 1,
-                gap: 2
-              }}>
-              <Text style={{
+                gap: 2,
+              }}
+            >
+              <Text
+                style={{
                   fontSize: font.size.body,
                   fontWeight: "600",
-                  color: colors.text
-                }}>{board.title}</Text>
-              <Text style={{
+                  color: colors.text,
+                }}
+              >
+                {board.title}
+              </Text>
+              <Text
+                style={{
                   fontSize: font.size.labelLg,
-                  color: colors.textFaint
-                }}>
+                  color: colors.textFaint,
+                }}
+              >
                 {[
                   score !== null && t("stories.boardScore", { score }),
                   board.talkGrade != null && t("stories.boardTalkGrade", { grade: board.talkGrade }),
-                ].filter(Boolean).join(" · ")}
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </Text>
             </View>
             <MiniButton

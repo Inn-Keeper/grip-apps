@@ -10,12 +10,23 @@ const sizeOf = (n: BoardNode) => nodeSize(n, NODE_SIZE);
 
 // The extra rings: a connection whose side's standard ring was already taken lands on its own
 // filled ring at the saved spot. Drawn above the nodes, like the standard rings, and never in the way.
-export function BoardPorts({ edges, nodeById, size }: { edges: BoardEdge[]; nodeById: Record<string, BoardNode>; size: { width: number; height: number } }) {
+export function BoardPorts({
+  edges,
+  nodeById,
+  size,
+}: {
+  edges: BoardEdge[];
+  nodeById: Record<string, BoardNode>;
+  size: { width: number; height: number };
+}) {
   const rings: { key: string; x: number; y: number; color: string }[] = [];
   for (const edge of edges) {
     const ends = resolveEnds(edge, nodeById, sizeOf);
     if (!ends) continue;
-    for (const [id, port, end] of [[edge.from, ends.from, "from"], [edge.to, ends.to, "to"]] as const) {
+    for (const [id, port, end] of [
+      [edge.from, ends.from, "from"],
+      [edge.to, ends.to, "to"],
+    ] as const) {
       if (port.t === STANDARD) continue;
       const node = nodeById[id]!;
       const p = portPoint(node, sizeOf(node), port);
@@ -37,10 +48,17 @@ export function BoardPorts({ edges, nodeById, size }: { edges: BoardEdge[]; node
       }}
     >
       {rings.map((r) => (
-        <circle key={r.key} cx={r.x} cy={r.y} r={RING_RADIUS - 0.75} strokeWidth={1.5} style={{
-          fill: r.color,
-          stroke: r.color,
-        }} />
+        <circle
+          key={r.key}
+          cx={r.x}
+          cy={r.y}
+          r={RING_RADIUS - 0.75}
+          strokeWidth={1.5}
+          style={{
+            fill: r.color,
+            stroke: r.color,
+          }}
+        />
       ))}
     </svg>
   );

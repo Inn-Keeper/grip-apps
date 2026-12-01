@@ -18,7 +18,10 @@ test("a drop lands on the nearest side, kept off the corners", () => {
 });
 
 test("older edges without ports use their facing standard rings", () => {
-  assert.deepEqual(resolveEnds({ from: "a", to: "b" }, nodeById, sizeOf), { from: { side: "right", t: 0.5 }, to: { side: "left", t: 0.5 } });
+  assert.deepEqual(resolveEnds({ from: "a", to: "b" }, nodeById, sizeOf), {
+    from: { side: "right", t: 0.5 },
+    to: { side: "left", t: 0.5 },
+  });
 });
 
 test("a free standard ring is used; a taken one sends the new end to the drop point", () => {

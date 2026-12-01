@@ -25,16 +25,16 @@ dark; the light table follows the ladder.
 
 ### Elevation ladder
 
-Five greys, each a visible step up. Pick by *structural role*, not by taste:
+Five greys, each a visible step up. Pick by _structural role_, not by taste:
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `bgDeep` | `#10131A` | Sunken planes: web header, board canvas |
-| `bg` | `#14171F` | Page background |
-| `well` | `#191D27` | Inset elements **on a surface**: inputs, progress tracks, nested sub-cards |
-| `surface` | `#1E222D` | Cards, sheets, pills at rest |
-| `surfaceHi` | `#272C3A` | Raised interactive elements: quiz options, pressed/hover states |
-| `border` | `#353C4D` | Mobile hairlines (web moved to `borderSoft`) |
+| Token        | Hex       | Role                                                                                                       |
+| ------------ | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `bgDeep`     | `#10131A` | Sunken planes: web header, board canvas                                                                    |
+| `bg`         | `#14171F` | Page background                                                                                            |
+| `well`       | `#191D27` | Inset elements **on a surface**: inputs, progress tracks, nested sub-cards                                 |
+| `surface`    | `#1E222D` | Cards, sheets, pills at rest                                                                               |
+| `surfaceHi`  | `#272C3A` | Raised interactive elements: quiz options, pressed/hover states                                            |
+| `border`     | `#353C4D` | Mobile hairlines (web moved to `borderSoft`)                                                               |
 | `borderSoft` | `#262A36` | Every web edge: cards, panels, inputs, buttons. Sits close to the page so things read as planes, not boxes |
 
 Nesting rule: a panel inside a card is a `well` (it reads as carved in); an interactive
@@ -49,30 +49,30 @@ Colored glows stay reserved for board nodes (glow = node identity).
 and `well` reads carved in by being slightly darker than `surface`. The card shadow drops the
 top-edge highlight, which vanishes on white.
 
-| Token | Light hex |
-| --- | --- |
-| `bgDeep` / `bg` | `#EEF1F5` / `#F5F7FA` |
-| `well` / `surface` / `surfaceHi` | `#EDF0F5` / `#FFFFFF` / `#F1F4F8` |
-| `border` / `borderSoft` | `#C3CAD6` / `#D5DBE4` |
+| Token                                           | Light hex                                     |
+| ----------------------------------------------- | --------------------------------------------- |
+| `bgDeep` / `bg`                                 | `#EEF1F5` / `#F5F7FA`                         |
+| `well` / `surface` / `surfaceHi`                | `#EDF0F5` / `#FFFFFF` / `#F1F4F8`             |
+| `border` / `borderSoft`                         | `#C3CAD6` / `#D5DBE4`                         |
 | `textBright` / `text` / `textDim` / `textFaint` | `#0B0F17` / `#1C2230` / `#4B5568` / `#5D6779` |
 
 ### Text
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `textBright` | `#F4F7FC` | Headings, emphasized values |
-| `text` | `#E8ECF4` | Body |
-| `textDim` | `#9AA5BC` | Secondary |
-| `textFaint` | `#8B96AC` | Captions, placeholders, hints |
+| Token        | Hex       | Role                          |
+| ------------ | --------- | ----------------------------- |
+| `textBright` | `#F4F7FC` | Headings, emphasized values   |
+| `text`       | `#E8ECF4` | Body                          |
+| `textDim`    | `#9AA5BC` | Secondary                     |
+| `textFaint`  | `#8B96AC` | Captions, placeholders, hints |
 
 ### Brand
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `accent` | `#14B8A6` | Focus teal: primary actions, fills, active states, the XP bar |
-| `accentBright` | `#2DD4BF` | Links, glow, active accents. Light: `#0F766E` |
-| `accentDeep` | `#0F766E` | Deep end of teal gradients (progress fills) |
-| `onAccent` | `#0F141C` | Text/icons **on** accent or category-color fills. Never use white on teal — it fails contrast (~2.5:1); `onAccent` clears 7:1. |
+| Token          | Hex       | Role                                                                                                                           |
+| -------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `accent`       | `#14B8A6` | Focus teal: primary actions, fills, active states, the XP bar                                                                  |
+| `accentBright` | `#2DD4BF` | Links, glow, active accents. Light: `#0F766E`                                                                                  |
+| `accentDeep`   | `#0F766E` | Deep end of teal gradients (progress fills)                                                                                    |
+| `onAccent`     | `#0F141C` | Text/icons **on** accent or category-color fills. Never use white on teal — it fails contrast (~2.5:1); `onAccent` clears 7:1. |
 
 Canonical product constants live in `brand` / `brandColors`: Grip, Poe, "Get a grip. Buckle up.", and the job-hunt confidence promise from [BRAND.md](BRAND.md).
 
@@ -123,17 +123,17 @@ Decorative ramps (confetti) are local constants, teal-led:
 System font on mobile (SF Pro — native feel under the native tab bar), Inter on web.
 Sizes come from `font.size` (numeric on native; rem via the web token adapter):
 
-| Token | px | Use |
-| --- | --- | --- |
-| `caption` | 10 | Badges, field section labels |
-| `label` | 11 | Field labels, mini buttons, hints |
-| `small` | 12 | Meta text, secondary info |
-| `body` | 13 | Default UI text, buttons, inputs |
-| `bodyLg` | 15 | Card titles, primary buttons |
-| `title` | 17 | Screen sub-headings |
-| `heading` | 20 | Screen headings |
-| `display` | 28 | Large numbers (scores, celebrations) |
-| `hero` | 40 | Headline metrics (readiness, mock score) |
+| Token     | px  | Use                                      |
+| --------- | --- | ---------------------------------------- |
+| `caption` | 10  | Badges, field section labels             |
+| `label`   | 11  | Field labels, mini buttons, hints        |
+| `small`   | 12  | Meta text, secondary info                |
+| `body`    | 13  | Default UI text, buttons, inputs         |
+| `bodyLg`  | 15  | Card titles, primary buttons             |
+| `title`   | 17  | Screen sub-headings                      |
+| `heading` | 20  | Screen headings                          |
+| `display` | 28  | Large numbers (scores, celebrations)     |
+| `hero`    | 40  | Headline metrics (readiness, mock score) |
 
 Weights stay as string literals in code (`"600"` etc. — RN's `fontWeight` type only accepts
 literals): `400` body · `600` buttons/labels · `700` headings · `800` hero numbers.
@@ -187,6 +187,7 @@ Extract repeated inline style objects to `components/fieldStyles.ts`, or to a sm
 ### Design Tokens: Always Use Them
 
 **Never hardcode:**
+
 - Colors — use `colors.*` from tokens (or `tints.*` for pre-baked transluencies)
 - Font sizes — use `font.size.*` from tokens
 - Font weights — use string literals ("600", "700", "800")

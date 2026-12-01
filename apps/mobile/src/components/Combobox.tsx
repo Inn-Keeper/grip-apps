@@ -40,9 +40,7 @@ export function Combobox({
 
   const selected = options.find((option) => option.value === value);
   const query = searchable ? value.trim().toLowerCase() : "";
-  const visibleOptions = query
-    ? options.filter((option) => option.label.toLowerCase().includes(query))
-    : options;
+  const visibleOptions = query ? options.filter((option) => option.label.toLowerCase().includes(query)) : options;
 
   const choose = (next: string) => {
     onChange(next);
@@ -52,12 +50,14 @@ export function Combobox({
   return (
     <View style={{ gap: space.xs }}>
       {label && (
-        <Text style={{
+        <Text
+          style={{
             fontSize: font.size.label,
             fontWeight: "600",
             color: colors.textFaint,
-            letterSpacing: 0.3
-          }}>
+            letterSpacing: 0.3,
+          }}
+        >
           {label}
         </Text>
       )}
@@ -82,20 +82,31 @@ export function Combobox({
           onPress={() => setOpen((current) => !current)}
           style={[inputStyle, { flexDirection: "row", alignItems: "center", gap: space.sm }]}
         >
-          {selected?.color && <View style={{
-              width: 8,
-              height: 8,
-              borderRadius: 4,
-              backgroundColor: selected.color
-            }} />}
-          <Text style={{
+          {selected?.color && (
+            <View
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: selected.color,
+              }}
+            />
+          )}
+          <Text
+            style={{
               flex: 1,
               color: selected ? colors.text : colors.textFaint,
-              fontSize: font.size.body
-            }} numberOfLines={1}>
+              fontSize: font.size.body,
+            }}
+            numberOfLines={1}
+          >
             {selected?.label ?? placeholder}
           </Text>
-          <BrandIcon name="arrowDown" color={colors.textFaint} size={12} />
+          <BrandIcon
+            name="arrowDown"
+            color={colors.textFaint}
+            size={12}
+          />
         </TouchableOpacity>
       )}
 
@@ -110,7 +121,10 @@ export function Combobox({
             overflow: "hidden",
           }}
         >
-          <ScrollView keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            nestedScrollEnabled
+          >
             {visibleOptions.map((option) => {
               const active = option.value === value;
               return (
@@ -126,17 +140,23 @@ export function Combobox({
                     backgroundColor: active ? tints.accentSoft : "transparent",
                   }}
                 >
-                  {option.color && <View style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: 4,
-                      backgroundColor: option.color
-                    }} />}
-                  <Text style={{
+                  {option.color && (
+                    <View
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 4,
+                        backgroundColor: option.color,
+                      }}
+                    />
+                  )}
+                  <Text
+                    style={{
                       color: active ? colors.accentBright : colors.textDim,
                       fontSize: font.size.body,
-                      fontWeight: active ? "800" : "600"
-                    }}>
+                      fontWeight: active ? "800" : "600",
+                    }}
+                  >
                     {option.label}
                   </Text>
                 </TouchableOpacity>

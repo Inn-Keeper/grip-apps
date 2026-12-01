@@ -22,22 +22,36 @@ export function TimerOffer({ title, hint, onStart }: { title: string; hint: stri
         cursor: "pointer",
       }}
     >
-      <BrandIcon name="spark" color={colors.textFaint} size={14} />
-      <span style={{
+      <BrandIcon
+        name="spark"
+        color={colors.textFaint}
+        size={14}
+      />
+      <span
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 2,
-          minWidth: 0
-        }}>
-        <span style={{
+          minWidth: 0,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.small,
             fontWeight: 700,
-            color: colors.textDim
-          }}>{title}</span>
-        <span style={{
+            color: colors.textDim,
+          }}
+        >
+          {title}
+        </span>
+        <span
+          style={{
             fontSize: font.size.label,
-            color: colors.textFaint
-          }}>{hint}</span>
+            color: colors.textFaint,
+          }}
+        >
+          {hint}
+        </span>
       </span>
     </button>
   );

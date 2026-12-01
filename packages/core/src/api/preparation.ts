@@ -27,12 +27,25 @@ export type PreparationRecord = {
   githubSyncedAt: string | null;
   activePlaybook: ActivePlaybook | null;
 };
-export type PreparationProfilePatch = { targetRole: string; goalTechs: string[]; favoriteTechs: string[]; cvTechs: string[] };
+export type PreparationProfilePatch = {
+  targetRole: string;
+  goalTechs: string[];
+  favoriteTechs: string[];
+  cvTechs: string[];
+};
 /** DB-ready playbook: checks already trimmed, board optional. */
 export type PublishablePlaybook = {
   scenario: { name: string; brief: string; checks: unknown[] };
   board?: { title: string; nodes: unknown[] } | null;
-  stories: Array<{ title: string; competency: string; situation?: string; task?: string; action?: string; result?: string; technical: boolean }>;
+  stories: Array<{
+    title: string;
+    competency: string;
+    situation?: string;
+    task?: string;
+    action?: string;
+    result?: string;
+    technical: boolean;
+  }>;
 };
 
 export function preparationApi(supabase: Db) {
@@ -54,7 +67,15 @@ export function preparationApi(supabase: Db) {
   }
 
   // Profile fields and preparation are written in one transaction, or not at all.
-  async function savePreparation({ profilePatch, goal, brief }: { profilePatch: PreparationProfilePatch; goal: PreparationGoal; brief: string }) {
+  async function savePreparation({
+    profilePatch,
+    goal,
+    brief,
+  }: {
+    profilePatch: PreparationProfilePatch;
+    goal: PreparationGoal;
+    brief: string;
+  }) {
     const { error } = await supabase.rpc("save_preparation", {
       p_target_role: profilePatch.targetRole,
       p_goal_techs: profilePatch.goalTechs,

@@ -53,6 +53,7 @@ Changes made during and after implementation:
 ### Task 1: Editable techs in the import review and the contact form (grip-apps)
 
 **Files:**
+
 - Modify: `packages/core/src/prepData.js` (export `PREP_TECHS`), `packages/core/package.json` (subpath export)
 - Modify: `packages/core/src/ledgerImport.js` (use `PREP_TECHS`)
 - Create: `packages/core/src/techList.js`
@@ -63,6 +64,7 @@ Changes made during and after implementation:
 - Modify: `packages/core/src/locales/en.js`, `sv.js`, `pt.js`
 
 **Interfaces:**
+
 - Produces: `PREP_TECHS: string[]` from `@grip/core/prepData`; `addTech(techs: string[], tech: string, limit: number): string[]` from `@grip/core/techList`; `<TechPicker label techs limit onChange />`; `ReviewRow.techsEdited?: boolean`.
 
 - [ ] **Step 1: Write the failing test**
@@ -133,7 +135,12 @@ import { Combobox } from "../components/Combobox";
 import { TechChips } from "./TechChips";
 
 // Removable chips plus a catalog search to add one; only drillable techs can be saved.
-export function TechPicker({ label, techs, limit, onChange }: {
+export function TechPicker({
+  label,
+  techs,
+  limit,
+  onChange,
+}: {
   label: string;
   techs: string[];
   limit: number;
@@ -142,7 +149,11 @@ export function TechPicker({ label, techs, limit, onChange }: {
   const options = PREP_TECHS.filter((tech) => !techs.includes(tech)).map((tech) => ({ label: tech, value: tech }));
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <TechChips label={label} techs={techs} onRemove={(tech) => onChange(techs.filter((item) => item !== tech))} />
+      <TechChips
+        label={label}
+        techs={techs}
+        onRemove={(tech) => onChange(techs.filter((item) => item !== tech))}
+      />
       <Combobox
         value=""
         options={options}
@@ -176,6 +187,7 @@ Drop the now unused `TechChips` import.
 - [ ] **Step 7: Use it in the import review**
 
 In `apps/web/src/quest/import/ReviewList.tsx`:
+
 - Extend the type: `export type ReviewRow = Contact & { id: string; stageReachedOn: string; included: boolean; source: string; warnings: string[]; techsEdited?: boolean };`
 - Add `const IMPORT_TECH_LIMIT = 5;`
 - Replace the read-only chips block (the `row.postingTechs.length > 0 && (...)` div) with:
@@ -196,6 +208,7 @@ In `apps/web/src/quest/import/ImportModal.tsx` strip the new field before saving
 - [ ] **Step 8: Copy**
 
 Add after `"contacts.postingDetected"` in each locale:
+
 - en: `"contacts.addTech": "Add a tech",`
 - sv: `"contacts.addTech": "Lägg till teknik",`
 - pt: `"contacts.addTech": "Adicionar tecnologia",`
@@ -220,6 +233,7 @@ git commit -m "feat(quest): edit posting techs by hand in import review and cont
 ### Task 2: Guarded posting reader endpoint (grip-ai-api)
 
 **Files:**
+
 - Create: `app/posting_reader.py` (URL guard, pinned fetch, HTML to text)
 - Create: `app/posting_service.py` (auth, rate limit, fan out)
 - Modify: `app/import_schemas.py` (request and response models)
@@ -228,6 +242,7 @@ git commit -m "feat(quest): edit posting techs by hand in import review and cont
 - Modify: `README.md` (endpoint list, one line)
 
 **Interfaces:**
+
 - Produces: `POST /api/v1/ai/import/postings` with body `{"urls": [str]}` (1 to 10) returning `{"postings": [{"url": str, "status": "ok"|"blocked"|"unreachable"|"not_html"|"too_large"|"empty", "text": str|null}]}` in request order, deduped. Errors: 401 `authentication_required`, 429 `rate_limited` with `Retry-After`, 422 on a bad body.
 
 - [ ] **Step 1: Write the failing reader tests**
@@ -702,6 +717,7 @@ class PostingService:
 ```
 
 In `app/main.py`:
+
 - `from app.posting_service import PostingService` and add `PostingsRequest, PostingsResponse` to the `app.import_schemas` import.
 - After each `app.state.import_service = ImportService(...)` line add the matching `app.state.posting_service = PostingService(<same grade service>)`.
 - Below the parse route:
@@ -749,6 +765,7 @@ git commit -m "feat(import): guarded posting reader endpoint"
 ### Task 3: Read links in the import review and merge techs (grip-apps)
 
 **Files:**
+
 - Create: `packages/core/src/postingReader.js`
 - Test: `packages/core/src/__tests__/postingReader.test.js`
 - Modify: `packages/core/package.json` (subpath export)
@@ -759,6 +776,7 @@ git commit -m "feat(import): guarded posting reader endpoint"
 - Modify: `docs/system-design.md` (import section, two lines)
 
 **Interfaces:**
+
 - Consumes: the Task 2 endpoint; `PREP_TECHS` (Task 1); `ReviewRow.techsEdited` (Task 1).
 - Produces: `createPostingReaderApi(getToken, baseUrl) -> { readPostings(urls, { signal }) }`; `techsFromPage(text) -> string[]`; `mergeTechs(rows, postings) -> rows` where rows are `{ id, link, postingTechs, techsEdited?, linkStatus? }`.
 
@@ -783,7 +801,10 @@ describe("mergeTechs", () => {
   const row = (over) => ({ id: "a", link: "https://x/1", postingTechs: ["React"], ...over });
 
   test("page techs first, then model techs, deduped and capped", () => {
-    const [merged] = mergeTechs([row()], [{ url: "https://x/1", status: "ok", text: "TypeScript Docker React Kotlin Python Java" }]);
+    const [merged] = mergeTechs(
+      [row()],
+      [{ url: "https://x/1", status: "ok", text: "TypeScript Docker React Kotlin Python Java" }],
+    );
     // One mention each, so page techs rank alphabetically; React is not repeated.
     expect(merged.postingTechs).toEqual(["Docker", "Java", "Kotlin", "Python", "React"]);
     expect(merged.linkStatus).toBe("ok");
@@ -868,7 +889,11 @@ export function createPostingReaderApi(getToken, baseUrl) {
       body: JSON.stringify({ urls }),
     });
     const body = await response.json().catch(() => null);
-    if (!response.ok) throw new LedgerImportError(body?.error?.message ?? "Could not read the links.", { code: body?.error?.code, status: response.status });
+    if (!response.ok)
+      throw new LedgerImportError(body?.error?.message ?? "Could not read the links.", {
+        code: body?.error?.code,
+        status: response.status,
+      });
     return body.postings;
   }
 
@@ -897,6 +922,7 @@ and add `postingReader` to the export list.
 - [ ] **Step 6: Read links when the review opens**
 
 In `apps/web/src/quest/import/ImportModal.tsx`:
+
 - `const [readLinks, setReadLinks] = useState(true);`
 - After `setStep("review")` succeeds, the effect below runs. Add near the other hooks:
 
@@ -909,9 +935,14 @@ useEffect(() => {
   const controller = new AbortController();
   postingReader
     .readPostings(urls, { signal: controller.signal })
-    .then((postings: { url: string; status: string; text: string | null }[]) => setRows((current) => mergeTechs(current, postings)))
+    .then((postings: { url: string; status: string; text: string | null }[]) =>
+      setRows((current) => mergeTechs(current, postings)),
+    )
     .catch((cause: Error) => {
-      if (cause.name !== "AbortError") setRows((current) => current.map((row) => (row.link && !row.linkStatus ? { ...row, linkStatus: "unreachable" } : row)));
+      if (cause.name !== "AbortError")
+        setRows((current) =>
+          current.map((row) => (row.link && !row.linkStatus ? { ...row, linkStatus: "unreachable" } : row)),
+        );
     });
   return () => controller.abort();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once per review and toggle, not on every row edit
@@ -922,8 +953,14 @@ useEffect(() => {
 - Above the `ReviewList`, the checkbox:
 
 ```tsx
-<label style={{ display: "flex", gap: space.sm, alignItems: "flex-start", fontSize: font.size.label, color: colors.textDim }}>
-  <input type="checkbox" checked={readLinks} onChange={(e) => setReadLinks(e.target.checked)} />
+<label
+  style={{ display: "flex", gap: space.sm, alignItems: "flex-start", fontSize: font.size.label, color: colors.textDim }}
+>
+  <input
+    type="checkbox"
+    checked={readLinks}
+    onChange={(e) => setReadLinks(e.target.checked)}
+  />
   {t("quest.importReadLinks")}
 </label>
 ```
@@ -934,9 +971,13 @@ useEffect(() => {
 In `ReviewList.tsx` add `linkStatus?: string` to `ReviewRow`, and under the picker:
 
 ```tsx
-{row.linkStatus && row.linkStatus !== "ok" && (
-  <p style={{ margin: `${space.xs}px 0 0`, fontSize: font.size.label, color: colors.textFaint }}>{t("quest.importLinkFailed")}</p>
-)}
+{
+  row.linkStatus && row.linkStatus !== "ok" && (
+    <p style={{ margin: `${space.xs}px 0 0`, fontSize: font.size.label, color: colors.textFaint }}>
+      {t("quest.importLinkFailed")}
+    </p>
+  );
+}
 ```
 
 The 10 URL cap matches the API limit; rows past it keep their model techs. If a ledger often has more, batch requests later.

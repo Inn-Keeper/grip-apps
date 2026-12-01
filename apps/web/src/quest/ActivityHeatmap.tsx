@@ -7,7 +7,13 @@ import { WorkspacePanel, WorkspaceTitle } from "../components/WorkspaceLayout";
 
 const WEEKS = 26;
 // Level 0 is the empty well; 1 to 4 ramp the accent up to its bright tone.
-const LEVEL_COLORS = [colors.well, alpha(colors.accent, 0.25), alpha(colors.accent, 0.44), alpha(colors.accent, 0.63), colors.accentBright];
+const LEVEL_COLORS = [
+  colors.well,
+  alpha(colors.accent, 0.25),
+  alpha(colors.accent, 0.44),
+  alpha(colors.accent, 0.63),
+  colors.accentBright,
+];
 const LABELED_WEEKDAYS = new Set([0, 2, 4]); // Mon, Wed, Fri
 const toDate = (key: string) => {
   const [y, m, d] = key.split("-").map(Number);
@@ -17,7 +23,11 @@ const toDate = (key: string) => {
 const muted = { margin: 0, color: colors.textFaint, fontSize: font.size.small };
 
 // Quest right rail: how often the pipeline moved, per day, over the last 26 weeks.
-export function ActivityHeatmap({ statusEvents, loading, error }: {
+export function ActivityHeatmap({
+  statusEvents,
+  loading,
+  error,
+}: {
   statusEvents: { createdAt: string }[];
   loading: boolean;
   error: Error | null;
@@ -45,24 +55,46 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
   return (
     <WorkspacePanel>
       <WorkspaceTitle
-        icon={<BrandIcon name="calendar" color={colors.accentBright} size={17} />}
+        icon={
+          <BrandIcon
+            name="calendar"
+            color={colors.accentBright}
+            size={17}
+          />
+        }
         title={t("quest.activityTitle")}
-        right={ready && <span style={{
-            color: colors.textDim,
-            fontSize: font.size.label,
-            fontWeight: 700
-          }}>{t("quest.activityDays", { count: active.length })}</span>}
+        right={
+          ready && (
+            <span
+              style={{
+                color: colors.textDim,
+                fontSize: font.size.label,
+                fontWeight: 700,
+              }}
+            >
+              {t("quest.activityDays", { count: active.length })}
+            </span>
+          )
+        }
       />
       {/* Capped at the widest rail so the grid keeps its size when the rail stacks under the pipeline. */}
-      <div style={{
+      <div
+        style={{
           marginTop: 14,
-          maxWidth: layout.workspaceRightRailMax
-        }}>
+          maxWidth: layout.workspaceRightRailMax,
+        }}
+      >
         {loading && <p style={muted}>{t("quest.activityLoading")}</p>}
-        {error && !loading && <p style={{
-            ...muted,
-            color: colors.dangerBright
-          }}>{t("quest.activityError")}</p>}
+        {error && !loading && (
+          <p
+            style={{
+              ...muted,
+              color: colors.dangerBright,
+            }}
+          >
+            {t("quest.activityError")}
+          </p>
+        )}
         {ready && (
           <>
             <div
@@ -72,16 +104,20 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
                 display: "grid",
                 gridTemplateColumns: `auto repeat(${WEEKS}, 1fr)`,
                 gap: 2,
-                alignItems: "center"
+                alignItems: "center",
               }}
             >
               {Array.from({ length: 7 }, (_, row) => [
-                <span key={`label-${row}`} aria-hidden style={{
+                <span
+                  key={`label-${row}`}
+                  aria-hidden
+                  style={{
                     color: colors.textFaint,
                     fontSize: font.size.micro,
                     paddingRight: 4,
-                    lineHeight: 1
-                  }}>
+                    lineHeight: 1,
+                  }}
+                >
                   {LABELED_WEEKDAYS.has(row) ? weekday.format(new Date(2026, 0, 5 + row)) : ""}
                 </span>,
                 ...grid.map((week, column) => {
@@ -89,11 +125,15 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
                   return (
                     <span
                       key={`${column}-${row}`}
-                      title={day ? t("quest.activityCell", { date: shortDate.format(toDate(day.date)), count: day.count }) : undefined}
+                      title={
+                        day
+                          ? t("quest.activityCell", { date: shortDate.format(toDate(day.date)), count: day.count })
+                          : undefined
+                      }
                       style={{
                         aspectRatio: "1",
                         borderRadius: 2,
-                        background: day ? LEVEL_COLORS[activityLevel(day.count, max)] : "transparent"
+                        background: day ? LEVEL_COLORS[activityLevel(day.count, max)] : "transparent",
                       }}
                     />
                   );
@@ -101,33 +141,45 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
               ])}
               <span />
               {monthLabels.map((label, column) => (
-                <span key={`month-${column}`} aria-hidden style={{
+                <span
+                  key={`month-${column}`}
+                  aria-hidden
+                  style={{
                     color: colors.textFaint,
                     fontSize: font.size.micro,
                     whiteSpace: "nowrap",
                     overflow: "visible",
-                    width: 0
-                  }}>
+                    width: 0,
+                  }}
+                >
                   {label}
                 </span>
               ))}
             </div>
-            <div aria-hidden style={{
+            <div
+              aria-hidden
+              style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-end",
                 gap: 3,
                 marginTop: 8,
                 color: colors.textFaint,
-                fontSize: font.size.micro
-              }}>
+                fontSize: font.size.micro,
+              }}
+            >
               <span style={{ marginRight: 2 }}>{t("quest.activityLess")}</span>
-              {LEVEL_COLORS.map((color) => <span key={color} style={{
-                  width: 9,
-                  height: 9,
-                  borderRadius: 2,
-                  background: color
-                }} />)}
+              {LEVEL_COLORS.map((color) => (
+                <span
+                  key={color}
+                  style={{
+                    width: 9,
+                    height: 9,
+                    borderRadius: 2,
+                    background: color,
+                  }}
+                />
+              ))}
               <span style={{ marginLeft: 2 }}>{t("quest.activityMore")}</span>
             </div>
             {active.length > 0 && (
@@ -144,13 +196,14 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
                     color: colors.accentBright,
                     fontSize: font.size.label,
                     fontWeight: 700,
-                    cursor: "pointer"
+                    cursor: "pointer",
                   }}
                 >
                   {t("quest.activityShowDays")}
                 </button>
                 {showDays && (
-                  <ul style={{
+                  <ul
+                    style={{
                       margin: "8px 0 0",
                       padding: 0,
                       listStyle: "none",
@@ -158,10 +211,13 @@ export function ActivityHeatmap({ statusEvents, loading, error }: {
                       flexDirection: "column",
                       gap: 4,
                       fontSize: font.size.small,
-                      color: colors.textDim
-                    }}>
+                      color: colors.textDim,
+                    }}
+                  >
                     {[...active].reverse().map((day) => (
-                      <li key={day.date}>{t("quest.activityCell", { date: shortDate.format(toDate(day.date)), count: day.count })}</li>
+                      <li key={day.date}>
+                        {t("quest.activityCell", { date: shortDate.format(toDate(day.date)), count: day.count })}
+                      </li>
                     ))}
                   </ul>
                 )}

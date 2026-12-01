@@ -35,10 +35,12 @@
 ### Task 1: Playbook schemas and validation (grip-ai-api)
 
 **Files:**
+
 - Create: `grip-ai-api/app/playbook_schemas.py`
 - Test: `grip-ai-api/tests/test_playbook_schemas.py`
 
 **Interfaces:**
+
 - Produces:
   - `PlaybookRequest(StrictModel)`: `stack: list[str]` (≤ 30 items, each ≤ 40), `goal: Literal["technical","stories","design","explore"]`, `brief: str = ""` (≤ 500), `role: str = ""` (≤ 120), `job_text: str = ""` (≤ 4000), `cv_text: str = ""` (≤ 3000), `notes: list[str] = []` (≤ 3 items, each ≤ 500), `locale: Literal["en","pt","sv"] = "en"`, `competencies: list[str]` (1..20), `node_types: list[str]` (1..60).
   - `ModelStory`: `title` (≤ 200), `competency`, `situation`, `task`, `action`, `result` (each ≤ 1200), `technical: bool`.
@@ -67,11 +69,13 @@ def test_check_serializes_from_alias(): ...     # ModelCheck(...).model_dump(by_
 ### Task 2: Playbook endpoint, guards and provider status (grip-ai-api)
 
 **Files:**
+
 - Create: `grip-ai-api/app/playbook_prompt.py`, `grip-ai-api/app/playbook_service.py`
 - Modify: `grip-ai-api/app/config.py` (two settings), `grip-ai-api/app/main.py` (`attach_services`, route), `grip-ai-api/app/service.py` (`grading_status` adds `provider`)
 - Test: `grip-ai-api/tests/test_playbook.py`, extend `grip-ai-api/tests/test_health.py` or `test_quota.py` for status
 
 **Interfaces:**
+
 - Consumes: Task 1 models and `validate_playbook`; `GradeService` (`supabase.validate_session`, `current_limit()`, `remember()`, `provider.generate(model, system_prompt, context, output_type)`, `clock`, `settings`); `GradeCache(size)` with `get/put`.
 - Produces:
   - Settings: `ai_playbook_daily_cap: int = 3` (ge 0), `ai_max_concurrent: int = 2` (ge 1).
@@ -105,11 +109,13 @@ def test_status_reports_provider(): ...              # GET /api/v1/ai/status -> 
 ### Task 3: Story columns, onboarding flag and data mapping (grip-apps core + migration)
 
 **Files:**
+
 - Create: `grip-apps/supabase/migrations/0027_first_run.sql`
 - Modify: `packages/core/src/database.types.ts` (stories Row/Insert/Update), `packages/core/src/api.ts` (`Story`), `packages/core/src/api/stories.ts`, `packages/core/src/user.js:22`
 - Test: `packages/core/src/__tests__/api.test.js`, `packages/core/src/__tests__/user.test.js`
 
 **Interfaces:**
+
 - Produces:
   - Migration: `alter table public.stories add column if not exists is_sample boolean not null default false;` `alter table public.stories add column if not exists playbook text;` `update public.profiles set onboarding_completed = false;` (one-time reset; the comment says why).
   - `Story` gains `isSample?: boolean` and `playbook?: string | null`.
@@ -132,11 +138,13 @@ test("listStories maps is_sample and playbook", ...)
 ### Task 4: Redaction, playbook client and save orchestration (grip-apps core)
 
 **Files:**
+
 - Create: `packages/core/src/firstRun.js`
 - Modify: `apps/web/src/lib/api.ts` (export `playbookApi`, null when `VITE_AI_URL` unset)
 - Test: `packages/core/src/__tests__/firstRun.test.js`
 
 **Interfaces:**
+
 - Consumes: Task 3 `Story` fields; `COMPETENCIES` (`stories.js`), `NODE_TYPES` (`arch.js`); `upsertCustomScenario(s) -> SavedScenario`, `upsertStory(s) -> void`.
 - Produces:
   - `FIRST_RUN_LIMITS = { brief: 500, role: 120, jobText: 4000, cvText: 3000, notes: 3, note: 500 }` (must match Task 1).
@@ -166,11 +174,13 @@ test("generatePlaybook surfaces code and retryAfter", ...)   // mocked fetch 429
 ### Task 5: Wizard steps (web)
 
 **Files:**
+
 - Create: `apps/web/src/firstRun/FirstRunWizard.tsx`, `StepStack.tsx`, `StepGoal.tsx`, `StepRole.tsx`, `StepExperience.tsx`, `StepReview.tsx`, `wizardState.js`
 - Modify: `packages/core/src/locales/en.js`, `pt.js`, `sv.js`
 - Test: `apps/web/src/firstRun/wizardState.test.js`
 
 **Interfaces:**
+
 - Consumes: `PREP_TECHS`, `categories` (`prepData.js`); `extractTechsFromText` (`techMatch.js`); `postingReader.readPostings`; `readCvText` (`profile/cvParser.ts`); `redactCv`, `FIRST_RUN_LIMITS`; `useProfileQuery`, `useGradingStatusQuery` (for `provider`).
 - Produces:
   - `wizardState.js`: `initialWizard(profile) -> WizardState` (prefills `stack` from `favoriteTechs`, `role` from `targetRole`), `wizardReducer(state, action)` with actions `toggleTech`, `setGoal`, `setField`, `next`, `back`, `skip`, `goTo`; steps `["stack","goal","role","experience","review","generate"]`. `canContinue(state)`: stack always true, goal requires a goal.
@@ -194,11 +204,13 @@ test("goTo from review returns to the chosen step", ...)
 ### Task 6: Generate screen, Poe walk, mounting and landing (web)
 
 **Files:**
+
 - Create: `apps/web/src/firstRun/GenerateStep.tsx`, `apps/web/src/firstRun/PoeWalk.tsx`, `apps/web/src/firstRun/gating.js`, `apps/web/public/mascot/poe-walk.png` (placeholder sprite sheet: 4 frames, 32×32 each, until the real art exists)
 - Modify: `apps/web/src/App.tsx` (render wizard instead of the page when gated or opened), `SCREEN-GUIDELINES.md` rule 34, `docs/poe-mascot-spec.md` (add the pixel sprite section)
 - Test: `apps/web/src/firstRun/gating.test.js`
 
 **Interfaces:**
+
 - Consumes: Task 4 `playbookApi.generatePlaybook`, `savePlaybook`, `landingFor`, `playbookLabel`; Task 5 `<FirstRunWizard>`; `openInBoard({ scenarioId })` (`lib/boardHandoff.ts`); `selectPage`; `useSaveProfileMutation` / `updateProfile`.
 - Produces:
   - `shouldShowWizard({ session, profile, openedManually }) -> boolean`: true when `openedManually`, else when session exists, user is not anonymous, profile has loaded and `onboardingCompleted` is false. Share routes already return before this point.
@@ -227,10 +239,12 @@ test("manual open shows even when completed", ...)
 ### Task 7: Stories labels and setup entry points (web)
 
 **Files:**
+
 - Modify: `apps/web/src/storyBank/StoryCard.tsx`, `StoryForm.tsx`, `StoryBank.tsx`; `apps/web/src/profile/Profile.tsx` (or the relevant section in `ProfileSections.tsx`); `App.tsx` (pass `openSetup`); locales
 - Test: extend `packages/core/src/__tests__/api.test.js` only if Task 3 did not cover the save shape; UI checked in browser
 
 **Interfaces:**
+
 - Consumes: Task 3 `Story.isSample`, `Story.playbook`; Task 6 `openSetup()`.
 - Produces: StoryCard shows a "Sample" tag when `isSample` and a neutral label with `playbook` when set (colors from tokens, not teal). StoryForm save sends `isSample: false` and leaves `playbook` untouched. StoryBank shows "Generate my playbook" (calls `openSetup`) when the user has no playbook stories. Profile shows "Set up your practice" (calls `openSetup`).
 
@@ -241,6 +255,7 @@ test("manual open shows even when completed", ...)
 ### Task 8: Changelog and final verification
 
 **Files:**
+
 - Modify: `grip-apps/CHANGELOG.md` (dated 2026-11-08 or the ship date: Added, Changed, Database)
 
 - [ ] **Step 1:** Write the changelog entry; leave earlier entries untouched.

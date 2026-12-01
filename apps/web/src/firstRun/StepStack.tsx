@@ -26,11 +26,13 @@ export function StepStack({ state, dispatch }: StepProps) {
         onChange={(e) => setQuery(e.target.value)}
         style={fieldStyle}
       />
-      <div style={{
+      <div
+        style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
-          gap: space.md
-        }}>
+          gap: space.md,
+        }}
+      >
         {shown.map((tech) => {
           const selected = state.stack.includes(tech);
           return (
@@ -47,7 +49,10 @@ export function StepStack({ state, dispatch }: StepProps) {
           );
         })}
       </div>
-      <p style={dimText} aria-live="polite">
+      <p
+        style={dimText}
+        aria-live="polite"
+      >
         {state.stack.length
           ? t("firstRun.stack.preview", { techs: state.stack.slice(0, 3).join(", ") })
           : t("firstRun.stack.empty")}

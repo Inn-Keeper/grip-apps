@@ -7,11 +7,11 @@ confirm, and get Quest contacts.
 
 **Scope:** three reviewable parts across grip-ai-api, grip-apps and one test in grip-pipeline-service:
 
-| Part | Repo | What |
-| --- | --- | --- |
-| A | grip-ai-api | `POST /api/v1/ai/import/parse`: extract, redact, parse, restore |
-| B | grip-apps (+ one IT in grip-pipeline-service) | migration `0020`: `stage_reached_on` and the trigger change |
-| C | grip-apps | core adapter and duplicate check, the import modal, the atomic save |
+| Part | Repo                                          | What                                                                |
+| ---- | --------------------------------------------- | ------------------------------------------------------------------- |
+| A    | grip-ai-api                                   | `POST /api/v1/ai/import/parse`: extract, redact, parse, restore     |
+| B    | grip-apps (+ one IT in grip-pipeline-service) | migration `0020`: `stage_reached_on` and the trigger change         |
+| C    | grip-apps                                     | core adapter and duplicate check, the import modal, the atomic save |
 
 A and B are independent; C needs both.
 
@@ -45,15 +45,15 @@ A and B are independent; C needs both.
 
 ### Files
 
-| File | Change |
-| --- | --- |
-| `app/ledger.py` | new: `extract_text`, `redact`, `restore`, `split_chunks` |
-| `app/import_schemas.py` | new: request, model output and response models |
-| `app/import_prompt.py` | new: system prompt |
-| `app/import_service.py` | new: `ImportService.parse` |
-| `app/main.py` | route, wiring |
-| `tests/test_ledger.py`, `tests/test_import.py` | new |
-| `README.md` | endpoint section |
+| File                                           | Change                                                   |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| `app/ledger.py`                                | new: `extract_text`, `redact`, `restore`, `split_chunks` |
+| `app/import_schemas.py`                        | new: request, model output and response models           |
+| `app/import_prompt.py`                         | new: system prompt                                       |
+| `app/import_service.py`                        | new: `ImportService.parse`                               |
+| `app/main.py`                                  | route, wiring                                            |
+| `tests/test_ledger.py`, `tests/test_import.py` | new                                                      |
+| `README.md`                                    | endpoint section                                         |
 
 ### Contract
 
@@ -74,10 +74,15 @@ Response:
 {
   "rows": [
     {
-      "name": "Acme", "role": "Frontend Dev", "status": "Applied",
-      "date": "2026-09-30", "stage_date": null,
-      "next_action": "Follow up", "next_action_date": "2026-10-12",
-      "link": "https://jobs.acme.com/123", "note": "Recruiter: jane@acme.com",
+      "name": "Acme",
+      "role": "Frontend Dev",
+      "status": "Applied",
+      "date": "2026-09-30",
+      "stage_date": null,
+      "next_action": "Follow up",
+      "next_action_date": "2026-10-12",
+      "link": "https://jobs.acme.com/123",
+      "note": "Recruiter: jane@acme.com",
       "source": "applied to acme for FE role https://jobs.acme.com/123 ...",
       "warnings": ["missing_next_action_date", "stage_date_unknown"]
     }
@@ -99,11 +104,11 @@ Response:
 
 `redact(text) -> (clean_text, mapping)`, `restore(value, mapping) -> value`:
 
-| Pattern | Placeholder |
-| --- | --- |
-| URL (`https?://` and `www.`) | `[LINK_n]` |
-| Email | `[EMAIL_n]` |
-| Phone (7+ digits with spaces, dashes, parens, optional `+`) | `[PHONE_n]` |
+| Pattern                                                      | Placeholder  |
+| ------------------------------------------------------------ | ------------ |
+| URL (`https?://` and `www.`)                                 | `[LINK_n]`   |
+| Email                                                        | `[EMAIL_n]`  |
+| Phone (7+ digits with spaces, dashes, parens, optional `+`)  | `[PHONE_n]`  |
 | Money (currency symbol or code next to a number, `k` suffix) | `[SALARY_n]` |
 
 Order matters: URLs first (they can contain digits and `@`). Placeholders the model
@@ -117,6 +122,7 @@ unplaced count.
 ### Tests (written first)
 
 `test_ledger.py`:
+
 1. .docx extraction from a tiny docx built in the test with `zipfile` (paragraphs and
    a list become lines)
 2. .md passes through; unknown extension is rejected
@@ -127,6 +133,7 @@ unplaced count.
 6. chunking splits on line boundaries, never exceeds the limit, keeps every line once
 
 `test_import.py` (stub provider, as `test_grade.py` does):
+
 1. valid rows come back restored, with link moved to `link` and warnings computed
 2. a row with an invalid status goes to `unplaced`
 3. multiple chunks are merged in order
@@ -182,18 +189,18 @@ Database.
 
 ### Files
 
-| File | Change |
-| --- | --- |
-| `packages/core/src/ledgerImport.js` | new: `importRowToContact`, `markDuplicates`, `importSummary` |
-| `packages/core/src/__tests__/ledgerImport.test.js` | new |
-| `packages/core/src/api/contacts.js` | `importContacts(contacts)` |
-| `packages/core/src/api/` AI client | `parseLedger(payload)` next to the grading call |
-| `packages/core/package.json` | `./ledgerImport` export |
-| `packages/core/src/locales/{en,pt,sv}.js` | modal copy |
-| `apps/web/src/quest/import/ImportModal.tsx` | the 3 steps and the confirm |
-| `apps/web/src/quest/import/ReviewTable.tsx` | editable rows |
-| `apps/web/src/quest/Quest.tsx` | Import list button, empty state link |
-| `CHANGELOG.md` | Added and Database entries |
+| File                                               | Change                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------ |
+| `packages/core/src/ledgerImport.js`                | new: `importRowToContact`, `markDuplicates`, `importSummary` |
+| `packages/core/src/__tests__/ledgerImport.test.js` | new                                                          |
+| `packages/core/src/api/contacts.js`                | `importContacts(contacts)`                                   |
+| `packages/core/src/api/` AI client                 | `parseLedger(payload)` next to the grading call              |
+| `packages/core/package.json`                       | `./ledgerImport` export                                      |
+| `packages/core/src/locales/{en,pt,sv}.js`          | modal copy                                                   |
+| `apps/web/src/quest/import/ImportModal.tsx`        | the 3 steps and the confirm                                  |
+| `apps/web/src/quest/import/ReviewTable.tsx`        | editable rows                                                |
+| `apps/web/src/quest/Quest.tsx`                     | Import list button, empty state link                         |
+| `CHANGELOG.md`                                     | Added and Database entries                                   |
 
 ### Core (TDD)
 

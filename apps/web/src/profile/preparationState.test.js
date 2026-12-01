@@ -21,7 +21,14 @@ test("a draft never shares arrays with the saved profile", () => {
 });
 
 test("draft defaults when nothing is saved", () => {
-  assert.deepEqual(createPreparationDraft(null, null), { role: "", goal: "explore", brief: "", techs: [], favoriteTechs: [], cvTechs: [] });
+  assert.deepEqual(createPreparationDraft(null, null), {
+    role: "",
+    goal: "explore",
+    brief: "",
+    techs: [],
+    favoriteTechs: [],
+    cvTechs: [],
+  });
 });
 
 test("a discarded draft is not dirty; edits are", () => {
@@ -33,7 +40,12 @@ test("a discarded draft is not dirty; edits are", () => {
 
 test("the patch keeps favourites outside the stack", () => {
   const patch = preparationPatch(createPreparationDraft(profile, prep));
-  assert.deepEqual(patch.profilePatch, { targetRole: "SRE", goalTechs: ["go", "k8s"], favoriteTechs: ["rust"], cvTechs: ["go"] });
+  assert.deepEqual(patch.profilePatch, {
+    targetRole: "SRE",
+    goalTechs: ["go", "k8s"],
+    favoriteTechs: ["rust"],
+    cvTechs: ["go"],
+  });
   assert.equal(patch.goal, "design");
 });
 
@@ -47,7 +59,15 @@ test("snapshots are canonical: order and duplicates do not matter", () => {
   const a = snapshotFor(profile, prep, "en");
   const b = snapshotFor({ ...profile, goalTechs: ["k8s", "go", "go"] }, prep, "en");
   assert.deepEqual(a, b);
-  assert.deepEqual(a, { version: 1, role: "SRE", goal: "design", brief: "payments", techs: ["go", "k8s"], favoriteTechs: ["rust"], locale: "en" });
+  assert.deepEqual(a, {
+    version: 1,
+    role: "SRE",
+    goal: "design",
+    brief: "payments",
+    techs: ["go", "k8s"],
+    favoriteTechs: ["rust"],
+    locale: "en",
+  });
 });
 
 test("an empty stack still snapshots", () => {
@@ -61,7 +81,10 @@ test("playbook lifecycle states", () => {
   assert.equal(playbookStatus({ active: null, snapshot, hasLegacy: true }), "legacy");
   assert.equal(playbookStatus({ active, snapshot }), "current");
   assert.equal(playbookStatus({ active, snapshot: snapshotFor(profile, prep, "pt") }), "changed");
-  assert.equal(playbookStatus({ active, snapshot: snapshotFor({ ...profile, favoriteTechs: [] }, prep, "en") }), "changed");
+  assert.equal(
+    playbookStatus({ active, snapshot: snapshotFor({ ...profile, favoriteTechs: [] }, prep, "en") }),
+    "changed",
+  );
   assert.equal(playbookStatus({ active, snapshot, phase: "generating" }), "generating");
   assert.equal(playbookStatus({ active, snapshot, phase: "failed" }), "failed");
   assert.equal(playbookStatus({ active, snapshot, phase: "interrupted" }), "interrupted");

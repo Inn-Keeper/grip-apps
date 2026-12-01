@@ -67,7 +67,8 @@ export default function Quest() {
     if (!retroAddMutation.isPending) retroAddMutation.reset();
     setFocusState(next);
   };
-  const mutationError = saveMutation.error || deleteMutation.error || retroAddMutation.error || retroDeleteMutation.error;
+  const mutationError =
+    saveMutation.error || deleteMutation.error || retroAddMutation.error || retroDeleteMutation.error;
   const errorFor = (id: string | undefined) =>
     mutationError && touched === id ? t("quest.saveError", { message: mutationError.message }) : null;
 
@@ -96,7 +97,7 @@ export default function Quest() {
           announce(t("quest.saved", { name: form.name }));
           setFocus(id ? { mode: "detail", id } : null);
         },
-      }
+      },
     );
   };
 
@@ -114,7 +115,12 @@ export default function Quest() {
     setTouched(contact.id ?? null);
     saveMutation.mutate(
       { ...contact, status: next, date: todayDDMMYYYY() },
-      { onSuccess: () => announce(t("quest.movedTo", { name: contact.name, status: t(`enum.status.${next}` as Parameters<typeof t>[0]) })) }
+      {
+        onSuccess: () =>
+          announce(
+            t("quest.movedTo", { name: contact.name, status: t(`enum.status.${next}` as Parameters<typeof t>[0]) }),
+          ),
+      },
     );
   };
 
@@ -122,7 +128,7 @@ export default function Quest() {
     setTouched(contact.id ?? null);
     saveMutation.mutate(
       { ...contact, nextAction: "", nextActionDate: "" },
-      { onSuccess: () => announce(t("quest.actionDone", { name: contact.name })) }
+      { onSuccess: () => announce(t("quest.actionDone", { name: contact.name })) },
     );
   };
 
@@ -137,7 +143,7 @@ export default function Quest() {
           announce(t("quest.retroSaved", { name: contact.name }));
           setFocus({ mode: "detail", id: contactId });
         },
-      }
+      },
     );
   };
 
@@ -157,15 +163,19 @@ export default function Quest() {
   // Due follow-ups first, then the stage filter from the left rail.
   const sorted = contacts ? [...contacts].sort((a, b) => (isDue(b) ? 1 : 0) - (isDue(a) ? 1 : 0)) : null;
   const visible = sorted?.filter((c) => !filter || c.status === filter) ?? null;
-  const focused = focus && focus.mode !== "new" ? contacts?.find((c) => c.id === focus.id) ?? null : null;
+  const focused = focus && focus.mode !== "new" ? (contacts?.find((c) => c.id === focus.id) ?? null) : null;
 
   const noticeLine = notice && (
-    <p key={notice.id} role="status" style={{
+    <p
+      key={notice.id}
+      role="status"
+      style={{
         margin: "0 0 16px",
         color: colors.accentBright,
         fontSize: font.size.body,
-        fontWeight: 700
-      }}>
+        fontWeight: 700,
+      }}
+    >
       {notice.text}
     </p>
   );
@@ -174,14 +184,30 @@ export default function Quest() {
     <WorkspaceLayout
       mainLabel={t("quest.title")}
       lockedHint={focus ? t("quest.lockedHint") : null}
-      left={<QuestLeftRail contacts={contacts ?? []} filter={filter} onFilter={setFilter} agendaContacts={contacts} agendaError={loadError} onOpen={(id) => setFocus({ mode: "detail", id })} />}
-      right={<QuestRightRail funnel={funnel} velocity={velocity} velocityError={velocityError} velocityLoading={velocityLoading} velocityEnabled={pipelineConfigured} statusEvents={statusEvents} statusEventsLoading={statusEventsLoading} statusEventsError={statusEventsError} />}
+      left={
+        <QuestLeftRail
+          contacts={contacts ?? []}
+          filter={filter}
+          onFilter={setFilter}
+          agendaContacts={contacts}
+          agendaError={loadError}
+          onOpen={(id) => setFocus({ mode: "detail", id })}
+        />
+      }
+      right={
+        <QuestRightRail
+          funnel={funnel}
+          velocity={velocity}
+          velocityError={velocityError}
+          velocityLoading={velocityLoading}
+          velocityEnabled={pipelineConfigured}
+          statusEvents={statusEvents}
+          statusEventsLoading={statusEventsLoading}
+          statusEventsError={statusEventsError}
+        />
+      }
     >
-      {loadError && (
-        <ErrorBanner>
-          {t("contacts.loadError", { message: loadError.message })}
-        </ErrorBanner>
-      )}
+      {loadError && <ErrorBanner>{t("contacts.loadError", { message: loadError.message })}</ErrorBanner>}
 
       {focus ? (
         <div style={workspaceFocusStyle}>
@@ -196,7 +222,7 @@ export default function Quest() {
               color: colors.accentBright,
               fontSize: font.size.body,
               fontWeight: 700,
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             {t("quest.back")}
@@ -204,14 +230,33 @@ export default function Quest() {
           {noticeLine}
           {focus.mode === "new" && (
             <>
-              <ContactForm initial={{ ...EMPTY_FORM, date: todayDDMMYYYY() }} contacts={contacts ?? []} saving={saveMutation.isPending} error={errorFor("new")} onSave={handleSave} onCancel={() => setFocus(null)} />
+              <ContactForm
+                initial={{ ...EMPTY_FORM, date: todayDDMMYYYY() }}
+                contacts={contacts ?? []}
+                saving={saveMutation.isPending}
+                error={errorFor("new")}
+                onSave={handleSave}
+                onCancel={() => setFocus(null)}
+              />
             </>
           )}
           {focused && focus.mode === "edit" && (
-            <ContactForm initial={focused} contacts={contacts ?? []} saving={saveMutation.isPending} error={errorFor(focused.id)} onSave={handleSave} onCancel={() => setFocus({ mode: "detail", id: focus.id })} />
+            <ContactForm
+              initial={focused}
+              contacts={contacts ?? []}
+              saving={saveMutation.isPending}
+              error={errorFor(focused.id)}
+              onSave={handleSave}
+              onCancel={() => setFocus({ mode: "detail", id: focus.id })}
+            />
           )}
           {focused && focus.mode === "retro" && (
-            <RetroForm saving={retroAddMutation.isPending} error={errorFor(focused.id)} onSave={(retro) => handleAddRetro(focused, retro)} onCancel={() => setFocus({ mode: "detail", id: focus.id })} />
+            <RetroForm
+              saving={retroAddMutation.isPending}
+              error={errorFor(focused.id)}
+              onSave={(retro) => handleAddRetro(focused, retro)}
+              onCancel={() => setFocus({ mode: "detail", id: focus.id })}
+            />
           )}
           {focused && focus.mode === "detail" && (
             <ContactDetail
@@ -227,34 +272,50 @@ export default function Quest() {
         </div>
       ) : (
         <>
-          {contacts && <QuestNextUp contacts={contacts} onOpen={(id) => setFocus({ mode: "detail", id })} onAdd={() => setFocus({ mode: "new" })} />}
+          {contacts && (
+            <QuestNextUp
+              contacts={contacts}
+              onOpen={(id) => setFocus({ mode: "detail", id })}
+              onAdd={() => setFocus({ mode: "new" })}
+            />
+          )}
 
-          <div style={{
+          <div
+            style={{
               display: "flex",
               alignItems: "baseline",
               flexWrap: "wrap",
               gap: 12,
-              marginBottom: 6
-            }}>
-            <h1 style={{
+              marginBottom: 6,
+            }}
+          >
+            <h1
+              style={{
                 margin: 0,
                 fontSize: font.size.heading,
                 fontWeight: 800,
-                color: colors.textBright
-              }}>
+                color: colors.textBright,
+              }}
+            >
               {filter ? t(`enum.status.${filter}` as Parameters<typeof t>[0]) : t("quest.title")}
             </h1>
-            <span style={{
+            <span
+              style={{
                 marginLeft: "auto",
                 fontSize: font.size.small,
                 color: colors.textFaint,
-                fontWeight: 600
-              }}>
+                fontWeight: 600,
+              }}
+            >
               {visible ? t("quest.inPipeline", { count: visible.length }) : t("common.loading")}
             </span>
             {/* Hidden without VITE_AI_URL, like grading: a button that can only fail is worse than none. */}
             {ledgerImport && contacts && (
-              <button type="button" onClick={() => setImporting(true)} style={miniBtn(colors.accentBright ?? "")}>
+              <button
+                type="button"
+                onClick={() => setImporting(true)}
+                style={miniBtn(colors.accentBright ?? "")}
+              >
                 {t("quest.importButton")}
               </button>
             )}
@@ -269,11 +330,13 @@ export default function Quest() {
           {/* The pipeline speaks for itself; this slot only carries save/delete notices. */}
           {noticeLine}
 
-          <div style={{
+          <div
+            style={{
               display: "flex",
               flexDirection: "column",
-              gap: 12
-            }}>
+              gap: 12,
+            }}
+          >
             {visible?.map((contact) => (
               <ContactCard
                 key={contact.id}

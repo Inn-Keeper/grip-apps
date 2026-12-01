@@ -1,4 +1,14 @@
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { SELF_RATING_MAX, TALK_TRACK_SECTIONS, scoreTalkTrack } from "@grip/core/talkTrack";
 import { t } from "@grip/core/i18n";
 import { alpha, font, useTheme } from "@/theme";
@@ -9,10 +19,10 @@ import type { TalkGradeResult } from "@/queries/board";
 function useVerdicts() {
   const { colors } = useTheme();
   return {
-  covered: { color: colors.successBright, key: "talk.verdictCovered" },
-  thin: { color: colors.warningBright, key: "talk.verdictThin" },
-  missing: { color: colors.textFaint, key: "talk.verdictMissing" },
-} as const;
+    covered: { color: colors.successBright, key: "talk.verdictCovered" },
+    thin: { color: colors.warningBright, key: "talk.verdictThin" },
+    missing: { color: colors.textFaint, key: "talk.verdictMissing" },
+  } as const;
 }
 
 type Props = {
@@ -36,21 +46,48 @@ type Props = {
 };
 
 export function TalkTrackSheet({
-  visible, sections, rating, onChangeSection, onChangeRating, onClose,
-  grade, gradeDetail, grading, gradeError, gradeBlocked, onGrade, free = false }: Props) {
+  visible,
+  sections,
+  rating,
+  onChangeSection,
+  onChangeRating,
+  onClose,
+  grade,
+  gradeDetail,
+  grading,
+  gradeError,
+  gradeBlocked,
+  onGrade,
+  free = false,
+}: Props) {
   const VERDICTS = useVerdicts();
   const { colors, tints } = useTheme();
   if (!visible) return null;
   const { answered } = scoreTalkTrack({ sections, rating });
-  const gradeColor = grade === null ? colors.textDim : grade >= 80 ? colors.successBright : grade >= 50 ? colors.warningBright : colors.dangerBright;
+  const gradeColor =
+    grade === null
+      ? colors.textDim
+      : grade >= 80
+        ? colors.successBright
+        : grade >= 50
+          ? colors.warningBright
+          : colors.dangerBright;
 
   return (
     // Modal's native slide animation — matches ResultSheet.
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{
+    <Modal
+      transparent
+      animationType="slide"
+      visible
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        style={{
           flex: 1,
-          backgroundColor: tints.modalScrim
-        }} />
+          backgroundColor: tints.modalScrim,
+        }}
+      />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View
           style={{
@@ -63,37 +100,54 @@ export function TalkTrackSheet({
             padding: 20,
           }}
         >
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
               gap: 8,
-              marginBottom: 4
-            }}>
-            <BrandIcon name="spark" color={colors.accentBright} size={16} />
-            <Text style={{
+              marginBottom: 4,
+            }}
+          >
+            <BrandIcon
+              name="spark"
+              color={colors.accentBright}
+              size={16}
+            />
+            <Text
+              style={{
                 fontSize: font.size.bodyLg,
                 fontWeight: "700",
                 color: colors.textBright,
-                flex: 1
-              }}>{t("talk.title")}</Text>
-            <Text style={{
+                flex: 1,
+              }}
+            >
+              {t("talk.title")}
+            </Text>
+            <Text
+              style={{
                 fontSize: font.size.label,
                 fontWeight: "600",
-                color: colors.textFaint
-              }}>
+                color: colors.textFaint,
+              }}
+            >
               {t("talk.covered", { answered: answered.length, total: TALK_TRACK_SECTIONS.length })}
             </Text>
           </View>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.small,
               lineHeight: 17,
               color: colors.textFaint,
-              marginBottom: 12
-            }}>
+              marginBottom: 12,
+            }}
+          >
             {t(free ? "talk.introFree" : "talk.intro")}
           </Text>
 
-          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 14, paddingBottom: 8 }}>
+          <ScrollView
+            style={{ flexGrow: 0 }}
+            contentContainerStyle={{ gap: 14, paddingBottom: 8 }}
+          >
             {TALK_TRACK_SECTIONS.map((section) => {
               const covered = answered.includes(section.id);
               const value = sections[section.id] ?? "";
@@ -102,36 +156,53 @@ export function TalkTrackSheet({
               // "Missing" beside visible text reads as a contradiction; the service's floor is what happened.
               const verdictKey = graded?.verdict === "missing" && value.trim() ? "talk.verdictTooThin" : verdict?.key;
               return (
-                <View key={section.id} style={{ gap: 5 }}>
-                  <View style={{
+                <View
+                  key={section.id}
+                  style={{ gap: 5 }}
+                >
+                  <View
+                    style={{
                       flexDirection: "row",
                       alignItems: "center",
-                      gap: 6
-                    }}>
+                      gap: 6,
+                    }}
+                  >
                     <BrandIcon
                       name={covered ? "check" : "board"}
                       color={covered ? colors.successBright : colors.textFaint}
                       size={13}
                     />
-                    <Text style={{
+                    <Text
+                      style={{
                         fontSize: font.size.small,
                         fontWeight: "700",
                         color: colors.text,
-                        flex: 1
-                      }}>{section.label}</Text>
+                        flex: 1,
+                      }}
+                    >
+                      {section.label}
+                    </Text>
                     {verdict && verdictKey && (
-                      <Text style={{
+                      <Text
+                        style={{
                           fontSize: font.size.label,
                           fontWeight: "700",
-                          color: verdict.color
-                        }}>{t(verdictKey)}</Text>
+                          color: verdict.color,
+                        }}
+                      >
+                        {t(verdictKey)}
+                      </Text>
                     )}
                   </View>
-                  <Text style={{
+                  <Text
+                    style={{
                       fontSize: font.size.label,
                       lineHeight: 16,
-                      color: colors.textFaint
-                    }}>{section.hint}</Text>
+                      color: colors.textFaint,
+                    }}
+                  >
+                    {section.hint}
+                  </Text>
                   <TextInput
                     value={value}
                     onChangeText={(value) => onChangeSection(section.id, value)}
@@ -151,43 +222,61 @@ export function TalkTrackSheet({
                   />
                   {/* The quoted span the credit was given for: the grade's evidence. */}
                   {!!graded?.evidence && (
-                    <Text style={{
+                    <Text
+                      style={{
                         borderLeftWidth: 2,
                         borderLeftColor: verdict?.color ?? colors.borderSoft,
                         paddingLeft: 8,
                         fontSize: font.size.label,
                         lineHeight: 16,
                         fontStyle: "italic",
-                        color: colors.textDim
-                      }}>
+                        color: colors.textDim,
+                      }}
+                    >
                       {`\u201C${graded.evidence}\u201D`}
                     </Text>
                   )}
                   {/* Grading by absence: what an interviewer would still ask here. */}
-                  {graded && <Text style={{
-                      fontSize: font.size.label,
-                      lineHeight: 16,
-                      color: colors.text
-                    }}>{graded.gap}</Text>}
+                  {graded && (
+                    <Text
+                      style={{
+                        fontSize: font.size.label,
+                        lineHeight: 16,
+                        color: colors.text,
+                      }}
+                    >
+                      {graded.gap}
+                    </Text>
+                  )}
                 </View>
               );
             })}
 
             <View style={{ gap: 6 }}>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.small,
                   fontWeight: "700",
-                  color: colors.text
-                }}>{t("talk.ratingLabel")}</Text>
-              <Text style={{
+                  color: colors.text,
+                }}
+              >
+                {t("talk.ratingLabel")}
+              </Text>
+              <Text
+                style={{
                   fontSize: font.size.label,
-                  color: colors.textFaint
-                }}>{t("talk.ratingHint")}</Text>
-              <View style={{
+                  color: colors.textFaint,
+                }}
+              >
+                {t("talk.ratingHint")}
+              </Text>
+              <View
+                style={{
                   flexDirection: "row",
                   gap: 8,
-                  marginTop: 4
-                }}>
+                  marginTop: 4,
+                }}
+              >
                 {Array.from({ length: SELF_RATING_MAX }, (_, i) => i + 1).map((value) => (
                   <MiniButton
                     key={value}
@@ -201,79 +290,113 @@ export function TalkTrackSheet({
           </ScrollView>
 
           {onGrade && (
-            <View style={{
+            <View
+              style={{
                 marginTop: 10,
                 paddingTop: 10,
                 borderTopWidth: 1,
                 borderTopColor: colors.borderSoft,
-                gap: 6
-              }}>
+                gap: 6,
+              }}
+            >
               {/* A 429 is already explained by the blocked line. */}
               {gradeError && gradeError.status !== 429 && (
-                <Text accessibilityRole="alert" style={{
+                <Text
+                  accessibilityRole="alert"
+                  style={{
                     fontSize: font.size.small,
-                    color: colors.dangerBright
-                  }}>
+                    color: colors.dangerBright,
+                  }}
+                >
                   {`${t("talk.gradeFailed")}: ${gradeError.message}`}
                 </Text>
               )}
               {gradeDetail?.divergence != null && gradeDetail.divergence > 0 && (
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.small,
-                    color: colors.warningBright
-                  }}>
+                    color: colors.warningBright,
+                  }}
+                >
                   {t("talk.gradeDivergence", { points: gradeDetail.divergence })}
                 </Text>
               )}
               {grade !== null && !gradeDetail && (
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.small,
-                    color: colors.textFaint
-                  }}>{t("talk.gradeDetailUnavailable")}</Text>
+                    color: colors.textFaint,
+                  }}
+                >
+                  {t("talk.gradeDetailUnavailable")}
+                </Text>
               )}
               {gradeDetail && (
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.small,
                     lineHeight: 17,
-                    color: colors.text
-                  }}>
-                  <Text style={{
+                    color: colors.text,
+                  }}
+                >
+                  <Text
+                    style={{
                       fontWeight: "700",
-                      color: colors.textDim
-                    }}>{`${t("talk.gradeFollowup")} `}</Text>
+                      color: colors.textDim,
+                    }}
+                  >{`${t("talk.gradeFollowup")} `}</Text>
                   {gradeDetail.suggestion.hardest_followup}
                 </Text>
               )}
-              <Text accessibilityLiveRegion="polite" style={{
+              <Text
+                accessibilityLiveRegion="polite"
+                style={{
                   fontSize: font.size.label,
                   lineHeight: 16,
-                  color: colors.textFaint
-                }}>
+                  color: colors.textFaint,
+                }}
+              >
                 {gradeBlocked ?? (grade === null ? t("talk.gradeHint") : t("talk.gradeScore"))}
               </Text>
             </View>
           )}
 
-          <View style={{
+          <View
+            style={{
               marginTop: 12,
               flexDirection: "row",
               alignItems: "center",
-              gap: 10
-            }}>
+              gap: 10,
+            }}
+          >
             {onGrade && (
               <>
-                <Button label={grading ? t("talk.grading") : t("talk.gradeAction")} onPress={onGrade} disabled={grading || gradeBlocked !== null} />
+                <Button
+                  label={grading ? t("talk.grading") : t("talk.gradeAction")}
+                  onPress={onGrade}
+                  disabled={grading || gradeBlocked !== null}
+                />
                 {grading && <ActivityIndicator color={colors.accent} />}
-                {grade !== null && <Text style={{
-                    fontSize: font.size.bodyLg,
-                    fontWeight: "700",
-                    color: gradeColor
-                  }}>{grade}%</Text>}
+                {grade !== null && (
+                  <Text
+                    style={{
+                      fontSize: font.size.bodyLg,
+                      fontWeight: "700",
+                      color: gradeColor,
+                    }}
+                  >
+                    {grade}%
+                  </Text>
+                )}
               </>
             )}
             <View style={{ marginLeft: "auto" }}>
               {/* Grading is the main action when it exists; Close steps back. */}
-              <Button label={t("common.close")} onPress={onClose} variant={onGrade ? "ghost" : "primary"} />
+              <Button
+                label={t("common.close")}
+                onPress={onClose}
+                variant={onGrade ? "ghost" : "primary"}
+              />
             </View>
           </View>
         </View>

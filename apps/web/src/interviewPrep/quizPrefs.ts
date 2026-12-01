@@ -1,5 +1,11 @@
 import { DIFFICULTY_KEYS } from "@grip/core/difficulty";
-import { AUTO_NEXT_MS, AUTO_NEXT_STORAGE_KEY, parseQuizSize, serializeQuizSize, QUIZ_SIZE_STORAGE_KEY } from "@grip/core/quizPrefs";
+import {
+  AUTO_NEXT_MS,
+  AUTO_NEXT_STORAGE_KEY,
+  parseQuizSize,
+  serializeQuizSize,
+  QUIZ_SIZE_STORAGE_KEY,
+} from "@grip/core/quizPrefs";
 
 /** Returns the stored quiz size, or null meaning "use all available". */
 export function getQuizSize() {

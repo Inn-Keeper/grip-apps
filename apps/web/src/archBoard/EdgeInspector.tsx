@@ -20,7 +20,9 @@ export function EdgeInspector({
   onClose: () => void;
 }) {
   const panel = useRef<HTMLElement>(null);
-  useEffect(() => { panel.current?.focus(); }, [edge.id]);
+  useEffect(() => {
+    panel.current?.focus();
+  }, [edge.id]);
   const chip = (active: boolean) => ({
     padding: "6px 12px",
     minHeight: 44,
@@ -51,40 +53,56 @@ export function EdgeInspector({
         gap: 18,
       }}
     >
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 3,
-          minWidth: 160
-        }}>
-        <span style={{
+          minWidth: 160,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.label,
             fontWeight: 700,
-            color: colors.textDim
-          }}>{t("edge.title")}</span>
-        <span style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("edge.title")}
+        </span>
+        <span
+          style={{
             fontSize: font.size.body,
             fontWeight: 700,
-            color: colors.textBright
-          }}>
+            color: colors.textBright,
+          }}
+        >
           {from ? nodeLabel(from) : "?"} → {to ? nodeLabel(to) : "?"}
         </span>
       </div>
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
-          gap: 5
-        }}>
-        <span style={{
+          gap: 5,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.label,
             fontWeight: 700,
-            color: colors.textDim
-          }}>{t("edge.mode")}</span>
-        <div style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("edge.mode")}
+        </span>
+        <div
+          style={{
             display: "flex",
-            gap: 6
-          }}>
+            gap: 6,
+          }}
+        >
           {EDGE_MODES.map((mode: string) => (
             <button
               key={mode}
@@ -98,23 +116,31 @@ export function EdgeInspector({
         </div>
       </div>
 
-      <div style={{
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
           gap: 5,
           flex: 1,
-          minWidth: 240
-        }}>
-        <span style={{
+          minWidth: 240,
+        }}
+      >
+        <span
+          style={{
             fontSize: font.size.label,
             fontWeight: 700,
-            color: colors.textDim
-          }}>{t("edge.protocol")}</span>
-        <div style={{
+            color: colors.textDim,
+          }}
+        >
+          {t("edge.protocol")}
+        </span>
+        <div
+          style={{
             display: "flex",
             gap: 6,
-            flexWrap: "wrap"
-          }}>
+            flexWrap: "wrap",
+          }}
+        >
           {[...EDGE_PROTOCOLS, "Redis (RESP)", "Unspecified"].map((protocol: string) => (
             <button
               key={protocol}
@@ -128,16 +154,22 @@ export function EdgeInspector({
         </div>
       </div>
 
-      <p style={{
+      <p
+        style={{
           margin: 0,
           color: colors.textFaint,
           fontSize: font.size.small,
-          lineHeight: 1.5
-        }}>{t("edge.protocolHint")}</p>
-      <div style={{
+          lineHeight: 1.5,
+        }}
+      >
+        {t("edge.protocolHint")}
+      </p>
+      <div
+        style={{
           display: "flex",
-          gap: 8
-        }}>
+          gap: 8,
+        }}
+      >
         <button
           onClick={onRemove}
           style={{

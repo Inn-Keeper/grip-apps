@@ -2,7 +2,10 @@ import { pickNextUp } from "../nextUp.js";
 
 describe("pickNextUp", () => {
   it("suggests a warm-up to someone who has never answered", () => {
-    expect(pickNextUp({ reviewDueCount: 0, hasPlan: false, attempts: 0 })).toEqual({ primary: "warmup", alternatives: [] });
+    expect(pickNextUp({ reviewDueCount: 0, hasPlan: false, attempts: 0 })).toEqual({
+      primary: "warmup",
+      alternatives: [],
+    });
   });
 
   it("suggests the weakest drill once there is history", () => {
@@ -38,6 +41,8 @@ describe("pickNextUp", () => {
   });
 
   it("drops setup once a playbook exists", () => {
-    expect(pickNextUp({ reviewDueCount: 0, hasPlan: false, attempts: 0, needsSetup: false }).alternatives).not.toContain("setup");
+    expect(
+      pickNextUp({ reviewDueCount: 0, hasPlan: false, attempts: 0, needsSetup: false }).alternatives,
+    ).not.toContain("setup");
   });
 });

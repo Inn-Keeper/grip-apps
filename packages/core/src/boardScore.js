@@ -3,11 +3,9 @@
 // practice signals, but neither is a quality assessment.
 
 /** Board percentages are always 0–100; anything else is a caller bug. */
-const clampPercent = (value) =>
-  Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0;
+const clampPercent = (value) => (Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0);
 
-const validGrade = (value) =>
-  Number.isFinite(value) && value >= 0 && value <= 100 ? Math.round(value) : null;
+const validGrade = (value) => (Number.isFinite(value) && value >= 0 && value <= 100 ? Math.round(value) : null);
 
 /**
  * @param {object} args

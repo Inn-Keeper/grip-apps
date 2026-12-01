@@ -22,15 +22,36 @@ const activeDrill: Drill = {
 
 describe("DrillSession", () => {
   it("shows the speed clock only on the timed tier", async () => {
-    const timed = await render(<DrillSession drill={{ ...activeDrill, difficulty: "ultra" }} onAnswer={jest.fn()} onNext={jest.fn()} onExit={jest.fn()} />);
+    const timed = await render(
+      <DrillSession
+        drill={{ ...activeDrill, difficulty: "ultra" }}
+        onAnswer={jest.fn()}
+        onNext={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
     expect(timed.getByText("0:20")).toBeTruthy();
-    const untimed = await render(<DrillSession drill={activeDrill} onAnswer={jest.fn()} onNext={jest.fn()} onExit={jest.fn()} />);
+    const untimed = await render(
+      <DrillSession
+        drill={activeDrill}
+        onAnswer={jest.fn()}
+        onNext={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
     expect(untimed.queryByText(/^0:\d\d$/)).toBeNull();
   });
 
   it("lets the user answer the current question", async () => {
     const onAnswer = jest.fn();
-    const view = await render(<DrillSession drill={activeDrill} onAnswer={onAnswer} onNext={jest.fn()} onExit={jest.fn()} />);
+    const view = await render(
+      <DrillSession
+        drill={activeDrill}
+        onAnswer={onAnswer}
+        onNext={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
 
     fireEvent.press(view.getByText(/A snapshot/));
     expect(onAnswer).toHaveBeenCalledWith(0);
@@ -44,7 +65,7 @@ describe("DrillSession", () => {
         onAnswer={jest.fn()}
         onNext={jest.fn()}
         onExit={onExit}
-      />
+      />,
     );
 
     expect(view.getByText("1 / 1")).toBeTruthy();

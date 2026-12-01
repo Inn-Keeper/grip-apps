@@ -585,9 +585,9 @@ export const categories = [
             question: "How do you apply a style only on medium screens and above?",
             options: [
               "Prefix the class with md:, e.g. md:text-lg",
-              "Wrap the element in a <Screen size=\"md\"> helper",
+              'Wrap the element in a <Screen size="md"> helper',
               "Use the responsive() function in tailwind.config.js",
-              "Add a data-screen=\"md\" attribute to the element",
+              'Add a data-screen="md" attribute to the element',
             ],
             correct: 0,
           },

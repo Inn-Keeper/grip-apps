@@ -18,6 +18,9 @@ export function sprintStats(sprints) {
     // Only a finished diagram counts as a time; a run that hit zero has none.
     bestSeconds: finished.length ? Math.min(...finished.map((sprint) => sprint.seconds)) : null,
     finishedPct: sprints.length ? Math.round((finished.length / sprints.length) * 100) : null,
-    topMissed: [...misses].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count).slice(0, TOP_MISSED),
+    topMissed: [...misses]
+      .map(([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, TOP_MISSED),
   };
 }

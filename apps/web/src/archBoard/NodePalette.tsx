@@ -16,14 +16,21 @@ export function NodePalette({ onAddNode }: { onAddNode: (type: string) => void }
   } as CSSProperties;
 
   return (
-    <div role="toolbar" aria-label={t("board.components")} style={{
+    <div
+      role="toolbar"
+      aria-label={t("board.components")}
+      style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fill, minmax(124px, 1fr))",
         gap: 4,
-        ...tipVars
-      }}>
+        ...tipVars,
+      }}
+    >
       {NODE_TYPES.map((item) => (
-        <div key={item.type} className={styles.chip}>
+        <div
+          key={item.type}
+          className={styles.chip}
+        >
           <button
             type="button"
             onClick={() => onAddNode(item.type)}
@@ -45,16 +52,28 @@ export function NodePalette({ onAddNode }: { onAddNode: (type: string) => void }
               minWidth: 0,
             }}
           >
-            <BrandIcon name={nodeIconName(item.type)} color={TYPE_COLORS[item.type] ?? colors.textDim} size={14} />
-            <span style={{
+            <BrandIcon
+              name={nodeIconName(item.type)}
+              color={TYPE_COLORS[item.type] ?? colors.textDim}
+              size={14}
+            />
+            <span
+              style={{
                 flex: 1,
                 minWidth: 0,
                 overflow: "hidden",
                 textOverflow: "ellipsis",
-                whiteSpace: "nowrap"
-              }}>{item.label}</span>
+                whiteSpace: "nowrap",
+              }}
+            >
+              {item.label}
+            </span>
           </button>
-          <span id={`node-tip-${item.type}`} role="tooltip" className={styles.tip}>
+          <span
+            id={`node-tip-${item.type}`}
+            role="tooltip"
+            className={styles.tip}
+          >
             {t(`node.desc.${item.type}` as Parameters<typeof t>[0])}
           </span>
         </div>

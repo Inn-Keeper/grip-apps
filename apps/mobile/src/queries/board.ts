@@ -32,8 +32,12 @@ export function useGradingStatusQuery(enabled: boolean) {
 export function useGradeTalkTrackMutation(onGraded: (result: TalkGradeResult) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { boardId: string; facts: object; sections: Record<string, string>; selfRating: number | null }) =>
-      (await talkGrade!.gradeTalkTrack(input)) as TalkGradeResult,
+    mutationFn: async (input: {
+      boardId: string;
+      facts: object;
+      sections: Record<string, string>;
+      selfRating: number | null;
+    }) => (await talkGrade!.gradeTalkTrack(input)) as TalkGradeResult,
     onSuccess: onGraded,
     onError: (error: Error & { status?: number }) => {
       // A refusal is how the service learns the limit; pick it up at once.
@@ -48,7 +52,10 @@ export function useSavedBoardsQuery() {
 
 // Built-in plus the user's own scenarios (created on web), grouped for the picker.
 export function useScenarioCatalog() {
-  const { data: customScenarios, isFetching } = useQuery({ queryKey: boardQueryKeys.customScenarios, queryFn: api.listCustomScenarios });
+  const { data: customScenarios, isFetching } = useQuery({
+    queryKey: boardQueryKeys.customScenarios,
+    queryFn: api.listCustomScenarios,
+  });
   const catalog = useMemo(() => {
     const { allScenarios, groups } = buildScenarioCatalog(customScenarios ?? []);
     return { allScenarios: allScenarios as Scenario[], groups };
@@ -58,7 +65,7 @@ export function useScenarioCatalog() {
 
 export function useSaveBoardMutation(
   onSaved: (board: { id?: string; title: string }) => void,
-  onError: (error: Error) => void
+  onError: (error: Error) => void,
 ) {
   const queryClient = useQueryClient();
   return useMutation({

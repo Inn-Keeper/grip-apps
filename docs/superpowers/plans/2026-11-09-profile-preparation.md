@@ -82,6 +82,7 @@
 **Files:** Create `supabase/migrations/0030_profile_preparation.sql` (recheck latest number before creating), `packages/core/src/api/preparation.ts`, `packages/core/src/__tests__/preparation.test.js`, and `scripts/check-profile-preparation.sql`; modify `packages/core/src/api.ts`, `api/profile.ts`, API factory wiring, `database.types.ts`, and reset-goals behavior.
 
 **Interfaces:**
+
 - `PreparationGoal = 'technical' | 'stories' | 'design' | 'explore'`.
 - `PreparationSnapshot = { version: 1; role: string; goal: PreparationGoal; brief: string; techs: string[]; favoriteTechs: string[]; locale: string }`.
 - `PreparationRecord = { goal: PreparationGoal; brief: string; githubTechs: string[]; githubSyncedAt: string | null; activePlaybook: null | { generationId: string; snapshot: PreparationSnapshot; label: string; scenarioId: string; boardId: string | null; storyIds: string[]; createdAt: string } }`.

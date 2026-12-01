@@ -44,18 +44,24 @@ export function SavedBoards({
   };
 
   return (
-    <div style={{
+    <div
+      style={{
         display: "flex",
         gap: 10,
         overflowX: "auto",
-        paddingBottom: 12
-      }}>
+        paddingBottom: 12,
+      }}
+    >
       {boards.length === 0 ? (
-        <p style={{
+        <p
+          style={{
             margin: 0,
             fontSize: font.size.small,
-            color: colors.textFaint
-          }}>{t("board.savedEmpty")}</p>
+            color: colors.textFaint,
+          }}
+        >
+          {t("board.savedEmpty")}
+        </p>
       ) : (
         boards.map((board) => {
           const boardScenario = allScenarios.find((item) => item.id === board.scenarioId);
@@ -88,20 +94,25 @@ export function SavedBoards({
               >
                 {board.title}
               </span>
-              <span style={{
+              <span
+                style={{
                   fontSize: font.size.label,
-                  color: colors.textFaint
-                }}>
-                {boardScenario?.name ?? board.scenarioId} {t("board.saved.updated", { date: new Date(board.updatedAt).toLocaleDateString() })}
+                  color: colors.textFaint,
+                }}
+              >
+                {boardScenario?.name ?? board.scenarioId}{" "}
+                {t("board.saved.updated", { date: new Date(board.updatedAt).toLocaleDateString() })}
               </span>
               {boardStory && (
-                <span style={{
+                <span
+                  style={{
                     fontSize: font.size.label,
                     color: colors.accentBright,
                     whiteSpace: "nowrap",
                     overflow: "hidden",
-                    textOverflow: "ellipsis"
-                  }}>
+                    textOverflow: "ellipsis",
+                  }}
+                >
                   {t("board.saved.story", { title: boardStory.title })}
                 </span>
               )}
@@ -110,13 +121,17 @@ export function SavedBoards({
                   {t("board.saved.copyFailed")} <span style={{ userSelect: "all" }}>{shareUrl(board.shareToken)}</span>
                 </ErrorText>
               )}
-              {shareMutation.error && shareMutation.variables?.id === board.id && <ErrorText size="label">{shareMutation.error.message}</ErrorText>}
-              <div style={{
+              {shareMutation.error && shareMutation.variables?.id === board.id && (
+                <ErrorText size="label">{shareMutation.error.message}</ErrorText>
+              )}
+              <div
+                style={{
                   display: "flex",
                   justifyContent: "flex-end",
                   gap: 8,
-                  flexWrap: "wrap"
-                }}>
+                  flexWrap: "wrap",
+                }}
+              >
                 {board.shareToken ? (
                   <>
                     <button
@@ -151,11 +166,15 @@ export function SavedBoards({
                     </button>
                   </>
                 ) : isDemo ? (
-                  <span style={{
+                  <span
+                    style={{
                       padding: "3px 4px",
                       color: colors.textFaint,
-                      fontSize: font.size.label
-                    }}>{t("demo.signInToShare")}</span>
+                      fontSize: font.size.label,
+                    }}
+                  >
+                    {t("demo.signInToShare")}
+                  </span>
                 ) : (
                   <button
                     onClick={() => board.id && shareMutation.mutate({ id: board.id, enable: true })}
@@ -190,7 +209,9 @@ export function SavedBoards({
                   {t("common.load")}
                 </button>
                 <button
-                  onClick={() => board.id && window.confirm(t("board.deleteMessage", { title: board.title })) && onDelete(board.id)}
+                  onClick={() =>
+                    board.id && window.confirm(t("board.deleteMessage", { title: board.title })) && onDelete(board.id)
+                  }
                   style={{
                     padding: "3px 10px",
                     background: "transparent",

@@ -26,26 +26,40 @@ export function DifficultyPicker({ level, onLevel }: Props) {
         gap: 8,
       }}
     >
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center"
-        }}>
-        <Text style={{
+          alignItems: "center",
+        }}
+      >
+        <Text
+          style={{
             fontSize: font.size.label,
             fontWeight: "700",
             color: colors.textDim,
-            letterSpacing: 0.6
-          }}>DIFFICULTY</Text>
-        {tier && <Text style={{
-            fontSize: font.size.captionLg,
-            color: colors.textFaint
-          }}>{t(tier.blurbKey as Parameters<typeof t>[0])}</Text>}
+            letterSpacing: 0.6,
+          }}
+        >
+          DIFFICULTY
+        </Text>
+        {tier && (
+          <Text
+            style={{
+              fontSize: font.size.captionLg,
+              color: colors.textFaint,
+            }}
+          >
+            {t(tier.blurbKey as Parameters<typeof t>[0])}
+          </Text>
+        )}
       </View>
-      <View style={{
+      <View
+        style={{
           flexDirection: "row",
-          gap: 6
-        }}>
+          gap: 6,
+        }}
+      >
         {DIFFICULTIES.map((d) => {
           const active = d.key === level;
           return (
@@ -63,21 +77,31 @@ export function DifficultyPicker({ level, onLevel }: Props) {
                 borderColor: active ? dataColor(d.color) : colors.border,
               }}
             >
-              <DifficultyIcon tier={d} size={19} />
-              <Text style={{
+              <DifficultyIcon
+                tier={d}
+                size={19}
+              />
+              <Text
+                style={{
                   fontSize: font.size.tier,
                   fontWeight: "700",
                   color: active ? dataColor(d.color) : colors.textDim,
-                  marginTop: 2
-                }} numberOfLines={1}>
+                  marginTop: 2,
+                }}
+                numberOfLines={1}
+              >
                 {d.label}
               </Text>
-              <Text style={{
+              <Text
+                style={{
                   fontSize: font.size.tierSub,
                   fontWeight: "700",
                   color: active ? dataColor(d.color) : colors.textFaint,
-                  marginTop: 1
-                }}>+{d.xp}</Text>
+                  marginTop: 1,
+                }}
+              >
+                +{d.xp}
+              </Text>
             </TouchableOpacity>
           );
         })}

@@ -19,7 +19,15 @@ const row = {
   brief: "payments",
   github_techs: ["go"],
   github_synced_at: "2026-11-09T10:00:00Z",
-  active_playbook: { generationId: "g1", snapshot: { version: 1 }, label: "L", scenarioId: "s1", boardId: null, storyIds: ["a"], createdAt: "x" },
+  active_playbook: {
+    generationId: "g1",
+    snapshot: { version: 1 },
+    label: "L",
+    scenarioId: "s1",
+    boardId: null,
+    storyIds: ["a"],
+    createdAt: "x",
+  },
 };
 
 describe("preparation api", () => {
@@ -47,7 +55,14 @@ describe("preparation api", () => {
     expect(rpcs).toEqual([
       {
         fn: "save_preparation",
-        args: { p_target_role: "SRE", p_goal_techs: ["go"], p_favorite_techs: ["k8s"], p_cv_techs: [], p_goal: "technical", p_brief: "" },
+        args: {
+          p_target_role: "SRE",
+          p_goal_techs: ["go"],
+          p_favorite_techs: ["k8s"],
+          p_cv_techs: [],
+          p_goal: "technical",
+          p_brief: "",
+        },
       },
     ]);
   });
@@ -55,7 +70,11 @@ describe("preparation api", () => {
   it("surfaces a failed save", async () => {
     const { api } = fake({ rpcError: { message: "boom" } });
     await expect(
-      api.savePreparation({ profilePatch: { targetRole: "", goalTechs: [], favoriteTechs: [], cvTechs: [] }, goal: "explore", brief: "" }),
+      api.savePreparation({
+        profilePatch: { targetRole: "", goalTechs: [], favoriteTechs: [], cvTechs: [] },
+        goal: "explore",
+        brief: "",
+      }),
     ).rejects.toThrow("boom");
   });
 

@@ -16,7 +16,15 @@ export function confirmDiscard(dirty: boolean, onDiscard: () => void) {
 
 // Cancel and Save for a form: Save is blocked while pending, the failure sits beside it,
 // and Cancel or Android Back asks before dropping a changed draft.
-export function FormActions({ saveLabel = t("common.save"), canSave, saving, error, dirty, onSave, onCancel }: {
+export function FormActions({
+  saveLabel = t("common.save"),
+  canSave,
+  saving,
+  error,
+  dirty,
+  onSave,
+  onCancel,
+}: {
   saveLabel?: string;
   canSave: boolean;
   saving: boolean;
@@ -26,34 +34,61 @@ export function FormActions({ saveLabel = t("common.save"), canSave, saving, err
   onCancel: () => void;
 }) {
   const { colors } = useTheme();
-  const cancel = () => { if (!saving) confirmDiscard(dirty, onCancel); };
+  const cancel = () => {
+    if (!saving) confirmDiscard(dirty, onCancel);
+  };
 
   // Only while this screen is focused: tabs stay mounted, so a hidden form must not take Back.
   const cancelRef = useRef(cancel);
   cancelRef.current = cancel;
-  useFocusEffect(useCallback(() => {
-    const sub = BackHandler.addEventListener("hardwareBackPress", () => { cancelRef.current(); return true; });
-    return () => sub.remove();
-  }, []));
+  useFocusEffect(
+    useCallback(() => {
+      const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+        cancelRef.current();
+        return true;
+      });
+      return () => sub.remove();
+    }, []),
+  );
 
   return (
-    <View style={{
+    <View
+      style={{
         gap: 8,
-        marginTop: 8
-      }}>
-      {error && <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{
-          color: colors.dangerBright,
-          fontSize: font.size.body
-        }}>{error}</Text>}
-      <View style={{
+        marginTop: 8,
+      }}
+    >
+      {error && (
+        <Text
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+          style={{
+            color: colors.dangerBright,
+            fontSize: font.size.body,
+          }}
+        >
+          {error}
+        </Text>
+      )}
+      <View
+        style={{
           flexDirection: "row",
           gap: 8,
-          justifyContent: "flex-end"
-        }}>
-        <Button label={t("common.cancel")} variant="ghost" onPress={cancel} disabled={saving} />
+          justifyContent: "flex-end",
+        }}
+      >
+        <Button
+          label={t("common.cancel")}
+          variant="ghost"
+          onPress={cancel}
+          disabled={saving}
+        />
         <Button
           label={saving ? `${t("common.saving")}…` : saveLabel}
-          onPress={() => { Keyboard.dismiss(); onSave(); }}
+          onPress={() => {
+            Keyboard.dismiss();
+            onSave();
+          }}
           disabled={!canSave || saving}
         />
       </View>

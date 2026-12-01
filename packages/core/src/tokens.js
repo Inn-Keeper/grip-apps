@@ -220,11 +220,21 @@ export const shadow = darkShadow;
 export function shade(hex, amount) {
   if (!amount) return hex;
   const channel = (offset) => Math.round(parseInt(hex.slice(offset, offset + 2), 16) * (1 - amount));
-  return `#${[1, 3, 5].map((offset) => channel(offset).toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+  return `#${[1, 3, 5]
+    .map((offset) => channel(offset).toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase()}`;
 }
 
 export function alpha(color, opacity) {
-  if (color.startsWith("#")) return color + Math.round(opacity * 255).toString(16).padStart(2, "0").toUpperCase();
+  if (color.startsWith("#"))
+    return (
+      color +
+      Math.round(opacity * 255)
+        .toString(16)
+        .padStart(2, "0")
+        .toUpperCase()
+    );
   return `color-mix(in srgb, ${color} ${Math.round(opacity * 100)}%, transparent)`;
 }
 

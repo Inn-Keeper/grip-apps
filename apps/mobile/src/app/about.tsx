@@ -68,11 +68,14 @@ export default function AboutScreen() {
   const locale = useLocale();
 
   return (
-    <View key={locale} style={{
+    <View
+      key={locale}
+      style={{
         flex: 1,
         backgroundColor: colors.bg,
-        paddingTop: insets.top
-      }}>
+        paddingTop: insets.top,
+      }}
+    >
       <View
         style={{
           flexDirection: "row",
@@ -84,23 +87,32 @@ export default function AboutScreen() {
           borderBottomColor: colors.border,
         }}
       >
-        <TouchableOpacity onPress={() => router.back()} style={{
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={{
             padding: 4,
-            marginLeft: -4
-          }}>
-          <Text style={{
+            marginLeft: -4,
+          }}
+        >
+          <Text
+            style={{
               color: colors.accentBright,
               fontSize: font.size.headingLg,
               lineHeight: 24,
-              fontWeight: "300"
-            }}>‹</Text>
+              fontWeight: "300",
+            }}
+          >
+            ‹
+          </Text>
         </TouchableOpacity>
-        <Text style={{
+        <Text
+          style={{
             color: colors.textBright,
             fontSize: font.size.title,
             fontWeight: "700",
-            flex: 1
-          }}>
+            flex: 1,
+          }}
+        >
           {t("about.title")}
         </Text>
       </View>
@@ -109,11 +121,13 @@ export default function AboutScreen() {
         contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: insets.bottom + 48 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={{
+        <Text
+          style={{
             color: colors.textFaint,
             fontSize: font.size.body,
-            lineHeight: 20
-          }}>
+            lineHeight: 20,
+          }}
+        >
           {t("about.intro")}
         </Text>
 
@@ -130,11 +144,13 @@ export default function AboutScreen() {
               gap: space.sm,
             }}
           >
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 alignItems: "center",
-                gap: space.sm
-              }}>
+                gap: space.sm,
+              }}
+            >
               <View
                 style={{
                   width: 36,
@@ -147,31 +163,48 @@ export default function AboutScreen() {
                   justifyContent: "center",
                 }}
               >
-                <BrandIcon name={f.icon} color={colors[f.color]} size={18} />
+                <BrandIcon
+                  name={f.icon}
+                  color={colors[f.color]}
+                  size={18}
+                />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{
+                <Text
+                  style={{
                     color: colors.textBright,
                     fontSize: font.size.body,
-                    fontWeight: "700"
-                  }}>{t(f.titleKey)}</Text>
-                <Text style={{
+                    fontWeight: "700",
+                  }}
+                >
+                  {t(f.titleKey)}
+                </Text>
+                <Text
+                  style={{
                     color: colors.textFaint,
                     fontSize: font.size.small,
-                    marginTop: 1
-                  }}>{t(f.taglineKey)}</Text>
+                    marginTop: 1,
+                  }}
+                >
+                  {t(f.taglineKey)}
+                </Text>
               </View>
             </View>
-            <View style={{
+            <View
+              style={{
                 gap: 4,
-                paddingLeft: 4
-              }}>
+                paddingLeft: 4,
+              }}
+            >
               {f.bulletKeys.map((b) => (
-                <Text key={b} style={{
+                <Text
+                  key={b}
+                  style={{
                     color: colors.textDim,
                     fontSize: font.size.small,
-                    lineHeight: 18
-                  }}>
+                    lineHeight: 18,
+                  }}
+                >
                   · {t(b)}
                 </Text>
               ))}
@@ -190,27 +223,37 @@ export default function AboutScreen() {
             gap: space.md,
           }}
         >
-          <Text style={{
+          <Text
+            style={{
               color: colors.textBright,
               fontSize: font.size.body,
-              fontWeight: "700"
-            }}>{t("about.howItWorks")}</Text>
+              fontWeight: "700",
+            }}
+          >
+            {t("about.howItWorks")}
+          </Text>
           <View style={{ gap: space.sm }}>
             {HOW_IT_WORKS.map((item) => (
               <View key={item.labelKey}>
-                <Text style={{
+                <Text
+                  style={{
                     color: colors.accent,
                     fontSize: font.size.small,
                     fontWeight: "700",
-                    marginBottom: 2
-                  }}>
+                    marginBottom: 2,
+                  }}
+                >
                   {t(item.labelKey)}
                 </Text>
-                <Text style={{
+                <Text
+                  style={{
                     color: colors.textDim,
                     fontSize: font.size.small,
-                    lineHeight: 18
-                  }}>{t(item.detailKey)}</Text>
+                    lineHeight: 18,
+                  }}
+                >
+                  {t(item.detailKey)}
+                </Text>
               </View>
             ))}
           </View>

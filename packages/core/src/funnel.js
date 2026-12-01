@@ -72,8 +72,7 @@ function reachFromContacts(contacts, now) {
   };
   const recentApplied = active.filter(
     (contact) =>
-      (STATUS_INDEX[contact.status] ?? 0) >= STATUS_INDEX.Applied &&
-      isRecent(parseDDMMYYYY(contact.date), now)
+      (STATUS_INDEX[contact.status] ?? 0) >= STATUS_INDEX.Applied && isRecent(parseDDMMYYYY(contact.date), now),
   ).length;
   return { reached, recentApplied };
 }

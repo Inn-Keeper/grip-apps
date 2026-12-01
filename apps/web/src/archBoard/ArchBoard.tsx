@@ -1,6 +1,18 @@
 import { BoardSaveConflictError } from "@grip/core/api";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { SHAPE_SIZE, designOnly, findPlacement, nodeSize, isFreeScenario, meta, nodeLabel, SCENARIOS, evaluate, styleOf, type FreeStyle } from "@grip/core/arch";
+import {
+  SHAPE_SIZE,
+  designOnly,
+  findPlacement,
+  nodeSize,
+  isFreeScenario,
+  meta,
+  nodeLabel,
+  SCENARIOS,
+  evaluate,
+  styleOf,
+  type FreeStyle,
+} from "@grip/core/arch";
 import * as boardEdits from "@grip/core/boardEdits";
 import { getLocale, t } from "@grip/core/i18n";
 import { buildPushback } from "@grip/core/pushback";
@@ -80,7 +92,6 @@ import type { AugmentedScenario, BoardEdge, BoardNode, BoardSummary, Port, Saved
 import { ROUND_MINUTES, formatClock } from "@grip/core/designTimer";
 import { ErrorText } from "../components/ErrorText";
 
-
 export default function ArchBoard() {
   // A story hands over its scenario (new board) or one of its saved boards; cleared once the board mounts.
   const [handoff] = useState(readBoardHandoff);
@@ -103,7 +114,12 @@ export default function ArchBoard() {
   const [sprintResult, setSprintResult] = useState<SprintResult | null>(null);
   const previousEvaluation = useRef<ReturnType<typeof evaluate> | null>(null);
   const [evaluationChange, setEvaluationChange] = useState<ReturnType<typeof evaluationDelta>>(null);
-  const [feedbackTarget, setFeedbackTarget] = useState<{ label: string; nodeIds: string[]; edgeIds: string[]; missing: boolean } | null>(null);
+  const [feedbackTarget, setFeedbackTarget] = useState<{
+    label: string;
+    nodeIds: string[];
+    edgeIds: string[];
+    missing: boolean;
+  } | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
   const [evaluationOpen, setEvaluationOpen] = useState(false);
@@ -140,7 +156,7 @@ export default function ArchBoard() {
     () => ({
       scenarioId: handoff?.scenarioId ?? (SCENARIOS[0] as AugmentedScenario).id,
       // The story this board is designed for; part of the saved snapshot like the rest.
-      storyId: handoff?.boardId ? null : handoff?.storyId ?? null,
+      storyId: handoff?.boardId ? null : (handoff?.storyId ?? null),
       nodes: [],
       edges: [],
       talkSections: emptyTalkTrack(),
@@ -149,21 +165,44 @@ export default function ArchBoard() {
       brief: "",
       talkAssessment: null,
     }),
-    (prev, next) => { if (topologyChanged(prev, next)) { setResult(null); setFeedbackTarget(null); } cancelConnection(); },
+    (prev, next) => {
+      if (topologyChanged(prev, next)) {
+        setResult(null);
+        setFeedbackTarget(null);
+      }
+      cancelConnection();
+    },
   );
   const { doc, commit, isDirty } = board;
   const { scenarioId, storyId, nodes, edges, talkSections, talkRating, talkGrade, brief } = doc;
   // A free board has no checklist: no steps, no Evaluate, no design score.
   const free = isFreeScenario(scenarioId);
 
-  const boardPoint = (e: { clientX: number; clientY: number }) => (canvasRef.current ? toBoard(e.clientX, e.clientY) : null);
+  const boardPoint = (e: { clientX: number; clientY: number }) =>
+    canvasRef.current ? toBoard(e.clientX, e.clientY) : null;
   const nodesRef = useRef<BoardNode[]>([]);
   nodesRef.current = nodes;
   // The 0 key runs the same Fit as the button, set once fitDiagram exists below.
   const fitKeyRef = useRef<(() => void) | null>(null);
-  const selectRectRef = useRef<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>(null);
+  const selectRectRef = useRef<((rect: { left: number; top: number; right: number; bottom: number }) => void) | null>(
+    null,
+  );
   const grabRef = useRef<((event: PointerEvent) => boolean) | null>(null);
-  const { view, setView, toBoard, zoomStep, resetZoom, fit, fitScale, size: canvasSize, sizeOf, consumePan, autoPan, stopAutoPan, selectBox } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef, grabRef);
+  const {
+    view,
+    setView,
+    toBoard,
+    zoomStep,
+    resetZoom,
+    fit,
+    fitScale,
+    size: canvasSize,
+    sizeOf,
+    consumePan,
+    autoPan,
+    stopAutoPan,
+    selectBox,
+  } = useBoardViewport(canvasRef, nodesRef, fitKeyRef, selectRectRef, grabRef);
   const pointer = useCanvasPointer({
     nodes,
     setNodes: board.setNodes,
@@ -186,18 +225,30 @@ export default function ArchBoard() {
   }, [isFullscreen, fit]);
 
   const { allScenarios, scenarioOptions, error: scenariosError, isFetching: scenariosFetching } = useScenarioCatalog();
-  const scenario: AugmentedScenario = allScenarios.find((s) => s.id === scenarioId) ?? (SCENARIOS[0] as AugmentedScenario);
+  const scenario: AugmentedScenario =
+    allScenarios.find((s) => s.id === scenarioId) ?? (SCENARIOS[0] as AugmentedScenario);
   const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
   // Free boxes and text are notes, so they don't move the journey forward.
   const design = designOnly(nodes, edges);
   const talkDetail = assessmentFor(doc, activeBoardId);
-  const activeWorkflowStep = workflowStep(design.nodes.length, design.edges.length, result !== null, talkDetail !== null);
+  const activeWorkflowStep = workflowStep(
+    design.nodes.length,
+    design.edges.length,
+    result !== null,
+    talkDetail !== null,
+  );
 
   const toggleTool = (name: Tool) => setTool((current) => (current === name ? null : name));
   // Undo and redo can restore elements far off-screen (after a long drag): scroll them back into view.
   const revealRef = useRef<BoardNode[] | null>(null);
-  const undo = () => { revealRef.current = nodes; board.undo(); };
-  const redo = () => { revealRef.current = nodes; board.redo(); };
+  const undo = () => {
+    revealRef.current = nodes;
+    board.undo();
+  };
+  const redo = () => {
+    revealRef.current = nodes;
+    board.redo();
+  };
   useEffect(() => {
     const before = revealRef.current;
     revealRef.current = null;
@@ -214,23 +265,40 @@ export default function ArchBoard() {
     const top = Math.min(...boxes.map((b) => b.top));
     const right = Math.max(...boxes.map((b) => b.right));
     const bottom = Math.max(...boxes.map((b) => b.bottom));
-    const onScreen = right * view.scale + view.x > 0 && left * view.scale + view.x < el.clientWidth
-      && bottom * view.scale + view.y > 0 && top * view.scale + view.y < el.clientHeight;
+    const onScreen =
+      right * view.scale + view.x > 0 &&
+      left * view.scale + view.x < el.clientWidth &&
+      bottom * view.scale + view.y > 0 &&
+      top * view.scale + view.y < el.clientHeight;
     if (onScreen) return;
-    setView({ ...view, x: el.clientWidth / 2 - ((left + right) / 2) * view.scale, y: el.clientHeight / 2 - ((top + bottom) / 2) * view.scale });
+    setView({
+      ...view,
+      x: el.clientWidth / 2 - ((left + right) / 2) * view.scale,
+      y: el.clientHeight / 2 - ((top + bottom) / 2) * view.scale,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the history step that set revealRef
   }, [nodes]);
   useBoardShortcuts(
     { undo, redo },
     isDirty,
-    () => { cancelConnection(); setTool(null); setStyleTargetId(null); setGroup([]); },
+    () => {
+      cancelConnection();
+      setTool(null);
+      setStyleTargetId(null);
+      setGroup([]);
+    },
     (key) => {
       if (SHAPE_KEYS[key]) addShape(SHAPE_KEYS[key]);
       else if (TOOL_KEYS[key]) toggleTool(TOOL_KEYS[key]);
     },
   );
 
-  const { data: savedBoards = [], error: boardsError, isLoading: boardsLoading, refetch: retryBoards } = useSavedBoardsQuery();
+  const {
+    data: savedBoards = [],
+    error: boardsError,
+    isLoading: boardsLoading,
+    refetch: retryBoards,
+  } = useSavedBoardsQuery();
   const fetchBoard = useLoadBoard();
   const saveBoardMutation = useSaveBoardMutation();
   const deleteBoardMutation = useDeleteBoardMutation((id) => {
@@ -257,13 +325,15 @@ export default function ArchBoard() {
   const liveDoc = useRef(doc);
   liveDoc.current = doc;
   const gradeMutation = useGradeTalkTrackMutation((graded) => {
-    if (gradeStillApplies(submittedGradeRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current)) board.setAssessment(graded);
+    if (gradeStillApplies(submittedGradeRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current))
+      board.setAssessment(graded);
   });
   const { data: sprints = [] } = useSprintsQuery();
   const addSprintMutation = useAddSprintMutation();
   const submittedFollowupsRef = useRef<{ boardId: string; inputs: string } | null>(null);
   const followupMutation = useGradeFollowupsMutation((round) => {
-    if (gradeStillApplies(submittedFollowupsRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current)) board.setFollowups(round);
+    if (gradeStillApplies(submittedFollowupsRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current))
+      board.setFollowups(round);
   });
 
   const mayDiscard = () => !isDirty || window.confirm(t("board.discardConfirm"));
@@ -315,13 +385,21 @@ export default function ArchBoard() {
   };
   const requestBoard = async (summary: BoardSummary) => {
     if (!mayDiscard()) return;
-    try { loadBoard(await fetchBoard(summary.id), true); } catch (error) { window.alert((error as Error).message); }
+    try {
+      loadBoard(await fetchBoard(summary.id), true);
+    } catch (error) {
+      window.alert((error as Error).message);
+    }
   };
   // A saved board handed over from a story loads once the custom scenarios are in, since
   // loadBoard refuses a scenario it can't find. Refs keep the effect to that one trigger.
   const pendingBoardRef = useRef(handoff?.boardId ?? null);
   const loadHandedBoardRef = useRef<(id: string) => void>(() => {});
-  loadHandedBoardRef.current = (id) => fetchBoard(id).then((saved) => loadBoard(saved, true), (error) => window.alert((error as Error).message));
+  loadHandedBoardRef.current = (id) =>
+    fetchBoard(id).then(
+      (saved) => loadBoard(saved, true),
+      (error) => window.alert((error as Error).message),
+    );
   useEffect(() => {
     const id = pendingBoardRef.current;
     if (!id || scenariosFetching) return;
@@ -333,23 +411,38 @@ export default function ArchBoard() {
   const switchScenario = (id: string) => {
     if (!mayDiscard()) return;
     setView({ scale: 1, x: 0, y: 0 });
-    startDocument(
-      { scenarioId: id, storyId: null, nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null, talkGrade: null, brief: "", talkAssessment: null },
-    );
+    startDocument({
+      scenarioId: id,
+      storyId: null,
+      nodes: [],
+      edges: [],
+      talkSections: emptyTalkTrack(),
+      talkRating: null,
+      talkGrade: null,
+      brief: "",
+      talkAssessment: null,
+    });
   };
 
   // New nodes land in the visible part of the board, wherever the user has panned or zoomed.
   const placeNode = (type: string, size: { width: number; height: number }, extra?: Partial<BoardNode>) => {
     // Below the floating tools, so a new node never lands under them.
     const origin = { x: Math.max(0, -view.x / view.scale), y: Math.max(0, (TOOLS_INSET - view.y) / view.scale) };
-    const visible = { width: (canvasRef.current?.clientWidth ?? 480) / view.scale, height: ((canvasRef.current?.clientHeight ?? 560) - TOOLS_INSET) / view.scale };
+    const visible = {
+      width: (canvasRef.current?.clientWidth ?? 480) / view.scale,
+      height: ((canvasRef.current?.clientHeight ?? 560) - TOOLS_INSET) / view.scale,
+    };
     const shifted = nodes.map((n) => ({ ...n, x: n.x - origin.x, y: n.y - origin.y }));
-    const point = findPlacement(shifted, visible, size, (n: BoardNode) => nodeSize(n, { width: NODE_W, height: NODE_H }));
+    const point = findPlacement(shifted, visible, size, (n: BoardNode) =>
+      nodeSize(n, { width: NODE_W, height: NODE_H }),
+    );
     const next = boardEdits.addNode({ nodes, edges }, type, { x: point.x + origin.x, y: point.y + origin.y }, extra);
     edit(next);
     return next.nodes[next.nodes.length - 1]!.id;
   };
-  const addNode = (type: string) => { placeNode(type, { width: NODE_W, height: NODE_H }); };
+  const addNode = (type: string) => {
+    placeNode(type, { width: NODE_W, height: NODE_H });
+  };
   // A new shape is selected, so its resize handles and the style panel show at once.
   const addShape = (shape: Shape) => {
     const { w, h } = SHAPE_SIZE[shape];
@@ -358,7 +451,12 @@ export default function ArchBoard() {
   };
   // A line is an arrow without heads; the draw tools are one-shot, like Text.
   const addArrow = (points: { x: number; y: number; x2: number; y2: number }) => {
-    const next = boardEdits.addNode({ nodes, edges }, "arrow", { x: points.x, y: points.y }, { x2: points.x2, y2: points.y2, ...(tool === "line" ? { style: { heads: "none" as const } } : {}) });
+    const next = boardEdits.addNode(
+      { nodes, edges },
+      "arrow",
+      { x: points.x, y: points.y },
+      { x2: points.x2, y2: points.y2, ...(tool === "line" ? { style: { heads: "none" as const } } : {}) },
+    );
     edit(next);
     setGroup([]);
     setStyleTargetId(next.nodes[next.nodes.length - 1]!.id);
@@ -366,7 +464,8 @@ export default function ArchBoard() {
   };
 
   const styleTarget = nodes.find((n) => n.id === styleTargetId) ?? null;
-  const setStyle = (patch: FreeStyle) => styleTarget && patchNode(styleTarget.id, { style: { ...styleTarget.style, ...patch } });
+  const setStyle = (patch: FreeStyle) =>
+    styleTarget && patchNode(styleTarget.id, { style: { ...styleTarget.style, ...patch } });
   // Style shortcuts work while the target is focused or being typed in, so they run in the capture phase.
   const onStyleShortcut = (event: React.KeyboardEvent) => {
     if (!styleTarget || styleTarget.type === "arrow") return;
@@ -409,7 +508,6 @@ export default function ArchBoard() {
   };
   const patchEdge = (id: string, patch: Partial<BoardEdge>) => edit(boardEdits.patchEdge({ nodes, edges }, id, patch));
 
-
   const saveCurrentBoard = useRef<(force?: boolean) => Promise<string | null>>(async () => null);
   saveCurrentBoard.current = async (force = false) => {
     const generation = diagramDocument.current;
@@ -423,31 +521,39 @@ export default function ArchBoard() {
     if (!force && board.isSaved(snapshot)) return expected?.id ?? null;
     if (!expected?.id) target.draftId ??= crypto.randomUUID();
     let savedId: string | null = null;
-    const request = saveBoardMutation.mutateAsync({
-      draftId: target.draftId,
-      expected,
-      board: {
-        id: expected?.id,
-        title: expected?.title ?? t("board.draftTitle", { scenario: scenario.name }),
-        scenarioId: snapshot.scenarioId,
-        storyId: snapshot.storyId,
-        nodes: snapshot.nodes,
-        edges: snapshot.edges,
-        talkTrack: { sections: snapshot.talkSections, rating: snapshot.talkRating },
-        talkGrade: snapshot.talkGrade,
-        talkAssessment: snapshot.talkAssessment,
-        brief: snapshot.brief,
-      },
-    }).then((saved) => {
-      if (target !== persistedBoard.current) return;
-      savedId = saved.id ?? null;
-      target.saved = saved;
-      failedSave.current = null;
-      setActiveBoardId(savedId);
-      board.markSaved(snapshot);
-    }, (error: unknown) => {
-      if (target === persistedBoard.current) failedSave.current = { snapshot, error };
-    }).finally(() => { pendingSave.current = null; });
+    const request = saveBoardMutation
+      .mutateAsync({
+        draftId: target.draftId,
+        expected,
+        board: {
+          id: expected?.id,
+          title: expected?.title ?? t("board.draftTitle", { scenario: scenario.name }),
+          scenarioId: snapshot.scenarioId,
+          storyId: snapshot.storyId,
+          nodes: snapshot.nodes,
+          edges: snapshot.edges,
+          talkTrack: { sections: snapshot.talkSections, rating: snapshot.talkRating },
+          talkGrade: snapshot.talkGrade,
+          talkAssessment: snapshot.talkAssessment,
+          brief: snapshot.brief,
+        },
+      })
+      .then(
+        (saved) => {
+          if (target !== persistedBoard.current) return;
+          savedId = saved.id ?? null;
+          target.saved = saved;
+          failedSave.current = null;
+          setActiveBoardId(savedId);
+          board.markSaved(snapshot);
+        },
+        (error: unknown) => {
+          if (target === persistedBoard.current) failedSave.current = { snapshot, error };
+        },
+      )
+      .finally(() => {
+        pendingSave.current = null;
+      });
     pendingSave.current = request;
     await request;
     return savedId;
@@ -457,12 +563,22 @@ export default function ArchBoard() {
   const hasUnsavedCommit = !board.isSaved(committedDoc);
   const savePending = saveBoardMutation.isPending;
   useEffect(() => {
-    if (!hasUnsavedCommit || savePending || failedSave.current?.snapshot === committedDoc || failedSave.current?.error instanceof BoardSaveConflictError) return;
-    const timer = window.setTimeout(() => { void saveCurrentBoard.current(); }, 900);
+    if (
+      !hasUnsavedCommit ||
+      savePending ||
+      failedSave.current?.snapshot === committedDoc ||
+      failedSave.current?.error instanceof BoardSaveConflictError
+    )
+      return;
+    const timer = window.setTimeout(() => {
+      void saveCurrentBoard.current();
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [committedDoc, hasUnsavedCommit, savePending]);
 
-  const saveBoard = () => { void saveCurrentBoard.current(true); };
+  const saveBoard = () => {
+    void saveCurrentBoard.current(true);
+  };
   const evaluateDesign = () => {
     const next = evaluate(scenario as Parameters<typeof evaluate>[0], nodes, edges);
     setEvaluationChange(evaluationDelta(previousEvaluation.current, next));
@@ -478,11 +594,20 @@ export default function ArchBoard() {
     round.pause();
     const next = evaluateDesign();
     const missed = next.checks.filter((check) => !check.passed).map((check) => check.label);
-    const sprint = { seconds: Math.min(Math.round(round.elapsedMs / 1000), round.minutes * 60), ranOut, hit: next.checks.length - missed.length, total: next.checks.length, missed };
+    const sprint = {
+      seconds: Math.min(Math.round(round.elapsedMs / 1000), round.minutes * 60),
+      ranOut,
+      hit: next.checks.length - missed.length,
+      total: next.checks.length,
+      missed,
+    };
     setSprintResult(sprint);
     addSprintMutation.mutate({ ...sprint, scenarioId });
   };
-  const evaluateOrFinish = () => { if (sprinting) finishSprint(false); else evaluateDesign(); };
+  const evaluateOrFinish = () => {
+    if (sprinting) finishSprint(false);
+    else evaluateDesign();
+  };
   // Ten minutes is the whole point: at zero the sprint ends as it stands.
   const sprintTimedOut = sprinting && round.running && round.overrun;
   useEffect(() => {
@@ -504,7 +629,10 @@ export default function ArchBoard() {
     const targetBounds = target.getBoundingClientRect();
     const inset = Number.parseFloat(mainStyle.scrollPaddingTop) || 0;
     const centerOffset = block === "center" ? Math.max(0, (main.clientHeight - inset - targetBounds.height) / 2) : 0;
-    main.scrollTo({ top: main.scrollTop + targetBounds.top - main.getBoundingClientRect().top - inset - centerOffset, behavior: "auto" });
+    main.scrollTo({
+      top: main.scrollTop + targetBounds.top - main.getBoundingClientRect().top - inset - centerOffset,
+      behavior: "auto",
+    });
   };
   const inspectEdge = (id: string) => {
     const edge = edges.find((item) => item.id === id);
@@ -549,7 +677,8 @@ export default function ArchBoard() {
       const boardId = await saveCurrentBoard.current(!persistedBoard.current.saved?.id && !pendingSave.current);
       if (generation !== diagramDocument.current) return;
       if (!boardId) {
-        const code = failedSave.current?.error instanceof BoardSaveConflictError ? "board_save_conflict" : "board_save_failed";
+        const code =
+          failedSave.current?.error instanceof BoardSaveConflictError ? "board_save_conflict" : "board_save_failed";
         setSaveGradeError(Object.assign(new Error(), { code }));
         return;
       }
@@ -586,14 +715,27 @@ export default function ArchBoard() {
   // Durations are rounded to seconds; never advertise an earlier minute than the reset.
   const gradingResumeAt = limit?.retryAt ? Math.ceil(limit.retryAt / 60_000) * 60_000 : null;
   // The grader needs a brief; on a free board that is the user's own.
-  const blockedKey = free && !brief.trim() ? "board.gradeNeedsBrief" : limit ? "talk.gradeLimited" : talkWritten === 0 ? "talk.gradeNeedsText" : null;
-  const nodeName = (id: string | null) => { const node = nodeById[id ?? ""]; return node ? nodeLabel(node) : meta("client").label; };
+  const blockedKey =
+    free && !brief.trim()
+      ? "board.gradeNeedsBrief"
+      : limit
+        ? "talk.gradeLimited"
+        : talkWritten === 0
+          ? "talk.gradeNeedsText"
+          : null;
+  const nodeName = (id: string | null) => {
+    const node = nodeById[id ?? ""];
+    return node ? nodeLabel(node) : meta("client").label;
+  };
 
   // Next Up coaches the current workflow step; evaluating is the one main action (rule 1).
   // Only a validated assessment can describe the reasoning on this board.
-  const verdict = gradeVerdict(talkDetail, TALK_TRACK_SECTIONS.map((section) => section.id));
+  const verdict = gradeVerdict(
+    talkDetail,
+    TALK_TRACK_SECTIONS.map((section) => section.id),
+  );
   const weakestLabel = verdict?.weakest
-    ? TALK_TRACK_SECTIONS.find((section) => section.id === verdict.weakest.section)?.label ?? ""
+    ? (TALK_TRACK_SECTIONS.find((section) => section.id === verdict.weakest.section)?.label ?? "")
     : "";
   const clearFocusSection = useCallback(() => setFocusSection(null), []);
   const answerWeakest = () => {
@@ -616,29 +758,66 @@ export default function ArchBoard() {
     verdict,
     weakestLabel,
   });
-  const stepCopy = activeWorkflowStep === 3
-    ? pendingDescription
-      ? { title: t("board.describeArrow", { from: nodeName(pendingDescription.from), to: nodeName(pendingDescription.to) }), sub: t(!pendingDescription.mode && !pendingDescription.protocol ? "board.arrowNeedsBoth" : !pendingDescription.mode ? "board.arrowNeedsMode" : "board.arrowNeedsProtocol") }
-      : { title: t("board.connectionsReady"), sub: t("board.connectionsReadyHint") }
-    : baseStepCopy;
+  const stepCopy =
+    activeWorkflowStep === 3
+      ? pendingDescription
+        ? {
+            title: t("board.describeArrow", {
+              from: nodeName(pendingDescription.from),
+              to: nodeName(pendingDescription.to),
+            }),
+            sub: t(
+              !pendingDescription.mode && !pendingDescription.protocol
+                ? "board.arrowNeedsBoth"
+                : !pendingDescription.mode
+                  ? "board.arrowNeedsMode"
+                  : "board.arrowNeedsProtocol",
+            ),
+          }
+        : { title: t("board.connectionsReady"), sub: t("board.connectionsReadyHint") }
+      : baseStepCopy;
   const explaining = activeWorkflowStep >= 4;
   // Keep the guided action available alongside the dedicated evaluation action.
-  const kind = primaryActionKind({ hasUndescribed: Boolean(pendingDescription), hasWeakest: Boolean(verdict?.weakest), explaining, empty: design.nodes.length === 0, free });
+  const kind = primaryActionKind({
+    hasUndescribed: Boolean(pendingDescription),
+    hasWeakest: Boolean(verdict?.weakest),
+    explaining,
+    empty: design.nodes.length === 0,
+    free,
+  });
   const primaryAction: RailAction =
     kind === "add"
-      ? { label: t("board.addComponentAction"), icon: "layers", onClick: () => setComponentsRequest((n) => n + 1), disabled: false, highlight: true }
+      ? {
+          label: t("board.addComponentAction"),
+          icon: "layers",
+          onClick: () => setComponentsRequest((n) => n + 1),
+          disabled: false,
+          highlight: true,
+        }
       : kind === "describe" && pendingDescription
-      // Its editor is already open: the asking is done, so the button stands down.
-      ? { label: t("board.describeAction", describeProgress(design.edges)), icon: "board", onClick: () => inspectEdge(pendingDescription.id), disabled: inspectingEdgeId === pendingDescription.id, highlight: inspectingEdgeId !== pendingDescription.id }
-      : {
-          label: t(kind === "answer" ? "board.answerAction" : kind === "explain" ? "board.explainAction" : "board.evaluateDesign"),
-          icon: explaining ? "spark" : "evaluate",
-          onClick: kind === "answer" ? answerWeakest : kind === "explain" ? writeTalkTrack : evaluateOrFinish,
-          disabled: nodes.length === 0,
-          // The shine asks you to act. Once the panel is open the asking is done,
-          // and continuing would be nagging while you type.
-          highlight: !(explaining && talkOpen),
-        };
+        ? // Its editor is already open: the asking is done, so the button stands down.
+          {
+            label: t("board.describeAction", describeProgress(design.edges)),
+            icon: "board",
+            onClick: () => inspectEdge(pendingDescription.id),
+            disabled: inspectingEdgeId === pendingDescription.id,
+            highlight: inspectingEdgeId !== pendingDescription.id,
+          }
+        : {
+            label: t(
+              kind === "answer"
+                ? "board.answerAction"
+                : kind === "explain"
+                  ? "board.explainAction"
+                  : "board.evaluateDesign",
+            ),
+            icon: explaining ? "spark" : "evaluate",
+            onClick: kind === "answer" ? answerWeakest : kind === "explain" ? writeTalkTrack : evaluateOrFinish,
+            disabled: nodes.length === 0,
+            // The shine asks you to act. Once the panel is open the asking is done,
+            // and continuing would be nagging while you type.
+            highlight: !(explaining && talkOpen),
+          };
 
   const evaluateAction = {
     label: t("board.evaluateDesign"),
@@ -660,16 +839,29 @@ export default function ArchBoard() {
   const nextAction = explaining ? primaryAction : result ? { ...viewAction, onClick: showEvaluation } : evaluateAction;
 
   const saveError = saveBoardMutation.error;
-  const saveErrorMessage = saveError instanceof BoardSaveConflictError
-    ? t("board.saveConflict")
-    : saveError?.message.includes("arch_boards_one_per_story")
-      ? t("board.storyTakenError")
-      : saveError ? `${t("board.saveFailedTitle")}: ${saveError.message}` : null;
+  const saveErrorMessage =
+    saveError instanceof BoardSaveConflictError
+      ? t("board.saveConflict")
+      : saveError?.message.includes("arch_boards_one_per_story")
+        ? t("board.storyTakenError")
+        : saveError
+          ? `${t("board.saveFailedTitle")}: ${saveError.message}`
+          : null;
   const clearBoard = () => {
-    if ((persistedBoard.current.saved?.id || persistedBoard.current.draftId) && !window.confirm(t("board.clearSavedConfirm"))) return;
+    if (
+      (persistedBoard.current.saved?.id || persistedBoard.current.draftId) &&
+      !window.confirm(t("board.clearSavedConfirm"))
+    )
+      return;
     commit({ nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null });
   };
-  const statusText = saveBoardMutation.isPending ? t("board.statusSaving") : isDirty ? t("board.statusDirty") : activeBoardId ? t("board.saved") : t("board.statusNew");
+  const statusText = saveBoardMutation.isPending
+    ? t("board.statusSaving")
+    : isDirty
+      ? t("board.statusDirty")
+      : activeBoardId
+        ? t("board.saved")
+        : t("board.statusNew");
   const cssVars = {
     ["--arch-border" as string]: colors.borderSoft,
     ["--arch-text-dim" as string]: colors.textDim,
@@ -685,22 +877,28 @@ export default function ArchBoard() {
   // The arrow and component editors: in the right rail normally, inside the canvas in fullscreen.
   const inspectors = (
     <>
-      {inspectingEdgeId && edges.find((e) => e.id === inspectingEdgeId) && (() => {
-        const edge = edges.find((e) => e.id === inspectingEdgeId)!;
-        return (
-          <EdgeInspector
-            edge={edge}
-            from={nodeById[edge.from]}
-            to={nodeById[edge.to]}
-            onChange={(patch) => patchEdge(edge.id, patch)}
-            onRemove={() => removeEdge(edge.id)}
-            onClose={() => setInspectingEdgeId(null)}
-          />
-        );
-      })()}
+      {inspectingEdgeId &&
+        edges.find((e) => e.id === inspectingEdgeId) &&
+        (() => {
+          const edge = edges.find((e) => e.id === inspectingEdgeId)!;
+          return (
+            <EdgeInspector
+              edge={edge}
+              from={nodeById[edge.from]}
+              to={nodeById[edge.to]}
+              onChange={(patch) => patchEdge(edge.id, patch)}
+              onRemove={() => removeEdge(edge.id)}
+              onClose={() => setInspectingEdgeId(null)}
+            />
+          );
+        })()}
 
       {inspectingId && nodeById[inspectingId] && (
-        <NodeInspector node={nodeById[inspectingId]} onChange={(patch) => patchNode(inspectingId, patch)} onClose={() => setInspectingId(null)} />
+        <NodeInspector
+          node={nodeById[inspectingId]}
+          onChange={(patch) => patchNode(inspectingId, patch)}
+          onClose={() => setInspectingId(null)}
+        />
       )}
     </>
   );
@@ -715,11 +913,21 @@ export default function ArchBoard() {
       setTalkOpen(true);
     }
   };
-  const fullscreenAction = kind === "answer" || kind === "explain"
-    ? { ...primaryAction, onClick: () => { setEvaluationOpen(false); primaryAction.onClick(); } }
-    : primaryAction;
-  const fullscreenNextAction = explaining ? fullscreenAction
-    : result ? { ...viewAction, onClick: showFullscreenEvaluation } : evaluateAction;
+  const fullscreenAction =
+    kind === "answer" || kind === "explain"
+      ? {
+          ...primaryAction,
+          onClick: () => {
+            setEvaluationOpen(false);
+            primaryAction.onClick();
+          },
+        }
+      : primaryAction;
+  const fullscreenNextAction = explaining
+    ? fullscreenAction
+    : result
+      ? { ...viewAction, onClick: showFullscreenEvaluation }
+      : evaluateAction;
 
   // Which ring on each node already carries a connection, so it can stay filled.
   const wiredSides = connectedSides(edges, nodeById, sizeOf);
@@ -729,7 +937,9 @@ export default function ArchBoard() {
     setStyleTargetId(ids.length === 1 ? ids[0]! : null);
   };
   // Clicking or focusing a group member keeps the group, so it can be dragged as one.
-  const selectOne = (id: string) => { if (!group.includes(id)) select([id]); };
+  const selectOne = (id: string) => {
+    if (!group.includes(id)) select([id]);
+  };
   const isSelected = (id: string) => styleTargetId === id || group.includes(id);
   selectRectRef.current = (rect) => select(idsInRect(nodes, rect, sizeOf));
   // The group's outline on the board, padded a little so its gaps are easy to grab.
@@ -748,7 +958,14 @@ export default function ArchBoard() {
   // Like Miro and Figma: a press anywhere inside the selection's outline moves the group instead of panning.
   grabRef.current = (event) => {
     const point = toBoard(event.clientX, event.clientY);
-    if (!groupBounds || point.x < groupBounds.left || point.x > groupBounds.right || point.y < groupBounds.top || point.y > groupBounds.bottom) return false;
+    if (
+      !groupBounds ||
+      point.x < groupBounds.left ||
+      point.x > groupBounds.right ||
+      point.y < groupBounds.top ||
+      point.y > groupBounds.bottom
+    )
+      return false;
     pointer.startGroupDrag(event.clientX, event.clientY, group);
     return true;
   };
@@ -780,7 +997,12 @@ export default function ArchBoard() {
         return;
       }
       const step = event.shiftKey ? 1 : 10;
-      const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      const moves: Record<string, [number, number]> = {
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, -step],
+        ArrowDown: [0, step],
+      };
       const move = moves[event.key];
       if (!move) return;
       event.preventDefault();
@@ -817,13 +1039,19 @@ export default function ArchBoard() {
   const reviewBlocked = reviewBriefTooLong(snapshot.brief)
     ? t("board.reviewBriefTooLong", { max: DIAGRAM_REVIEW_BRIEF_LIMIT })
     : null;
-  const reviewRetryAt = review.error?.status === 429 ? review.error.retryAt ?? limit?.retryAt : null;
-  const reviewError = reviewCurrent && review.error
-    ? reviewRetryAt
-      ? t("board.reviewLimited", { time: new Date(reviewRetryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) })
-      : review.error.status === 413 ? t("board.reviewTooLarge")
-        : review.error.status === 422 ? t("board.reviewInvalid") : t("board.reviewFailed")
-    : null;
+  const reviewRetryAt = review.error?.status === 429 ? (review.error.retryAt ?? limit?.retryAt) : null;
+  const reviewError =
+    reviewCurrent && review.error
+      ? reviewRetryAt
+        ? t("board.reviewLimited", {
+            time: new Date(reviewRetryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }),
+          })
+        : review.error.status === 413
+          ? t("board.reviewTooLarge")
+          : review.error.status === 422
+            ? t("board.reviewInvalid")
+            : t("board.reviewFailed")
+      : null;
   const inspectReview = (target: DiagramTarget) => {
     if (isFullscreen) setEvaluationOpen(false);
     if (target.kind === "edge") inspectEdge(target.id);
@@ -839,18 +1067,36 @@ export default function ArchBoard() {
     }
     canvasRef.current?.focus({ preventScroll: true });
   };
-  const sprintSummary = sprintResult && t(sprintResult.ranOut ? "sprint.ranOut" : "sprint.done", {
-    time: formatClock(sprintResult.seconds * 1000),
-    hit: sprintResult.hit,
-    total: sprintResult.total,
-  });
+  const sprintSummary =
+    sprintResult &&
+    t(sprintResult.ranOut ? "sprint.ranOut" : "sprint.done", {
+      time: formatClock(sprintResult.seconds * 1000),
+      hit: sprintResult.hit,
+      total: sprintResult.total,
+    });
   const evaluationResults = !free && !sprinting && (result || review.variables) && (
     <>
-      {isFullscreen && sprintSummary && <p role="status" className={styles.diagramReview}>{sprintSummary}</p>}
-      {result && <EvalResults result={result} pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)} showScore={isFullscreen} scrollIntoView={false} change={evaluationChange} onInspect={(check) => {
-        if (isFullscreen) setEvaluationOpen(false);
-        inspectCheck(check);
-      }} />}
+      {isFullscreen && sprintSummary && (
+        <p
+          role="status"
+          className={styles.diagramReview}
+        >
+          {sprintSummary}
+        </p>
+      )}
+      {result && (
+        <EvalResults
+          result={result}
+          pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)}
+          showScore={isFullscreen}
+          scrollIntoView={false}
+          change={evaluationChange}
+          onInspect={(check) => {
+            if (isFullscreen) setEvaluationOpen(false);
+            inspectCheck(check);
+          }}
+        />
+      )}
       {talkGradeEnabled && snapshot.nodes.length > 0 && (
         <DiagramReview
           findings={reviewCurrent ? review.data?.findings : undefined}
@@ -878,9 +1124,24 @@ export default function ArchBoard() {
       grading={savingForGrade || gradeMutation.isPending}
       savingForGrade={savingForGrade}
       gradeError={saveGradeError ?? gradeMutation.error}
-      gradeBlocked={blockedKey === "talk.gradeLimited"
-        ? t(limit?.retryAt ? (limit.code === "provider_quota_exhausted" ? "talk.gradeLimited" : "talk.gradeRateLimited") : "talk.gradeUnavailable", { time: limit?.retryAt ? new Date(gradingResumeAt!).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "" })
-        : blockedKey ? t(blockedKey) : null}
+      gradeBlocked={
+        blockedKey === "talk.gradeLimited"
+          ? t(
+              limit?.retryAt
+                ? limit.code === "provider_quota_exhausted"
+                  ? "talk.gradeLimited"
+                  : "talk.gradeRateLimited"
+                : "talk.gradeUnavailable",
+              {
+                time: limit?.retryAt
+                  ? new Date(gradingResumeAt!).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" })
+                  : "",
+              },
+            )
+          : blockedKey
+            ? t(blockedKey)
+            : null
+      }
       onGrade={talkGradeEnabled ? gradeTalkTrack : null}
       onChangeSection={(id, value) => {
         commit({ talkSections: { ...talkSections, [id]: value } });
@@ -891,17 +1152,23 @@ export default function ArchBoard() {
       focusSection={focusSection}
       onFocused={clearFocusSection}
       free={free}
-      followups={talkDetail && talkGradeEnabled && (
-        // Its hardest follow-up first, then the board's own.
-        <FollowupRound
-          key={`${activeBoardId}:${gradeInputsKey(doc)}`}
-          questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(0, 6)}
-          saved={doc.talkAssessment?.followups}
-          grading={followupMutation.isPending}
-          error={followupMutation.error}
-          onGrade={gradeFollowups}
-        />
-      )}
+      followups={
+        talkDetail &&
+        talkGradeEnabled && (
+          // Its hardest follow-up first, then the board's own.
+          <FollowupRound
+            key={`${activeBoardId}:${gradeInputsKey(doc)}`}
+            questions={[...new Set([talkDetail.suggestion.hardest_followup, ...buildPushback(scenario, nodes)])].slice(
+              0,
+              6,
+            )}
+            saved={doc.talkAssessment?.followups}
+            grading={followupMutation.isPending}
+            error={followupMutation.error}
+            onGrade={gradeFollowups}
+          />
+        )
+      }
     />
   );
 
@@ -923,9 +1190,14 @@ export default function ArchBoard() {
             board={{ id: activeBoardId, storyId, onStoryChange: (id) => commit({ storyId: id }) }}
             freeBrief={free ? { value: brief, onChange: (value) => commit({ brief: value }) } : null}
             onNewScenario={() => setCreatorOpen(true)}
-            onDeleteScenario={() => window.confirm(t("board.deleteScenarioConfirm", { name: scenario.name })) && deleteScenarioMutation.mutate(scenario.id)}
+            onDeleteScenario={() =>
+              window.confirm(t("board.deleteScenarioConfirm", { name: scenario.name })) &&
+              deleteScenarioMutation.mutate(scenario.id)
+            }
             errors={[
-              deleteScenarioMutation.error ? t("board.deleteFailed", { message: deleteScenarioMutation.error.message }) : null,
+              deleteScenarioMutation.error
+                ? t("board.deleteFailed", { message: deleteScenarioMutation.error.message })
+                : null,
               scenariosError ? t("board.scenariosError") : null,
             ]}
           />
@@ -948,7 +1220,13 @@ export default function ArchBoard() {
       right={
         <>
           {/* Right rail: the score first, then the round; inspectors sit beside the canvas (rule 13). */}
-          {!free && !sprinting && <ScorePanel result={result} reasoning={talkDetail ? talkGrade : null} written={talkAnswered} />}
+          {!free && !sprinting && (
+            <ScorePanel
+              result={result}
+              reasoning={talkDetail ? talkGrade : null}
+              written={talkAnswered}
+            />
+          )}
 
           {round.started ? (
             <div ref={timerRef}>
@@ -961,14 +1239,25 @@ export default function ArchBoard() {
           ) : (
             activeWorkflowStep === 1 && (
               <>
-                <TimerOffer title={t("timer.offer")} hint={t("timer.offerHint", { minutes: ROUND_MINUTES })} onStart={round.start} />
-                <TimerOffer title={t("sprint.offer")} hint={t("sprint.offerHint")} onStart={round.startSprint} />
+                <TimerOffer
+                  title={t("timer.offer")}
+                  hint={t("timer.offerHint", { minutes: ROUND_MINUTES })}
+                  onStart={round.start}
+                />
+                <TimerOffer
+                  title={t("sprint.offer")}
+                  hint={t("sprint.offerHint")}
+                  onStart={round.startSprint}
+                />
               </>
             )
           )}
           {/* The trend belongs where a sprint starts and where one just ended. */}
           {!free && (round.sprint || activeWorkflowStep === 1) && (
-            <SprintLog sprints={sprints} saveError={addSprintMutation.error} />
+            <SprintLog
+              sprints={sprints}
+              saveError={addSprintMutation.error}
+            />
           )}
 
           {/* In fullscreen the rail is off screen, so the editors float inside the canvas instead. */}
@@ -981,9 +1270,17 @@ export default function ArchBoard() {
     >
       <div style={cssVars}>
         {setupNote && !creatorOpen && (
-          <p role="status" className={styles.setupNote}>
+          <p
+            role="status"
+            className={styles.setupNote}
+          >
             {t("board.setupNote")}
-            <button type="button" className={styles.setupNoteClose} onClick={() => setSetupNote(false)} aria-label={t("board.setupNoteDismiss")}>
+            <button
+              type="button"
+              className={styles.setupNoteClose}
+              onClick={() => setSetupNote(false)}
+              aria-label={t("board.setupNoteDismiss")}
+            >
               ×
             </button>
           </p>
@@ -991,7 +1288,10 @@ export default function ArchBoard() {
         {creatorOpen ? (
           // Creating a scenario is a task: it takes the main column and locks the rails (rules 8, 10).
           <div style={workspaceFocusStyle}>
-            <button type="button" onClick={() => setCreatorOpen(false)} style={{
+            <button
+              type="button"
+              onClick={() => setCreatorOpen(false)}
+              style={{
                 marginBottom: 14,
                 padding: 0,
                 background: "transparent",
@@ -999,8 +1299,9 @@ export default function ArchBoard() {
                 color: colors.accentBright,
                 fontSize: font.size.body,
                 fontWeight: 700,
-                cursor: "pointer"
-              }}>
+                cursor: "pointer",
+              }}
+            >
               {t("board.back")}
             </button>
             <ScenarioForm
@@ -1013,21 +1314,28 @@ export default function ArchBoard() {
         ) : (
           <>
             {!free && (
-            <>
-            <WorkflowSteps
-              activeStep={activeWorkflowStep}
-              action={explaining || kind === "evaluate" ? null : primaryAction}
-              primary={nextAction}
-              round={round.started && !timerVisible ? round : null}
-            />
-            <div>
-              <BoardNextUp stepCopy={stepCopy} onViewEvaluation={explaining && result ? showEvaluation : undefined} />
-            </div>
-            </>
+              <>
+                <WorkflowSteps
+                  activeStep={activeWorkflowStep}
+                  action={explaining || kind === "evaluate" ? null : primaryAction}
+                  primary={nextAction}
+                  round={round.started && !timerVisible ? round : null}
+                />
+                <div>
+                  <BoardNextUp
+                    stepCopy={stepCopy}
+                    onViewEvaluation={explaining && result ? showEvaluation : undefined}
+                  />
+                </div>
+              </>
             )}
 
             <BoardToolbar
-              status={{ text: statusText, dirty: isDirty, saved: Boolean(activeBoardId) && !isDirty && !saveBoardMutation.isPending }}
+              status={{
+                text: statusText,
+                dirty: isDirty,
+                saved: Boolean(activeBoardId) && !isDirty && !saveBoardMutation.isPending,
+              }}
               history={{
                 canUndo: board.canUndo,
                 canRedo: board.canRedo,
@@ -1043,16 +1351,40 @@ export default function ArchBoard() {
                   value: edge.id,
                 })),
                 selectedId: inspectingEdgeId,
-                onSelect: (id) => id ? inspectEdge(id) : setInspectingEdgeId(null),
+                onSelect: (id) => (id ? inspectEdge(id) : setInspectingEdgeId(null)),
               }}
             />
             {saveErrorMessage && !isFullscreen && <ErrorText margin="0 0 10px">{saveErrorMessage}</ErrorText>}
 
-            {feedbackTarget && <div role="status" className={styles.feedbackFocus}>
-              <div><strong>{feedbackTarget.label}</strong><p>{t(feedbackTarget.missing ? "board.feedbackMissing" : "board.feedbackLocated", { nodes: feedbackTarget.nodeIds.length, edges: feedbackTarget.edgeIds.length })}</p></div>
-              <button type="button" onClick={() => setFeedbackTarget(null)} aria-label={t("common.close")}>×</button>
-            </div>}
-            <div className={styles.editor} ref={editorRef} data-fullscreen={isFullscreen || undefined} onKeyDownCapture={onStyleShortcut}>
+            {feedbackTarget && (
+              <div
+                role="status"
+                className={styles.feedbackFocus}
+              >
+                <div>
+                  <strong>{feedbackTarget.label}</strong>
+                  <p>
+                    {t(feedbackTarget.missing ? "board.feedbackMissing" : "board.feedbackLocated", {
+                      nodes: feedbackTarget.nodeIds.length,
+                      edges: feedbackTarget.edgeIds.length,
+                    })}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFeedbackTarget(null)}
+                  aria-label={t("common.close")}
+                >
+                  ×
+                </button>
+              </div>
+            )}
+            <div
+              className={styles.editor}
+              ref={editorRef}
+              data-fullscreen={isFullscreen || undefined}
+              onKeyDownCapture={onStyleShortcut}
+            >
               <BoardSurface
                 canvasRef={canvasRef}
                 view={view}
@@ -1069,70 +1401,118 @@ export default function ArchBoard() {
                   else cancelConnection();
                 }}
                 // Double clicking bare board starts a text even with the tool off.
-                onCanvasDoubleClick={(onSurface, e) => { if (onSurface) addText(e.clientX, e.clientY); }}
+                onCanvasDoubleClick={(onSurface, e) => {
+                  if (onSurface) addText(e.clientX, e.clientY);
+                }}
                 textTool={tool === "text"}
                 controls={
                   <>
-                  {(tool === "arrow" || tool === "line") && (
-                    <DrawLayer toBoard={boardPoint} onDraft={(p) => setArrowDraft(p)} onDone={addArrow} />
-                  )}
-                  {groupBounds && <div className={styles.groupBox} style={{
-                    left: groupBounds.left * view.scale + view.x,
-                    top: groupBounds.top * view.scale + view.y,
-                    width: (groupBounds.right - groupBounds.left) * view.scale,
-                    height: (groupBounds.bottom - groupBounds.top) * view.scale,
-                  }} />}
-                  {selectBox && <div className={styles.selectBox} style={{
-                    left: selectBox.x,
-                    top: selectBox.y,
-                    width: selectBox.width,
-                    height: selectBox.height,
-                  }} />}
-                  {/* One top row: the tools on the left, the fullscreen strip on the right. */}
-                  <div className={styles.canvasTop}>
-                    <div className={styles.canvasTools}>
-                      <CanvasTools onAddNode={addNode} onAddShape={addShape} tool={tool} onTool={toggleTool} openRequest={componentsRequest} />
-                      {styleTarget && <StylePanel node={styleTarget} onChange={setStyle} onDelete={() => removeNode(styleTarget.id)} />}
-                    </div>
-                    {isFullscreen && (
-                      <FullscreenBar
-                        status={{ text: statusText, dirty: isDirty }}
-                        save={{ pending: saveBoardMutation.isPending, onSave: saveBoard, error: saveErrorMessage }}
-                        history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
-                        round={round.started ? round : null}
-                        onFinishSprint={sprinting ? () => finishSprint(false) : null}
-                        action={explaining && !free
-                          ? { ...viewAction, onClick: showFullscreenEvaluation, disabled: !result, highlight: false }
-                          : kind === "evaluate" && !free ? null : fullscreenAction}
-                        primary={free ? null : fullscreenNextAction}
-                        talk={{ open: talkOpen, onToggle: toggleFullscreenTalk, restoreRef: restoreTalkRef }}
+                    {(tool === "arrow" || tool === "line") && (
+                      <DrawLayer
+                        toBoard={boardPoint}
+                        onDraft={(p) => setArrowDraft(p)}
+                        onDone={addArrow}
                       />
                     )}
-                    <BoardHelp empty={nodes.length === 0} />
-                  </div>
-                  {isFullscreen && (
-                    <>
-                      <FloatingPanel key={diagramDocument.current} label={t("talk.title")} onClose={minimizeTalk} hidden={!talkOpen} minimize focusOnOpen>
-                        {talkTrack}
-                      </FloatingPanel>
-                      {evaluationOpen && !talkOpen && evaluationResults && (
-                        <FloatingPanel label={t("board.evaluateDesign")} onClose={() => setEvaluationOpen(false)} focusOnOpen>
-                          {evaluationResults}
-                        </FloatingPanel>
+                    {groupBounds && (
+                      <div
+                        className={styles.groupBox}
+                        style={{
+                          left: groupBounds.left * view.scale + view.x,
+                          top: groupBounds.top * view.scale + view.y,
+                          width: (groupBounds.right - groupBounds.left) * view.scale,
+                          height: (groupBounds.bottom - groupBounds.top) * view.scale,
+                        }}
+                      />
+                    )}
+                    {selectBox && (
+                      <div
+                        className={styles.selectBox}
+                        style={{
+                          left: selectBox.x,
+                          top: selectBox.y,
+                          width: selectBox.width,
+                          height: selectBox.height,
+                        }}
+                      />
+                    )}
+                    {/* One top row: the tools on the left, the fullscreen strip on the right. */}
+                    <div className={styles.canvasTop}>
+                      <div className={styles.canvasTools}>
+                        <CanvasTools
+                          onAddNode={addNode}
+                          onAddShape={addShape}
+                          tool={tool}
+                          onTool={toggleTool}
+                          openRequest={componentsRequest}
+                        />
+                        {styleTarget && (
+                          <StylePanel
+                            node={styleTarget}
+                            onChange={setStyle}
+                            onDelete={() => removeNode(styleTarget.id)}
+                          />
+                        )}
+                      </div>
+                      {isFullscreen && (
+                        <FullscreenBar
+                          status={{ text: statusText, dirty: isDirty }}
+                          save={{ pending: saveBoardMutation.isPending, onSave: saveBoard, error: saveErrorMessage }}
+                          history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
+                          round={round.started ? round : null}
+                          onFinishSprint={sprinting ? () => finishSprint(false) : null}
+                          action={
+                            explaining && !free
+                              ? {
+                                  ...viewAction,
+                                  onClick: showFullscreenEvaluation,
+                                  disabled: !result,
+                                  highlight: false,
+                                }
+                              : kind === "evaluate" && !free
+                                ? null
+                                : fullscreenAction
+                          }
+                          primary={free ? null : fullscreenNextAction}
+                          talk={{ open: talkOpen, onToggle: toggleFullscreenTalk, restoreRef: restoreTalkRef }}
+                        />
                       )}
-                      <div className={styles.fullscreenInspector}>{inspectors}</div>
-                    </>
-                  )}
-                  <ViewportControls
-                    scale={view.scale}
-                    onZoomIn={() => zoomStep(1)}
-                    onZoomOut={() => zoomStep(-1)}
-                    onReset={resetZoom}
-                    onFit={fitDiagram}
-                    isFullscreen={isFullscreen}
-                    onToggleFullscreen={canFullscreen ? toggleFullscreen : null}
-                    notice={fullscreenBlocked ? t("board.fullscreenBlocked") : null}
-                  />
+                      <BoardHelp empty={nodes.length === 0} />
+                    </div>
+                    {isFullscreen && (
+                      <>
+                        <FloatingPanel
+                          key={diagramDocument.current}
+                          label={t("talk.title")}
+                          onClose={minimizeTalk}
+                          hidden={!talkOpen}
+                          minimize
+                          focusOnOpen
+                        >
+                          {talkTrack}
+                        </FloatingPanel>
+                        {evaluationOpen && !talkOpen && evaluationResults && (
+                          <FloatingPanel
+                            label={t("board.evaluateDesign")}
+                            onClose={() => setEvaluationOpen(false)}
+                            focusOnOpen
+                          >
+                            {evaluationResults}
+                          </FloatingPanel>
+                        )}
+                        <div className={styles.fullscreenInspector}>{inspectors}</div>
+                      </>
+                    )}
+                    <ViewportControls
+                      scale={view.scale}
+                      onZoomIn={() => zoomStep(1)}
+                      onZoomOut={() => zoomStep(-1)}
+                      onReset={resetZoom}
+                      onFit={fitDiagram}
+                      isFullscreen={isFullscreen}
+                      onToggleFullscreen={canFullscreen ? toggleFullscreen : null}
+                      notice={fullscreenBlocked ? t("board.fullscreenBlocked") : null}
+                    />
                   </>
                 }
               >
@@ -1148,7 +1528,12 @@ export default function ArchBoard() {
                 <BoardFreeArrows
                   arrows={nodes.filter((n) => n.type === "arrow")}
                   isSelected={isSelected}
-                  groupDrag={{ ids: group, down: pointer.onNodePointerDown, move: pointer.onNodePointerMove, up: pointer.onNodePointerUp }}
+                  groupDrag={{
+                    ids: group,
+                    down: pointer.onNodePointerDown,
+                    move: pointer.onNodePointerMove,
+                    up: pointer.onNodePointerUp,
+                  }}
                   onPick={(id) => select([id])}
                   draft={arrowDraft && { ...arrowDraft, heads: tool === "line" ? "none" : "end" }}
                   size={WORLD}
@@ -1159,61 +1544,81 @@ export default function ArchBoard() {
                   onMove={(id, points) => patchNode(id, points)}
                   onRemove={removeNode}
                 />
-                {nodes.filter((n) => n.type !== "arrow").map((n) => n.type === "text" ? (
-                  <BoardTextNote
-                    key={n.id}
-                    node={n}
-                    drag={dragFor(n)}
-                    onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
-                    onRemove={() => removeNode(n.id)}
-                    onLabel={(label) => patchNode(n.id, { label })}
-                    onSelect={() => selectOne(n.id)}
-                    selected={group.includes(n.id)}
-                  />
-                ) : n.type === "box" ? (
-                  <BoardShape
-                    key={n.id}
-                    node={n}
-                    selected={isSelected(n.id)}
-                    connectedSides={wiredSides.get(n.id)}
-                    isSource={connectFrom === n.id}
-                    drag={dragFor(n)}
-                    connect={{ start: (e, side) => pointer.startConnection(e, n, side), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
-                    toBoard={boardPoint}
-                    onActivate={() => pointer.onNodeClick(n)}
-                    onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
-                    onRemove={() => removeNode(n.id)}
-                    onLabel={(label) => patchNode(n.id, { label })}
-                    onResize={(r) => patchNode(n.id, r)}
-                    onSelect={() => selectOne(n.id)}
-                  />
-                ) : (
-                  <BoardNodeCard
-                    key={n.id}
-                    node={n}
-                    isSource={connectFrom === n.id}
-                    inspecting={inspectingId === n.id}
-                    highlighted={feedbackTarget?.nodeIds.includes(n.id) ?? false}
-                    drag={dragFor(n)}
-                    connect={{ start: (e, side) => pointer.startConnection(e, n, side), move: pointer.moveConnectionIfActive, finish: pointer.finishConnectionIfActive }}
-                    onActivate={() => pointer.onNodeClick(n)}
-                    onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
-                    onRemove={() => removeNode(n.id)}
-                    onToggleInspect={() => setInspectingId((current) => (current === n.id ? null : n.id))}
-                    selected={isSelected(n.id)}
-                    connectedSides={wiredSides.get(n.id)}
-                    toBoard={boardPoint}
-                    onResize={(r) => patchNode(n.id, r)}
-                    onSelect={() => selectOne(n.id)}
-                  />
-                ))}
-                <BoardPorts edges={edges} nodeById={nodeById} size={WORLD} />
+                {nodes
+                  .filter((n) => n.type !== "arrow")
+                  .map((n) =>
+                    n.type === "text" ? (
+                      <BoardTextNote
+                        key={n.id}
+                        node={n}
+                        drag={dragFor(n)}
+                        onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
+                        onRemove={() => removeNode(n.id)}
+                        onLabel={(label) => patchNode(n.id, { label })}
+                        onSelect={() => selectOne(n.id)}
+                        selected={group.includes(n.id)}
+                      />
+                    ) : n.type === "box" ? (
+                      <BoardShape
+                        key={n.id}
+                        node={n}
+                        selected={isSelected(n.id)}
+                        connectedSides={wiredSides.get(n.id)}
+                        isSource={connectFrom === n.id}
+                        drag={dragFor(n)}
+                        connect={{
+                          start: (e, side) => pointer.startConnection(e, n, side),
+                          move: pointer.moveConnectionIfActive,
+                          finish: pointer.finishConnectionIfActive,
+                        }}
+                        toBoard={boardPoint}
+                        onActivate={() => pointer.onNodeClick(n)}
+                        onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
+                        onRemove={() => removeNode(n.id)}
+                        onLabel={(label) => patchNode(n.id, { label })}
+                        onResize={(r) => patchNode(n.id, r)}
+                        onSelect={() => selectOne(n.id)}
+                      />
+                    ) : (
+                      <BoardNodeCard
+                        key={n.id}
+                        node={n}
+                        isSource={connectFrom === n.id}
+                        inspecting={inspectingId === n.id}
+                        highlighted={feedbackTarget?.nodeIds.includes(n.id) ?? false}
+                        drag={dragFor(n)}
+                        connect={{
+                          start: (e, side) => pointer.startConnection(e, n, side),
+                          move: pointer.moveConnectionIfActive,
+                          finish: pointer.finishConnectionIfActive,
+                        }}
+                        onActivate={() => pointer.onNodeClick(n)}
+                        onNudge={(dx, dy) => patchNode(n.id, { x: Math.max(0, n.x + dx), y: Math.max(0, n.y + dy) })}
+                        onRemove={() => removeNode(n.id)}
+                        onToggleInspect={() => setInspectingId((current) => (current === n.id ? null : n.id))}
+                        selected={isSelected(n.id)}
+                        connectedSides={wiredSides.get(n.id)}
+                        toBoard={boardPoint}
+                        onResize={(r) => patchNode(n.id, r)}
+                        onSelect={() => selectOne(n.id)}
+                      />
+                    ),
+                  )}
+                <BoardPorts
+                  edges={edges}
+                  nodeById={nodeById}
+                  size={WORLD}
+                />
               </BoardSurface>
             </div>
 
             {/* Once the written round is on offer, the out-loud list would only repeat it. */}
             {!isFullscreen && evaluationResults && (
-              <div ref={evaluationRef} tabIndex={-1} aria-label={t("board.eval.title")}>
+              <div
+                ref={evaluationRef}
+                tabIndex={-1}
+                aria-label={t("board.eval.title")}
+              >
                 {evaluationResults}
               </div>
             )}

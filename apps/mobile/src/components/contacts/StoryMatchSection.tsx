@@ -33,7 +33,10 @@ export function StoryMatchSection({ stories }: { stories: StoryItem[] }) {
           }}
         >
           {covered.map((g) => (
-            <View key={g.competency} style={{ gap: 3 }}>
+            <View
+              key={g.competency}
+              style={{ gap: 3 }}
+            >
               <View
                 style={{
                   alignSelf: "flex-start",
@@ -43,33 +46,40 @@ export function StoryMatchSection({ stories }: { stories: StoryItem[] }) {
                   borderRadius: 12,
                 }}
               >
-                <Text style={{
+                <Text
+                  style={{
                     fontSize: font.size.caption,
                     fontWeight: "700",
                     color: dataColor(g.color),
-                    letterSpacing: 0.5
-                  }}>
+                    letterSpacing: 0.5,
+                  }}
+                >
                   {g.competency.toUpperCase()}
                 </Text>
               </View>
               {g.stories.map((s) => (
-                <Text key={s.id ?? s.title} style={{
+                <Text
+                  key={s.id ?? s.title}
+                  style={{
                     fontSize: font.size.small,
                     color: colors.text,
-                    paddingLeft: 4
-                  }}>
+                    paddingLeft: 4,
+                  }}
+                >
                   · {s.title}
                 </Text>
               ))}
             </View>
           ))}
           {gaps.length > 0 && (
-            <View style={{
+            <View
+              style={{
                 flexDirection: "row",
                 flexWrap: "wrap",
                 gap: 4,
-                marginTop: 4
-              }}>
+                marginTop: 4,
+              }}
+            >
               {gaps.map((g) => (
                 <View
                   key={g.competency}
@@ -80,11 +90,13 @@ export function StoryMatchSection({ stories }: { stories: StoryItem[] }) {
                     borderRadius: 12,
                   }}
                 >
-                  <Text style={{
+                  <Text
+                    style={{
                       fontSize: font.size.caption,
                       fontWeight: "600",
-                      color: colors.textFaint
-                    }}>
+                      color: colors.textFaint,
+                    }}
+                  >
                     {g.competency} · no story
                   </Text>
                 </View>

@@ -19,7 +19,7 @@ you can't fix, only work around or wait out.
 Decide whether E2E testing was viable on this machine at all — and do it
 without burning the evening. The trap with silent hangs is guessing: trying
 flags, reinstalling, downgrading, each attempt costing minutes and proving
-nothing. I needed the process to *tell me* where it was stuck.
+nothing. I needed the process to _tell me_ where it was stuck.
 
 ## Action
 
@@ -29,7 +29,7 @@ inside Maestro's startup, between its banner and device discovery.
 
 Maestro runs on the JVM — so instead of guessing, I took a **thread dump**
 (`jstack`) of the hung process. The main thread was parked in a raw socket
-read inside `dadb` — Maestro's *Android* device-discovery library — at
+read inside `dadb` — Maestro's _Android_ device-discovery library — at
 `AdbConnection.connect`. Before ever touching iOS, Maestro probes the Android
 emulator port range (5555–5685), and something had accepted a TCP connection
 and never replied to the ADB handshake. No timeout on that read → infinite
@@ -54,7 +54,7 @@ end-to-end on the first real run.
   were never acted on — the thread dump replaced guessing with evidence.
 
 **What I'd tell an interviewer it taught me:** when a process hangs silently,
-don't interrogate your own code first — interrogate the *process*. A stack
+don't interrogate your own code first — interrogate the _process_. A stack
 dump or strace turns "anything could be wrong" into "it's blocked reading
 from this exact socket," and from there it's ten minutes of `lsof`, not a
 night of superstition. And: the weirdest bugs live at the seams between

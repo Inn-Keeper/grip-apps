@@ -18,28 +18,36 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
     .flatMap((group: { items: { tech: string }[] }) => group.items.map(({ tech }) => tech))
     .filter((tech: string) => !row.postingTechs.includes(tech));
   return (
-    <View style={{
+    <View
+      style={{
         backgroundColor: colors.well,
         borderRadius: radius.sm,
         padding: space.lg,
-        gap: space.lg
-      }}>
-      <View style={{
+        gap: space.lg,
+      }}
+    >
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
           gap: space.sm,
-          minHeight: 44
-        }}>
+          minHeight: 44,
+        }}
+      >
         <Switch
           accessibilityLabel={t("quest.importIncludeNamed", { name: row.name || t("quest.importColName") })}
           value={row.included}
           onValueChange={(included) => onChange({ included })}
           trackColor={{ true: colors.accent }}
         />
-        <Text style={{
+        <Text
+          style={{
             color: colors.textDim,
-            fontSize: font.size.body
-          }}>{t("quest.importInclude")}</Text>
+            fontSize: font.size.body,
+          }}
+        >
+          {t("quest.importInclude")}
+        </Text>
       </View>
       <Field label={t("quest.importColName")}>
         <TextInput
@@ -73,11 +81,13 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
         clearable
       />
       <Field label={t("quest.importTechs")}>
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             flexWrap: "wrap",
-            gap: space.sm
-          }}>
+            gap: space.sm,
+          }}
+        >
           {row.postingTechs.map((tech) => (
             <Pressable
               key={tech}
@@ -120,7 +130,7 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
                     }}
                     style={{
                       minHeight: 44,
-                      justifyContent: "center"
+                      justifyContent: "center",
                     }}
                   >
                     <Text style={{ color: colors.accentBright }}>{tech}</Text>
@@ -128,10 +138,14 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
                 ))}
           </>
         )}
-        <Text style={{
+        <Text
+          style={{
             color: colors.textDim,
-            fontSize: font.size.small
-          }}>{t("quest.importTechLimit")}</Text>
+            fontSize: font.size.small,
+          }}
+        >
+          {t("quest.importTechLimit")}
+        </Text>
       </Field>
       {row.linkStatus && row.linkStatus !== "ok" && (
         <Text style={{ color: colors.textDim }}>{t("quest.importLinkFailed")}</Text>
@@ -141,7 +155,7 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
           accessibilityLiveRegion="polite"
           style={{
             color: colors.warningBright,
-            fontSize: font.size.small
+            fontSize: font.size.small,
           }}
         >
           {row.warnings.map((warning) => t(`quest.importWarn.${warning}` as Parameters<typeof t>[0])).join(" · ")}
@@ -153,7 +167,7 @@ export function ReviewRow({ row, onChange }: { row: ImportRow; onChange: (patch:
         onPress={() => setSourceOpen(!sourceOpen)}
         style={{
           minHeight: 44,
-          justifyContent: "center"
+          justifyContent: "center",
         }}
       >
         <Text style={{ color: colors.textDim }}>{t("quest.importSourceLabel")}</Text>

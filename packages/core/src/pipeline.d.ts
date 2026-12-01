@@ -10,7 +10,7 @@ export class PipelineApiError extends Error {
 
 export function createPipelineApi(
   getToken: () => Promise<string | null | undefined>,
-  baseUrl: string
+  baseUrl: string,
 ): {
   getVelocity(): Promise<VelocityReport>;
 };

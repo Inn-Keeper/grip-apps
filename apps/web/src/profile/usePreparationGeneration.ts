@@ -82,7 +82,8 @@ export function usePreparationGeneration(userId: string | null, catalogue: strin
       if (abort.signal.aborted && !(e as { code?: string })?.code) return;
       const err = e as { code?: string; retryAfter?: number | null; message?: string };
       // Another device replaced the playbook first: show the new one, nothing was overwritten.
-      if (err.message?.includes("playbook_conflict")) queryClient.invalidateQueries({ queryKey: profileQueryKeys.preparation });
+      if (err.message?.includes("playbook_conflict"))
+        queryClient.invalidateQueries({ queryKey: profileQueryKeys.preparation });
       setError({ key: ERROR_KEYS[err.code ?? ""] ?? "firstRun.error.generic", retryAfter: err.retryAfter ?? null });
       setPhase("failed");
     } finally {
@@ -103,7 +104,8 @@ export function usePreparationGeneration(userId: string | null, catalogue: strin
 
   // After a reload there is no attempt in memory: Retry starts fresh from saved preparation.
   const retry = useCallback(
-    (snapshot: PreparationSnapshot, expectedId: string | null) => (attempt.current ? run() : start(snapshot, expectedId)),
+    (snapshot: PreparationSnapshot, expectedId: string | null) =>
+      attempt.current ? run() : start(snapshot, expectedId),
     [run, start],
   );
 

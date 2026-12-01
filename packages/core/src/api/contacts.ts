@@ -2,9 +2,16 @@
 import type { Contact, Retro, StatusEvent } from "../api";
 import { dateToDb, dateToUi, fail, type Db, type Tables, type TablesInsert } from "./shared";
 
-const CONTACT_COLUMNS = "id,name,status,role,link,note,date,next_action,next_action_date,posting_techs,retros(id,round,questions,went_well,to_improve,struggled_techs,date,created_at)";
-type RetroRow = Pick<Tables<"retros">, "id" | "round" | "questions" | "went_well" | "to_improve" | "struggled_techs" | "date" | "created_at">;
-type ContactRow = Pick<Tables<"contacts">, "id" | "name" | "status" | "role" | "link" | "note" | "date" | "next_action" | "next_action_date" | "posting_techs"> & { retros: RetroRow[] | null };
+const CONTACT_COLUMNS =
+  "id,name,status,role,link,note,date,next_action,next_action_date,posting_techs,retros(id,round,questions,went_well,to_improve,struggled_techs,date,created_at)";
+type RetroRow = Pick<
+  Tables<"retros">,
+  "id" | "round" | "questions" | "went_well" | "to_improve" | "struggled_techs" | "date" | "created_at"
+>;
+type ContactRow = Pick<
+  Tables<"contacts">,
+  "id" | "name" | "status" | "role" | "link" | "note" | "date" | "next_action" | "next_action_date" | "posting_techs"
+> & { retros: RetroRow[] | null };
 type ContactInput = Contact & { stageReachedOn?: string };
 
 export function contactsApi(supabase: Db) {
@@ -32,34 +39,30 @@ export function contactsApi(supabase: Db) {
       })),
   });
 
-  const contactToDb = (c: ContactInput) => ({
-    name: c.name,
-    status: c.status,
-    role: c.role || null,
-    link: c.link || null,
-    note: c.note || null,
-    date: dateToDb(c.date),
-    next_action: c.nextAction || null,
-    next_action_date: dateToDb(c.nextActionDate),
-    posting_techs: c.postingTechs ?? [],
-    // Only import sets it; the status trigger dates the first event by it.
-    ...(c.stageReachedOn !== undefined && { stage_reached_on: dateToDb(c.stageReachedOn) }),
-  }) satisfies TablesInsert<"contacts">;
+  const contactToDb = (c: ContactInput) =>
+    ({
+      name: c.name,
+      status: c.status,
+      role: c.role || null,
+      link: c.link || null,
+      note: c.note || null,
+      date: dateToDb(c.date),
+      next_action: c.nextAction || null,
+      next_action_date: dateToDb(c.nextActionDate),
+      posting_techs: c.postingTechs ?? [],
+      // Only import sets it; the status trigger dates the first event by it.
+      ...(c.stageReachedOn !== undefined && { stage_reached_on: dateToDb(c.stageReachedOn) }),
+    }) satisfies TablesInsert<"contacts">;
 
   async function listContacts(): Promise<Contact[]> {
-    const { data, error } = await supabase
-      .from("contacts")
-      .select(CONTACT_COLUMNS)
-      .order("created_at");
+    const { data, error } = await supabase.from("contacts").select(CONTACT_COLUMNS).order("created_at");
     if (error) fail(error);
     return data.map(contactToUi);
   }
 
   async function upsertContact(c: Contact): Promise<void> {
     const row = contactToDb(c);
-    const q = c.id
-      ? supabase.from("contacts").update(row).eq("id", c.id)
-      : supabase.from("contacts").insert(row);
+    const q = c.id ? supabase.from("contacts").update(row).eq("id", c.id) : supabase.from("contacts").insert(row);
     const { error } = await q;
     if (error) fail(error);
   }
@@ -76,10 +79,7 @@ export function contactsApi(supabase: Db) {
     if (error) fail(error);
   }
 
-  async function addRetro(
-    contactId: string,
-    retro: Omit<Retro, "id" | "date"> & { date?: string }
-  ): Promise<void> {
+  async function addRetro(contactId: string, retro: Omit<Retro, "id" | "date"> & { date?: string }): Promise<void> {
     const { error } = await supabase.from("retros").insert({
       contact_id: contactId,
       round: retro.round || null,

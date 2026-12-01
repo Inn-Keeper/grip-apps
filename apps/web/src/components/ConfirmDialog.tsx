@@ -5,7 +5,15 @@ import styles from "./ConfirmDialog.module.css";
 
 // In-app replacement for window.confirm: native <dialog> for focus trapping and Escape,
 // styled like the app. Focus starts on Cancel, so Enter never confirms a destructive action.
-export function ConfirmDialog({ open, title, message, confirmLabel, danger = false, onConfirm, onCancel }: {
+export function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmLabel,
+  danger = false,
+  onConfirm,
+  onCancel,
+}: {
   open: boolean;
   title: string;
   message: string;
@@ -52,41 +60,62 @@ export function ConfirmDialog({ open, title, message, confirmLabel, danger = fal
         background: colors.surface,
         color: colors.text,
         border: `1px solid ${colors.borderSoft}`,
-        borderRadius: radius.md
+        borderRadius: radius.md,
       }}
     >
-      <h2 id={titleId} style={{
+      <h2
+        id={titleId}
+        style={{
           margin: 0,
           fontSize: font.size.heading,
           fontWeight: 800,
-          color: colors.textBright
-        }}>{title}</h2>
-      <p id={messageId} style={{
+          color: colors.textBright,
+        }}
+      >
+        {title}
+      </h2>
+      <p
+        id={messageId}
+        style={{
           margin: `${space.md}px 0 ${space.xl}px`,
           fontSize: font.size.body,
           lineHeight: 1.6,
-          color: colors.textDim
-        }}>{message}</p>
-      <div style={{
+          color: colors.textDim,
+        }}
+      >
+        {message}
+      </p>
+      <div
+        style={{
           display: "flex",
           justifyContent: "flex-end",
           gap: space.sm,
-          flexWrap: "wrap"
-        }}>
-        <button ref={cancel} type="button" onClick={onCancel} style={{
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          ref={cancel}
+          type="button"
+          onClick={onCancel}
+          style={{
             ...button,
             background: "transparent",
             border: `1px solid ${colors.borderSoft}`,
-            color: colors.text
-          }}>
+            color: colors.text,
+          }}
+        >
           {t("common.cancel")}
         </button>
-        <button type="button" onClick={onConfirm} style={{
+        <button
+          type="button"
+          onClick={onConfirm}
+          style={{
             ...button,
             background: danger ? "transparent" : tone,
             border: `1px solid ${tone}`,
-            color: danger ? tone : colors.onAccent
-          }}>
+            color: danger ? tone : colors.onAccent,
+          }}
+        >
           {confirmLabel}
         </button>
       </div>

@@ -32,11 +32,19 @@ export function NodeInspectorSheet({ node, onChange, onClose, onRemove }: Props)
   };
 
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{
+    <Modal
+      transparent
+      animationType="slide"
+      visible
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        style={{
           flex: 1,
-          backgroundColor: tints.modalScrim
-        }} />
+          backgroundColor: tints.modalScrim,
+        }}
+      />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View
           style={{
@@ -49,18 +57,28 @@ export function NodeInspectorSheet({ node, onChange, onClose, onRemove }: Props)
             gap: 14,
           }}
         >
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: 8
-            }}>
-            <BrandIcon name={nodeIconName(node.type)} color={color} size={16} />
-            <Text style={{
+              gap: 8,
+            }}
+          >
+            <BrandIcon
+              name={nodeIconName(node.type)}
+              color={color}
+              size={16}
+            />
+            <Text
+              style={{
                 fontSize: font.size.bodyLg,
                 fontWeight: "700",
                 color: colors.textBright,
-                flex: 1
-              }}>{nodeLabel(node)}</Text>
+                flex: 1,
+              }}
+            >
+              {nodeLabel(node)}
+            </Text>
           </View>
 
           {/* Free box and text: the label is all there is to edit. */}
@@ -75,56 +93,74 @@ export function NodeInspectorSheet({ node, onChange, onClose, onRemove }: Props)
               style={inputStyle}
             />
           ) : (
-          <>
-
-          <View style={{ gap: 5 }}>
-            <Text style={{
-                fontSize: font.size.label,
-                fontWeight: "700",
-                color: colors.textDim
-              }}>{t("node.partitionKey")}</Text>
-            <TextInput
-              value={node.partitionKey ?? ""}
-              onChangeText={(value) => onChange({ partitionKey: value })}
-              placeholder={t("node.partitionKeyPlaceholder")}
-              placeholderTextColor={colors.textFaint}
-              autoCapitalize="none"
-              style={inputStyle}
-            />
-          </View>
-
-          <View style={{ gap: 5 }}>
-            <Text style={{
-                fontSize: font.size.label,
-                fontWeight: "700",
-                color: colors.textDim
-              }}>{t("node.replicas")}</Text>
-            <View style={{
-                flexDirection: "row",
-                gap: 8
-              }}>
-              {REPLICA_CHOICES.map((count) => (
-                <MiniButton
-                  key={count}
-                  label={String(count)}
-                  color={node.replicas === count ? colors.accent : colors.textDim}
-                  onPress={() => onChange({ replicas: node.replicas === count ? undefined : count })}
+            <>
+              <View style={{ gap: 5 }}>
+                <Text
+                  style={{
+                    fontSize: font.size.label,
+                    fontWeight: "700",
+                    color: colors.textDim,
+                  }}
+                >
+                  {t("node.partitionKey")}
+                </Text>
+                <TextInput
+                  value={node.partitionKey ?? ""}
+                  onChangeText={(value) => onChange({ partitionKey: value })}
+                  placeholder={t("node.partitionKeyPlaceholder")}
+                  placeholderTextColor={colors.textFaint}
+                  autoCapitalize="none"
+                  style={inputStyle}
                 />
-              ))}
-            </View>
-          </View>
-          </>
+              </View>
+
+              <View style={{ gap: 5 }}>
+                <Text
+                  style={{
+                    fontSize: font.size.label,
+                    fontWeight: "700",
+                    color: colors.textDim,
+                  }}
+                >
+                  {t("node.replicas")}
+                </Text>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    gap: 8,
+                  }}
+                >
+                  {REPLICA_CHOICES.map((count) => (
+                    <MiniButton
+                      key={count}
+                      label={String(count)}
+                      color={node.replicas === count ? colors.accent : colors.textDim}
+                      onPress={() => onChange({ replicas: node.replicas === count ? undefined : count })}
+                    />
+                  ))}
+                </View>
+              </View>
+            </>
           )}
 
           {/* Removing from here always works; the node's own ✕ gets tiny when zoomed out. */}
-          <View style={{
+          <View
+            style={{
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 10
-            }}>
-            <MiniButton label={t("board.remove")} color={colors.danger} onPress={onRemove} />
-            <Button label={t("common.close")} onPress={onClose} />
+              gap: 10,
+            }}
+          >
+            <MiniButton
+              label={t("board.remove")}
+              color={colors.danger}
+              onPress={onRemove}
+            />
+            <Button
+              label={t("common.close")}
+              onPress={onClose}
+            />
           </View>
         </View>
       </KeyboardAvoidingView>

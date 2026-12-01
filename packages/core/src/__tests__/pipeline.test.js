@@ -38,7 +38,10 @@ describe("createPipelineApi", () => {
   });
 
   it("calls getToken each time (token may rotate)", async () => {
-    const fetch = mockFetch([{ status: 200, body: {} }, { status: 200, body: {} }]);
+    const fetch = mockFetch([
+      { status: 200, body: {} },
+      { status: 200, body: {} },
+    ]);
     global.fetch = fetch;
     let call = 0;
     const getToken = jest.fn(async () => `token-${++call}`);

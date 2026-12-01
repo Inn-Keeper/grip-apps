@@ -57,7 +57,15 @@ type ProfileProps = {
   onOpenSetup?: () => void;
 };
 
-export default function Profile({ pathname, onNavigatePath, githubLinked = false, onGitHubLinkedSeen, onSignOut, onLocaleChange, onOpenSetup }: ProfileProps) {
+export default function Profile({
+  pathname,
+  onNavigatePath,
+  githubLinked = false,
+  onGitHubLinkedSeen,
+  onSignOut,
+  onLocaleChange,
+  onOpenSetup,
+}: ProfileProps) {
   const [form, setForm] = useState<ProfileForm>(EMPTY_PROFILE_FORM as ProfileForm);
   const locale = useLocale();
   const [linkedInThisSession, setLinkedInThisSession] = useState(
@@ -131,7 +139,6 @@ export default function Profile({ pathname, onNavigatePath, githubLinked = false
   const resetMutation = useResetScoresMutation(profile);
   const resetGoalsMutation = useResetGoalsMutation();
   const linkGitHubMutation = useLinkGitHubMutation();
-
 
   const githubUrl =
     profile?.githubUrl ||
@@ -218,7 +225,6 @@ export default function Profile({ pathname, onNavigatePath, githubLinked = false
     notFound: { title: t("profile.notFoundTitle"), sub: "" },
   }[section ?? "notFound"];
 
-
   return (
     <WorkspaceLayout
       mainLabel={t("profile.settings")}
@@ -288,7 +294,11 @@ export default function Profile({ pathname, onNavigatePath, githubLinked = false
           />
         )}
         {route === "notFound" && (
-          <button type="button" onClick={() => setSection("preparation")} style={miniBtn(colors.accentBright ?? "")}>
+          <button
+            type="button"
+            onClick={() => setSection("preparation")}
+            style={miniBtn(colors.accentBright ?? "")}
+          >
             {t("profile.notFoundAction")}
           </button>
         )}
@@ -340,33 +350,58 @@ export default function Profile({ pathname, onNavigatePath, githubLinked = false
             catalogue={prepTechs}
             onDone={leaveEditor}
             importSlot={(cvTechs, onCv) => (
-              <WorkspacePanel style={{
+              <WorkspacePanel
+                style={{
                   padding: 20,
-                  marginBottom: 16
-                }}>
+                  marginBottom: 16,
+                }}
+              >
                 {/* Parsed on this device; only detected technology names reach the draft. */}
-                <CvUpload cvTechs={cvTechs} disabled={false} pending={false} onTechsExtracted={onCv} onClear={() => onCv([])} />
+                <CvUpload
+                  cvTechs={cvTechs}
+                  disabled={false}
+                  pending={false}
+                  onTechsExtracted={onCv}
+                  onClear={() => onCv([])}
+                />
               </WorkspacePanel>
             )}
           />
         )}
         {section === "preferences" && onOpenSetup && (
-          <WorkspacePanel style={{
+          <WorkspacePanel
+            style={{
               padding: 20,
               marginBottom: 16,
               display: "flex",
               alignItems: "center",
               gap: 16,
-              flexWrap: "wrap"
-            }}>
-            <p style={{
+              flexWrap: "wrap",
+            }}
+          >
+            <p
+              style={{
                 margin: 0,
                 flex: "1 1 240px",
                 color: colors.textDim,
-                fontSize: font.size.body
-              }}>{t("firstRun.profile.setupHint")}</p>
-            <button type="button" onClick={onOpenSetup} style={miniBtn(colors.accentBright ?? "")}>{t("firstRun.profile.setup")}</button>
-            <button type="button" onClick={() => setConfirmResetGoals(true)} disabled={resetGoalsMutation.isPending} style={miniBtn(colors.dangerBright ?? "")}>
+                fontSize: font.size.body,
+              }}
+            >
+              {t("firstRun.profile.setupHint")}
+            </p>
+            <button
+              type="button"
+              onClick={onOpenSetup}
+              style={miniBtn(colors.accentBright ?? "")}
+            >
+              {t("firstRun.profile.setup")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmResetGoals(true)}
+              disabled={resetGoalsMutation.isPending}
+              style={miniBtn(colors.dangerBright ?? "")}
+            >
               {resetGoalsMutation.isPending ? t("firstRun.profile.resetting") : t("firstRun.profile.reset")}
             </button>
             {resetGoalsMutation.error && <ErrorText>{(resetGoalsMutation.error as Error).message}</ErrorText>}

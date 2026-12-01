@@ -120,7 +120,7 @@ export function buildPushback(scenario, nodes = []) {
   const placed = [...new Set(nodes.map((n) => n.type))];
   const probes = placed.flatMap((type) => NODE_PROBES[type] ?? []);
   const questions = [scenario?.pushback, ...probes].filter(
-    (question) => typeof question === "string" && question.trim() !== ""
+    (question) => typeof question === "string" && question.trim() !== "",
   );
   return [...new Set(questions)].slice(0, MAX_PUSHBACK);
 }

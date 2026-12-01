@@ -19,11 +19,19 @@ export function EdgeInspectorSheet({ edge, from, to, onChange, onRemove, onClose
   if (!edge) return null;
 
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{
+    <Modal
+      transparent
+      animationType="slide"
+      visible
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        style={{
           flex: 1,
-          backgroundColor: tints.modalScrim
-        }} />
+          backgroundColor: tints.modalScrim,
+        }}
+      />
       <View
         style={{
           backgroundColor: colors.surface,
@@ -36,30 +44,42 @@ export function EdgeInspectorSheet({ edge, from, to, onChange, onRemove, onClose
         }}
       >
         <View style={{ gap: 3 }}>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "700",
-              color: colors.textDim
-            }}>{t("edge.title")}</Text>
-          <Text style={{
+              color: colors.textDim,
+            }}
+          >
+            {t("edge.title")}
+          </Text>
+          <Text
+            style={{
               fontSize: font.size.bodyLg,
               fontWeight: "700",
-              color: colors.textBright
-            }}>
+              color: colors.textBright,
+            }}
+          >
             {from ? nodeLabel(from) : "?"} → {to ? nodeLabel(to) : "?"}
           </Text>
         </View>
 
         <View style={{ gap: 6 }}>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "700",
-              color: colors.textDim
-            }}>{t("edge.mode")}</Text>
-          <View style={{
+              color: colors.textDim,
+            }}
+          >
+            {t("edge.mode")}
+          </Text>
+          <View
+            style={{
               flexDirection: "row",
-              gap: 8
-            }}>
+              gap: 8,
+            }}
+          >
             {EDGE_MODES.map((mode: string) => (
               <MiniButton
                 key={mode}
@@ -72,16 +92,22 @@ export function EdgeInspectorSheet({ edge, from, to, onChange, onRemove, onClose
         </View>
 
         <View style={{ gap: 6 }}>
-          <Text style={{
+          <Text
+            style={{
               fontSize: font.size.label,
               fontWeight: "700",
-              color: colors.textDim
-            }}>{t("edge.protocol")}</Text>
-          <View style={{
+              color: colors.textDim,
+            }}
+          >
+            {t("edge.protocol")}
+          </Text>
+          <View
+            style={{
               flexDirection: "row",
               gap: 8,
-              flexWrap: "wrap"
-            }}>
+              flexWrap: "wrap",
+            }}
+          >
             {EDGE_PROTOCOLS.map((protocol: string) => (
               <MiniButton
                 key={protocol}
@@ -93,13 +119,22 @@ export function EdgeInspectorSheet({ edge, from, to, onChange, onRemove, onClose
           </View>
         </View>
 
-        <View style={{
+        <View
+          style={{
             flexDirection: "row",
             justifyContent: "flex-end",
-            gap: 8
-          }}>
-          <MiniButton label={t("board.removeConnection")} color={colors.danger} onPress={onRemove} />
-          <Button label={t("common.close")} onPress={onClose} />
+            gap: 8,
+          }}
+        >
+          <MiniButton
+            label={t("board.removeConnection")}
+            color={colors.danger}
+            onPress={onRemove}
+          />
+          <Button
+            label={t("common.close")}
+            onPress={onClose}
+          />
         </View>
       </View>
     </Modal>

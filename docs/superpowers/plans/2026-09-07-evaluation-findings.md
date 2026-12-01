@@ -24,11 +24,13 @@
 ### Task 1: Restore the mobile Jest runner
 
 **Files:**
+
 - Modify: `apps/mobile/package.json`
 - Modify: `pnpm-lock.yaml`
 - Test: `apps/mobile/src/**/*.test.tsx`
 
 **Interfaces:**
+
 - Consumes: Jest's existing `jest.setup.js` imports.
 - Produces: a direct mobile dependency on `@babel/runtime`.
 
@@ -68,6 +70,7 @@ git commit -m "fix: restore mobile test runtime"
 ### Task 2: Clear private caches on identity transitions
 
 **Files:**
+
 - Create: `packages/core/src/authCache.js`
 - Create: `packages/core/src/__tests__/authCache.test.js`
 - Modify: `packages/core/package.json`
@@ -75,6 +78,7 @@ git commit -m "fix: restore mobile test runtime"
 - Modify: `apps/mobile/src/app/_layout.tsx`
 
 **Interfaces:**
+
 - Produces: `identityChanged(previousUserId, nextUserId): boolean` from `@grip/core/authCache`.
 - Consumes: TanStack `QueryClient.clear()` and mobile persister `removeClient()`.
 
@@ -151,11 +155,13 @@ git commit -m "fix: isolate query caches by account"
 ### Task 3: Reject AI evidence absent from the submitted section
 
 **Files:**
+
 - Modify: `../grip-ai-api/tests/test_grade.py`
 - Modify: `../grip-ai-api/tests/test_ollama.py`
 - Modify: `../grip-ai-api/app/service.py`
 
 **Interfaces:**
+
 - Produces: `validate_evidence(suggestion: GradeSuggestion, sections: dict[SectionId, str]) -> None`.
 - Raises: `AppError(502, "invalid_model_response", ...)` for a non-verbatim quote.
 
@@ -209,10 +215,12 @@ git commit -m "fix: require grounded grading evidence"
 ### Task 4: Read complete answer histories
 
 **Files:**
+
 - Modify: `packages/core/src/api.js`
 - Modify: `packages/core/src/__tests__/api.test.js`
 
 **Interfaces:**
+
 - Produces: private `listAllAnswerEvents(columns): Promise<object[]>`.
 - Preserves: `getScores`, `getAccuracyTimeline`, and `getReviewQueue` return shapes.
 
@@ -267,6 +275,7 @@ git commit -m "fix: paginate answer history"
 ### Task 5: Make score mutations atomic and retry-safe
 
 **Files:**
+
 - Rename: `supabase/migrations/0005_questions.sql` through `supabase/migrations/0012_board_talk_track.sql`
 - Create: `supabase/migrations/0014_atomic_scores.sql`
 - Modify: `packages/core/src/api.js`
@@ -276,6 +285,7 @@ git commit -m "fix: paginate answer history"
 - Modify: `README.md`
 
 **Interfaces:**
+
 - Produces SQL RPCs `record_answer(p_request_id text, p_tech text, p_correct boolean, p_source text, p_difficulty text)` and `reset_scores()`.
 - Changes `recordAnswer` to accept `requestId` as its fifth argument.
 
@@ -344,6 +354,7 @@ git commit -m "fix: make score writes transactional"
 ### Task 6: Separate practice completion from assessed reasoning
 
 **Files:**
+
 - Create: `supabase/migrations/0015_board_talk_grade.sql`
 - Modify: `packages/core/src/talkTrack.js`
 - Modify: `packages/core/src/boardScore.js`
@@ -364,6 +375,7 @@ git commit -m "fix: make score writes transactional"
 - Modify: `README.md`
 
 **Interfaces:**
+
 - `scoreTalkTrack(raw)` returns `completion` and no quality `score`.
 - `scoreBoard({ topology, talkTrack, talkGrade })` returns nullable `talk` and `overall`.
 - Saved boards gain `talkGrade: number | null`.
@@ -408,10 +420,12 @@ git commit -m "fix: separate reasoning progress from quality"
 ### Task 7: Reconcile setup documentation and run the full gate
 
 **Files:**
+
 - Modify: `README.md`
 - Modify: `docs/superpowers/plans/2026-09-07-evaluation-findings.md`
 
 **Interfaces:**
+
 - Documents separate web and mobile Supabase environment files.
 - Records verification results without claiming unavailable live checks.
 

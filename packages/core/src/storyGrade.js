@@ -37,7 +37,9 @@ export function createStoryGradeApi(getToken, baseUrl) {
   async function gradeStory(story) {
     const token = await getToken();
     if (!token) {
-      throw new TalkGradeError("storyGrade: no auth token, user must be signed in", { code: "authentication_required" });
+      throw new TalkGradeError("storyGrade: no auth token, user must be signed in", {
+        code: "authentication_required",
+      });
     }
     const { competency, title, ...sections } = storyGradeInputs(story);
     let response;
@@ -48,7 +50,10 @@ export function createStoryGradeApi(getToken, baseUrl) {
         body: JSON.stringify({ story_id: story.id, competency, title, sections }),
       });
     } catch (cause) {
-      throw new TalkGradeError("storyGrade: the grading service is unreachable", { code: "provider_unavailable", cause });
+      throw new TalkGradeError("storyGrade: the grading service is unreachable", {
+        code: "provider_unavailable",
+        cause,
+      });
     }
     const payload = await response.json().catch(() => null);
     if (!response.ok) {
