@@ -1,6 +1,8 @@
 import { brand } from "../tokens.js";
 
 export const sv = {
+  "workspace.hidePanel": "Dölj scenariopanelen",
+  "workspace.showPanel": "Visa scenariopanelen",
   "common.save": "Spara",
   "common.saving": "Sparar",
   "common.discard": "Kasta",

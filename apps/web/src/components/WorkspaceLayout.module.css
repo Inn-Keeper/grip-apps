@@ -114,3 +114,70 @@
     overflow: visible;
   }
 }
+
+/* Collapsible left rail: a small toggle at its top; folded, a 20px strip holds only the
+   toggle and the main column takes the room. Phones stack the rails, so it's hidden there. */
+/* Styled like an Arch Board step pill. Centered on the Add pill: 6px bar padding + 32px pill = center 22px; 9 + 26/2 = 22. */
+.collapseToggle {
+  align-self: flex-end;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 9px;
+  padding: 0;
+  border: 1px solid var(--c-border-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.collapseToggle:hover,
+.collapseToggle:focus-visible {
+  color: var(--c-text-bright);
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 10%, transparent);
+}
+
+.leftCollapsed {
+  grid-template-columns: 20px minmax(0, 1fr) minmax(var(--workspace-right-rail-min), var(--workspace-right-rail-max));
+}
+
+.leftCollapsed .collapseToggle {
+  align-self: center;
+}
+
+@media (min-width: 821px) {
+  /* !important: RailContent sets display inline. */
+  .leftCollapsed .leftRail > :not(.collapseToggle) {
+    display: none !important;
+  }
+
+  /* Lets the tooltip out of the narrow strip. */
+  .leftCollapsed .leftRail {
+    z-index: 5;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 1180px) {
+  .leftCollapsed {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .collapseToggle {
+    display: none;
+  }
+
+  .leftCollapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

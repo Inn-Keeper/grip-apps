@@ -1,7 +1,7 @@
 import { colors } from "../lib/tokens";
 
 // Web port of apps/mobile/src/components/BrandIcon.tsx — keep the icon
-// geometry in sync with the mobile component ("search" and "cost" are web-only).
+// geometry in sync with the mobile component ("search", "cost", "panelOpen" and "panelClose" are web-only).
 
 const FLAGS: Record<string, React.ReactNode> = {
   flagUS: (
@@ -346,6 +346,19 @@ const ICONS: Record<string, Piece[]> = {
     { kind: "line", x: 7, y: 13, w: 3, h: 0 },
     { kind: "line", x: 10, y: 13, w: 3, h: 0, rotate: "-60deg" },
     { kind: "line", x: 13, y: 10, w: 4, h: 0, rotate: "60deg" },
+  ],
+  // Side panel: framed window, left pane, chevron to close (<) or open (>) it.
+  panelClose: [
+    { x: 2, y: 4, w: 20, h: 16, r: 3 },
+    { kind: "line", x: 10, y: 4, w: 2, h: 16 },
+    { kind: "line", x: 4.88, y: 10.5, w: 4.24, h: 2, rotate: "-45deg" },
+    { kind: "line", x: 4.88, y: 13.5, w: 4.24, h: 2, rotate: "45deg" },
+  ],
+  panelOpen: [
+    { x: 2, y: 4, w: 20, h: 16, r: 3 },
+    { kind: "line", x: 10, y: 4, w: 2, h: 16 },
+    { kind: "line", x: 4.88, y: 10.5, w: 4.24, h: 2, rotate: "45deg" },
+    { kind: "line", x: 4.88, y: 13.5, w: 4.24, h: 2, rotate: "-45deg" },
   ],
   payment: [
     { x: 4, y: 7, w: 16, h: 11, r: 2 },

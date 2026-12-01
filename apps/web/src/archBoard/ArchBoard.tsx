@@ -1239,6 +1239,7 @@ export default function ArchBoard() {
       mainLabel={t("board.title")}
       fullWidth
       leftFirstOnPhone
+      collapsibleLeft
       desktopMainScrollRef={workspaceMainRef}
       lockedHint={creatorOpen ? t("board.lockedHint") : null}
       left={

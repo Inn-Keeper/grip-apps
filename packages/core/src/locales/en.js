@@ -1,6 +1,8 @@
 import { brand } from "../tokens.js";
 
 export const en = {
+  "workspace.hidePanel": "Hide Scenario Panel",
+  "workspace.showPanel": "Show Scenario Panel",
   "common.save": "Save",
   "common.saving": "Saving",
   "common.discard": "Discard",

@@ -1,6 +1,8 @@
 import { brand } from "../tokens.js";
 
 export const pt = {
+  "workspace.hidePanel": "Ocultar painel do cenário",
+  "workspace.showPanel": "Mostrar painel do cenário",
   "common.save": "Salvar",
   "common.saving": "Salvando",
   "common.discard": "Descartar",

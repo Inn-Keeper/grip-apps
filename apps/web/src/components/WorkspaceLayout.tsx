@@ -1,4 +1,7 @@
-import type { CSSProperties, ReactNode, Ref } from "react";
+import { useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { t } from "@grip/core/i18n";
+import { BrandIcon } from "./BrandIcon";
+import { Tip } from "../archBoard/Tip";
 import { colors, font, layout, shadow } from "../lib/tokens";
 import styles from "./WorkspaceLayout.module.css";
 
@@ -17,6 +20,8 @@ type WorkspaceLayoutProps = {
   // Phones show the left rail above the content, for a brief the content depends on.
   leftFirstOnPhone?: boolean;
   desktopMainScrollRef?: Ref<HTMLElement>;
+  // Lets the left rail fold away so the main column takes its room, e.g. the Arch Board canvas.
+  collapsibleLeft?: boolean;
 };
 
 // Main workspace layout with 3 columns: left rail, main content, right rail. The rails can be locked (inert) with a hint.
@@ -31,12 +36,14 @@ export function WorkspaceLayout({
   fullWidth,
   leftFirstOnPhone,
   desktopMainScrollRef,
+  collapsibleLeft,
 }: WorkspaceLayoutProps) {
+  const [leftCollapsed, setLeftCollapsed] = useState(!!collapsibleLeft);
   const compact = density === "compact";
 
   return (
     <main
-      className={`${styles.shell}${leftFirstOnPhone ? ` ${styles.leftFirst}` : ""}${desktopMainScrollRef ? ` ${styles.mainScroll}` : ""}`}
+      className={`${styles.shell}${leftFirstOnPhone ? ` ${styles.leftFirst}` : ""}${desktopMainScrollRef ? ` ${styles.mainScroll}` : ""}${leftCollapsed ? ` ${styles.leftCollapsed}` : ""}`}
       style={
         {
           background: colors.bg,
@@ -54,6 +61,25 @@ export function WorkspaceLayout({
       }
     >
       <aside className={`${styles.rail} ${styles.leftRail}`}>
+        {collapsibleLeft && (
+          <button
+            type="button"
+            className={styles.collapseToggle}
+            aria-expanded={!leftCollapsed}
+            aria-label={t(leftCollapsed ? "workspace.showPanel" : "workspace.hidePanel")}
+            onClick={() => setLeftCollapsed((value) => !value)}
+          >
+            <BrandIcon
+              name={leftCollapsed ? "panelOpen" : "panelClose"}
+              color="currentColor"
+              size={16}
+            />
+            <Tip
+              label={t(leftCollapsed ? "workspace.showPanel" : "workspace.hidePanel")}
+              align="start"
+            />
+          </button>
+        )}
         {lockedHint && (
           <p
             role="status"
