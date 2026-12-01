@@ -12,6 +12,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Arch Board help has an in-card close button, a more translucent background, and a subtle hover animation for each tip.
 - Arch Board saves completed edits automatically and saves the latest board before grading the Talk Track.
 - Web footer uses smaller type for the product description.
 - Arch Board help uses a translucent background, shorter tips and more space between rows.

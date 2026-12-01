@@ -35,30 +35,30 @@ export function BoardHelp({ empty }: { empty: boolean }) {
   }, [open]);
   return (
     <div className={styles.help}>
-      <button
-        type="button"
-        className={styles.helpToggle}
-        aria-expanded={open}
-        aria-controls={id}
-        aria-label={t(open ? "board.help.close" : "board.help.open")}
-        title={t(open ? "board.help.close" : "board.help.open")}
-        onClick={() => setChoice(!open)}
-      >
-        {open ? <BrandIcon name="close" color="currentColor" size={14} /> : "?"}
-      </button>
-      {open && (
-        <section id={id} className={styles.helpPanel} aria-label={t("board.help.title")}>
-          <h2 className={styles.helpTitle}>{t("board.help.title")}</h2>
-          <ul className={styles.helpList}>
-            {TIPS.map(({ icon, key, touchKey }) => (
-              <li key={key}>
-                <BrandIcon name={icon} color="currentColor" size={14} />
-                <span>{t(coarsePointer && touchKey ? touchKey : key)}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className={open ? styles.helpPanel : undefined} aria-label={open ? t("board.help.title") : undefined}>
+        <div className={open ? styles.helpHeader : undefined}>
+          {open && <h2 className={styles.helpTitle}>{t("board.help.title")}</h2>}
+          <button
+            type="button"
+            className={styles.helpToggle}
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={t(open ? "board.help.close" : "board.help.open")}
+            title={t(open ? "board.help.close" : "board.help.open")}
+            onClick={() => setChoice(!open)}
+          >
+            {open ? <BrandIcon name="close" color="currentColor" size={14} /> : "?"}
+          </button>
+        </div>
+        <ul id={id} className={open ? styles.helpList : undefined} hidden={!open}>
+          {TIPS.map(({ icon, key, touchKey }) => (
+            <li key={key}>
+              <BrandIcon name={icon} color="currentColor" size={14} />
+              <span>{t(coarsePointer && touchKey ? touchKey : key)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

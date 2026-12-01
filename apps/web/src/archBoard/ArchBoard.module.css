@@ -127,6 +127,8 @@
 /* Canvas help, top right: a "?" whose panel drops down under it. */
 .help {
   position: relative;
+  width: 30px;
+  height: 30px;
   margin-left: auto;
   flex: none;
 }
@@ -162,17 +164,50 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 4;
-  width: min(292px, calc(100vw - 48px));
+  width: min(292px, calc(100vw - 64px));
   padding: 10px 12px;
-  border: 1px solid var(--arch-border);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--arch-surface) 74%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--arch-surface) 58%, transparent);
+  backdrop-filter: blur(28px);
   box-shadow: var(--shadow-floating);
   cursor: default;
 }
+
+.helpHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.helpHeader .helpToggle {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: color-mix(in srgb, var(--arch-surface) 55%, transparent);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .helpPanel {
+    animation: helpPanelIn 220ms ease-out;
+  }
+}
+
+@keyframes helpPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .helpTitle {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: var(--fs-small);
   font-weight: 700;
   color: var(--arch-text);
@@ -193,11 +228,29 @@
   line-height: 1.5;
   color: var(--arch-text-dim);
 }
+
 .helpList li > :first-child {
   flex: none;
   align-self: center;
   color: var(--arch-accent);
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .helpList li {
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+
+  .helpList li:hover {
+    transform: scale(1.04);
+    animation: helpTipGrow 180ms ease-out;
+  }
+}
+
+@keyframes helpTipGrow {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
 /* The tools and the style panel share one line, wrapping only when the row runs out of room. */
 .canvasTools {
   position: relative;
