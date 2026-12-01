@@ -21,14 +21,12 @@ const TIPS: { icon: string; key: Key; touchKey?: Key }[] = [
   { icon: "trash", key: "board.help.delete" },
 ];
 
-// How the canvas works, top right: open on an empty board, a "?" once closed or once the board has content.
-export function BoardHelp({ empty, fullscreen }: { empty: boolean; fullscreen: boolean }) {
+// How the canvas works, top right: starts closed as a "?" until the user opens it.
+export function BoardHelp({ fullscreen }: { fullscreen: boolean }) {
   const id = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const chat = usePoeChat();
-  // null until the user chooses, so an empty board opens it and a loaded one keeps it small.
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const open = choice ?? empty;
+  const [open, setChoice] = useState(false);
   // Escape closes it from anywhere, like the board's other floating panels.
   useEffect(() => {
     if (!open) return undefined;

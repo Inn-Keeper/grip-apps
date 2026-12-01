@@ -15,6 +15,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Arch Board help starts closed as a "?" on every board, including an empty one.
 - Fly Me covers first-run setup, Poe, story grading, AI diagram review, the skeleton sprint and the follow-up round, and its Profile lines match the GitHub accept flow and the Your preparation page.
 - Arch Board toolbar buttons, fullscreen and regular, show an icon with their label.
 - Arch Board toolbars show a spinner beside the save status while changes autosave; "Unsaved changes" now appears only after a failed save.
