@@ -18,7 +18,7 @@ because they have to be applied by hand.
 - Arch Board toolbar buttons, fullscreen and regular, show an icon with their label.
 - Arch Board toolbars show a spinner beside the save status while changes autosave; "Unsaved changes" now appears only after a failed save.
 - Arch Board toolbars (fullscreen and regular) merge the save status and the Save button into one button.
-- Arch Board toolbars, text formatting bar and zoom controls are semi transparent, and their buttons turn the accent colour on hover.
+- Arch Board toolbars, text formatting bar, zoom controls and help panel are semi transparent, and their buttons turn the accent colour on hover.
 - Arch Board help has an in-card close button, a more translucent background, and a subtle hover animation for each tip.
 - Arch Board saves completed edits automatically and saves the latest board before grading the Talk Track.
 - Web footer uses smaller type for the product description.

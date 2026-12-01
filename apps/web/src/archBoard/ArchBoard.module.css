@@ -171,8 +171,8 @@
   flex-direction: column;
   padding: 10px 12px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--arch-surface) 58%, transparent);
-  backdrop-filter: blur(28px);
+  background: color-mix(in srgb, var(--arch-surface) 52%, transparent);
+  backdrop-filter: blur(8px);
   box-shadow: var(--shadow-floating);
   cursor: default;
 }
