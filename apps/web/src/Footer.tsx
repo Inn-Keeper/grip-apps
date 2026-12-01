@@ -75,7 +75,7 @@ export function Footer({ pages, onNavigate }: { pages: { id: string; label: stri
               margin: 0,
               flex: "1 1 240px",
               color: quietText,
-              fontSize: font.size.body,
+              fontSize: font.size.small,
               lineHeight: 1.55,
               maxWidth: 720
             }}>

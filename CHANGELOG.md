@@ -12,6 +12,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Web footer uses smaller type for the product description.
 - Arch Board evaluation stays inside fullscreen, and the floating Talk Track can be minimized and restored.
 - Arch Board keeps Evaluate Design at the right edge of the steps bar while describing connections or writing the Talk Track. Load is available on each entry in Saved boards.
 - Arch Board shows the Talk Track action beside the Explain instructions and tells learners to start with requirements.
