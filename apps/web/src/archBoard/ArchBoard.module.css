@@ -99,6 +99,7 @@
 }
 /* Empty canvas reads as draggable; nodes keep their own grab cursor. */
 .canvas {
+  --board-canvas-height: clamp(220px, 58svh, 680px);
   cursor: grab;
 }
 .canvas[data-panning="true"] {
@@ -165,6 +166,9 @@
   right: 0;
   z-index: 4;
   width: min(292px, calc(100vw - 64px));
+  max-height: calc(var(--board-canvas-height) - 62px);
+  display: flex;
+  flex-direction: column;
   padding: 10px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--arch-surface) 58%, transparent);
@@ -177,6 +181,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex: none;
   gap: 8px;
   margin-bottom: 8px;
 }
@@ -207,40 +212,73 @@
 }
 
 .helpTitle {
+  flex: 1;
   margin: 0;
   font-size: var(--fs-small);
   font-weight: 700;
   color: var(--arch-text);
 }
 .helpList {
-  margin: 0;
-  padding: 0;
+  margin: -4px;
+  padding: 4px;
+  min-height: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 .helpList li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex: none;
   font-size: var(--fs-label-lg);
   line-height: 1.5;
   color: var(--arch-text-dim);
 }
 
-.helpList li > :first-child {
+.helpTip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.helpTip svg {
   flex: none;
-  align-self: center;
   color: var(--arch-accent);
 }
+
+.helpAsk {
+  flex: none;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--arch-accent);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.helpAsk:hover {
+  text-decoration: underline;
+}
+
+.helpAsk:focus-visible {
+  outline: 2px solid var(--arch-accent);
+  outline-offset: 2px;
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .helpList li {
+  .helpTip {
     transform-origin: left center;
     transition: transform 180ms ease-out;
   }
 
-  .helpList li:hover {
+  .helpList li:hover .helpTip {
     transform: scale(1.04);
     animation: helpTipGrow 180ms ease-out;
   }
@@ -866,6 +904,10 @@
 }
 
 /* Fullscreen strip, top right: the tools own the top left. */
+.editor:fullscreen .canvas {
+  --board-canvas-height: calc(100svh - 24px);
+}
+
 .editor:fullscreen .canvasTop {
   flex-wrap: wrap;
   z-index: 5;

@@ -517,6 +517,8 @@ export const en = {
   "prep.settingsSummary": "{level} · {size} questions per card",
   "board.canvasLabel":
     "Board canvas. Drag empty space to pan, pinch or Ctrl-scroll to zoom. When focused: arrow keys pan, plus and minus zoom, 0 fits the board.",
+  "board.help.askPoe": "Ask Poe",
+  "board.help.askOverview": "How do I use the Arch Board tools to build, connect, and edit my diagram?",
   "board.help.title": "How the board works",
   "board.help.open": "Board help",
   "board.help.close": "Hide board help",

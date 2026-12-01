@@ -208,6 +208,7 @@ export function useBoardViewport(
     };
 
     const wheel = (event: WheelEvent) => {
+      if (event.target instanceof Element && event.target.closest("[data-board-help-scroll]")) return;
       if (event.cancelable) event.preventDefault();
       if (event.ctrlKey || event.metaKey) {
         setView(zoomAt(viewRef.current, local(event), wheelZoomFactor(event.deltaY)));

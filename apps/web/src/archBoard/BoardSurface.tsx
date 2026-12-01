@@ -59,7 +59,7 @@ export function BoardSurface({
         minWidth: 0,
         // Leave room for the journey and document controls; the canvas eats swipes,
         // so the surrounding page must remain reachable on short screens.
-        height: fullscreen ? "100%" : "clamp(220px, 58svh, 680px)",
+        height: fullscreen ? "100%" : "var(--board-canvas-height)",
         minHeight: fullscreen ? 0 : 220,
         background: colors.bgDeep,
         border: `1px solid ${colors.borderSoft}`,

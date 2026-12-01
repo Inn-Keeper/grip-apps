@@ -8,6 +8,7 @@ because they have to be applied by hand.
 
 ### Added
 
+- Arch Board help opens Poe from its header with a question ready to send.
 - Arch Board can load a saved diagram from the fullscreen toolbar.
 - Arch Board can review a diagram with AI after evaluation and surface up to three actionable findings linked to the canvas.
 
@@ -25,6 +26,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Arch Board keeps the help toggle visible when the card opens in either view.
 - Arch Board protects newer saved edits, confirms before clearing a saved board, and shows save errors in fullscreen.
 - AI diagram review explains which scenario briefs and diagrams exceed the review limits.
 - Web pages announce the selected language to assistive technology.

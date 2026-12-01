@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { getLocale, t } from "@grip/core/i18n";
 import { POE_LIMITS } from "@grip/core/poeChat";
 import { poeChat } from "../../lib/api";
@@ -26,6 +27,7 @@ function loadHistory(key: string): Turn[] {
 export function PoeChatProvider({ userId, children }: { userId: string; children: React.ReactNode }) {
   const storageKey = poeHistoryKey(userId);
   const [open, setOpenState] = useState(false);
+  const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<Turn[]>(() => loadHistory(storageKey));
   useEffect(() => {
     try {
@@ -42,9 +44,11 @@ export function PoeChatProvider({ userId, children }: { userId: string; children
   // State updates are async, so two Sends in one tick both see pending=false; the ref does not.
   const inFlight = useRef(false);
 
-  const setOpen = useCallback((next: boolean) => {
-    if (next) opener.current = document.activeElement as HTMLElement | null;
-    else opener.current?.focus();
+  const setOpen = useCallback((next: boolean, question?: string) => {
+    if (next) {
+      opener.current = document.activeElement as HTMLElement | null;
+      if (question !== undefined) setDraft(question);
+    } else opener.current?.focus();
     setOpenState(next);
   }, []);
 
@@ -78,8 +82,8 @@ export function PoeChatProvider({ userId, children }: { userId: string; children
   );
 
   const value = useMemo(
-    () => ({ open, setOpen, unavailable, messages, pending, send, errorLine }),
-    [open, setOpen, unavailable, messages, pending, send, errorLine],
+    () => ({ open, setOpen, draft, setDraft, unavailable, messages, pending, send, errorLine }),
+    [open, setOpen, draft, unavailable, messages, pending, send, errorLine],
   );
   return <PoeChatContext.Provider value={value}>{children}</PoeChatContext.Provider>;
 }
@@ -93,6 +97,12 @@ export function PoeChat({ showBubble }: { showBubble: boolean }) {
   const drag = useRef<{ x: number; y: number; from: Offset; base: Omit<DOMRect, "toJSON"> } | null>(null);
   const dragged = useRef(false);
   const bubble = useRef<HTMLButtonElement>(null);
+  const [fullscreenTarget, setFullscreenTarget] = useState(() => document.fullscreenElement);
+  useEffect(() => {
+    const sync = () => setFullscreenTarget(document.fullscreenElement);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
   if (!chat || !poeChat || chat.unavailable) return null;
   const position = {
     "--poe-lift": `${lift}px`,
@@ -100,15 +110,18 @@ export function PoeChat({ showBubble }: { showBubble: boolean }) {
     "--chat-keyboard-inset": `${viewport.bottom}px`,
   } as React.CSSProperties;
 
+  const panel = chat.open && (
+    <PoeChatPanel
+      style={position}
+      bubble={fullscreenTarget ? null : bubble}
+      besideMascot={!showBubble}
+    />
+  );
+
   return (
     <>
-      {chat.open && (
-        <PoeChatPanel
-          style={position}
-          bubble={bubble}
-          besideMascot={!showBubble}
-        />
-      )}
+      {/* Fullscreen renders only the selected element and its descendants. */}
+      {fullscreenTarget ? createPortal(panel, fullscreenTarget) : panel}
       <button
         ref={bubble}
         type="button"
@@ -177,7 +190,7 @@ function PoeChatPanel({
   besideMascot,
 }: {
   style: React.CSSProperties;
-  bubble: React.RefObject<HTMLButtonElement | null>;
+  bubble: React.RefObject<HTMLButtonElement | null> | null;
   besideMascot: boolean;
 }) {
   const chat = usePoeChat()!;
@@ -188,7 +201,7 @@ function PoeChatPanel({
     if (!el) return;
     el.style.translate = "";
     const box = el.getBoundingClientRect();
-    const anchor = bubble.current?.getBoundingClientRect();
+    const anchor = bubble?.current?.getBoundingClientRect();
     let wanted = { x: 0, y: 0 };
     // A hidden bubble (desktop, opened from the Prep mascot) has no box; the stylesheet places the panel.
     if (anchor?.width) {
@@ -198,7 +211,7 @@ function PoeChatPanel({
     const next = clampOffset(wanted, box, window.innerWidth, window.innerHeight);
     el.style.translate = `${next.x}px ${next.y}px`;
   });
-  const [draft, setDraft] = useState("");
+  const { draft, setDraft } = chat;
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
 
@@ -212,7 +225,7 @@ function PoeChatPanel({
     const text = draft;
     // Clear optimistically; restore the text if Poe could not answer.
     setDraft("");
-    if (!(await chat.send(text))) setDraft(text);
+    if (!(await chat.send(text))) setDraft((current) => current || text);
   };
 
   return (
@@ -223,7 +236,9 @@ function PoeChatPanel({
       className={`${styles.panel}${besideMascot ? ` ${styles.panelBesideMascot}` : ""}`}
       style={style}
       onKeyDown={(event) => {
-        if (event.key === "Escape") chat.setOpen(false);
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        chat.setOpen(false);
       }}
     >
       <div className={styles.header}>

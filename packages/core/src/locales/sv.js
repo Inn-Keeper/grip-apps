@@ -523,6 +523,9 @@ export const sv = {
   "prep.settingsSummary": "{level} · {size} frågor per kort",
   "board.canvasLabel":
     "Arbetsyta. Dra i tom yta för att panorera, nyp eller Ctrl + scrolla för att zooma. Med fokus: piltangenter panorerar, plus och minus zoomar, 0 anpassar tavlan.",
+  "board.help.askPoe": "Fråga Poe",
+  "board.help.askOverview":
+    "Hur använder jag verktygen i Arch Board för att bygga, koppla ihop och redigera mitt diagram?",
   "board.help.title": "Så fungerar tavlan",
   "board.help.open": "Hjälp för tavlan",
   "board.help.close": "Dölj hjälpen",

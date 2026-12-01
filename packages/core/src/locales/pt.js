@@ -524,6 +524,8 @@ export const pt = {
   "prep.settingsSummary": "{level} · {size} perguntas por card",
   "board.canvasLabel":
     "Quadro. Arraste o espaço vazio para mover, faça pinça ou Ctrl + rolagem para zoom. Com foco: setas movem, mais e menos dão zoom, 0 enquadra o quadro.",
+  "board.help.askPoe": "Perguntar ao Poe",
+  "board.help.askOverview": "Como uso as ferramentas do Arch Board para montar, conectar e editar meu diagrama?",
   "board.help.title": "Como o quadro funciona",
   "board.help.open": "Ajuda do quadro",
   "board.help.close": "Ocultar ajuda do quadro",

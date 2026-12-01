@@ -3,7 +3,9 @@ import { createContext, useContext } from "react";
 export type Turn = { role: "user" | "poe"; text: string };
 export type PoeChatValue = {
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: (open: boolean, question?: string) => void;
+  draft: string;
+  setDraft: (draft: string | ((current: string) => string)) => void;
   unavailable: boolean;
   messages: Turn[];
   pending: boolean;

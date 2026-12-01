@@ -1527,7 +1527,10 @@ export default function ArchBoard() {
                           talk={{ open: talkOpen, onToggle: toggleFullscreenTalk, restoreRef: restoreTalkRef }}
                         />
                       )}
-                      <BoardHelp empty={nodes.length === 0} />
+                      <BoardHelp
+                        empty={nodes.length === 0}
+                        fullscreen={isFullscreen}
+                      />
                     </div>
                     {isFullscreen && (
                       <>
