@@ -45,6 +45,13 @@ export function BoardSurface({
       data-board-surface="true"
       tabIndex={0}
       aria-label={t("board.canvasLabel")}
+      // Focus from a click stays unringed even after a shortcut key; Tab focus keeps the ring.
+      onPointerDownCapture={(e) => {
+        e.currentTarget.dataset.pointerFocus = "true";
+      }}
+      onBlur={(e) => {
+        if (e.currentTarget === e.target) delete e.currentTarget.dataset.pointerFocus;
+      }}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}

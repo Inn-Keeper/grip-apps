@@ -35,6 +35,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Arch Board no longer outlines the whole canvas when you use a keyboard shortcut after clicking the board; the outline still shows when you Tab to it.
 - Arch Board saves the moment you drop a dragged element, and the save status no longer shows Saving while you are still dragging.
 - Arch Board keeps the help toggle visible when the card opens in either view.
 - Arch Board protects newer saved edits, confirms before clearing a saved board, and shows save errors in fullscreen.

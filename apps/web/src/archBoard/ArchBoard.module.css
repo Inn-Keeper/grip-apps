@@ -602,7 +602,11 @@
 .textNote:focus-within .textRemove {
   opacity: 1;
 }
-.canvas:focus-visible {
+/* Clicked, then a shortcut key: no ring, not even the browser's default. */
+.canvas[data-pointer-focus]:focus-visible {
+  outline: none;
+}
+.canvas:focus-visible:not([data-pointer-focus]) {
   outline: 3px solid var(--arch-accent);
   outline-offset: 2px;
 }
