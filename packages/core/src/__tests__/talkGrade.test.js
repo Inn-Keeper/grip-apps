@@ -36,6 +36,22 @@ describe("createTalkGradeApi", () => {
     expect(JSON.parse(followInit.body)).toEqual({ board_id: "b1", facts: { name: "n" }, followups: [{ question: "Why?", answer: "Because." }] });
   });
 
+  it("posts the diagram snapshot and exposes a quota retry deadline", async () => {
+    const snapshot = { brief: "Process jobs", nodes: [{ id: "worker", type: "worker" }], edges: [] };
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      headers: { get: () => "60" },
+      json: async () => ({ error: { code: "provider_limited" } }),
+    });
+    const api = createTalkGradeApi(async () => "token", "http://ai");
+    await expect(api.reviewDiagram({ snapshot })).rejects.toMatchObject({ status: 429, retryAt: expect.any(Number) });
+    const [[url, request]] = global.fetch.mock.calls;
+    expect(url).toBe("http://ai/api/v1/ai/review-diagram");
+    expect(JSON.parse(request.body)).toEqual(snapshot);
+    expect(request.headers.Authorization).toBe("Bearer token");
+  });
+
   it("turns a service error body into a TalkGradeError", async () => {
     global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 503, json: async () => ({ error: { code: "provider_busy", message: "Busy." } }) });
     const api = createTalkGradeApi(async () => "token", "http://ai");

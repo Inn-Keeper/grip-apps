@@ -18,7 +18,7 @@ const MAX_FACT_LIST = 40;
 export class TalkGradeError extends Error {
   /**
    * @param {string} message
-   * @param {{ code?: string, status?: number, requestId?: string, cause?: unknown }} [options]
+   * @param {{ code?: string, status?: number, requestId?: string, cause?: unknown, retryAt?: number }} [options]
    */
   constructor(message, options = {}) {
     super(message, options.cause === undefined ? undefined : { cause: options.cause });
@@ -27,6 +27,7 @@ export class TalkGradeError extends Error {
     this.code = options.code ?? "provider_error";
     this.status = options.status;
     this.requestId = options.requestId;
+    this.retryAt = options.retryAt;
   }
 }
 
@@ -179,14 +180,21 @@ export function createTalkGradeApi(getToken, baseUrl) {
     const payload = await response.json().catch(() => null);
     if (!response.ok) {
       const error = payload?.error ?? {};
+      const retryAfter = Number(response.headers?.get("Retry-After"));
       throw new TalkGradeError(error.message ?? `talkGrade: the request failed (HTTP ${response.status})`, {
         code: error.code,
         status: response.status,
         requestId: error.request_id,
+        retryAt: retryAfter > 0 ? Date.now() + retryAfter * 1000 : undefined,
       });
     }
     return payload;
   }
 
-  return { gradeTalkTrack, gradeFollowups, getGradingStatus };
+  /** @param {{ snapshot: object, signal?: AbortSignal }} input */
+  function reviewDiagram({ snapshot, signal }) {
+    return post(`${base}/api/v1/ai/review-diagram`, snapshot, signal);
+  }
+
+  return { gradeTalkTrack, gradeFollowups, getGradingStatus, reviewDiagram };
 }

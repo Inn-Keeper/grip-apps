@@ -10,17 +10,18 @@ type Check = ReturnType<typeof evaluate>["checks"][number];
 type Result = Pick<ReturnType<typeof evaluate>, "score" | "checks" | "warnings">;
 type Change = { scoreChange: number; gained: string[]; lost: string[] };
 
-export function EvalResults({ result, pushback = [], showScore = true, change = null, onInspect }: {
+export function EvalResults({ result, pushback = [], showScore = true, change = null, scrollIntoView = true, onInspect }: {
   result: Result;
   pushback?: string[];
   showScore?: boolean;
+  scrollIntoView?: boolean;
   change?: Change | null;
   onInspect?: (check: Check) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-  }, [result]);
+    if (scrollIntoView) ref.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  }, [result, scrollIntoView]);
   const missing = result.checks.filter((check) => !check.passed).sort((a, b) => b.points - a.points);
   const passed = result.checks.filter((check) => check.passed);
   return (

@@ -25,6 +25,9 @@ import { styleShortcut } from "./freeStyle.js";
 import { BoardShape } from "./BoardShape";
 import { BoardFreeArrows } from "./BoardFreeArrows";
 import { DrawLayer } from "./DrawLayer";
+import { DiagramReview, type DiagramTarget } from "./DiagramReview";
+import { diagramSnapshot, reviewMatches } from "./diagramSnapshot.js";
+import { useDiagramReview } from "./useDiagramReview";
 import { EvalResults } from "./EvalResults";
 import { NodeInspector } from "./NodeInspector";
 import { SavedBoardsPanel } from "./SavedBoardsPanel";
@@ -102,6 +105,10 @@ export default function ArchBoard() {
   const [feedbackTarget, setFeedbackTarget] = useState<{ label: string; nodeIds: string[]; edgeIds: string[]; missing: boolean } | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
+  const [evaluationOpen, setEvaluationOpen] = useState(false);
+  const restoreTalkRef = useRef<HTMLButtonElement>(null);
+  const diagramDocument = useRef(0);
+  const review = useDiagramReview();
   // Bumped by the empty board's "Add component" to open the canvas's Components picker.
   const [componentsRequest, setComponentsRequest] = useState(0);
   const editorRef = useRef<HTMLDivElement>(null);
@@ -257,6 +264,9 @@ export default function ArchBoard() {
   const mayDiscard = () => !isDirty || window.confirm(t("board.discardConfirm"));
   // Replaces the whole document (load or new scenario) and clears everything derived from it.
   const startDocument = (next: BoardDoc, active: { id: string | null; title: string | null }) => {
+    diagramDocument.current += 1;
+    review.reset();
+    setEvaluationOpen(false);
     board.reset(next);
     cancelConnection();
     setResult(null);
@@ -414,6 +424,8 @@ export default function ArchBoard() {
     previousEvaluation.current = next;
     setFeedbackTarget(null);
     setResult(next);
+    if (!free) setEvaluationOpen(true);
+    if (isFullscreen) setTalkOpen(false);
     return next;
   };
   // A sprint ends by evaluating: the clock stops and the checks are revealed.
@@ -498,7 +510,6 @@ export default function ArchBoard() {
   const blockedKey = free && !brief.trim() ? "board.gradeNeedsBrief" : gradeBlockedKey(activeBoardId, talkWritten, Boolean(limit));
   const nodeName = (id: string | null) => { const node = nodeById[id ?? ""]; return node ? nodeLabel(node) : meta("client").label; };
 
-  // On an empty, unsaved canvas, the one main action is picking up where you left off.
   // Next Up coaches the current workflow step; evaluating is the one main action (rule 1).
   // Only a validated assessment can describe the reasoning on this board.
   const verdict = gradeVerdict(talkDetail, TALK_TRACK_SECTIONS.map((section) => section.id));
@@ -594,10 +605,20 @@ export default function ArchBoard() {
       )}
     </>
   );
-  // Results, the talk track and the sprint summary live outside fullscreen, so
-  // any action that leads to them leaves it first. Adding and describing stay.
-  const leaveThen = (run: () => void) => () => { if (document.fullscreenElement) void document.exitFullscreen(); run(); };
-  const fullscreenAction = kind === "add" || kind === "describe" ? primaryAction : { ...primaryAction, onClick: leaveThen(primaryAction.onClick) };
+  const minimizeTalk = () => {
+    setTalkOpen(false);
+    restoreTalkRef.current?.focus();
+  };
+  const toggleFullscreenTalk = () => {
+    if (talkOpen) minimizeTalk();
+    else {
+      setEvaluationOpen(false);
+      setTalkOpen(true);
+    }
+  };
+  const fullscreenAction = kind === "answer" || kind === "explain"
+    ? { ...primaryAction, onClick: () => { setEvaluationOpen(false); primaryAction.onClick(); } }
+    : primaryAction;
 
   // Which ring on each node already carries a connection, so it can stay filled.
   const wiredSides = connectedSides(edges, nodeById, sizeOf);
@@ -689,6 +710,59 @@ export default function ArchBoard() {
   };
   fitKeyRef.current = fitDiagram;
 
+  const snapshot = diagramSnapshot(scenario.brief, nodes, edges);
+  const submission = { document: diagramDocument.current, signature: JSON.stringify(snapshot) };
+  const reviewCurrent = review.variables && reviewMatches(review.variables, submission);
+  const reviewRetryAt = review.error?.status === 429 ? review.error.retryAt ?? limit?.retryAt : null;
+  const reviewError = reviewCurrent && review.error
+    ? t(reviewRetryAt ? "board.reviewLimited" : "board.reviewFailed", {
+        time: reviewRetryAt ? new Date(reviewRetryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "",
+      })
+    : null;
+  const inspectReview = (target: DiagramTarget) => {
+    if (isFullscreen) setEvaluationOpen(false);
+    if (target.kind === "edge") inspectEdge(target.id);
+    else {
+      const node = nodeById[target.id];
+      if (!node) return;
+      cancelConnection();
+      setTool(null);
+      setInspectingEdgeId(null);
+      setInspectingId(node.id);
+      fit([node]);
+      editorRef.current?.scrollIntoView({ block: "start" });
+    }
+    canvasRef.current?.focus({ preventScroll: true });
+  };
+  const sprintSummary = sprintResult && t(sprintResult.ranOut ? "sprint.ranOut" : "sprint.done", {
+    time: formatClock(sprintResult.seconds * 1000),
+    hit: sprintResult.hit,
+    total: sprintResult.total,
+  });
+  const evaluationResults = !free && !sprinting && (result || review.variables) && (
+    <>
+      {isFullscreen && sprintSummary && <p role="status" className={styles.diagramReview}>{sprintSummary}</p>}
+      {result && <EvalResults result={result} pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)} showScore={isFullscreen} scrollIntoView={!isFullscreen} change={evaluationChange} onInspect={(check) => {
+        if (isFullscreen) setEvaluationOpen(false);
+        inspectCheck(check);
+      }} />}
+      {talkGradeEnabled && snapshot.nodes.length > 0 && (
+        <DiagramReview
+          findings={reviewCurrent ? review.data?.findings : undefined}
+          stale={Boolean(review.variables && !reviewCurrent)}
+          pending={review.isPending}
+          error={reviewError}
+          onReview={() => {
+            if (review.isPending) return;
+            if (!result) evaluateDesign();
+            review.mutate({ ...submission, snapshot });
+          }}
+          onInspect={inspectReview}
+        />
+      )}
+    </>
+  );
+
   const talkTrack = (
     <TalkTrack
       sections={talkSections}
@@ -773,7 +847,7 @@ export default function ArchBoard() {
               <DesignTimer
                 round={round}
                 onFinishSprint={() => finishSprint(false)}
-                summary={sprintResult && t(sprintResult.ranOut ? "sprint.ranOut" : "sprint.done", { time: formatClock(sprintResult.seconds * 1000), hit: sprintResult.hit, total: sprintResult.total })}
+                summary={sprintSummary}
               />
             </div>
           ) : (
@@ -926,18 +1000,22 @@ export default function ArchBoard() {
                         save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
                         history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
                         round={round.started ? round : null}
-                        onFinishSprint={sprinting ? leaveThen(() => finishSprint(false)) : null}
-                        action={fullscreenAction}
-                        talk={{ open: talkOpen, onToggle: () => setTalkOpen((value) => !value) }}
+                        onFinishSprint={sprinting ? () => finishSprint(false) : null}
+                        action={kind === "evaluate" && !free ? null : fullscreenAction}
+                        evaluation={free ? null : evaluationAction}
+                        talk={{ open: talkOpen, onToggle: toggleFullscreenTalk, restoreRef: restoreTalkRef }}
                       />
                     )}
                     <BoardHelp empty={nodes.length === 0} />
                   </div>
                   {isFullscreen && (
                     <>
-                      {talkOpen && (
-                        <FloatingPanel label={t("talk.title")} onClose={() => setTalkOpen(false)}>
-                          {talkTrack}
+                      <FloatingPanel key={diagramDocument.current} label={t("talk.title")} onClose={minimizeTalk} hidden={!talkOpen} minimize focusOnOpen>
+                        {talkTrack}
+                      </FloatingPanel>
+                      {evaluationOpen && !talkOpen && evaluationResults && (
+                        <FloatingPanel label={t("board.evaluateDesign")} onClose={() => setEvaluationOpen(false)} focusOnOpen>
+                          {evaluationResults}
                         </FloatingPanel>
                       )}
                       <div className={styles.fullscreenInspector}>{inspectors}</div>
@@ -1032,7 +1110,7 @@ export default function ArchBoard() {
             </div>
 
             {/* Once the written round is on offer, the out-loud list would only repeat it. */}
-            {result && !free && !sprinting && <EvalResults result={result} pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)} showScore={false} change={evaluationChange} onInspect={inspectCheck} />}
+            {!isFullscreen && evaluationResults}
           </>
         )}
       </div>

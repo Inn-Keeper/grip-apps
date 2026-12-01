@@ -10,8 +10,10 @@ const SHIFT_KEY_STEP = 80;
 
 // A panel over the fullscreen canvas, moved by its grip with a pointer or the arrow keys.
 // ponytail: position lives in memory and resets each fullscreen; persist it if people miss it.
-export function FloatingPanel({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+export function FloatingPanel({ label, onClose, children, minimize = false, focusOnOpen = false, hidden = false }: { label: string; onClose: () => void; children: ReactNode; minimize?: boolean; focusOnOpen?: boolean; hidden?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const gripRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (focusOnOpen && !hidden) gripRef.current?.focus(); }, [focusOnOpen, hidden]);
   const [pos, setPos] = useState({ x: MARGIN, y: 64 });
   const drag = useRef<{ dx: number; dy: number } | null>(null);
 
@@ -51,7 +53,7 @@ export function FloatingPanel({ label, onClose, children }: { label: string; onC
   };
 
   return (
-    <div ref={ref} className={styles.floatingPanel} role="dialog" aria-label={label} style={{
+    <div ref={ref} hidden={hidden} className={styles.floatingPanel} role="dialog" aria-label={label} style={{
         left: pos.x,
         top: pos.y,
         maxHeight: `calc(100% - ${pos.y + MARGIN}px)`,
@@ -59,6 +61,7 @@ export function FloatingPanel({ label, onClose, children }: { label: string; onC
       <div className={styles.floatingHeader}>
         <button
           type="button"
+          ref={gripRef}
           className={styles.floatingGrip}
           aria-label={t("board.floatingMove", { label })}
           title={t("board.floatingMoveHint")}
@@ -71,7 +74,7 @@ export function FloatingPanel({ label, onClose, children }: { label: string; onC
           <span aria-hidden="true">⠿</span>
           {label}
         </button>
-        <button type="button" className={styles.zoomButton} onClick={onClose} aria-label={t("board.floatingClose", { label })}>×</button>
+        <button type="button" className={styles.zoomButton} onClick={onClose} aria-label={t(minimize ? "board.floatingMinimize" : "board.floatingClose", { label })}>{minimize ? "−" : "×"}</button>
       </div>
       <div className={styles.floatingBody}>{children}</div>
     </div>

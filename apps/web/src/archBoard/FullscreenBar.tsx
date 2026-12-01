@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import { formatClock } from "@grip/core/designTimer";
 import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
@@ -14,14 +15,15 @@ type Props = {
   round: DesignRound | null;
   /** Ends a running sprint; null when there is none to end. */
   onFinishSprint: (() => void) | null;
-  action: RailAction;
+  action: RailAction | null;
+  evaluation: Omit<RailAction, "highlight"> | null;
   /** Shows or hides the floating talk track. */
-  talk: { open: boolean; onToggle: () => void };
+  talk: { open: boolean; onToggle: () => void; restoreRef: RefObject<HTMLButtonElement | null> };
 };
 
 // Fullscreen is for drawing: this strip carries only what drawing needs from the page
 // outside it (save, undo, the clock and the step's action).
-export function FullscreenBar({ status, save, history, round, onFinishSprint, action, talk }: Props) {
+export function FullscreenBar({ status, save, history, round, onFinishSprint, action, evaluation, talk }: Props) {
   return (
     <div className={`${styles.toolBar} ${styles.fullscreenBar}`} role="toolbar" aria-label={t("board.fullscreenBar")}>
       <span className={styles.fullscreenStatus} aria-live="polite" style={{ color: status.dirty ? colors.warningBright : colors.textDim }}>
@@ -41,17 +43,25 @@ export function FullscreenBar({ status, save, history, round, onFinishSprint, ac
       {onFinishSprint && (
         <button type="button" className={styles.zoomButton} onClick={onFinishSprint}>{t("sprint.finish")}</button>
       )}
-      <button type="button" className={styles.zoomButton} onClick={talk.onToggle} aria-pressed={talk.open}>
+      <button type="button" className={styles.zoomButton} ref={talk.restoreRef} onClick={talk.onToggle} aria-expanded={talk.open} aria-label={t(talk.open ? "board.floatingMinimize" : "board.floatingRestore", { label: t("talk.title") })}>
         <BrandIcon name="spark" color={talk.open ? colors.accentBright : colors.textDim} size={13} />
         {t("talk.title")}
       </button>
-      <button type="button" className={styles.fullscreenAction} onClick={action.onClick} disabled={action.disabled} style={{
+      {action && (
+        <button type="button" className={styles.zoomButton} onClick={action.onClick} disabled={action.disabled}>
+          <BrandIcon name={action.icon} size={13} />
+          {action.label}
+        </button>
+      )}
+      {evaluation && (
+        <button type="button" className={styles.fullscreenAction} onClick={evaluation.onClick} disabled={evaluation.disabled} style={{
           background: colors.accent,
-          color: colors.onAccent
+          color: colors.onAccent,
         }}>
-        <BrandIcon name={action.icon} color={colors.onAccent} size={13} />
-        {action.label}
-      </button>
+          <BrandIcon name={evaluation.icon} color={colors.onAccent} size={13} />
+          {evaluation.label}
+        </button>
+      )}
     </div>
   );
 }
