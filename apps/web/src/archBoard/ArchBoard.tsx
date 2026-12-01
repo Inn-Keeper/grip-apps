@@ -27,7 +27,7 @@ import { BoardShape } from "./BoardShape";
 import { BoardFreeArrows } from "./BoardFreeArrows";
 import { DrawLayer } from "./DrawLayer";
 import { DiagramReview, type DiagramTarget } from "./DiagramReview";
-import { diagramSnapshot, reviewMatches } from "./diagramSnapshot.js";
+import { DIAGRAM_REVIEW_BRIEF_LIMIT, diagramSnapshot, reviewBriefTooLong, reviewMatches } from "./diagramSnapshot.js";
 import { useDiagramReview } from "./useDiagramReview";
 import { EvalResults } from "./EvalResults";
 import { NodeInspector } from "./NodeInspector";
@@ -814,11 +814,15 @@ export default function ArchBoard() {
   const snapshot = diagramSnapshot(scenario.brief, nodes, edges);
   const submission = { document: diagramDocument.current, signature: JSON.stringify(snapshot) };
   const reviewCurrent = review.variables && reviewMatches(review.variables, submission);
+  const reviewBlocked = reviewBriefTooLong(snapshot.brief)
+    ? t("board.reviewBriefTooLong", { max: DIAGRAM_REVIEW_BRIEF_LIMIT })
+    : null;
   const reviewRetryAt = review.error?.status === 429 ? review.error.retryAt ?? limit?.retryAt : null;
   const reviewError = reviewCurrent && review.error
-    ? t(reviewRetryAt ? "board.reviewLimited" : "board.reviewFailed", {
-        time: reviewRetryAt ? new Date(reviewRetryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "",
-      })
+    ? reviewRetryAt
+      ? t("board.reviewLimited", { time: new Date(reviewRetryAt).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) })
+      : review.error.status === 413 ? t("board.reviewTooLarge")
+        : review.error.status === 422 ? t("board.reviewInvalid") : t("board.reviewFailed")
     : null;
   const inspectReview = (target: DiagramTarget) => {
     if (isFullscreen) setEvaluationOpen(false);
@@ -852,9 +856,10 @@ export default function ArchBoard() {
           findings={reviewCurrent ? review.data?.findings : undefined}
           stale={Boolean(review.variables && !reviewCurrent)}
           pending={review.isPending}
+          blocked={reviewBlocked}
           error={reviewError}
           onReview={() => {
-            if (review.isPending) return;
+            if (review.isPending || reviewBlocked) return;
             if (!result) evaluateDesign();
             review.mutate({ ...submission, snapshot });
           }}

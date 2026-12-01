@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { diagramSnapshot, reviewMatches } from "./diagramSnapshot.js";
+import { diagramSnapshot, reviewBriefTooLong, reviewMatches } from "./diagramSnapshot.js";
 
 test("review inputs ignore layout and order but preserve directed architecture", () => {
   const nodes = [{ id: "api", type: "api", x: 10 }, { id: "queue", type: "queue" }];
@@ -16,4 +16,9 @@ test("even identical inputs from a reopened document are a different review", ()
   assert.equal(reviewMatches(current, { ...current }), true);
   assert.equal(reviewMatches(current, { ...current, document: 2 }), false);
   assert.equal(reviewMatches(current, { ...current, signature: "[]" }), false);
+});
+
+test("diagram review counts Unicode characters the same way as the API", () => {
+  assert.equal(reviewBriefTooLong("🧩".repeat(2000)), false);
+  assert.equal(reviewBriefTooLong("🧩".repeat(2001)), true);
 });

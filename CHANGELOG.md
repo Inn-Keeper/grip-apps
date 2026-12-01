@@ -24,6 +24,7 @@ because they have to be applied by hand.
 ### Fixed
 
 - Arch Board protects newer saved edits, confirms before clearing a saved board, and shows save errors in fullscreen.
+- AI diagram review explains which scenario briefs and diagrams exceed the review limits.
 - Arch Board keeps both side panels anchored while the desktop center column scrolls to the evaluation.
 
 ## 2026-11-30
