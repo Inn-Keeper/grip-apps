@@ -19,6 +19,7 @@ export function TalkTrack({
   gradeDetail,
   grading,
   gradeError,
+  savingForGrade,
   gradeBlocked,
   onGrade,
   onChangeSection,
@@ -32,6 +33,7 @@ export function TalkTrack({
   rating: number | null;
   grade: number | null;
   grading: boolean;
+  savingForGrade: boolean;
   gradeError: (Error & { status?: number; code?: string }) | null;
   /** Localized reason grading is unavailable right now, or null when it is ready. */
   gradeBlocked: string | null;
@@ -135,7 +137,7 @@ export function TalkTrack({
           rating={rating}
           onChangeSection={onChangeSection}
           onChangeRating={onChangeRating}
-          grade={{ grade, grading, error: gradeError, blocked: gradeBlocked, onGrade }}
+          grade={{ grade, grading, savingForGrade, error: gradeError, blocked: gradeBlocked, onGrade }}
           rowRefs={rows.current.write}
           fieldRefs={fields.current}
         />

@@ -47,7 +47,7 @@ import { useCanvasPointer } from "./useCanvasPointer";
 import { BoardEdges } from "./BoardEdges";
 import { BoardNodeCard } from "./BoardNodeCard";
 import { useBoardDocument, type BoardDoc } from "./useBoardDocument";
-import { assessmentFor, gradeBlockedKey, gradeInputsKey, gradeStillApplies, gradeVerdict, topologyChanged } from "@grip/core/gradeState";
+import { assessmentFor, gradeInputsKey, gradeStillApplies, gradeVerdict, topologyChanged } from "@grip/core/gradeState";
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
@@ -125,9 +125,13 @@ export default function ArchBoard() {
   // While a sprint runs the score and checklist stay hidden: recall, not lookup.
   const sprinting = round.sprint && round.started && !sprintResult;
   const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
-  const [activeBoardTitle, setActiveBoardTitle] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const submittedSnapshotRef = useRef<BoardDoc | null>(null);
+  const persistedBoard = useRef<{ id: string | null; title: string | null; draftId: string | null }>({ id: null, title: null, draftId: null });
+  const pendingSave = useRef<Promise<void> | null>(null);
+  const failedSnapshot = useRef<BoardDoc | null>(null);
+  const preparingGrade = useRef(false);
+  const [savingForGrade, setSavingForGrade] = useState(false);
+  const [saveGradeError, setSaveGradeError] = useState<(Error & { code: string }) | null>(null);
 
   // A replaced document (commit, undo, redo) drops a half-drawn arrow, and the topology result only when the diagram changed.
   const board = useBoardDocument(
@@ -224,18 +228,14 @@ export default function ArchBoard() {
     },
   );
 
-  // Fetched up front: Next Up offers to continue the latest saved board (e.g. the demo sample).
   const { data: savedBoards = [], error: boardsError, isLoading: boardsLoading, refetch: retryBoards } = useSavedBoardsQuery();
   const fetchBoard = useLoadBoard();
-  const saveBoardMutation = useSaveBoardMutation((saved) => {
-    setActiveBoardId(saved.id ?? null);
-    setActiveBoardTitle(saved.title);
-    if (submittedSnapshotRef.current) board.markSaved(submittedSnapshotRef.current);
-  });
+  const saveBoardMutation = useSaveBoardMutation();
   const deleteBoardMutation = useDeleteBoardMutation((id) => {
-    if (id === activeBoardId) {
+    if (id === persistedBoard.current.id) {
+      persistedBoard.current = { id: null, title: null, draftId: null };
+      board.markSaved(board.committedDoc);
       setActiveBoardId(null);
-      setActiveBoardTitle(null);
     }
   });
   const saveScenarioMutation = useSaveScenarioMutation((saved) => {
@@ -250,22 +250,26 @@ export default function ArchBoard() {
   // The score joins the snapshot, so the board turns dirty and Save persists it.
   // A late answer applies only to the board and inputs it was asked about.
   const submittedGradeRef = useRef<{ boardId: string; inputs: string } | null>(null);
-  const liveRef = useRef({ doc, boardId: activeBoardId });
-  liveRef.current = { doc, boardId: activeBoardId };
+  const liveDoc = useRef(doc);
+  liveDoc.current = doc;
   const gradeMutation = useGradeTalkTrackMutation((graded) => {
-    if (gradeStillApplies(submittedGradeRef.current, liveRef.current.boardId, liveRef.current.doc)) board.setAssessment(graded);
+    if (gradeStillApplies(submittedGradeRef.current, persistedBoard.current.id, liveDoc.current)) board.setAssessment(graded);
   });
   const { data: sprints = [] } = useSprintsQuery();
   const addSprintMutation = useAddSprintMutation();
   const submittedFollowupsRef = useRef<{ boardId: string; inputs: string } | null>(null);
   const followupMutation = useGradeFollowupsMutation((round) => {
-    if (gradeStillApplies(submittedFollowupsRef.current, liveRef.current.boardId, liveRef.current.doc)) board.setFollowups(round);
+    if (gradeStillApplies(submittedFollowupsRef.current, persistedBoard.current.id, liveDoc.current)) board.setFollowups(round);
   });
 
   const mayDiscard = () => !isDirty || window.confirm(t("board.discardConfirm"));
   // Replaces the whole document (load or new scenario) and clears everything derived from it.
   const startDocument = (next: BoardDoc, active: { id: string | null; title: string | null }) => {
     diagramDocument.current += 1;
+    persistedBoard.current = { ...active, draftId: null };
+    failedSnapshot.current = null;
+    saveBoardMutation.reset();
+    setSaveGradeError(null);
     review.reset();
     setEvaluationOpen(false);
     board.reset(next);
@@ -279,7 +283,6 @@ export default function ArchBoard() {
     setStyleTargetId(null);
     setGroup([]);
     setActiveBoardId(active.id);
-    setActiveBoardTitle(active.title);
   };
 
   const loadBoard = (saved: SavedBoard, discardConfirmed = false) => {
@@ -404,21 +407,58 @@ export default function ArchBoard() {
   const patchEdge = (id: string, patch: Partial<BoardEdge>) => edit(boardEdits.patchEdge({ nodes, edges }, id, patch));
 
 
-  const saveBoard = () => {
-    submittedSnapshotRef.current = doc;
-    saveBoardMutation.mutate({
-      id: activeBoardId ?? undefined,
-      title: activeBoardTitle ?? t("board.draftTitle", { scenario: scenario.name }),
-      scenarioId: scenario.id,
-      storyId,
-      nodes,
-      edges,
-      talkTrack: { sections: talkSections, rating: talkRating },
-      talkGrade,
-      talkAssessment: doc.talkAssessment,
-      brief,
-    });
+  const saveCurrentBoard = useRef<(force?: boolean) => Promise<string | null>>(async () => null);
+  saveCurrentBoard.current = async (force = false) => {
+    const generation = diagramDocument.current;
+    if (pendingSave.current) {
+      await pendingSave.current;
+      return generation === diagramDocument.current ? saveCurrentBoard.current(force) : null;
+    }
+    const snapshot = board.committedDoc;
+    const target = persistedBoard.current;
+    if (!force && board.isSaved(snapshot)) return target.id;
+    if (!target.id) target.draftId ??= crypto.randomUUID();
+    let savedId: string | null = null;
+    const request = saveBoardMutation.mutateAsync({
+      draftId: target.draftId,
+      board: {
+        id: target.id ?? undefined,
+        title: target.title ?? t("board.draftTitle", { scenario: scenario.name }),
+        scenarioId: snapshot.scenarioId,
+        storyId: snapshot.storyId,
+        nodes: snapshot.nodes,
+        edges: snapshot.edges,
+        talkTrack: { sections: snapshot.talkSections, rating: snapshot.talkRating },
+        talkGrade: snapshot.talkGrade,
+        talkAssessment: snapshot.talkAssessment,
+        brief: snapshot.brief,
+      },
+    }).then((saved) => {
+      if (target !== persistedBoard.current) return;
+      savedId = saved.id ?? null;
+      target.id = savedId;
+      target.title = saved.title;
+      failedSnapshot.current = null;
+      setActiveBoardId(savedId);
+      board.markSaved(snapshot);
+    }, () => {
+      if (target === persistedBoard.current) failedSnapshot.current = snapshot;
+    }).finally(() => { pendingSave.current = null; });
+    pendingSave.current = request;
+    await request;
+    return savedId;
   };
+
+  const committedDoc = board.committedDoc;
+  const hasUnsavedCommit = !board.isSaved(committedDoc);
+  const savePending = saveBoardMutation.isPending;
+  useEffect(() => {
+    if (!hasUnsavedCommit || savePending || failedSnapshot.current === committedDoc) return;
+    const timer = window.setTimeout(() => { void saveCurrentBoard.current(); }, 900);
+    return () => window.clearTimeout(timer);
+  }, [committedDoc, hasUnsavedCommit, savePending]);
+
+  const saveBoard = () => { void saveCurrentBoard.current(true); };
   const evaluateDesign = () => {
     const next = evaluate(scenario as Parameters<typeof evaluate>[0], nodes, edges);
     setEvaluationChange(evaluationDelta(previousEvaluation.current, next));
@@ -480,17 +520,37 @@ export default function ArchBoard() {
   };
   // The grader checks the candidate's arithmetic against the design checks, so
   // run evaluate() here rather than making the user press Evaluate design first.
-  const gradeTalkTrack = () => {
-    if (!activeBoardId) return;
-    const checks = result ?? evaluate(scenario as Parameters<typeof evaluate>[0], nodes, edges);
-    submittedGradeRef.current = { boardId: activeBoardId, inputs: gradeInputsKey(doc) };
-    gradeMutation.mutate({
-      boardId: activeBoardId,
-      // A free board is graded against the brief the user wrote.
-      facts: buildGradeFacts(free ? { ...scenario, brief: brief.trim() } : scenario, nodes, checks),
-      sections: talkSections,
-      selfRating: talkRating,
-    });
+  const gradeTalkTrack = async () => {
+    if (preparingGrade.current || gradeMutation.isPending) return;
+    const generation = diagramDocument.current;
+    const inputs = gradeInputsKey(doc);
+    preparingGrade.current = true;
+    setSavingForGrade(true);
+    setSaveGradeError(null);
+    gradeMutation.reset();
+    try {
+      const boardId = await saveCurrentBoard.current(!persistedBoard.current.id && !pendingSave.current);
+      if (generation !== diagramDocument.current) return;
+      if (!boardId) {
+        setSaveGradeError(Object.assign(new Error(), { code: "board_save_failed" }));
+        return;
+      }
+      if (inputs !== gradeInputsKey(liveDoc.current)) {
+        setSaveGradeError(Object.assign(new Error(), { code: "board_changed" }));
+        return;
+      }
+      const checks = result ?? evaluate(scenario as Parameters<typeof evaluate>[0], nodes, edges);
+      submittedGradeRef.current = { boardId, inputs };
+      gradeMutation.mutate({
+        boardId,
+        facts: buildGradeFacts(free ? { ...scenario, brief: brief.trim() } : scenario, nodes, checks),
+        sections: talkSections,
+        selfRating: talkRating,
+      });
+    } finally {
+      preparingGrade.current = false;
+      setSavingForGrade(false);
+    }
   };
   const gradeFollowups = (followups: { question: string; answer: string }[]) => {
     if (!activeBoardId) return;
@@ -508,7 +568,7 @@ export default function ArchBoard() {
   // Durations are rounded to seconds; never advertise an earlier minute than the reset.
   const gradingResumeAt = limit?.retryAt ? Math.ceil(limit.retryAt / 60_000) * 60_000 : null;
   // The grader needs a brief; on a free board that is the user's own.
-  const blockedKey = free && !brief.trim() ? "board.gradeNeedsBrief" : gradeBlockedKey(activeBoardId, talkWritten, Boolean(limit));
+  const blockedKey = free && !brief.trim() ? "board.gradeNeedsBrief" : limit ? "talk.gradeLimited" : talkWritten === 0 ? "talk.gradeNeedsText" : null;
   const nodeName = (id: string | null) => { const node = nodeById[id ?? ""]; return node ? nodeLabel(node) : meta("client").label; };
 
   // Next Up coaches the current workflow step; evaluating is the one main action (rule 1).
@@ -782,8 +842,9 @@ export default function ArchBoard() {
       rating={talkRating}
       grade={talkGrade}
       gradeDetail={talkDetail}
-      grading={gradeMutation.isPending}
-      gradeError={gradeMutation.error}
+      grading={savingForGrade || gradeMutation.isPending}
+      savingForGrade={savingForGrade}
+      gradeError={saveGradeError ?? gradeMutation.error}
       gradeBlocked={blockedKey === "talk.gradeLimited"
         ? t(limit?.retryAt ? (limit.code === "provider_quota_exhausted" ? "talk.gradeLimited" : "talk.gradeRateLimited") : "talk.gradeUnavailable", { time: limit?.retryAt ? new Date(gradingResumeAt!).toLocaleString(getLocale(), { dateStyle: "medium", timeStyle: "short" }) : "" })
         : blockedKey ? t(blockedKey) : null}

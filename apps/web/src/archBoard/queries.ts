@@ -35,12 +35,11 @@ export function useLoadBoard() {
   return (id: string) => queryClient.fetchQuery({ queryKey: archBoardQueryKeys.board(id), queryFn: () => api.getBoard(id), staleTime: 0 });
 }
 
-export function useSaveBoardMutation(onSaved: (board: SavedBoard) => void) {
+export function useSaveBoardMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: api.upsertBoard,
+    mutationFn: ({ board, draftId }: { board: SavedBoard; draftId: string | null }) => api.upsertBoard(board, draftId),
     onSuccess: (board: SavedBoard) => {
-      onSaved(board);
       if (board.id) queryClient.setQueryData(archBoardQueryKeys.board(board.id), board);
       queryClient.invalidateQueries({ queryKey: archBoardQueryKeys.boardOverviews });
       queryClient.setQueryData<BoardSummary[]>(archBoardQueryKeys.boards, (current) => {

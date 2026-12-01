@@ -12,10 +12,11 @@ because they have to be applied by hand.
 
 ### Changed
 
-- Evaluating a design keeps the editor in place. The Explain step promotes Write the Talk Track and offers a link back to evaluation.
-- Sign-in and sign-up offer an interface language picker and describe AI architecture diagram review.
-- Arch Board help uses a translucent background, shorter tips and more space between rows.
+- Arch Board saves completed edits automatically and saves the latest board before grading the Talk Track.
 - Web footer uses smaller type for the product description.
+- Arch Board help uses a translucent background, shorter tips and more space between rows.
+- Sign-in and sign-up offer an interface language picker and describe AI architecture diagram review.
+- Evaluating a design keeps the editor in place. The Explain step promotes Write the Talk Track and offers a link back to evaluation.
 - Arch Board evaluation stays inside fullscreen, and the floating Talk Track can be minimized and restored.
 - Arch Board keeps Evaluate Design at the right edge of the steps bar while describing connections or writing the Talk Track. Load is available on each entry in Saved boards.
 - Arch Board shows the Talk Track action beside the Explain instructions and tells learners to start with requirements.

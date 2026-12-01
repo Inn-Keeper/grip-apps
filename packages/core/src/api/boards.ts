@@ -97,11 +97,13 @@ export function boardsApi(supabase: Db) {
     }));
   }
 
-  async function upsertBoard(board: SavedBoard): Promise<SavedBoard> {
+  async function upsertBoard(board: SavedBoard, draftId: string | null = null): Promise<SavedBoard> {
     const row = boardToDb(board);
     const q = board.id
       ? supabase.from("arch_boards").update(row).eq("id", board.id)
-      : supabase.from("arch_boards").insert(row);
+      : draftId
+        ? supabase.from("arch_boards").upsert({ ...row, id: draftId }, { onConflict: "id" })
+        : supabase.from("arch_boards").insert(row);
     const { data, error } = await q.select(BOARD_COLUMNS).single();
     if (error) fail(error);
     return boardToUi(data);

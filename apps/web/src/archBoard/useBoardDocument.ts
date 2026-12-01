@@ -44,6 +44,8 @@ export function useBoardDocument(initial: () => BoardDoc, onApply: (prev: BoardD
 
   return {
     doc,
+    committedDoc: history.current.present,
+    isSaved: (snapshot: BoardDoc) => sameSnapshot(snapshot, saved.current),
     isDirty: !sameSnapshot(doc, saved.current),
     canUndo: history.current.past.length > 0,
     canRedo: history.current.future.length > 0,

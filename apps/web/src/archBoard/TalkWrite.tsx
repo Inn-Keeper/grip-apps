@@ -14,6 +14,7 @@ import { TalkRows } from "./TalkRows";
 export type GradeControls = {
   grade: number | null;
   grading: boolean;
+  savingForGrade: boolean;
   error: (Error & { status?: number; code?: string }) | null;
   /** Localized reason grading is unavailable right now, or null when it is ready. */
   blocked: string | null;
@@ -84,10 +85,17 @@ export function TalkWrite({ sections, answered, rating, onChangeSection, onChang
 }
 
 // Plain words for what went wrong; the service's own message stays out of the UI.
-const errorKey = (error: { code?: string }) =>
-  error.code === "provider_unavailable" ? "talk.gradeUnreachable" : error.code === "authentication_required" ? "talk.gradeSignIn" : "talk.gradeRetry";
+const errorKey = (error: { code?: string }) => {
+  switch (error.code) {
+    case "board_save_failed": return "talk.gradeSaveFailed";
+    case "board_changed": return "talk.gradeBoardChanged";
+    case "provider_unavailable": return "talk.gradeUnreachable";
+    case "authentication_required": return "talk.gradeSignIn";
+    default: return "talk.gradeRetry";
+  }
+};
 
-function GradeAction({ grade, grading, error, blocked, onGrade }: GradeControls & { onGrade: () => void }) {
+function GradeAction({ grade, grading, savingForGrade, error, blocked, onGrade }: GradeControls & { onGrade: () => void }) {
   const errorRef = useRef<HTMLDivElement>(null);
   // The panel can be taller than the screen; bring a new error into view next to the button.
   useEffect(() => { if (error) errorRef.current?.scrollIntoView({ block: "nearest" }); }, [error]);
@@ -120,7 +128,7 @@ function GradeAction({ grade, grading, error, blocked, onGrade }: GradeControls 
         {grading
           ? <span aria-hidden="true" className={spinner.spinner} />
           : <BrandIcon name="spark" color={blocked ? colors.textDim : colors.onAccent} size={16} />}
-        {grading ? t("talk.grading") : t("talk.gradeAction")}
+        {grading ? t(savingForGrade ? "talk.gradeSaving" : "talk.grading") : t("talk.gradeAction")}
       </button>
       {/* Right under the button that was clicked; a 429 is already explained by the blocked line. */}
       <div ref={errorRef}>

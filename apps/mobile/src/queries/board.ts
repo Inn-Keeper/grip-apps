@@ -62,7 +62,7 @@ export function useSaveBoardMutation(
 ) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: api.upsertBoard,
+    mutationFn: (board: SavedBoard) => api.upsertBoard(board),
     onSuccess: (board: { id?: string; title: string }) => {
       onSaved(board);
       queryClient.invalidateQueries({ queryKey: boardQueryKeys.boards });
