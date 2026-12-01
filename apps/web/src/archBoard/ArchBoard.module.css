@@ -311,11 +311,17 @@
   padding: 3px;
   border: 1px solid var(--arch-border);
   border-radius: 10px;
-  background: var(--arch-surface);
+  background: color-mix(in srgb, var(--arch-surface) 52%, transparent);
+  backdrop-filter: blur(8px);
   box-shadow: var(--shadow-floating);
 }
 .toolBar {
   position: relative;
+}
+.toolBar .zoomButton:hover:not(:disabled),
+.zoomControls .zoomButton:hover:not(:disabled),
+.fullscreenAction:hover:not(:disabled) {
+  color: var(--arch-accent);
 }
 /* Hover glides one pill between the bar's buttons (same easing as the main nav). */
 .slidingPill {
@@ -393,7 +399,7 @@
 }
 .styleButton:hover {
   background: color-mix(in srgb, var(--arch-accent) 14%, transparent);
-  color: var(--arch-text);
+  color: var(--arch-accent);
 }
 .styleButton[aria-pressed="true"] {
   background: color-mix(in srgb, var(--arch-accent) 24%, transparent);
@@ -593,7 +599,8 @@
   padding: 3px;
   border: 1px solid var(--arch-border);
   border-radius: 10px;
-  background: var(--arch-surface);
+  background: color-mix(in srgb, var(--arch-surface) 52%, transparent);
+  backdrop-filter: blur(8px);
   box-shadow: var(--shadow-floating);
   cursor: default;
 }
