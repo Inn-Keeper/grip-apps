@@ -235,6 +235,14 @@ export default function ArchBoard() {
     return () => window.cancelAnimationFrame(frame);
   }, [isFullscreen, fit]);
 
+  // A loaded board is framed after it renders; a bare rAF can beat the async commit.
+  const [fitRequest, setFitRequest] = useState(0);
+  useEffect(() => {
+    if (!fitRequest) return;
+    const frame = window.requestAnimationFrame(() => fit(nodesRef.current));
+    return () => window.cancelAnimationFrame(frame);
+  }, [fitRequest, fit]);
+
   const { allScenarios, scenarioOptions, error: scenariosError, isFetching: scenariosFetching } = useScenarioCatalog();
   const scenario: AugmentedScenario =
     allScenarios.find((s) => s.id === scenarioId) ?? (SCENARIOS[0] as AugmentedScenario);
@@ -394,8 +402,7 @@ export default function ArchBoard() {
     );
     setSavedOpen(false);
     if (fullscreenBoardsOpen) loadBoardTrigger.current?.focus();
-    // Frame the loaded board once the canvas has laid out.
-    window.requestAnimationFrame(() => fit(saved.nodes));
+    setFitRequest((n) => n + 1);
   };
   const requestBoard = async (summary: BoardSummary) => {
     if (loadingBoardId || !mayDiscard()) return;
