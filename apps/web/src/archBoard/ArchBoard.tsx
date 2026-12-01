@@ -665,6 +665,10 @@ export default function ArchBoard() {
     : saveError?.message.includes("arch_boards_one_per_story")
       ? t("board.storyTakenError")
       : saveError ? `${t("board.saveFailedTitle")}: ${saveError.message}` : null;
+  const clearBoard = () => {
+    if ((persistedBoard.current.saved?.id || persistedBoard.current.draftId) && !window.confirm(t("board.clearSavedConfirm"))) return;
+    commit({ nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null });
+  };
   const statusText = saveBoardMutation.isPending ? t("board.statusSaving") : isDirty ? t("board.statusDirty") : activeBoardId ? t("board.saved") : t("board.statusNew");
   const cssVars = {
     ["--arch-border" as string]: colors.borderSoft,
@@ -1027,7 +1031,7 @@ export default function ArchBoard() {
               }}
               talk={{ open: talkOpen, answered: talkAnswered, onToggle: () => setTalkOpen((value) => !value) }}
               save={{ pending: saveBoardMutation.isPending, onSave: saveBoard }}
-              onClear={() => commit({ nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null })}
+              onClear={clearBoard}
               arrows={{
                 options: edges.map((edge) => ({
                   label: `${nodeName(edge.from)} → ${nodeName(edge.to)}${edge.protocol ? ` · ${edge.protocol === "Unspecified" ? t("edge.unspecified") : edge.protocol}` : ""}`,

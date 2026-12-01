@@ -668,6 +668,7 @@ export const pt = {
   "board.deleteTitle": "Excluir board salvo",
   "board.deleteMessage": "Excluir \"{title}\"?",
   "board.saveConflict": "Este quadro mudou em outro lugar. Suas alterações continuam abertas. Copie o que precisar antes de carregar a versão mais recente.",
+  "board.clearSavedConfirm": "Limpar o diagrama e o roteiro? Esta alteração será salva neste quadro.",
   "board.saveFailedTitle": "Falha ao salvar",
   "board.boardsError": "Não foi possível carregar boards salvos: {message}",
   "board.unknownScenarioTitle": "Não é possível carregar o board",
