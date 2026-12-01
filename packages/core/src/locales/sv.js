@@ -359,7 +359,6 @@ export const sv = {
   "board.draftLabel": "Resonemangsutkast",
   "talk.drafted": "{answered} av {total} utkast klara",
   "talk.draftHint": "Utkastets täckning mäter skrivframsteg, inte kvaliteten på ditt resonemang.",
-  "board.savedHere": "Sparat bland dina tavlor",
   "talk.gradeRateLimited": "AI:n har nått en tillfällig gräns. Försök bedöma igen efter {time}.",
   "talk.gradeUnavailable": "AI-bedömning är inte tillgänglig. Du kan fortsätta redigera och spara tavlan.",
   "board.eval.title": "Designgranskning",

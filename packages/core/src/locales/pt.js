@@ -360,7 +360,6 @@ export const pt = {
   "board.draftLabel": "Rascunho da explicação",
   "talk.drafted": "{answered} de {total} rascunhados",
   "talk.draftHint": "A cobertura do rascunho mede o progresso da escrita, não a qualidade do raciocínio.",
-  "board.savedHere": "Salvo nos seus quadros",
   "talk.gradeRateLimited": "A IA atingiu um limite temporário. Tente avaliar após {time}.",
   "talk.gradeUnavailable": "A avaliação por IA está indisponível. Você pode continuar editando e salvar seu quadro.",
   "board.eval.title": "Revisão do projeto",

@@ -880,9 +880,12 @@ export default function ArchBoard() {
       return;
     commit({ nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null });
   };
-  const statusText = saveBoardMutation.isPending
+  // Autosave follows every change, so pending edits read as saving; only a failed save leaves them unsaved.
+  const saveFailed = isDirty && saveBoardMutation.isError;
+  const saving = saveBoardMutation.isPending || (isDirty && !saveFailed);
+  const statusText = saving
     ? t("board.statusSaving")
-    : isDirty
+    : saveFailed
       ? t("board.statusDirty")
       : activeBoardId
         ? t("board.saved")
@@ -1378,7 +1381,8 @@ export default function ArchBoard() {
             <BoardToolbar
               status={{
                 text: statusText,
-                dirty: isDirty,
+                dirty: saveFailed,
+                saving,
                 saved: Boolean(activeBoardId) && !isDirty && !saveBoardMutation.isPending,
               }}
               history={{
@@ -1501,7 +1505,7 @@ export default function ArchBoard() {
                       </div>
                       {isFullscreen && (
                         <FullscreenBar
-                          status={{ text: statusText, dirty: isDirty }}
+                          status={{ text: statusText, dirty: saveFailed, saving }}
                           save={{ pending: saveBoardMutation.isPending, onSave: saveBoard, error: saveErrorMessage }}
                           load={{
                             open: fullscreenBoardsOpen,

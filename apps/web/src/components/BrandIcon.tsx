@@ -167,6 +167,21 @@ const ICONS: Record<string, Piece[]> = {
     { kind: "line", x: 11.96, y: 8.5, w: 9.07, h: 2, rotate: "45deg" },
     { kind: "line", x: 11.96, y: 13.5, w: 9.07, h: 2, rotate: "135deg" },
   ],
+  // Hook arrows: back along the bottom (undo) or forward (redo).
+  undo: [
+    { kind: "line", x: 10, y: 6, w: 8, h: 2 },
+    { kind: "line", x: 16, y: 6, w: 2, h: 10 },
+    { kind: "line", x: 3, y: 14, w: 15, h: 2 },
+    { kind: "line", x: 2.97, y: 11.5, w: 9.07, h: 2, rotate: "135deg" },
+    { kind: "line", x: 2.97, y: 16.5, w: 9.07, h: 2, rotate: "45deg" },
+  ],
+  redo: [
+    { kind: "line", x: 6, y: 6, w: 8, h: 2 },
+    { kind: "line", x: 6, y: 6, w: 2, h: 10 },
+    { kind: "line", x: 6, y: 14, w: 15, h: 2 },
+    { kind: "line", x: 11.96, y: 11.5, w: 9.07, h: 2, rotate: "45deg" },
+    { kind: "line", x: 11.96, y: 16.5, w: 9.07, h: 2, rotate: "135deg" },
+  ],
   arrowUp: [
     { kind: "line", x: 3.76, y: 11, w: 10.49, h: 2, rotate: "-45deg" },
     { kind: "line", x: 9.76, y: 11, w: 10.49, h: 2, rotate: "45deg" },

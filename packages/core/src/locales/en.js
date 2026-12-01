@@ -355,7 +355,6 @@ export const en = {
   "board.draftLabel": "Talk-track draft",
   "talk.drafted": "{answered} of {total} drafted",
   "talk.draftHint": "Draft coverage measures writing progress, not the quality of your reasoning.",
-  "board.savedHere": "Saved to your boards",
   "talk.gradeRateLimited": "AI is temporarily rate limited. Try grading again after {time}.",
   "talk.gradeUnavailable": "AI grading is unavailable. You can keep editing and save your board.",
   "board.eval.title": "Design review",

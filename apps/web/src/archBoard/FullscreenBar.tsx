@@ -5,11 +5,13 @@ import { colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
 import { ErrorText } from "../components/ErrorText";
 import styles from "./ArchBoard.module.css";
+import { SaveButton } from "./SaveButton";
+import { SlidingPill } from "./SlidingPill";
 import type { DesignRound } from "./useDesignRound";
 import type { RailAction } from "./WorkflowSteps";
 
 type Props = {
-  status: { text: string; dirty: boolean };
+  status: { text: string; dirty: boolean; saving: boolean };
   save: { pending: boolean; onSave: () => void; error: string | null };
   load: { open: boolean; onToggle: () => void; triggerRef: RefObject<HTMLButtonElement | null> };
   history: { canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void };
@@ -32,22 +34,12 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
       role="toolbar"
       aria-label={t("board.fullscreenBar")}
     >
-      <span
-        className={styles.fullscreenStatus}
-        aria-live="polite"
-        style={{ color: status.dirty ? colors.warningBright : colors.textDim }}
-      >
-        {status.text}
-      </span>
-      <button
-        type="button"
+      <SlidingPill />
+      <SaveButton
         className={styles.zoomButton}
-        onClick={save.onSave}
-        disabled={save.pending}
-        aria-busy={save.pending}
-      >
-        {save.pending ? t("common.saving") : t("common.save")}
-      </button>
+        status={status}
+        save={save}
+      />
       <button
         type="button"
         className={styles.zoomButton}
@@ -56,6 +48,11 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
         aria-expanded={load.open}
         aria-haspopup="dialog"
       >
+        <BrandIcon
+          name="board"
+          color="currentColor"
+          size={13}
+        />
         {t("board.loadBoard")}
       </button>
       <button
@@ -64,6 +61,11 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
         onClick={history.onUndo}
         disabled={!history.canUndo}
       >
+        <BrandIcon
+          name="undo"
+          color="currentColor"
+          size={13}
+        />
         {t("board.undo")}
       </button>
       <button
@@ -72,6 +74,11 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
         onClick={history.onRedo}
         disabled={!history.canRedo}
       >
+        <BrandIcon
+          name="redo"
+          color="currentColor"
+          size={13}
+        />
         {t("board.redo")}
       </button>
       {round && (
@@ -89,6 +96,11 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
           className={styles.zoomButton}
           onClick={onFinishSprint}
         >
+          <BrandIcon
+            name="done"
+            color="currentColor"
+            size={13}
+          />
           {t("sprint.finish")}
         </button>
       )}

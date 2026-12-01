@@ -11,9 +11,13 @@ because they have to be applied by hand.
 - Arch Board help opens Poe from its header with a question ready to send.
 - Arch Board can load a saved diagram from the fullscreen toolbar.
 - Arch Board can review a diagram with AI after evaluation and surface up to three actionable findings linked to the canvas.
+- Arch Board toolbars (fullscreen and regular) and zoom controls glide one hover highlight between their buttons, like the main menu.
 
 ### Changed
 
+- Arch Board toolbar buttons, fullscreen and regular, show an icon with their label.
+- Arch Board toolbars show a spinner beside the save status while changes autosave; "Unsaved changes" now appears only after a failed save.
+- Arch Board toolbars (fullscreen and regular) merge the save status and the Save button into one button.
 - Arch Board help has an in-card close button, a more translucent background, and a subtle hover animation for each tip.
 - Arch Board saves completed edits automatically and saves the latest board before grading the Talk Track.
 - Web footer uses smaller type for the product description.

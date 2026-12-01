@@ -4,9 +4,11 @@ import { colors, font } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
 import { Combobox } from "../components/Combobox";
 import styles from "./ArchBoard.module.css";
+import { SaveButton } from "./SaveButton";
+import { SlidingPill } from "./SlidingPill";
 
 type Props = {
-  status: { text: string; dirty: boolean; saved: boolean };
+  status: { text: string; dirty: boolean; saved: boolean; saving: boolean };
   history: { canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void };
   talk: { open: boolean; answered: number; onToggle: () => void };
   save: { pending: boolean; onSave: () => void };
@@ -23,31 +25,23 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
   const empty = arrows.options.length === 0;
   return (
     <div className={styles.documentToolbar}>
-      <span
-        className={styles.documentStatus}
-        aria-live="polite"
-        style={{
-          fontSize: font.size.small,
-          fontWeight: 600,
-          color: status.dirty ? colors.warningBright : colors.textDim,
-          marginRight: 4,
-        }}
-      >
-        {status.saved && (
-          <BrandIcon
-            name="check"
-            size={14}
-            color={colors.successBright}
-          />
-        )}
-        {status.saved ? t("board.savedHere") : status.text}
-      </span>
+      <SlidingPill />
+      <SaveButton
+        className={styles.toolbarButton}
+        status={status}
+        save={save}
+      />
       <button
         type="button"
         className={styles.toolbarButton}
         onClick={history.onUndo}
         disabled={!history.canUndo}
       >
+        <BrandIcon
+          name="undo"
+          color="currentColor"
+          size={13}
+        />
         {t("board.undo")}
       </button>
       <button
@@ -56,6 +50,11 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
         onClick={history.onRedo}
         disabled={!history.canRedo}
       >
+        <BrandIcon
+          name="redo"
+          color="currentColor"
+          size={13}
+        />
         {t("board.redo")}
       </button>
       <button
@@ -64,9 +63,6 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
         aria-pressed={talk.open}
         onClick={talk.onToggle}
         style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 5,
           color: talk.open ? colors.accentBright : undefined,
           borderColor: talk.open ? colors.accent : undefined,
         }}
@@ -81,17 +77,13 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
       <button
         type="button"
         className={styles.toolbarButton}
-        onClick={save.onSave}
-        disabled={save.pending}
-        aria-busy={save.pending}
-      >
-        {save.pending ? t("common.saving") : t("common.save")}
-      </button>
-      <button
-        type="button"
-        className={styles.toolbarButton}
         onClick={onClear}
       >
+        <BrandIcon
+          name="trash"
+          color="currentColor"
+          size={13}
+        />
         {t("board.clear")}
       </button>
       {/* Combobox, not a native select: the OS dropdown ignores the app's
