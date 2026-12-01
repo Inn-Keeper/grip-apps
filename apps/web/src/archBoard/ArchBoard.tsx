@@ -1451,7 +1451,7 @@ export default function ArchBoard() {
                     connectFromName={connectFrom ? nodeName(connectFrom) : null}
                     tool={tool}
                     groupSize={group.length}
-                    selected={!!styleTarget}
+                    selected={styleTarget?.type ?? null}
                     empty={nodes.length === 0}
                   />
                 }

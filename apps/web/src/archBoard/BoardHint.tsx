@@ -11,7 +11,7 @@ type Props = {
   connectFromName: string | null;
   tool: Tool | null;
   groupSize: number;
-  selected: boolean;
+  selected: string | null;
   empty: boolean;
 };
 
