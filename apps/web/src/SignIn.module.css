@@ -33,6 +33,11 @@
   line-height: 1.6;
 }
 
+.language {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
 .form {
   display: flex;
   flex-direction: column;

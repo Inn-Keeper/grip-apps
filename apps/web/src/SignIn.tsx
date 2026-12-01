@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { friendlyAuthError } from "@grip/core/auth";
-import { t } from "@grip/core/i18n";
+import { LOCALE_LABELS, t } from "@grip/core/i18n";
 import { supabase } from "./lib/supabase";
 import { brand, colors } from "./lib/tokens";
 import { BrandIcon } from "./components/BrandIcon";
@@ -13,13 +13,17 @@ import styles from "./SignIn.module.css";
 const CAPTCHA_WAIT_MS = 10_000;
 // Off until Supabase has a custom SMTP sender; the built-in one only mails the project team.
 const PASSWORD_RESET_ENABLED = import.meta.env.VITE_PASSWORD_RESET === "1";
-// The AI features, one line each: setup plan, talk track grading, application import, Poe.
-const AI_PROOF = ["auth.aiPlan", "auth.aiProof", "auth.aiImport", "auth.aiPoe"] as const;
+const AI_PROOF = ["auth.aiPlan", "auth.aiDiagram", "auth.aiProof", "auth.aiImport", "auth.aiPoe"] as const;
 
 type Mode = "signin" | "signup" | "reset";
 
 // message: shown above the form, e.g. when a reset link has expired.
-export function SignIn({ initialMode = "signin", message }: { initialMode?: Mode; message?: string } = {}) {
+export function SignIn({ locale, onLocaleChange, initialMode = "signin", message }: {
+  locale: string;
+  onLocaleChange: (locale: string) => void;
+  initialMode?: Mode;
+  message?: string;
+}) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -125,6 +129,14 @@ export function SignIn({ initialMode = "signin", message }: { initialMode?: Mode
         <h1 className={styles.title}>{brand.productName}</h1>
         {/* The promise reads at the same weight as the form labels. */}
         <p className={styles.subtitle}>{t("auth.subtitle")}</p>
+
+        <div className={styles.language}>
+          <Field label={t("profile.language")}>
+            <select className={styles.field} value={locale} onChange={(event) => onLocaleChange(event.target.value)} aria-label={t("profile.language")}>
+              {Object.entries(LOCALE_LABELS).map(([code, label]) => <option key={code} value={code} lang={code}>{label}</option>)}
+            </select>
+          </Field>
+        </div>
 
         <form onSubmit={submit} className={styles.form} data-busy={busy || undefined}>
           {message && mode === initialMode && (

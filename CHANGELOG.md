@@ -12,6 +12,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Sign-in and sign-up offer an interface language picker and describe AI architecture diagram review.
 - Arch Board help uses a translucent background, shorter tips and more space between rows.
 - Web footer uses smaller type for the product description.
 - Arch Board evaluation stays inside fullscreen, and the floating Talk Track can be minimized and restored.

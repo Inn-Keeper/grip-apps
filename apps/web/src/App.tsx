@@ -262,9 +262,9 @@ export default function App() {
         {session === null &&
           (recovery === "expired" ? (
             // Keyed so the card mounts in reset mode instead of reusing the sign-in instance.
-            <SignIn key="reset-expired" initialMode="reset" message={t("auth.resetExpired")} />
+            <SignIn key="reset-expired" locale={locale} onLocaleChange={handleLocaleChange} initialMode="reset" message={t("auth.resetExpired")} />
           ) : (
-            <SignIn />
+            <SignIn locale={locale} onLocaleChange={handleLocaleChange} />
           ))}
         {session && recovery === "set" && (
           <ResetPassword
