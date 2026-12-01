@@ -34,6 +34,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Arch Board saves the moment you drop a dragged element, and the save status no longer shows Saving while you are still dragging.
 - Arch Board keeps the help toggle visible when the card opens in either view.
 - Arch Board protects newer saved edits, confirms before clearing a saved board, and shows save errors in fullscreen.
 - AI diagram review explains which scenario briefs and diagrams exceed the review limits.

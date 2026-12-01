@@ -152,6 +152,8 @@ export default function ArchBoard() {
   const persistedBoard = useRef<{ saved?: SavedBoard; draftId: string | null }>({ draftId: null });
   const pendingSave = useRef<Promise<void> | null>(null);
   const failedSave = useRef<{ snapshot: BoardDoc; error: unknown } | null>(null);
+  // A drop is a finished edit: it saves at once instead of waiting out the typing debounce.
+  const saveNow = useRef(false);
   const preparingGrade = useRef(false);
   const [savingForGrade, setSavingForGrade] = useState(false);
   const [saveGradeError, setSaveGradeError] = useState<(Error & { code: string }) | null>(null);
@@ -213,7 +215,10 @@ export default function ArchBoard() {
     setNodes: board.setNodes,
     canvasPoint: (e) => boardPoint(e),
     addEdge: (from, to, how) => addEdge(from, to, how),
-    onMoved: board.recordNodes,
+    onMoved: (moved) => {
+      saveNow.current = true;
+      board.recordNodes(moved);
+    },
     autoPan,
     stopAutoPan,
     groupOf: (id) => (group.includes(id) ? group : [id]),
@@ -592,9 +597,11 @@ export default function ArchBoard() {
       failedSave.current?.error instanceof BoardSaveConflictError
     )
       return;
+    const delay = saveNow.current ? 0 : 900;
+    saveNow.current = false;
     const timer = window.setTimeout(() => {
       void saveCurrentBoard.current();
-    }, 900);
+    }, delay);
     return () => window.clearTimeout(timer);
   }, [committedDoc, hasUnsavedCommit, savePending]);
 
@@ -881,9 +888,9 @@ export default function ArchBoard() {
       return;
     commit({ nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null });
   };
-  // Autosave follows every change, so pending edits read as saving; only a failed save leaves them unsaved.
-  const saveFailed = isDirty && saveBoardMutation.isError;
-  const saving = saveBoardMutation.isPending || (isDirty && !saveFailed);
+  // Autosave follows every completed edit, so those read as saving; live drag frames don't count until the drop.
+  const saveFailed = hasUnsavedCommit && saveBoardMutation.isError;
+  const saving = saveBoardMutation.isPending || (hasUnsavedCommit && !saveFailed);
   const statusText = saving
     ? t("board.statusSaving")
     : saveFailed
