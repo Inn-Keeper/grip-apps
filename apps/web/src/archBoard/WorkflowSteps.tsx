@@ -20,13 +20,13 @@ export type RailAction = {
 export function WorkflowSteps({
   activeStep,
   action,
-  evaluation,
+  primary,
   round,
 }: {
   activeStep: number;
   /** The current step shortcut. */
   action: RailAction | null;
-  evaluation: Omit<RailAction, "highlight">;
+  primary: Omit<RailAction, "highlight">;
   /** The running round, only while its panel is off screen. One progress surface. */
   round: DesignRound | null;
 }) {
@@ -163,7 +163,7 @@ export function WorkflowSteps({
       {action && (
         <button
           type="button"
-          className={`${styles.railAction}${action.highlight && evaluation.disabled ? ` ${styles.railActionShine}` : ""}`}
+          className={`${styles.railAction}${action.highlight && primary.disabled ? ` ${styles.railActionShine}` : ""}`}
           onClick={action.onClick}
           disabled={action.disabled}
           style={{
@@ -172,10 +172,10 @@ export function WorkflowSteps({
             gap: 6,
             flex: "0 0 auto",
             padding: "6px 14px",
-            background: evaluation.disabled ? colors.accent : colors.surface,
-            border: `1px solid ${evaluation.disabled ? "transparent" : colors.borderSoft}`,
+            background: primary.disabled ? colors.accent : colors.surface,
+            border: `1px solid ${primary.disabled ? "transparent" : colors.borderSoft}`,
             borderRadius: 8,
-            color: evaluation.disabled ? colors.onAccent : colors.textDim,
+            color: primary.disabled ? colors.onAccent : colors.textDim,
             fontSize: font.size.small,
             fontWeight: 700,
             cursor: action.disabled ? "default" : "pointer",
@@ -183,23 +183,23 @@ export function WorkflowSteps({
             ["--twinkle-color" as string]: colors.accentBright,
           } as CSSProperties}
         >
-          <BrandIcon name={action.icon} color={evaluation.disabled ? colors.onAccent : colors.textDim} size={13} />
+          <BrandIcon name={action.icon} color={primary.disabled ? colors.onAccent : colors.textDim} size={13} />
           {action.label}
         </button>
       )}
       <button
         type="button"
         className={styles.evaluateAction}
-        onClick={evaluation.onClick}
-        disabled={evaluation.disabled}
+        onClick={primary.onClick}
+        disabled={primary.disabled}
         style={{
           background: colors.accent,
           color: colors.onAccent,
           fontSize: font.size.bodyLg,
         }}
       >
-        <BrandIcon name={evaluation.icon} color={colors.onAccent} size={18} />
-        {evaluation.label}
+        <BrandIcon name={primary.icon} color={colors.onAccent} size={18} />
+        {primary.label}
       </button>
     </div>
   );

@@ -1,20 +1,19 @@
+import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
-import { NextUpShell } from "../components/NextUpShell";
-import type { RailAction } from "./WorkflowSteps";
+import { NextUpLink, NextUpShell } from "../components/NextUpShell";
 
-export function BoardNextUp({ stepCopy, action }: {
+export function BoardNextUp({ stepCopy, onViewEvaluation }: {
   stepCopy: { title: string; sub: string };
-  action: RailAction | null;
+  onViewEvaluation?: () => void;
 }) {
   return (
     <NextUpShell
       title={stepCopy.title}
       sub={stepCopy.sub}
       tone={colors.accent ?? ""}
-      actionLabel={action?.label ?? ""}
-      actionIcon={action?.icon}
-      disabled={action?.disabled}
-      onAction={action?.onClick ?? null}
+      actionLabel=""
+      onAction={null}
+      links={onViewEvaluation && <NextUpLink label={t("board.viewEvaluation")} onClick={onViewEvaluation} withOr={false} />}
     />
   );
 }

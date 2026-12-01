@@ -371,6 +371,7 @@ export const pt = {
   "board.redo": "Refazer",
   "board.clear": "Limpar board",
   "board.addComponentAction": "Adicionar um componente",
+  "board.viewEvaluation": "Ver avaliação",
   "board.reviewDiagram": "Revisar diagrama com IA",
   "board.reviewPending": "Revisando diagrama…",
   "board.reviewStale": "O diagrama mudou. Solicite uma nova revisão para esta versão.",

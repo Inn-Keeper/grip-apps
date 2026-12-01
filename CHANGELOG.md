@@ -12,6 +12,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Evaluating a design keeps the editor in place. The Explain step promotes Write the Talk Track and offers a link back to evaluation.
 - Sign-in and sign-up offer an interface language picker and describe AI architecture diagram review.
 - Arch Board help uses a translucent background, shorter tips and more space between rows.
 - Web footer uses smaller type for the product description.

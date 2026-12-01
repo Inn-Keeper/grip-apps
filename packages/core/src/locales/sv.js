@@ -371,6 +371,7 @@ export const sv = {
   "board.redo": "Gör om",
   "board.clear": "Rensa tavlan",
   "board.addComponentAction": "Lägg till en komponent",
+  "board.viewEvaluation": "Visa utvärdering",
   "board.reviewDiagram": "Granska diagrammet med AI",
   "board.reviewPending": "Granskar diagrammet…",
   "board.reviewStale": "Diagrammet har ändrats. Granska den här versionen igen.",

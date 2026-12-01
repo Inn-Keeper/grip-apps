@@ -371,6 +371,7 @@ export const en = {
   "board.redo": "Redo",
   "board.clear": "Clear board",
   "board.addComponentAction": "Add a component",
+  "board.viewEvaluation": "View evaluation",
   "board.reviewDiagram": "Review diagram with AI",
   "board.reviewPending": "Reviewing diagram…",
   "board.reviewStale": "The diagram changed. Run a new review for this version.",

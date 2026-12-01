@@ -106,6 +106,7 @@ export default function ArchBoard() {
   const [savedOpen, setSavedOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
   const [evaluationOpen, setEvaluationOpen] = useState(false);
+  const evaluationRef = useRef<HTMLDivElement>(null);
   const restoreTalkRef = useRef<HTMLButtonElement>(null);
   const diagramDocument = useRef(0);
   const review = useDiagramReview();
@@ -527,7 +528,7 @@ export default function ArchBoard() {
   const writeTalkTrack = () => {
     setTalkOpen(true);
     const unwritten = TALK_TRACK_SECTIONS.find((section) => !(talkSections[section.id] ?? "").trim());
-    if (unwritten) setFocusSection(unwritten.id);
+    setFocusSection((unwritten ?? TALK_TRACK_SECTIONS[0]!).id);
   };
   const pendingDescription = nextUndescribedEdge(design.edges) as BoardEdge | null;
   const baseStepCopy = boardStepCopy({
@@ -542,8 +543,6 @@ export default function ArchBoard() {
       ? { title: t("board.describeArrow", { from: nodeName(pendingDescription.from), to: nodeName(pendingDescription.to) }), sub: t(!pendingDescription.mode && !pendingDescription.protocol ? "board.arrowNeedsBoth" : !pendingDescription.mode ? "board.arrowNeedsMode" : "board.arrowNeedsProtocol") }
       : { title: t("board.connectionsReady"), sub: t("board.connectionsReadyHint") }
     : baseStepCopy;
-  // Past step 3 the design is scored and the unscored half is the talk track,
-  // so the one main action becomes writing it rather than evaluating again.
   const explaining = activeWorkflowStep >= 4;
   // Keep the guided action available alongside the dedicated evaluation action.
   const kind = primaryActionKind({ hasUndescribed: Boolean(pendingDescription), hasWeakest: Boolean(verdict?.weakest), explaining, empty: design.nodes.length === 0, free });
@@ -563,12 +562,24 @@ export default function ArchBoard() {
           highlight: !(explaining && talkOpen),
         };
 
-  const evaluationAction = {
+  const evaluateAction = {
     label: t("board.evaluateDesign"),
     icon: "evaluate",
     onClick: evaluateOrFinish,
     disabled: design.nodes.length === 0,
   };
+
+  const showFullscreenEvaluation = () => {
+    setTalkOpen(false);
+    setEvaluationOpen(true);
+  };
+  const showEvaluation = () => {
+    evaluationRef.current?.focus({ preventScroll: true });
+    evaluationRef.current?.scrollIntoView({ block: "start" });
+  };
+
+  const viewAction = { label: t("board.viewEvaluation"), icon: "evaluate", disabled: false };
+  const nextAction = explaining ? primaryAction : result ? { ...viewAction, onClick: showEvaluation } : evaluateAction;
 
   const statusText = saveBoardMutation.isPending ? t("board.statusSaving") : isDirty ? t("board.statusDirty") : activeBoardId ? t("board.saved") : t("board.statusNew");
   const cssVars = {
@@ -619,6 +630,8 @@ export default function ArchBoard() {
   const fullscreenAction = kind === "answer" || kind === "explain"
     ? { ...primaryAction, onClick: () => { setEvaluationOpen(false); primaryAction.onClick(); } }
     : primaryAction;
+  const fullscreenNextAction = explaining ? fullscreenAction
+    : result ? { ...viewAction, onClick: showFullscreenEvaluation } : evaluateAction;
 
   // Which ring on each node already carries a connection, so it can stay filled.
   const wiredSides = connectedSides(edges, nodeById, sizeOf);
@@ -742,7 +755,7 @@ export default function ArchBoard() {
   const evaluationResults = !free && !sprinting && (result || review.variables) && (
     <>
       {isFullscreen && sprintSummary && <p role="status" className={styles.diagramReview}>{sprintSummary}</p>}
-      {result && <EvalResults result={result} pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)} showScore={isFullscreen} scrollIntoView={!isFullscreen} change={evaluationChange} onInspect={(check) => {
+      {result && <EvalResults result={result} pushback={talkDetail && talkGradeEnabled ? [] : buildPushback(scenario, nodes)} showScore={isFullscreen} scrollIntoView={false} change={evaluationChange} onInspect={(check) => {
         if (isFullscreen) setEvaluationOpen(false);
         inspectCheck(check);
       }} />}
@@ -904,18 +917,16 @@ export default function ArchBoard() {
           </div>
         ) : (
           <>
-            {/* Above both branches: the journey must stay on screen even when
-                the card is offering to resume an earlier board. */}
             {!free && (
             <>
             <WorkflowSteps
               activeStep={activeWorkflowStep}
-              action={kind === "evaluate" || kind === "explain" ? null : primaryAction}
-              evaluation={evaluationAction}
+              action={explaining || kind === "evaluate" ? null : primaryAction}
+              primary={nextAction}
               round={round.started && !timerVisible ? round : null}
             />
             <div>
-              <BoardNextUp stepCopy={stepCopy} action={kind === "explain" && !talkOpen ? primaryAction : null} />
+              <BoardNextUp stepCopy={stepCopy} onViewEvaluation={explaining && result ? showEvaluation : undefined} />
             </div>
             </>
             )}
@@ -1001,8 +1012,10 @@ export default function ArchBoard() {
                         history={{ canUndo: board.canUndo, canRedo: board.canRedo, onUndo: undo, onRedo: redo }}
                         round={round.started ? round : null}
                         onFinishSprint={sprinting ? () => finishSprint(false) : null}
-                        action={kind === "evaluate" && !free ? null : fullscreenAction}
-                        evaluation={free ? null : evaluationAction}
+                        action={explaining && !free
+                          ? { ...viewAction, onClick: showFullscreenEvaluation, disabled: !result, highlight: false }
+                          : kind === "evaluate" && !free ? null : fullscreenAction}
+                        primary={free ? null : fullscreenNextAction}
                         talk={{ open: talkOpen, onToggle: toggleFullscreenTalk, restoreRef: restoreTalkRef }}
                       />
                     )}
@@ -1110,7 +1123,11 @@ export default function ArchBoard() {
             </div>
 
             {/* Once the written round is on offer, the out-loud list would only repeat it. */}
-            {!isFullscreen && evaluationResults}
+            {!isFullscreen && evaluationResults && (
+              <div ref={evaluationRef} className={styles.evaluationTarget} tabIndex={-1} aria-label={t("board.eval.title")}>
+                {evaluationResults}
+              </div>
+            )}
           </>
         )}
       </div>
