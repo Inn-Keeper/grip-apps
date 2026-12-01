@@ -385,7 +385,7 @@ export const sv = {
   "board.railExplain": "Förklara",
   "board.railGrade": "Bedöm",
   "board.stepExplainTitle": "Förklara din design",
-  "board.stepExplainSub": "Tavlan bedömde dina lådor. Det här är halvan den inte kan bedöma: vad du faktiskt skulle säga.",
+  "board.stepExplainSub": "Börja med kraven som din design behöver uppfylla. Fyll sedan i resten av resonemanget som om du förklarade din lösning på en intervju.",
   "board.stepGradedTitle": "{scenario}: bedömd",
   "board.stepGradedDiagnosis": "{covered} av {total} avsnitt täckta. Tunnast är {section}, där en intervjuare skulle fråga: {question}",
   "board.stepGradedClear": "Alla {total} avsnitt täckta. Spara och ta ett scenario du inte har designat än.",

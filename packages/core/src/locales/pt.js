@@ -385,7 +385,7 @@ export const pt = {
   "board.railExplain": "Explicar",
   "board.railGrade": "Avaliar",
   "board.stepExplainTitle": "Explique seu design",
-  "board.stepExplainSub": "O board avaliou suas caixas. Esta é a metade que ele não avalia: o que você realmente diria.",
+  "board.stepExplainSub": "Comece pelos requisitos que seu design precisa atender. Depois, complete o roteiro como se estivesse explicando sua solução em uma entrevista.",
   "board.stepGradedTitle": "{scenario}: avaliado",
   "board.stepGradedDiagnosis": "{covered} de {total} seções cobertas. A mais fraca é {section}, onde um entrevistador perguntaria: {question}",
   "board.stepGradedClear": "Todas as {total} seções cobertas. Salve e pegue um cenário que você ainda não projetou.",

@@ -20,11 +20,13 @@ export type RailAction = {
 export function WorkflowSteps({
   activeStep,
   action,
+  evaluation,
   round,
 }: {
   activeStep: number;
-  /** The step's one main action; this rail is its only home (rule 1). */
+  /** The current step shortcut. */
   action: RailAction | null;
+  evaluation: Omit<RailAction, "highlight">;
   /** The running round, only while its panel is off screen. One progress surface. */
   round: DesignRound | null;
 }) {
@@ -72,9 +74,8 @@ export function WorkflowSteps({
         alignItems: "center",
         gap: 6,
         flexWrap: "wrap",
-        // Shrinks rather than claiming the row, so the action stays on the same
-        // line as the step it belongs to instead of wrapping under it.
-        flex: "1 1 auto",
+        // Keep the steps together when they wrap beneath the main action.
+        flex: "1 1 270px",
         minWidth: 0,
         margin: 0,
         padding: 0,
@@ -162,7 +163,7 @@ export function WorkflowSteps({
       {action && (
         <button
           type="button"
-          className={`${styles.railAction}${action.highlight ? ` ${styles.railActionShine}` : ""}`}
+          className={`${styles.railAction}${action.highlight && evaluation.disabled ? ` ${styles.railActionShine}` : ""}`}
           onClick={action.onClick}
           disabled={action.disabled}
           style={{
@@ -171,10 +172,10 @@ export function WorkflowSteps({
             gap: 6,
             flex: "0 0 auto",
             padding: "6px 14px",
-            background: colors.accent,
-            border: "none",
+            background: evaluation.disabled ? colors.accent : colors.surface,
+            border: `1px solid ${evaluation.disabled ? "transparent" : colors.borderSoft}`,
             borderRadius: 8,
-            color: colors.onAccent,
+            color: evaluation.disabled ? colors.onAccent : colors.textDim,
             fontSize: font.size.small,
             fontWeight: 700,
             cursor: action.disabled ? "default" : "pointer",
@@ -182,10 +183,24 @@ export function WorkflowSteps({
             ["--twinkle-color" as string]: colors.accentBright,
           } as CSSProperties}
         >
-          <BrandIcon name={action.icon} color={colors.onAccent} size={13} />
+          <BrandIcon name={action.icon} color={evaluation.disabled ? colors.onAccent : colors.textDim} size={13} />
           {action.label}
         </button>
       )}
+      <button
+        type="button"
+        className={styles.evaluateAction}
+        onClick={evaluation.onClick}
+        disabled={evaluation.disabled}
+        style={{
+          background: colors.accent,
+          color: colors.onAccent,
+          fontSize: font.size.bodyLg,
+        }}
+      >
+        <BrandIcon name={evaluation.icon} color={colors.onAccent} size={18} />
+        {evaluation.label}
+      </button>
     </div>
   );
 }

@@ -499,7 +499,6 @@ export default function ArchBoard() {
   const nodeName = (id: string | null) => { const node = nodeById[id ?? ""]; return node ? nodeLabel(node) : meta("client").label; };
 
   // On an empty, unsaved canvas, the one main action is picking up where you left off.
-  const latestBoard = nodes.length === 0 && !activeBoardId && !isDirty ? savedBoards[0] : undefined;
   // Next Up coaches the current workflow step; evaluating is the one main action (rule 1).
   // Only a validated assessment can describe the reasoning on this board.
   const verdict = gradeVerdict(talkDetail, TALK_TRACK_SECTIONS.map((section) => section.id));
@@ -535,12 +534,10 @@ export default function ArchBoard() {
   // Past step 3 the design is scored and the unscored half is the talk track,
   // so the one main action becomes writing it rather than evaluating again.
   const explaining = activeWorkflowStep >= 4;
-  // One definition of the step's main action, rendered once, in the sticky rail.
-  const kind = primaryActionKind({ hasLatestBoard: Boolean(latestBoard), hasUndescribed: Boolean(pendingDescription), hasWeakest: Boolean(verdict?.weakest), explaining, empty: design.nodes.length === 0, free });
+  // Keep the guided action available alongside the dedicated evaluation action.
+  const kind = primaryActionKind({ hasUndescribed: Boolean(pendingDescription), hasWeakest: Boolean(verdict?.weakest), explaining, empty: design.nodes.length === 0, free });
   const primaryAction: RailAction =
-    kind === "continue" && latestBoard
-      ? { label: t("board.continueAction"), icon: "story", onClick: () => requestBoard(latestBoard), disabled: false, highlight: true }
-      : kind === "add"
+    kind === "add"
       ? { label: t("board.addComponentAction"), icon: "layers", onClick: () => setComponentsRequest((n) => n + 1), disabled: false, highlight: true }
       : kind === "describe" && pendingDescription
       // Its editor is already open: the asking is done, so the button stands down.
@@ -554,6 +551,13 @@ export default function ArchBoard() {
           // and continuing would be nagging while you type.
           highlight: !(explaining && talkOpen),
         };
+
+  const evaluationAction = {
+    label: t("board.evaluateDesign"),
+    icon: "evaluate",
+    onClick: evaluateOrFinish,
+    disabled: design.nodes.length === 0,
+  };
 
   const statusText = saveBoardMutation.isPending ? t("board.statusSaving") : isDirty ? t("board.statusDirty") : activeBoardId ? t("board.saved") : t("board.statusNew");
   const cssVars = {
@@ -832,18 +836,12 @@ export default function ArchBoard() {
             <>
             <WorkflowSteps
               activeStep={activeWorkflowStep}
-              action={primaryAction}
+              action={kind === "evaluate" || kind === "explain" ? null : primaryAction}
+              evaluation={evaluationAction}
               round={round.started && !timerVisible ? round : null}
             />
             <div>
-              <BoardNextUp
-                latestBoard={latestBoard}
-                allScenarios={allScenarios}
-                stepCopy={stepCopy}
-                explaining={explaining}
-                offerEvaluation={activeWorkflowStep === 3 && Boolean(pendingDescription)}
-                onEvaluate={evaluateOrFinish}
-              />
+              <BoardNextUp stepCopy={stepCopy} action={kind === "explain" && !talkOpen ? primaryAction : null} />
             </div>
             </>
             )}

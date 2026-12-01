@@ -202,6 +202,30 @@
 /* The rail's action appears only once the Next Up card has scrolled away, so it
    arrives mid-scroll with nothing to announce it. Motion explains the change
    (rule 32) and plays once (rule 33). */
+.evaluateAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evaluateAction:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.evaluateAction:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
 .railAction {
   position: relative;
   overflow: hidden;

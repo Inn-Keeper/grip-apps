@@ -385,7 +385,7 @@ export const en = {
   "board.railExplain": "Explain",
   "board.railGrade": "Grade",
   "board.stepExplainTitle": "Explain your design",
-  "board.stepExplainSub": "The board scored your boxes. This is the half it cannot score: what you would actually say.",
+  "board.stepExplainSub": "Start with the requirements your design needs to meet. Then fill in the rest of the talk track as you would explain it in an interview.",
   "board.stepGradedTitle": "{scenario}: graded",
   "board.stepGradedDiagnosis": "{covered} of {total} sections covered. Thinnest is {section}, where an interviewer would ask: {question}",
   "board.stepGradedClear": "All {total} sections covered. Save it, then take a scenario you have not designed yet.",

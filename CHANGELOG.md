@@ -4,6 +4,14 @@ Notable changes to Grip (web, mobile and the Supabase schema), newest first.
 Dates are the day the work landed on `main`. Database migrations are listed
 because they have to be applied by hand.
 
+## 2026-12-01
+
+### Changed
+
+- Arch Board keeps Evaluate Design at the right edge of the steps bar while describing connections or writing the Talk Track. Load is available on each entry in Saved boards.
+
+- Arch Board shows the Talk Track action beside the Explain instructions and tells learners to start with requirements.
+
 ## 2026-11-30
 
 ### Added
