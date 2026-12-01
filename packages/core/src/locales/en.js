@@ -1030,6 +1030,8 @@ export const en = {
   "about.profileLinkSubtitle": "Features, workflow, and guided tour",
   "about.step": "Step {number}",
   "about.quickStartTitle": "Start here",
+  "about.quickStart.setupLabel": "Set up your practice",
+  "about.quickStart.setupDetail": "Tell Grip your stack, goal and target role. It builds likely questions, sample stories and a practice board for the role.",
   "about.quickStart.prepLabel": "Build interview momentum",
   "about.quickStart.prepDetail": "Open Prep, choose a technology, read its notes, then answer a few quiz questions.",
   "about.quickStart.storiesLabel": "Save reusable answers",
@@ -1043,8 +1045,7 @@ export const en = {
   "tour.prev": "← Previous",
   "tour.done": "Done",
   "tour.welcomeTitle": "Hey I'm Grip...",
-  "tour.welcomeBody":
-    "Grip is your all-in-one job-hunt toolkit: interview prep, story bank, system design, and pipeline tracking in one place. This quick tour covers each section.",
+  "tour.welcomeBody": "Grip is your all-in-one job-hunt toolkit: interview prep, story bank, system design, and pipeline tracking in one place. Poe, the raven in the corner, answers questions on any page. This quick tour covers each section.",
   "tour.prepTitle": "Prep: Interview flashcards",
   "tour.prepBody":
     "About 50 technologies grouped by interview surface, each with prep notes and a quiz. Next Up picks your session, from due reviews to your weakest techs, and a readiness score shows how ready you are on your stack. XP and rank track your momentum.",
@@ -1058,8 +1059,7 @@ export const en = {
   "tour.questBody":
     "Track every recruiter and application through Contacted → Applied → Interviewing → Offer → Rejected. Follow-up dates surface due actions first. Add interview retros per contact to capture what went well and what to improve.",
   "tour.profileTitle": "Profile: Your settings and rank",
-  "tour.profileBody":
-    "Link GitHub and import your CV to tailor prep to your stack. Your XP rank (Hatchling → Nevermore) is shown here, and your details save as you leave each field.",
+  "tour.profileBody": "Account, Your preparation and Preferences. Rerun setup and see the playbook it built, accept GitHub languages and import your CV to tailor prep to your stack. Your XP rank (Hatchling → Nevermore) is shown here.",
   "tour.aboutTitle": "Fly Me: You're here",
   "tour.aboutBody":
     "This page. Come back any time to restart the tour or review how each section fits into your job-search workflow.",
@@ -1084,6 +1084,7 @@ export const en = {
   "about.stories.b5": "Stories surface inside each Quest contact card so you know what to prep per role",
   "about.stories.b6":
     "Link a story to the scenario of the system behind it, and design its one board on the Arch Board",
+  "about.stories.b7": "Grade a story with AI: a verdict per STAR section and the question an interviewer would ask next",
 
   "about.board.title": "Arch Board",
   "about.board.tagline": "System design practice canvas",
@@ -1094,7 +1095,10 @@ export const en = {
     "Evaluate against the scenario's checklist: what's still missing, design warnings, and the interviewer's follow-ups",
   "about.board.b5": "A scale brief with the numbers to estimate, handed straight into your talk track",
   "about.board.b6": "AI grades your talk track section by section and quotes what earned each credit",
-  "about.board.b7": "Custom scenarios, scenario search, full screen, and share links for saved boards",
+  "about.board.b7": "Custom scenarios, scenario search, full screen, saved boards to load, and share links",
+  "about.board.b8": "AI diagram review after evaluation: up to three findings, each linked to the part of the board it is about",
+  "about.board.b9": "A 10-minute skeleton sprint on an empty board, with a log of your times and most missed checks",
+  "about.board.b10": "After the talk track grade, answer the interviewer's follow-ups one at a time and get them graded",
 
   "about.quest.title": "Quest",
   "about.quest.tagline": "Hiring pipeline tracker",
@@ -1107,12 +1111,12 @@ export const en = {
 
   "about.profile.title": "Profile",
   "about.profile.tagline": "Settings, GitHub, and rank",
-  "about.profile.b1": "Link GitHub to auto-detect tech signals from your public repos",
+  "about.profile.b1": "Link GitHub and press Sync now; only the languages you accept join your prep stack",
   "about.profile.b2": "Import your CV to add its technologies to your prep stack",
-  "about.profile.b3": "Toggle GitHub techs to tailor prep to your actual stack",
+  "about.profile.b3": "Your preparation: rerun setup and open the playbook it built for Prep, Stories and the Arch Board",
   "about.profile.b4": "XP rank display with progress bar to the next tier",
   "about.profile.b5": "Set target role, location and LinkedIn; fields save as you leave them",
-  "about.profile.b6": "Reset scores in Preferences to start fresh on a new prep cycle",
+  "about.profile.b6": "Preferences: interface language, Poe on Prep, and reset scores for a fresh prep cycle",
 
   // Mobile's about screen only; web's Fly Me dropped these while mobile is on hold.
   "about.how.syncedLabel": "Synced",

@@ -8,7 +8,7 @@ import { NextUpLink } from "../components/NextUpShell";
 import { quietText } from "../components/fieldStyles";
 
 // Phones get each feature's bullets folded behind "What's inside", so the page reads as five
-// short cards instead of a wall of 31 bullets. Wider screens start them open.
+// short cards instead of a wall of 35 bullets. Wider screens start them open.
 const wideQuery = typeof window !== "undefined" ? window.matchMedia("(min-width: 821px)") : null;
 const getWide = () => wideQuery?.matches ?? false;
 const subscribeWide = (onChange: () => void) => {
@@ -221,6 +221,7 @@ const FEATURES: Omit<FeatureCardProps, "index" | "wide" | "onNavigate">[] = [
       "about.stories.b4",
       "about.stories.b5",
       "about.stories.b6",
+      "about.stories.b7",
     ],
   },
   {
@@ -237,6 +238,9 @@ const FEATURES: Omit<FeatureCardProps, "index" | "wide" | "onNavigate">[] = [
       "about.board.b5",
       "about.board.b6",
       "about.board.b7",
+      "about.board.b8",
+      "about.board.b9",
+      "about.board.b10",
     ],
   },
   {
@@ -272,6 +276,7 @@ const FEATURES: Omit<FeatureCardProps, "index" | "wide" | "onNavigate">[] = [
 ];
 
 const QUICK_START: { labelKey: TKey; detailKey: TKey }[] = [
+  { labelKey: "about.quickStart.setupLabel", detailKey: "about.quickStart.setupDetail" },
   { labelKey: "about.quickStart.prepLabel", detailKey: "about.quickStart.prepDetail" },
   { labelKey: "about.quickStart.storiesLabel", detailKey: "about.quickStart.storiesDetail" },
   { labelKey: "about.quickStart.questLabel", detailKey: "about.quickStart.questDetail" },

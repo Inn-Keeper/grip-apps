@@ -1043,6 +1043,8 @@ export const sv = {
   "about.profileLinkSubtitle": "Funktioner, arbetsflöde och guidad tur",
   "about.step": "Steg {number}",
   "about.quickStartTitle": "Börja här",
+  "about.quickStart.setupLabel": "Sätt upp din träning",
+  "about.quickStart.setupDetail": "Berätta din stack, ditt mål och din målroll. Grip bygger troliga frågor, exempelberättelser och en övningsboard för rollen.",
   "about.quickStart.prepLabel": "Bygg intervjufart",
   "about.quickStart.prepDetail": "Öppna Prep, välj en teknik, läs anteckningarna och svara på några quizfrågor.",
   "about.quickStart.storiesLabel": "Spara återanvändbara svar",
@@ -1056,8 +1058,7 @@ export const sv = {
   "tour.prev": "← Föregående",
   "tour.done": "Klar",
   "tour.welcomeTitle": "Hej, jag är Grip...",
-  "tour.welcomeBody":
-    "Grip är ditt allt-i-ett-verktyg för jobbsökning: intervjuförberedelse, berättelsebank, systemdesign och pipelinespårning på ett ställe. Den här snabba rundturen täcker varje sektion.",
+  "tour.welcomeBody": "Grip är ditt allt-i-ett-verktyg för jobbsökning: intervjuförberedelse, berättelsebank, systemdesign och pipelinespårning på ett ställe. Poe, korpen i hörnet, svarar på frågor på varje sida. Den här snabba rundturen täcker varje sektion.",
   "tour.prepTitle": "Prep: Intervjuflashcards",
   "tour.prepBody":
     "Cirka 50 teknologier grupperade efter intervjuområde, var och en med anteckningar och ett quiz. Next Up väljer ditt pass, från förfallna repetitioner till dina svagaste teknologier, och ett beredskapsvärde visar hur redo du är på din stack. XP och rang följer din utveckling.",
@@ -1071,8 +1072,7 @@ export const sv = {
   "tour.questBody":
     "Spåra varje rekryterare och ansökan genom Kontaktad → Ansökt → Intervjuar → Erbjudande → Avvisad. Uppföljningsdatum lyfter förfallna åtgärder först. Lägg till intervjuretros per kontakt för att fånga vad som gick bra och vad som kan förbättras.",
   "tour.profileTitle": "Profil: Dina inställningar och rang",
-  "tour.profileBody":
-    "Koppla GitHub och importera ditt CV för att anpassa studierna till din stack. Din XP rang (Hatchling → Nevermore) visas här, och dina uppgifter sparas när du lämnar varje fält.",
+  "tour.profileBody": "Konto, Din förberedelse och Inställningar. Kör uppsättningen igen och se playbooken den byggde, godkänn GitHub-språk och importera ditt CV för att anpassa studierna till din stack. Din XP rang (Hatchling → Nevermore) visas här.",
   "tour.aboutTitle": "Fly Me: Du är här",
   "tour.aboutBody":
     "Den här sidan. Kom tillbaka när som helst för att starta om rundturen eller se hur varje sektion passar i ditt jobbsökningsflöde.",
@@ -1098,17 +1098,21 @@ export const sv = {
   "about.stories.b4": "Drill-läge: slumpmässig intervjufråga → visa dina matchande berättelser",
   "about.stories.b5": "Berättelser visas i varje Quest-kontaktkort så du vet vad du ska förbereda per roll",
   "about.stories.b6": "Koppla en berättelse till scenariot för systemet bakom den och designa dess board i Arch Board",
+  "about.stories.b7": "Bedöm en berättelse med AI: ett utlåtande per STAR-del och frågan en intervjuare skulle ställa härnäst",
 
   "about.board.title": "Arch Board",
   "about.board.tagline": "Övningscanvas för systemdesign",
-  "about.board.b1": "100 färdiga scenarier inom Commerce, Fintech, Social, Realtime, Data och mer",
+  "about.board.b1": "104 färdiga scenarier inom Commerce, Fintech, Social, Realtime, Data och mer",
   "about.board.b2": "Dra och koppla 21 nodtyper (API, DB, Cache, Queue, CDN…) på en interaktiv canvas",
   "about.board.b3": "Fem steg (Lägg till, Koppla, Beskriv, Förklara, Bedöm) med en nästa åtgärd i taget",
   "about.board.b4":
     "Utvärdera mot scenariots checklista: vad som saknas, designvarningar och intervjuarens följdfrågor",
   "about.board.b5": "En skalbrief med siffrorna att uppskatta, direkt in i ditt talk track",
   "about.board.b6": "AI bedömer ditt talk track avsnitt för avsnitt och citerar det som gav varje poäng",
-  "about.board.b7": "Egna scenarier, scenariosök, helskärm och delningslänkar för sparade boards",
+  "about.board.b7": "Egna scenarier, scenariosök, helskärm, sparade boards att ladda och delningslänkar",
+  "about.board.b8": "AI-granskning av diagrammet efter utvärderingen: upp till tre fynd, vart och ett länkat till rätt del av boarden",
+  "about.board.b9": "En 10 minuters skelettsprint på en tom board, med en logg över dina tider och de oftast missade kontrollerna",
+  "about.board.b10": "Efter bedömningen av ditt talk track, svara på intervjuarens följdfrågor en i taget och få dem bedömda",
 
   "about.quest.title": "Quest",
   "about.quest.tagline": "Spårare för rekryteringspipeline",
@@ -1121,12 +1125,12 @@ export const sv = {
 
   "about.profile.title": "Profil",
   "about.profile.tagline": "Inställningar, GitHub och rang",
-  "about.profile.b1": "Koppla GitHub för att upptäcka teksignaler från dina offentliga repos",
+  "about.profile.b1": "Koppla GitHub och tryck Synka nu; bara språken du godkänner läggs till i din studiestack",
   "about.profile.b2": "Importera ditt CV för att lägga till dess teknologier i din studiestack",
-  "about.profile.b3": "Slå på GitHub teknologier för att anpassa studierna till din faktiska stack",
+  "about.profile.b3": "Din förberedelse: kör uppsättningen igen och öppna playbooken den byggde för Prep, Stories och Arch Board",
   "about.profile.b4": "XP rang med förloppsindikator till nästa nivå",
   "about.profile.b5": "Ange målroll, plats och LinkedIn; fälten sparas när du lämnar dem",
-  "about.profile.b6": "Nollställ poäng under Inställningar för att börja om inför en ny studieomgång",
+  "about.profile.b6": "Inställningar: gränssnittsspråk, Poe i Prep och nollställ poäng för en ny studieomgång",
 
   // Mobile's about screen only; web's Fly Me dropped these while mobile is on hold.
   "about.how.syncedLabel": "Synkad",

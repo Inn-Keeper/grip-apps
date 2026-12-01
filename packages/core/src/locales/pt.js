@@ -1043,6 +1043,8 @@ export const pt = {
   "about.profileLinkSubtitle": "Recursos, fluxo de uso e tour guiado",
   "about.step": "Passo {number}",
   "about.quickStartTitle": "Comece aqui",
+  "about.quickStart.setupLabel": "Configure sua prática",
+  "about.quickStart.setupDetail": "Conte ao Grip sua stack, objetivo e cargo alvo. Ele monta perguntas prováveis, histórias de exemplo e um board de prática para a vaga.",
   "about.quickStart.prepLabel": "Crie ritmo de entrevista",
   "about.quickStart.prepDetail":
     "Abra Prep, escolha uma tecnologia, leia as notas e responda algumas perguntas do quiz.",
@@ -1058,8 +1060,7 @@ export const pt = {
   "tour.prev": "← Anterior",
   "tour.done": "Concluir",
   "tour.welcomeTitle": "Oi, eu sou o Grip...",
-  "tour.welcomeBody":
-    "O Grip é seu kit completo de busca de emprego: preparação para entrevistas, banco de histórias, system design e acompanhamento de pipeline em um só lugar. Este tour rápido cobre cada seção.",
+  "tour.welcomeBody": "O Grip é seu kit completo de busca de emprego: preparação para entrevistas, banco de histórias, system design e acompanhamento de pipeline em um só lugar. Poe, o corvo no canto, responde dúvidas em qualquer página. Este tour rápido cobre cada seção.",
   "tour.prepTitle": "Prep: Flashcards de entrevista",
   "tour.prepBody":
     "Cerca de 50 tecnologias agrupadas por tema de entrevista, cada uma com notas e um quiz. O Next Up escolhe sua sessão, de revisões pendentes às tecnologias mais fracas, e uma pontuação de prontidão mostra o quanto você está pronto na sua stack. XP e rank acompanham seu ritmo.",
@@ -1073,8 +1074,7 @@ export const pt = {
   "tour.questBody":
     "Acompanhe cada recrutador e candidatura por Contatado → Candidatado → Entrevistando → Oferta → Rejeitado. Datas de acompanhamento destacam ações pendentes primeiro. Adicione retros de entrevista por contato para registrar o que foi bem e o que melhorar.",
   "tour.profileTitle": "Perfil: Suas configurações e rank",
-  "tour.profileBody":
-    "Vincule o GitHub e importe seu CV para adaptar o estudo à sua stack. Seu rank de XP (Hatchling → Nevermore) aparece aqui, e seus dados salvam ao sair de cada campo.",
+  "tour.profileBody": "Conta, Sua preparação e Preferências. Refaça a configuração e veja o playbook gerado, aceite linguagens do GitHub e importe seu CV para adaptar o estudo à sua stack. Seu rank de XP (Hatchling → Nevermore) aparece aqui.",
   "tour.aboutTitle": "Fly Me: Você está aqui",
   "tour.aboutBody":
     "Esta página. Volte quando quiser para reiniciar o tour ou revisar como cada seção se encaixa no seu fluxo de busca de emprego.",
@@ -1102,6 +1102,7 @@ export const pt = {
   "about.stories.b4": "Modo praticar perguntas: pergunta aleatória → revele suas histórias correspondentes",
   "about.stories.b5": "Histórias aparecem em cada card de contato do Quest para você saber o que preparar por vaga",
   "about.stories.b6": "Vincule uma história ao cenário do sistema por trás dela e desenhe o board dela no Arch Board",
+  "about.stories.b7": "Avalie uma história com IA: um veredito por seção STAR e a pergunta que o entrevistador faria em seguida",
 
   "about.board.title": "Arch Board",
   "about.board.tagline": "Canvas de prática de system design",
@@ -1112,8 +1113,10 @@ export const pt = {
     "Avalie contra a checklist do cenário: o que ainda falta, alertas de design e as perguntas do entrevistador",
   "about.board.b5": "Um briefing de escala com os números a estimar, levado direto para o seu talk track",
   "about.board.b6": "A IA avalia seu talk track seção por seção e cita o trecho que rendeu cada crédito",
-  "about.board.b7":
-    "Cenários personalizados, busca de cenários, tela cheia e links de compartilhamento para boards salvos",
+  "about.board.b7": "Cenários personalizados, busca de cenários, tela cheia, boards salvos para carregar e links de compartilhamento",
+  "about.board.b8": "Revisão do diagrama com IA após a avaliação: até três achados, cada um ligado à parte do board que comenta",
+  "about.board.b9": "Um sprint de esqueleto de 10 minutos em um board vazio, com registro dos seus tempos e das verificações mais perdidas",
+  "about.board.b10": "Depois da nota do talk track, responda às perguntas de follow-up uma por vez e receba a avaliação",
 
   "about.quest.title": "Quest",
   "about.quest.tagline": "Rastreador de pipeline de contratação",
@@ -1127,12 +1130,12 @@ export const pt = {
 
   "about.profile.title": "Perfil",
   "about.profile.tagline": "Configurações, GitHub e rank",
-  "about.profile.b1": "Vincule o GitHub para detectar sinais de tech dos seus repos públicos",
+  "about.profile.b1": "Vincule o GitHub e clique em Sincronizar agora; só as linguagens que você aceitar entram na sua stack",
   "about.profile.b2": "Importe seu CV para adicionar as tecnologias dele à sua stack de estudo",
-  "about.profile.b3": "Ative as tecnologias do GitHub para adaptar o estudo à sua stack real",
+  "about.profile.b3": "Sua preparação: refaça a configuração e abra o playbook gerado para Prep, Stories e Arch Board",
   "about.profile.b4": "Exibição do rank de XP com barra de progresso até o próximo nível",
   "about.profile.b5": "Defina cargo alvo, localização e LinkedIn; os campos salvam ao sair deles",
-  "about.profile.b6": "Zere as pontuações em Preferências para recomeçar um novo ciclo de estudo",
+  "about.profile.b6": "Preferências: idioma da interface, Poe no Prep e zerar pontuações para um novo ciclo de estudo",
 
   // Mobile's about screen only; web's Fly Me dropped these while mobile is on hold.
   "about.how.syncedLabel": "Sincronizado",
