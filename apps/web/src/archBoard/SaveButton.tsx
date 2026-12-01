@@ -2,6 +2,7 @@ import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
 import spinner from "../components/Spinner.module.css";
+import { Tip } from "./Tip";
 import styles from "./ArchBoard.module.css";
 
 type Props = {
@@ -22,7 +23,6 @@ export function SaveButton({ className, status, save }: Props) {
       onClick={save.onSave}
       disabled={save.pending}
       aria-busy={save.pending}
-      title={t("common.save")}
       style={{ color: status.dirty ? colors.warningBright : undefined }}
     >
       {status.saving ? (
@@ -50,6 +50,7 @@ export function SaveButton({ className, status, save }: Props) {
             </span>
           ))}
       </span>
+      <Tip label={t("board.saveNow")} />
     </button>
   );
 }

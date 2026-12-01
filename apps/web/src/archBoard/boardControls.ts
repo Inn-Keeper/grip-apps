@@ -24,6 +24,9 @@ export const cornerButton: React.CSSProperties = {
   justifyContent: "center",
 };
 
+// ⌘ on Apple keyboards, Ctrl elsewhere; the handlers accept either.
+export const MOD = typeof navigator !== "undefined" && /Mac|iP(hone|ad|od)/.test(navigator.platform) ? "⌘" : "Ctrl";
+
 export type Rect = { x: number; y: number; w: number; h: number };
 
 // Every node has a connect circle in the middle of each side.

@@ -28,6 +28,11 @@ export function useBoardShortcuts(
         if (event.shiftKey) history.redo();
         else history.undo();
       }
+      // Ctrl Y is the Windows habit for redo.
+      if (event.ctrlKey && event.key.toLowerCase() === "y") {
+        event.preventDefault();
+        history.redo();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);

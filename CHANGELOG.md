@@ -16,6 +16,7 @@ because they have to be applied by hand.
 
 ### Changed
 
+- Arch Board toolbar, style panel, zoom and help buttons show one styled, slightly translucent tooltip with the button's name and shortcut (⌘ on Mac, Ctrl elsewhere) on hover or keyboard focus, instead of the browser's plain tooltip. Undo and Redo now show their shortcuts, Save reads "Save now", and Ctrl Y also redoes.
 - Arch Board help starts closed as a "?" on every board, including an empty one.
 - Fly Me covers first-run setup, Poe, story grading, AI diagram review, the skeleton sprint and the follow-up round, and its Profile lines match the GitHub accept flow and the Your preparation page.
 - Arch Board toolbar buttons, fullscreen and regular, show an icon with their label.

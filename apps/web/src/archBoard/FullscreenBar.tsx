@@ -4,6 +4,8 @@ import { t } from "@grip/core/i18n";
 import { colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
 import { ErrorText } from "../components/ErrorText";
+import { Tip } from "./Tip";
+import { MOD } from "./boardControls";
 import styles from "./ArchBoard.module.css";
 import { SaveButton } from "./SaveButton";
 import { SlidingPill } from "./SlidingPill";
@@ -67,6 +69,10 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
           size={13}
         />
         {t("board.undo")}
+        <Tip
+          label={t("board.undo")}
+          keys={`${MOD} Z`}
+        />
       </button>
       <button
         type="button"
@@ -80,6 +86,10 @@ export function FullscreenBar({ status, save, load, history, round, onFinishSpri
           size={13}
         />
         {t("board.redo")}
+        <Tip
+          label={t("board.redo")}
+          keys={`${MOD} Shift Z`}
+        />
       </button>
       {round && (
         <span

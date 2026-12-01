@@ -3,6 +3,8 @@ import { TALK_TRACK_SECTIONS } from "@grip/core/talkTrack";
 import { colors, font } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
 import { Combobox } from "../components/Combobox";
+import { Tip } from "./Tip";
+import { MOD } from "./boardControls";
 import styles from "./ArchBoard.module.css";
 import { SaveButton } from "./SaveButton";
 import { SlidingPill } from "./SlidingPill";
@@ -43,6 +45,10 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
           size={13}
         />
         {t("board.undo")}
+        <Tip
+          label={t("board.undo")}
+          keys={`${MOD} Z`}
+        />
       </button>
       <button
         type="button"
@@ -56,6 +62,10 @@ export function BoardToolbar({ status, history, talk, save, onClear, arrows }: P
           size={13}
         />
         {t("board.redo")}
+        <Tip
+          label={t("board.redo")}
+          keys={`${MOD} Shift Z`}
+        />
       </button>
       <button
         type="button"

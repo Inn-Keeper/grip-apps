@@ -12,6 +12,8 @@ import {
 import { t } from "@grip/core/i18n";
 import { alpha, colors } from "../lib/tokens";
 import { BrandIcon } from "../components/BrandIcon";
+import { Tip } from "./Tip";
+import { MOD } from "./boardControls";
 import styles from "./ArchBoard.module.css";
 import { STYLE_SHORTCUTS } from "./freeStyle.js";
 import type { BoardNode } from "./types";
@@ -25,10 +27,10 @@ const HEAD_GLYPHS: Record<string, string> = { end: "→", both: "↔", none: "�
 
 // Bold, italic, underline and strikethrough: one toggle each, drawn in their own style.
 const TEXT_TOGGLES = [
-  { key: "bold", glyph: "B", css: { fontWeight: 800 }, shortcut: "Ctrl/⌘ B" },
-  { key: "italic", glyph: "I", css: { fontStyle: "italic", fontFamily: "Georgia, serif" }, shortcut: "Ctrl/⌘ I" },
-  { key: "underline", glyph: "U", css: { textDecoration: "underline" }, shortcut: "Ctrl/⌘ U" },
-  { key: "strike", glyph: "S", css: { textDecoration: "line-through" }, shortcut: "Ctrl/⌘ Shift X" },
+  { key: "bold", glyph: "B", css: { fontWeight: 800 }, shortcut: `${MOD} B` },
+  { key: "italic", glyph: "I", css: { fontStyle: "italic", fontFamily: "Georgia, serif" }, shortcut: `${MOD} I` },
+  { key: "underline", glyph: "U", css: { textDecoration: "underline" }, shortcut: `${MOD} U` },
+  { key: "strike", glyph: "S", css: { textDecoration: "line-through" }, shortcut: `${MOD} Shift X` },
 ] as const;
 
 // Arrow keys walk the buttons (toolbar pattern); Tab still reaches each one.
@@ -44,26 +46,29 @@ function moveFocus(event: React.KeyboardEvent<HTMLDivElement>) {
 type OptionProps = {
   pressed: boolean;
   label: string;
-  title?: string;
+  keys?: string;
   shortcut?: string;
   onClick: () => void;
   children: React.ReactNode;
   style?: React.CSSProperties;
 };
 
-function Option({ pressed, label, title, shortcut, onClick, children, style }: OptionProps) {
+function Option({ pressed, label, keys, shortcut, onClick, children, style }: OptionProps) {
   return (
     <button
       type="button"
       className={styles.styleButton}
       aria-pressed={pressed}
       aria-label={label}
-      title={title ?? label}
       aria-keyshortcuts={shortcut}
       onClick={onClick}
       style={style}
     >
       {children}
+      <Tip
+        label={label}
+        keys={keys}
+      />
     </button>
   );
 }
@@ -86,8 +91,10 @@ function ChoiceMenu({
   value,
   choices,
   onPick,
+  keys,
 }: {
   label: string;
+  keys?: string;
   value: string;
   choices: Choice[];
   onPick: (key: string) => void;
@@ -120,7 +127,6 @@ function ChoiceMenu({
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`${label}: ${current.label}`}
-        title={`${label}: ${current.label}`}
         onClick={() => setOpen(!open)}
       >
         {current.content}
@@ -128,6 +134,10 @@ function ChoiceMenu({
           name="arrowDown"
           color="currentColor"
           size={10}
+        />
+        <Tip
+          label={`${label}: ${current.label}`}
+          keys={keys}
         />
       </button>
       {open && (
@@ -199,12 +209,10 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
       onMouseDown={(event) => event.preventDefault()}
     >
       {!arrow && (
-        <div
-          className={styles.styleGroup}
-          title={t("board.style.sizeHint")}
-        >
+        <div className={styles.styleGroup}>
           <ChoiceMenu
             label={t("board.style.size")}
+            keys={`${MOD} Shift < >`}
             value={style.size}
             choices={sizeChoices}
             onPick={(size) => onChange({ size: size as FreeStyle["size"] })}
@@ -250,7 +258,7 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
                 key={key}
                 pressed={style[key]}
                 label={label}
-                title={`${label} (${shortcut})`}
+                keys={shortcut}
                 shortcut={STYLE_SHORTCUTS[key]}
                 onClick={() => onChange({ [key]: !style[key] })}
                 style={css}
@@ -311,13 +319,17 @@ export function StylePanel({ node, onChange, onDelete }: Props) {
           className={`${styles.styleButton} ${styles.deleteButton}`}
           aria-label={t("board.deleteSelected")}
           aria-keyshortcuts="Delete Backspace"
-          title={`${t("board.deleteSelected")} (Delete)`}
           onClick={onDelete}
         >
           <BrandIcon
             name="trash"
             color="currentColor"
             size={16}
+          />
+          <Tip
+            label={t("board.deleteSelected")}
+            keys="Delete"
+            align="end"
           />
         </button>
       </div>

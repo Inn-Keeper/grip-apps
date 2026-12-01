@@ -1,0 +1,89 @@
+/* The palette's tooltip, shared by every board toolbar button. */
+:global(button):has(> .tip) {
+  position: relative;
+}
+
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 240px;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--tip-border) 70%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tip-bg) 80%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--tip-text);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  box-shadow: var(--shadow-popover);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 2px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+.tip[data-side="above"] {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, -2px);
+}
+.tip[data-align="start"] {
+  left: 0;
+  transform: translateY(2px);
+}
+.tip[data-align="end"] {
+  left: auto;
+  right: 0;
+  transform: translateY(2px);
+}
+.tip[data-side="above"][data-align="start"],
+.tip[data-side="above"][data-align="end"] {
+  transform: translateY(-2px);
+}
+
+.keys {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* Keyboard focus shows it at once; hover waits a beat so sweeping across a toolbar stays quiet. */
+:global(button):focus-visible > .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (hover: hover) {
+  :global(button):hover > .tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 350ms;
+  }
+}
+:global(button):is(:hover, :focus-visible) > .tip:is([data-align="start"], [data-align="end"]) {
+  transform: none;
+}
+/* An open menu sits where the tip would. */
+:global(button)[aria-expanded="true"] > .tip {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    transition: none;
+  }
+}

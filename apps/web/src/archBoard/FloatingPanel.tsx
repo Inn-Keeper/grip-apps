@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { t } from "@grip/core/i18n";
+import { Tip } from "./Tip";
 import styles from "./ArchBoard.module.css";
 
 const MARGIN = 12;
@@ -94,7 +95,6 @@ export function FloatingPanel({
           ref={gripRef}
           className={styles.floatingGrip}
           aria-label={t("board.floatingMove", { label })}
-          title={t("board.floatingMoveHint")}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
@@ -103,6 +103,10 @@ export function FloatingPanel({
         >
           <span aria-hidden="true">⠿</span>
           {label}
+          <Tip
+            label={t("board.floatingMoveHint")}
+            align="start"
+          />
         </button>
         <button
           type="button"

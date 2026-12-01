@@ -1,4 +1,5 @@
 import { t } from "@grip/core/i18n";
+import { Tip } from "./Tip";
 import styles from "./ArchBoard.module.css";
 import { SlidingPill } from "./SlidingPill";
 import { MAX_SCALE, MIN_SCALE } from "./viewport.js";
@@ -40,47 +41,71 @@ export function ViewportControls({
         className={styles.zoomButton}
         onClick={onZoomOut}
         disabled={scale <= MIN_SCALE}
-        title={`${t("board.zoomOut")} (−)`}
         aria-label={t("board.zoomOut")}
+        aria-keyshortcuts="-"
       >
         −
+        <Tip
+          label={t("board.zoomOut")}
+          keys="−"
+          side="above"
+        />
       </button>
       <button
         type="button"
         className={`${styles.zoomButton} ${styles.zoomPercent}`}
         onClick={onReset}
-        title={t("board.zoomReset")}
         aria-label={t("board.zoomReset")}
       >
         {percent}%
+        <Tip
+          label={t("board.zoomReset")}
+          side="above"
+        />
       </button>
       <button
         type="button"
         className={styles.zoomButton}
         onClick={onZoomIn}
         disabled={scale >= MAX_SCALE}
-        title={`${t("board.zoomIn")} (+)`}
         aria-label={t("board.zoomIn")}
+        aria-keyshortcuts="+"
       >
         +
+        <Tip
+          label={t("board.zoomIn")}
+          keys="+"
+          side="above"
+        />
       </button>
       <button
         type="button"
         className={styles.zoomButton}
         onClick={onFit}
-        title={`${t("board.fitHint")} (0)`}
+        aria-keyshortcuts="0"
       >
         {t("board.fit")}
+        <Tip
+          label={t("board.fitHint")}
+          keys="0"
+          side="above"
+          align="end"
+        />
       </button>
       {onToggleFullscreen && (
         <button
           type="button"
           className={styles.zoomButton}
           onClick={onToggleFullscreen}
-          title={isFullscreen ? t("board.exitFullscreenHint") : t("board.fullscreenHint")}
           aria-pressed={isFullscreen}
         >
           {isFullscreen ? t("board.exitFullscreen") : t("board.fullscreen")}
+          <Tip
+            label={isFullscreen ? t("board.exitFullscreenHint") : t("board.fullscreenHint")}
+            keys={isFullscreen ? "Esc" : undefined}
+            side="above"
+            align="end"
+          />
         </button>
       )}
       {/* Always mounted so screen readers announce the notice when it appears. */}

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { t } from "@grip/core/i18n";
 import { BrandIcon } from "../components/BrandIcon";
 import { usePoeChat } from "../components/poe/poeChatContext";
+import { Tip } from "./Tip";
 import styles from "./ArchBoard.module.css";
 
 type Key = Parameters<typeof t>[0];
@@ -45,7 +46,6 @@ export function BoardHelp({ fullscreen }: { fullscreen: boolean }) {
         aria-expanded={open}
         aria-controls={id}
         aria-label={t(open ? "board.help.close" : "board.help.open")}
-        title={t(open ? "board.help.close" : "board.help.open")}
         onClick={() => setChoice(!open)}
       >
         {open && !fullscreen ? (
@@ -57,6 +57,10 @@ export function BoardHelp({ fullscreen }: { fullscreen: boolean }) {
         ) : (
           "?"
         )}
+        <Tip
+          label={t(open ? "board.help.close" : "board.help.open")}
+          align="end"
+        />
       </button>
       <section
         className={open ? styles.helpPanel : undefined}

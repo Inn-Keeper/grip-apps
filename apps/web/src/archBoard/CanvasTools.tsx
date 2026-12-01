@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t } from "@grip/core/i18n";
 import { BrandIcon } from "../components/BrandIcon";
+import { Tip } from "./Tip";
 import styles from "./ArchBoard.module.css";
 import { SlidingPill } from "./SlidingPill";
 import { NodePalette } from "./NodePalette";
@@ -73,13 +74,16 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
           aria-expanded={open}
           aria-controls="board-components"
           aria-label={t("board.components")}
-          title={t("board.components")}
           onClick={() => setOpen((value) => !value)}
         >
           <BrandIcon
             name="layers"
             color="currentColor"
             size={15}
+          />
+          <Tip
+            label={t("board.components")}
+            align="start"
           />
         </button>
         <span
@@ -97,12 +101,15 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
               onClick={() => onAddShape(shape)}
               aria-label={label}
               aria-keyshortcuts={key}
-              title={`${label} (${key})`}
             >
               <BrandIcon
                 name={SHAPE_ICONS[shape]}
                 color="currentColor"
                 size={16}
+              />
+              <Tip
+                label={label}
+                keys={key.toUpperCase()}
               />
             </button>
           );
@@ -123,13 +130,16 @@ export function CanvasTools({ onAddNode, onAddShape, tool, onTool, openRequest =
               aria-pressed={tool === name}
               aria-label={label}
               aria-keyshortcuts={key}
-              title={`${t(`board.tool.${name}Hint` as Key)} (${key})`}
               data-active={tool === name || undefined}
             >
               <BrandIcon
                 name={TOOL_ICONS[name]}
                 color="currentColor"
                 size={16}
+              />
+              <Tip
+                label={label}
+                keys={key.toUpperCase()}
               />
             </button>
           );
