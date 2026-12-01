@@ -23,6 +23,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Arch Board prevents stale saves from overwriting newer edits.
 - Arch Board keeps both side panels anchored while the desktop center column scrolls to the evaluation.
 
 ## 2026-11-30

@@ -15,6 +15,13 @@ type BoardSummaryRow = Pick<BoardRow, "id" | "title" | "scenario_id" | "story_id
 const asNodes = (json: unknown) => (json ?? []) as BoardNode[];
 const asEdges = (json: unknown) => (json ?? []) as BoardEdge[];
 
+export class BoardSaveConflictError extends Error {
+  constructor() {
+    super("The saved board has changed.");
+    this.name = "BoardSaveConflictError";
+  }
+}
+
 export function boardsApi(supabase: Db) {
   const boardToUi = (r: BoardRow): SavedBoard => ({
     id: r.id,
@@ -97,8 +104,32 @@ export function boardsApi(supabase: Db) {
     }));
   }
 
-  async function upsertBoard(board: SavedBoard, draftId: string | null = null): Promise<SavedBoard> {
+  async function upsertBoard(board: SavedBoard, draftId: string | null = null, expected?: SavedBoard): Promise<SavedBoard> {
     const row = boardToDb(board);
+    if (board.id && expected) {
+      const id = board.id;
+      const updateAt = async (version: string) => {
+        const { data, error } = await supabase.from("arch_boards").update(row)
+          .eq("id", id).eq("updated_at", version).select(BOARD_COLUMNS).maybeSingle();
+        if (error) fail(error);
+        return data;
+      };
+      if (!expected.updatedAt || expected.id !== id) throw new BoardSaveConflictError();
+
+      const saved = await updateAt(expected.updatedAt);
+      if (saved) return boardToUi(saved);
+
+      // Sharing can bump updated_at without changing the editable snapshot.
+      const { data: latest, error } = await supabase.from("arch_boards")
+        .select(BOARD_COLUMNS).eq("id", id).maybeSingle();
+      if (error) fail(error);
+      if (latest && JSON.stringify(boardToDb(boardToUi(latest))) === JSON.stringify(boardToDb(expected))) {
+        const retry = await updateAt(latest.updated_at);
+        if (retry) return boardToUi(retry);
+      }
+      throw new BoardSaveConflictError();
+    }
+
     const q = board.id
       ? supabase.from("arch_boards").update(row).eq("id", board.id)
       : draftId

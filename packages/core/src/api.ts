@@ -229,3 +229,5 @@ export function createApi(supabase: Db) {
 }
 
 export type Api = ReturnType<typeof createApi>;
+
+export { BoardSaveConflictError } from "./api/boards";

@@ -667,6 +667,7 @@ export const sv = {
   "board.draftTitle": "{scenario} utkast",
   "board.deleteTitle": "Radera sparad board",
   "board.deleteMessage": "Radera \"{title}\"?",
+  "board.saveConflict": "Tavlan har ändrats någon annanstans. Dina ändringar är kvar här. Kopiera det du behöver innan du laddar den senaste versionen.",
   "board.saveFailedTitle": "Misslyckades att spara",
   "board.boardsError": "Kunde inte ladda sparade boards: {message}",
   "board.unknownScenarioTitle": "Kan inte ladda board",

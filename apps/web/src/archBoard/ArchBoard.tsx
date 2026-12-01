@@ -1,3 +1,4 @@
+import { BoardSaveConflictError } from "@grip/core/api";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { SHAPE_SIZE, designOnly, findPlacement, nodeSize, isFreeScenario, meta, nodeLabel, SCENARIOS, evaluate, styleOf, type FreeStyle } from "@grip/core/arch";
 import * as boardEdits from "@grip/core/boardEdits";
@@ -127,9 +128,9 @@ export default function ArchBoard() {
   const sprinting = round.sprint && round.started && !sprintResult;
   const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const persistedBoard = useRef<{ id: string | null; title: string | null; draftId: string | null }>({ id: null, title: null, draftId: null });
+  const persistedBoard = useRef<{ saved?: SavedBoard; draftId: string | null }>({ draftId: null });
   const pendingSave = useRef<Promise<void> | null>(null);
-  const failedSnapshot = useRef<BoardDoc | null>(null);
+  const failedSave = useRef<{ snapshot: BoardDoc; error: unknown } | null>(null);
   const preparingGrade = useRef(false);
   const [savingForGrade, setSavingForGrade] = useState(false);
   const [saveGradeError, setSaveGradeError] = useState<(Error & { code: string }) | null>(null);
@@ -233,8 +234,10 @@ export default function ArchBoard() {
   const fetchBoard = useLoadBoard();
   const saveBoardMutation = useSaveBoardMutation();
   const deleteBoardMutation = useDeleteBoardMutation((id) => {
-    if (id === persistedBoard.current.id) {
-      persistedBoard.current = { id: null, title: null, draftId: null };
+    if (id === persistedBoard.current.saved?.id) {
+      persistedBoard.current = { draftId: null };
+      failedSave.current = null;
+      saveBoardMutation.reset();
       board.markSaved(board.committedDoc);
       setActiveBoardId(null);
     }
@@ -254,21 +257,21 @@ export default function ArchBoard() {
   const liveDoc = useRef(doc);
   liveDoc.current = doc;
   const gradeMutation = useGradeTalkTrackMutation((graded) => {
-    if (gradeStillApplies(submittedGradeRef.current, persistedBoard.current.id, liveDoc.current)) board.setAssessment(graded);
+    if (gradeStillApplies(submittedGradeRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current)) board.setAssessment(graded);
   });
   const { data: sprints = [] } = useSprintsQuery();
   const addSprintMutation = useAddSprintMutation();
   const submittedFollowupsRef = useRef<{ boardId: string; inputs: string } | null>(null);
   const followupMutation = useGradeFollowupsMutation((round) => {
-    if (gradeStillApplies(submittedFollowupsRef.current, persistedBoard.current.id, liveDoc.current)) board.setFollowups(round);
+    if (gradeStillApplies(submittedFollowupsRef.current, persistedBoard.current.saved?.id ?? null, liveDoc.current)) board.setFollowups(round);
   });
 
   const mayDiscard = () => !isDirty || window.confirm(t("board.discardConfirm"));
   // Replaces the whole document (load or new scenario) and clears everything derived from it.
-  const startDocument = (next: BoardDoc, active: { id: string | null; title: string | null }) => {
+  const startDocument = (next: BoardDoc, saved?: SavedBoard) => {
     diagramDocument.current += 1;
-    persistedBoard.current = { ...active, draftId: null };
-    failedSnapshot.current = null;
+    persistedBoard.current = { saved, draftId: null };
+    failedSave.current = null;
     saveBoardMutation.reset();
     setSaveGradeError(null);
     review.reset();
@@ -283,7 +286,7 @@ export default function ArchBoard() {
     setInspectingId(null);
     setStyleTargetId(null);
     setGroup([]);
-    setActiveBoardId(active.id);
+    setActiveBoardId(saved?.id ?? null);
   };
 
   const loadBoard = (saved: SavedBoard, discardConfirmed = false) => {
@@ -304,7 +307,7 @@ export default function ArchBoard() {
         brief: saved.brief ?? "",
         talkAssessment: saved.talkAssessment ?? null,
       },
-      { id: saved.id ?? null, title: saved.title },
+      saved,
     );
     setSavedOpen(false);
     // Frame the loaded board once the canvas has laid out.
@@ -332,7 +335,6 @@ export default function ArchBoard() {
     setView({ scale: 1, x: 0, y: 0 });
     startDocument(
       { scenarioId: id, storyId: null, nodes: [], edges: [], talkSections: emptyTalkTrack(), talkRating: null, talkGrade: null, brief: "", talkAssessment: null },
-      { id: null, title: null },
     );
   };
 
@@ -417,14 +419,16 @@ export default function ArchBoard() {
     }
     const snapshot = board.committedDoc;
     const target = persistedBoard.current;
-    if (!force && board.isSaved(snapshot)) return target.id;
-    if (!target.id) target.draftId ??= crypto.randomUUID();
+    const expected = target.saved;
+    if (!force && board.isSaved(snapshot)) return expected?.id ?? null;
+    if (!expected?.id) target.draftId ??= crypto.randomUUID();
     let savedId: string | null = null;
     const request = saveBoardMutation.mutateAsync({
       draftId: target.draftId,
+      expected,
       board: {
-        id: target.id ?? undefined,
-        title: target.title ?? t("board.draftTitle", { scenario: scenario.name }),
+        id: expected?.id,
+        title: expected?.title ?? t("board.draftTitle", { scenario: scenario.name }),
         scenarioId: snapshot.scenarioId,
         storyId: snapshot.storyId,
         nodes: snapshot.nodes,
@@ -437,13 +441,12 @@ export default function ArchBoard() {
     }).then((saved) => {
       if (target !== persistedBoard.current) return;
       savedId = saved.id ?? null;
-      target.id = savedId;
-      target.title = saved.title;
-      failedSnapshot.current = null;
+      target.saved = saved;
+      failedSave.current = null;
       setActiveBoardId(savedId);
       board.markSaved(snapshot);
-    }, () => {
-      if (target === persistedBoard.current) failedSnapshot.current = snapshot;
+    }, (error: unknown) => {
+      if (target === persistedBoard.current) failedSave.current = { snapshot, error };
     }).finally(() => { pendingSave.current = null; });
     pendingSave.current = request;
     await request;
@@ -454,7 +457,7 @@ export default function ArchBoard() {
   const hasUnsavedCommit = !board.isSaved(committedDoc);
   const savePending = saveBoardMutation.isPending;
   useEffect(() => {
-    if (!hasUnsavedCommit || savePending || failedSnapshot.current === committedDoc) return;
+    if (!hasUnsavedCommit || savePending || failedSave.current?.snapshot === committedDoc || failedSave.current?.error instanceof BoardSaveConflictError) return;
     const timer = window.setTimeout(() => { void saveCurrentBoard.current(); }, 900);
     return () => window.clearTimeout(timer);
   }, [committedDoc, hasUnsavedCommit, savePending]);
@@ -543,10 +546,11 @@ export default function ArchBoard() {
     setSaveGradeError(null);
     gradeMutation.reset();
     try {
-      const boardId = await saveCurrentBoard.current(!persistedBoard.current.id && !pendingSave.current);
+      const boardId = await saveCurrentBoard.current(!persistedBoard.current.saved?.id && !pendingSave.current);
       if (generation !== diagramDocument.current) return;
       if (!boardId) {
-        setSaveGradeError(Object.assign(new Error(), { code: "board_save_failed" }));
+        const code = failedSave.current?.error instanceof BoardSaveConflictError ? "board_save_conflict" : "board_save_failed";
+        setSaveGradeError(Object.assign(new Error(), { code }));
         return;
       }
       if (inputs !== gradeInputsKey(liveDoc.current)) {
@@ -655,6 +659,12 @@ export default function ArchBoard() {
   const viewAction = { label: t("board.viewEvaluation"), icon: "evaluate", disabled: false };
   const nextAction = explaining ? primaryAction : result ? { ...viewAction, onClick: showEvaluation } : evaluateAction;
 
+  const saveError = saveBoardMutation.error;
+  const saveErrorMessage = saveError instanceof BoardSaveConflictError
+    ? t("board.saveConflict")
+    : saveError?.message.includes("arch_boards_one_per_story")
+      ? t("board.storyTakenError")
+      : saveError ? `${t("board.saveFailedTitle")}: ${saveError.message}` : null;
   const statusText = saveBoardMutation.isPending ? t("board.statusSaving") : isDirty ? t("board.statusDirty") : activeBoardId ? t("board.saved") : t("board.statusNew");
   const cssVars = {
     ["--arch-border" as string]: colors.borderSoft,
@@ -1027,13 +1037,7 @@ export default function ArchBoard() {
                 onSelect: (id) => id ? inspectEdge(id) : setInspectingEdgeId(null),
               }}
             />
-            {/* The one-board-per-story index gets words of its own; the story picker normally prevents it. */}
-            {saveBoardMutation.error && (
-              <ErrorText margin="0 0 10px">
-                {saveBoardMutation.error.message.includes("arch_boards_one_per_story")
-                  ? t("board.storyTakenError")
-                  : `${t("board.saveFailedTitle")}: ${saveBoardMutation.error.message}`}</ErrorText>
-            )}
+            {saveErrorMessage && <ErrorText margin="0 0 10px">{saveErrorMessage}</ErrorText>}
 
             {feedbackTarget && <div role="status" className={styles.feedbackFocus}>
               <div><strong>{feedbackTarget.label}</strong><p>{t(feedbackTarget.missing ? "board.feedbackMissing" : "board.feedbackLocated", { nodes: feedbackTarget.nodeIds.length, edges: feedbackTarget.edgeIds.length })}</p></div>

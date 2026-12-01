@@ -351,6 +351,46 @@ describe("createApi", () => {
     });
   });
 
+  describe("versioned board saves", () => {
+    const expected = { id: "board-1", title: "Payment", scenarioId: "payment", nodes: [], edges: [], storyId: null, brief: "", talkAssessment: null, updatedAt: "2026-12-01T10:00:00Z" };
+    const next = { ...expected, nodes: [{ id: "n1", type: "queue", x: 10, y: 20 }] };
+    const row = { id: expected.id, title: expected.title, scenario_id: expected.scenarioId, nodes: [], edges: [], updated_at: "2026-12-01T10:01:00Z" };
+
+    function guardedApi(answers, latest) {
+      const write = {
+        eq: jest.fn().mockReturnThis(),
+        select: jest.fn().mockReturnThis(),
+        single: jest.fn().mockResolvedValue({ data: { ...row, nodes: next.nodes }, error: null }),
+        maybeSingle: jest.fn(),
+      };
+      for (const data of answers) write.maybeSingle.mockResolvedValueOnce({ data, error: null });
+      const read = { select: jest.fn().mockReturnThis(), eq: jest.fn().mockReturnThis(), maybeSingle: jest.fn().mockResolvedValue({ data: latest, error: null }) };
+      const table = { update: jest.fn(() => write), select: read.select.mockReturnValue(read) };
+      return { api: createApi({ from: () => table }), write, table };
+    }
+
+    it("matches the version read by the editor and returns the new version", async () => {
+      const { api, write } = guardedApi([{ ...row, nodes: next.nodes }]);
+      await expect(api.upsertBoard(next, null, expected)).resolves.toMatchObject({ updatedAt: row.updated_at });
+      expect(write.eq.mock.calls).toEqual([["id", expected.id], ["updated_at", expected.updatedAt]]);
+    });
+
+    it("rejects a stale layout save when another editor changed the Talk Track", async () => {
+      const { api, table } = guardedApi([null], { ...row, talk_track: { sections: { requirements: "Newer answer" } } });
+      await expect(api.upsertBoard(next, null, expected)).rejects.toMatchObject({ name: "BoardSaveConflictError" });
+      expect(table.update).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps saving after a share-link change if the saved board content still matches", async () => {
+      const { api, write } = guardedApi([null, { ...row, nodes: next.nodes }], { ...row, share_token: "share-token" });
+      await expect(api.upsertBoard(next, null, expected)).resolves.toMatchObject({ updatedAt: row.updated_at });
+      expect(write.eq.mock.calls).toEqual([
+        ["id", expected.id], ["updated_at", expected.updatedAt],
+        ["id", expected.id], ["updated_at", row.updated_at],
+      ]);
+    });
+  });
+
   it("builds the accuracy timeline from daily totals in the device time zone", async () => {
     const { client, calls } = fakeSupabase({}, null, {
       rpcs: {

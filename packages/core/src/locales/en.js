@@ -667,6 +667,7 @@ export const en = {
   "board.draftTitle": "{scenario} draft",
   "board.deleteTitle": "Delete saved board",
   "board.deleteMessage": "Delete \"{title}\"?",
+  "board.saveConflict": "This board changed elsewhere. Your edits are still open. Copy what you need before loading the latest version.",
   "board.saveFailedTitle": "Save failed",
   "board.boardsError": "Couldn't load saved boards: {message}",
   "board.unknownScenarioTitle": "Can't load board",

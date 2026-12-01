@@ -87,6 +87,7 @@ export function TalkWrite({ sections, answered, rating, onChangeSection, onChang
 // Plain words for what went wrong; the service's own message stays out of the UI.
 const errorKey = (error: { code?: string }) => {
   switch (error.code) {
+    case "board_save_conflict": return "board.saveConflict";
     case "board_save_failed": return "talk.gradeSaveFailed";
     case "board_changed": return "talk.gradeBoardChanged";
     case "provider_unavailable": return "talk.gradeUnreachable";
