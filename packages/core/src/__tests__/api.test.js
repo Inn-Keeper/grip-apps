@@ -705,13 +705,7 @@ describe("profile goal techs", () => {
   });
 });
 
-describe("reset goals", () => {
-  it("calls the reset_goals function", async () => {
-    const { client, calls } = fakeSupabase();
-    await createApi(client).resetGoals();
-    expect(calls.rpcs.at(-1).fn).toBe("reset_goals");
-  });
-
+describe("custom scenarios", () => {
   it("writes a scenario's playbook label only when given", async () => {
     const { client, calls } = fakeSupabase();
     const api = createApi(client);

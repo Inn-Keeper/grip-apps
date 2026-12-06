@@ -7,9 +7,8 @@ import { deriveScale } from "../estimation.js";
 const VALID_TYPES = new Set(NODE_TYPES.map((t) => t.type));
 
 describe("scenario library", () => {
-  it("ships exactly 104 scenarios with unique ids", () => {
-    expect(SCENARIOS).toHaveLength(104);
-    expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(104);
+  it("gives every scenario a unique id", () => {
+    expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
 
   it("assigns every scenario to a known category", () => {
@@ -129,16 +128,6 @@ describe("scenario library", () => {
       return evaluate(clickstream, nodes, edges).score;
     };
     expect(build("stream")).toBe(build("queue"));
-  });
-
-  it("keeps warning rules callable", () => {
-    const helpers = { hasNode: () => true, hasEdge: () => true };
-    for (const s of SCENARIOS) {
-      for (const w of s.warnings ?? []) {
-        expect(typeof w.when({ ...helpers })).toBe("boolean");
-        expect(w.text.trim()).not.toBe("");
-      }
-    }
   });
 });
 

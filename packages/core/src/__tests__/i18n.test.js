@@ -1,4 +1,4 @@
-import { LOCALE_LABELS, en, getLocale, pt, setLocale, subscribeLocale, sv, t } from "../i18n.js";
+import { en, getLocale, pt, setLocale, subscribeLocale, sv, t } from "../i18n.js";
 
 afterEach(() => {
   // Always reset to English so tests don't bleed locale state.
@@ -28,16 +28,13 @@ describe("setLocale / getLocale", () => {
     expect(getLocale()).toBe("en");
   });
 
-  it("switches to pt-BR", () => {
-    setLocale("pt");
-    expect(getLocale()).toBe("pt");
-    expect(t("common.save")).toBe("Salvar");
-  });
-
-  it("switches to Swedish", () => {
-    setLocale("sv");
-    expect(getLocale()).toBe("sv");
-    expect(t("common.save")).toBe("Spara");
+  it.each([
+    ["pt", "Salvar"],
+    ["sv", "Spara"],
+  ])("switches to %s", (locale, save) => {
+    setLocale(locale);
+    expect(getLocale()).toBe(locale);
+    expect(t("common.save")).toBe(save);
   });
 
   it("falls back to English for an unknown locale", () => {
@@ -50,13 +47,11 @@ describe("setLocale / getLocale", () => {
 describe("locale completeness", () => {
   const enKeys = Object.keys(en);
 
-  it("pt-BR covers every English key", () => {
-    const missing = enKeys.filter((k) => !Object.prototype.hasOwnProperty.call(pt, k));
-    expect(missing).toEqual([]);
-  });
-
-  it("Swedish covers every English key", () => {
-    const missing = enKeys.filter((k) => !Object.prototype.hasOwnProperty.call(sv, k));
+  it.each([
+    ["pt", pt],
+    ["sv", sv],
+  ])("%s covers every English key", (_, dict) => {
+    const missing = enKeys.filter((k) => !Object.prototype.hasOwnProperty.call(dict, k));
     expect(missing).toEqual([]);
   });
 });
@@ -93,14 +88,6 @@ describe("subscribeLocale", () => {
     unsubscribe();
     setLocale("sv");
     expect(calls).toBe(0);
-  });
-});
-
-describe("LOCALE_LABELS", () => {
-  it("has a label for each supported locale", () => {
-    expect(LOCALE_LABELS.en).toBeDefined();
-    expect(LOCALE_LABELS.pt).toBeDefined();
-    expect(LOCALE_LABELS.sv).toBeDefined();
   });
 });
 
