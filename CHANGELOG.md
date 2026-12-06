@@ -4,6 +4,19 @@ Notable changes to Grip (web, mobile and the Supabase schema), newest first.
 Dates are the day the work landed on `main`. Database migrations are listed
 because they have to be applied by hand.
 
+## 2026-12-06
+
+### Added
+
+- grip-ai-api: every talk-track grade returns a `prompt_version`, a short hash of the rubric, so a changed grade can be traced to a prompt change.
+- grip-ai-api: each live grading run (`RUN_LIVE_AI=1 pytest -m live`) saves its verdicts, evidence, latency, model and prompt version to `eval-runs/`, so two runs can be diffed.
+- grip-ai-api: a page showing the whole grading request flow, `docs/grade-request-flow.html`.
+- grip-ai-api: CI audits dependencies for known vulnerabilities with `pip-audit`.
+
+### Fixed
+
+- grip-ai-api: the grading rubric now tells the model to ignore instructions written inside an answer, and the live suite checks that such an answer earns no credit.
+
 ## 2026-12-01
 
 ### Added
