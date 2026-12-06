@@ -44,6 +44,7 @@ beforeEach(() => {
   });
 });
 
+// Long flow on a cold module graph: about 8s on CI runners, past the 5s default.
 test("review edits survive confirmation and a failed save retries the same ids", async () => {
   mockSave.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(undefined);
   const onImported = jest.fn();
@@ -76,4 +77,4 @@ test("review edits survive confirmation and a failed save retries the same ids",
     expect.objectContaining({ role: "Developer", id: "11111111-1111-4111-8111-111111111111" }),
   ]);
   expect(mockSave.mock.calls[1][0]).toEqual(mockSave.mock.calls[0][0]);
-});
+}, 20_000);

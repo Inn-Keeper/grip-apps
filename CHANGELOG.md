@@ -15,6 +15,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Mobile import test no longer times out on slow CI runners; its long review and retry flow gets 20s instead of Jest's 5s default.
 - grip-ai-api: the grading rubric now tells the model to ignore instructions written inside an answer, and the live suite checks that such an answer earns no credit.
 
 ## 2026-12-01
