@@ -15,6 +15,7 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Dev dependencies patched for three Dependabot alerts: cross-spawn 7.1.2 (critical, Windows command injection), minimatch 11.0.10 (high) and glob 14.0.8 (moderate), pinned through `pnpm.overrides`.
 - Mobile import test no longer times out on slow CI runners; its long review and retry flow gets 20s instead of Jest's 5s default.
 - grip-ai-api: the grading rubric now tells the model to ignore instructions written inside an answer, and the live suite checks that such an answer earns no credit.
 
