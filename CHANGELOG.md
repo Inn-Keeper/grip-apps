@@ -4,6 +4,18 @@ Notable changes to Grip (web, mobile and the Supabase schema), newest first.
 Dates are the day the work landed on `main`. Database migrations are listed
 because they have to be applied by hand.
 
+## 2026-12-07
+
+### Fixed
+
+- Quest quick actions update only the stage or follow-up fields. Saving a deleted contact shows an error and keeps the edit open.
+- Quest reads the full status history across database pages.
+- Personal AI allowances stay scoped to the user. Cached playbooks remain available during provider cooldowns.
+
+### Database
+
+- Migration 0037 preserves imported stage chronology and corrects previously future-dated import events.
+
 ## 2026-12-06
 
 ### Added
