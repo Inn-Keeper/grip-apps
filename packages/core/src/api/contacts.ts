@@ -113,12 +113,26 @@ export function contactsApi(supabase: Db) {
   }
 
   async function listStatusEvents(): Promise<StatusEvent[]> {
-    const { data, error } = await supabase
-      .from("status_events")
-      .select("contact_id, status, created_at")
-      .order("created_at");
-    if (error) fail(error);
-    return data.map((row) => ({ contactId: row.contact_id, status: row.status, createdAt: row.created_at }));
+    const events: StatusEvent[] = [];
+    let cursor: { created_at: string; id: string } | undefined;
+    for (;;) {
+      let query = supabase
+        .from("status_events")
+        .select("id, contact_id, status, created_at")
+        .order("created_at")
+        .order("id")
+        .limit(1000);
+      if (cursor) {
+        query = query.or(
+          `created_at.gt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.gt.${cursor.id})`,
+        );
+      }
+      const { data, error } = await query;
+      if (error) fail(error);
+      if (!data.length) return events;
+      for (const row of data) events.push({ contactId: row.contact_id, status: row.status, createdAt: row.created_at });
+      cursor = data[data.length - 1];
+    }
   }
 
   return { listContacts, upsertContact, importContacts, deleteContact, addRetro, deleteRetro, listStatusEvents };

@@ -113,6 +113,33 @@ describe("createApi", () => {
     await expect(createApi(client).upsertContact({ id: "c", name: "Edited", status: "Applied" })).rejects.toThrow();
   });
 
+  it("reads beyond a short server page, including events with the same timestamp", async () => {
+    const timestamp = "2026-12-07T09:00:00+00:00";
+    const rows = ["Applied", "Interviewing"].map((status, i) => ({
+      id: String(i + 1),
+      created_at: timestamp,
+      status,
+      contact_id: "c",
+    }));
+    const pages = [[rows[0]], [rows[1]], []];
+    const cursors = [];
+    const client = {
+      from() {
+        const { client: fake } = fakeSupabase({ status_events: pages.shift() });
+        const query = fake.from("status_events");
+        query.or = (filter) => {
+          cursors.push(filter);
+          return query;
+        };
+        return query;
+      },
+    };
+    expect((await createApi(client).listStatusEvents()).map((e) => e.status)).toEqual(["Applied", "Interviewing"]);
+    expect(cursors).toEqual(
+      rows.map((r) => `created_at.gt.${timestamp},and(created_at.eq.${timestamp},id.gt.${r.id})`),
+    );
+  });
+
   it("lists board summaries without graph payloads", async () => {
     const { client, calls } = fakeSupabase({
       arch_boards: [{ id: "b", title: "Board", scenario_id: "s", share_token: null, created_at: "c", updated_at: "u" }],
