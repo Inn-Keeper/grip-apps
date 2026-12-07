@@ -130,6 +130,7 @@ export const pt = {
   "prep.masteryHint": "Domínio: acerto médio no tema; tecnologias não testadas contam como 0",
   "quest.title": "Quest",
   "quest.inPipeline": "{count} no pipeline",
+  "quest.contactChanged": "Este contato foi alterado ou excluído.",
   "quest.saveError": "Falha ao salvar: {message}",
   "quest.nextDueTitle": "Faça o follow-up com {name}",
   "quest.nextInterviewTitle": "Prepare-se para {name}",

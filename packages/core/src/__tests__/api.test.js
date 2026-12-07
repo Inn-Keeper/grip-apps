@@ -102,6 +102,17 @@ function fakeSupabase(tables = {}, authUser = null, options = {}) {
 }
 
 describe("createApi", () => {
+  it("writes only follow-up fields when clearing an action", async () => {
+    const { client, calls } = fakeSupabase({ contacts: [{ id: "c" }] });
+    await createApi(client).upsertContact({ action: "clearFollowup", id: "c" });
+    expect(calls.updates[0].rows).toEqual({ next_action: null, next_action_date: null });
+  });
+
+  it("rejects edits when the contact no longer exists", async () => {
+    const { client } = fakeSupabase();
+    await expect(createApi(client).upsertContact({ id: "c", name: "Edited", status: "Applied" })).rejects.toThrow();
+  });
+
   it("lists board summaries without graph payloads", async () => {
     const { client, calls } = fakeSupabase({
       arch_boards: [{ id: "b", title: "Board", scenario_id: "s", share_token: null, created_at: "c", updated_at: "u" }],

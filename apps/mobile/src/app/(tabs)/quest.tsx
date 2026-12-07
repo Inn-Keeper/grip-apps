@@ -76,10 +76,17 @@ export default function QuestScreen() {
 
   const advanceStatus = (contact: Contact) => {
     const next = STATUSES[STATUSES.indexOf(contact.status) + 1];
-    if (next) saveMutation.mutate({ ...contact, status: next, date: todayDDMMYYYY() });
+    if (next)
+      saveMutation.mutate({
+        action: "advance",
+        id: contact.id!,
+        from: contact.status,
+        status: next,
+        date: todayDDMMYYYY(),
+      });
   };
 
-  const clearNextAction = (contact: Contact) => saveMutation.mutate({ ...contact, nextAction: "", nextActionDate: "" });
+  const clearNextAction = (contact: Contact) => saveMutation.mutate({ action: "clearFollowup", id: contact.id! });
 
   if (editing) {
     return (

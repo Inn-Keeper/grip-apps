@@ -35,7 +35,11 @@ import { ErrorBanner } from "../components/ErrorText";
 import { mayLeave } from "../lib/useUnsavedGuard";
 
 // The focused view (rule 8): a contact's detail, a form, or a retro, in place of the list.
-type Focus = { mode: "detail" | "edit" | "retro"; id: string } | { mode: "new" } | null;
+type Focus =
+  | { mode: "edit"; id: string; initial: Contact }
+  | { mode: "detail" | "retro"; id: string }
+  | { mode: "new" }
+  | null;
 
 export default function Quest() {
   const [focus, setFocusState] = useState<Focus>(null);
@@ -114,7 +118,7 @@ export default function Quest() {
     if (!next) return;
     setTouched(contact.id ?? null);
     saveMutation.mutate(
-      { ...contact, status: next, date: todayDDMMYYYY() },
+      { action: "advance", id: contact.id!, from: contact.status, status: next, date: todayDDMMYYYY() },
       {
         onSuccess: () =>
           announce(
@@ -127,7 +131,7 @@ export default function Quest() {
   const handleClearAction = (contact: Contact) => {
     setTouched(contact.id ?? null);
     saveMutation.mutate(
-      { ...contact, nextAction: "", nextActionDate: "" },
+      { action: "clearFollowup", id: contact.id! },
       { onSuccess: () => announce(t("quest.actionDone", { name: contact.name })) },
     );
   };
@@ -155,7 +159,7 @@ export default function Quest() {
   const actionsFor = (contact: Contact) => ({
     onAdvance: () => handleAdvance(contact),
     onRetro: () => contact.id && setFocus({ mode: "retro", id: contact.id }),
-    onEdit: () => contact.id && setFocus({ mode: "edit", id: contact.id }),
+    onEdit: () => contact.id && setFocus({ mode: "edit", id: contact.id, initial: contact }),
     onDelete: () => handleDelete(contact),
     onClearAction: () => handleClearAction(contact),
   });
@@ -240,14 +244,14 @@ export default function Quest() {
               />
             </>
           )}
-          {focused && focus.mode === "edit" && (
+          {focus.mode === "edit" && (
             <ContactForm
-              initial={focused}
+              initial={focus.initial}
               contacts={contacts ?? []}
               saving={saveMutation.isPending}
-              error={errorFor(focused.id)}
+              error={errorFor(focus.id)}
               onSave={handleSave}
-              onCancel={() => setFocus({ mode: "detail", id: focus.id })}
+              onCancel={() => setFocus(focused ? { mode: "detail", id: focus.id } : null)}
             />
           )}
           {focused && focus.mode === "retro" && (

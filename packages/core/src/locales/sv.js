@@ -129,6 +129,7 @@ export const sv = {
   "prep.masteryHint": "Behärskning: snittträffsäkerhet i ämnet; otestade tekniker räknas som 0",
   "quest.title": "Quest",
   "quest.inPipeline": "{count} i pipelinen",
+  "quest.contactChanged": "Kontakten har ändrats eller tagits bort.",
   "quest.saveError": "Kunde inte spara: {message}",
   "quest.nextDueTitle": "Följ upp {name}",
   "quest.nextInterviewTitle": "Förbered dig för {name}",

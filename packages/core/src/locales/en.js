@@ -128,6 +128,7 @@ export const en = {
   "prep.masteryHint": "Mastery: average accuracy across this topic; untested techs count as 0",
   "quest.title": "Quest",
   "quest.inPipeline": "{count} in pipeline",
+  "quest.contactChanged": "This contact has changed or was deleted.",
   "quest.saveError": "Save failed: {message}",
   "quest.nextDueTitle": "Follow up with {name}",
   "quest.nextInterviewTitle": "Prepare for {name}",

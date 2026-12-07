@@ -1,4 +1,5 @@
 // Quest contacts, their retros and status history.
+import { t } from "../i18n.js";
 import type { Contact, Retro, StatusEvent } from "../api";
 import { dateToDb, dateToUi, fail, type Db, type Tables, type TablesInsert } from "./shared";
 
@@ -13,6 +14,10 @@ type ContactRow = Pick<
   "id" | "name" | "status" | "role" | "link" | "note" | "date" | "next_action" | "next_action_date" | "posting_techs"
 > & { retros: RetroRow[] | null };
 type ContactInput = Contact & { stageReachedOn?: string };
+
+type ContactAction =
+  | { action: "advance"; id: string; from: string; status: string; date: string }
+  | { action: "clearFollowup"; id: string };
 
 export function contactsApi(supabase: Db) {
   const contactToUi = (r: ContactRow): Contact => ({
@@ -60,11 +65,22 @@ export function contactsApi(supabase: Db) {
     return data.map(contactToUi);
   }
 
-  async function upsertContact(c: Contact): Promise<void> {
-    const row = contactToDb(c);
-    const q = c.id ? supabase.from("contacts").update(row).eq("id", c.id) : supabase.from("contacts").insert(row);
-    const { error } = await q;
+  async function upsertContact(c: Contact | ContactAction): Promise<void> {
+    if (!("action" in c) && !c.id) {
+      const { error } = await supabase.from("contacts").insert(contactToDb(c));
+      if (error) fail(error);
+      return;
+    }
+    const row = !("action" in c)
+      ? contactToDb(c)
+      : c.action === "advance"
+        ? { status: c.status, date: dateToDb(c.date) }
+        : { next_action: null, next_action_date: null };
+    let update = supabase.from("contacts").update(row).eq("id", c.id!);
+    if ("action" in c && c.action === "advance") update = update.eq("status", c.from);
+    const { data, error } = await update.select("id").maybeSingle();
     if (error) fail(error);
+    if (!data) throw new Error(t("quest.contactChanged"));
   }
 
   /** Saves imported contacts in one request, so they all land or none do. Client ids make a retry a no-op. */
