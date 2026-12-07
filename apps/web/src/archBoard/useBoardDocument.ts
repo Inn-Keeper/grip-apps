@@ -24,14 +24,18 @@ type History = { past: BoardDoc[]; present: BoardDoc; future: BoardDoc[] };
 // The board as an undoable document: one state object, its history, and the last saved copy.
 // onApply runs whenever a commit, undo or redo replaces the document, with the documents before
 // and after, so derived state resets only when what it depends on changed.
-export function useBoardDocument(initial: () => BoardDoc, onApply: (prev: BoardDoc, next: BoardDoc) => void) {
+export function useBoardDocument(
+  initial: () => BoardDoc,
+  onApply: (prev: BoardDoc, next: BoardDoc) => void,
+  recovered = false,
+) {
   const [doc, setDoc] = useState(initial);
   const history = useRef<History | null>(null);
   const saved = useRef<BoardDoc | null>(null);
   const [, rerender] = useState(0);
   if (!history.current) {
     history.current = createHistory(doc);
-    saved.current = doc;
+    saved.current = recovered ? null : doc;
   }
 
   const apply = (next: History) => {

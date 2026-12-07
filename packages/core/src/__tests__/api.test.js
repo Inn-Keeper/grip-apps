@@ -497,6 +497,43 @@ describe("createApi", () => {
       ]);
     });
 
+    it.each(["identical", "newer", "story constraint"])(
+      "protects a %s board when a first-save response was lost",
+      async (kind) => {
+        const current = { ...row, nodes: kind === "identical" ? next.nodes : [{ id: "newer-node" }] };
+        const insert = {
+          select: jest.fn().mockReturnThis(),
+          single: jest.fn().mockResolvedValue({
+            data: null,
+            error: { code: "23505", message: "arch_boards_one_per_story" },
+          }),
+        };
+        const read = {
+          select: jest.fn().mockReturnThis(),
+          eq: jest.fn().mockReturnThis(),
+          maybeSingle: jest.fn().mockResolvedValue({
+            data: kind === "story constraint" ? null : current,
+            error: null,
+          }),
+        };
+        const table = { insert: jest.fn(() => insert), select: read.select.mockReturnValue(read), upsert: jest.fn() };
+        const api = createApi({ from: () => table });
+        const { id, ...draft } = next;
+        const save = api.upsertBoard(draft, id);
+        if (kind === "identical") await expect(save).resolves.toMatchObject({ id });
+        else if (kind === "newer") await expect(save).rejects.toMatchObject({ name: "BoardSaveConflictError" });
+        else await expect(save).rejects.toThrow("arch_boards_one_per_story");
+        expect(table.insert).toHaveBeenCalledWith(expect.objectContaining({ id }));
+        expect(table.upsert).not.toHaveBeenCalled();
+      },
+    );
+
+    it("accepts a retried snapshot already saved before refresh", async () => {
+      const { api, table } = guardedApi([null], { ...row, nodes: next.nodes });
+      await expect(api.upsertBoard(next, null, expected)).resolves.toMatchObject({ updatedAt: row.updated_at });
+      expect(table.update).toHaveBeenCalledTimes(1);
+    });
+
     it("rejects a stale layout save when another editor changed the Talk Track", async () => {
       const { api, table } = guardedApi([null], { ...row, talk_track: { sections: { requirements: "Newer answer" } } });
       await expect(api.upsertBoard(next, null, expected)).rejects.toMatchObject({ name: "BoardSaveConflictError" });

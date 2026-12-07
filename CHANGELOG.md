@@ -8,6 +8,8 @@ because they have to be applied by hand.
 
 ### Fixed
 
+- Refreshing Arch Board restores pending edits, talk-track grades, follow-up feedback and matching diagram reviews in the same tab. Choosing another scenario cancels a pending restore.
+
 - Quest quick actions update only the stage or follow-up fields. Saving a deleted contact shows an error and keeps the edit open.
 - Quest reads the full status history across database pages.
 - Personal AI allowances stay scoped to the user. Cached playbooks remain available during provider cooldowns.

@@ -19,6 +19,19 @@ type BoardSummaryRow = Pick<
 const asNodes = (json: unknown) => (json ?? []) as BoardNode[];
 const asEdges = (json: unknown) => (json ?? []) as BoardEdge[];
 
+// Postgres jsonb may return object fields in a different order than the editor.
+function snapshotKey(value: unknown): string {
+  return JSON.stringify(value, (_, item) =>
+    item && typeof item === "object" && !Array.isArray(item)
+      ? Object.fromEntries(
+          Object.keys(item)
+            .sort()
+            .map((key) => [key, item[key]]),
+        )
+      : item,
+  );
+}
+
 export class BoardSaveConflictError extends Error {
   constructor() {
     super("The saved board has changed.");
@@ -144,19 +157,36 @@ export function boardsApi(supabase: Db) {
         .eq("id", id)
         .maybeSingle();
       if (error) fail(error);
-      if (latest && JSON.stringify(boardToDb(boardToUi(latest))) === JSON.stringify(boardToDb(expected))) {
+      const current = latest && boardToUi(latest);
+      const currentKey = current && snapshotKey(boardToDb(current));
+      // A reload can interrupt the acknowledgement after the database commits.
+      if (current && currentKey === snapshotKey(row)) return current;
+      if (latest && currentKey === snapshotKey(boardToDb(expected))) {
         const retry = await updateAt(latest.updated_at);
         if (retry) return boardToUi(retry);
       }
       throw new BoardSaveConflictError();
     }
 
+    const insertRow: TablesInsert<"arch_boards"> = draftId ? { ...row, id: draftId } : row;
     const q = board.id
       ? supabase.from("arch_boards").update(row).eq("id", board.id)
-      : draftId
-        ? supabase.from("arch_boards").upsert({ ...row, id: draftId }, { onConflict: "id" })
-        : supabase.from("arch_boards").insert(row);
+      : supabase.from("arch_boards").insert(insertRow);
     const { data, error } = await q.select(BOARD_COLUMNS).single();
+    if (!board.id && draftId && error?.code === "23505") {
+      // An interrupted first save may already have created this ID.
+      const { data: existing, error: readError } = await supabase
+        .from("arch_boards")
+        .select(BOARD_COLUMNS)
+        .eq("id", draftId)
+        .maybeSingle();
+      if (readError) fail(readError);
+      if (existing) {
+        const current = boardToUi(existing);
+        if (snapshotKey(boardToDb(current)) === snapshotKey(row)) return current;
+        throw new BoardSaveConflictError();
+      }
+    }
     if (error) fail(error);
     return boardToUi(data);
   }

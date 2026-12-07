@@ -18,6 +18,7 @@
     "format": "prettier --write .",
     "typecheck": "pnpm --filter @grip/core typecheck && pnpm --filter mobile exec tsc --noEmit && pnpm --filter web typecheck",
     "test": "pnpm test:eslint-rules && pnpm --filter @grip/core test && pnpm --filter mobile test && pnpm --filter web test",
+    "test:board-refresh": "node scripts/test-board-refresh.mjs",
     "test:eslint-rules": "node --test eslint-rules/*.test.mjs",
     "seed:questions": "node --env-file-if-exists=.env scripts/seed-questions.mjs",
     "clean:ghosts": "find . -name '._*' -not -path '*/.git/*' -delete",
@@ -31,6 +32,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.6.0",
+    "playwright-core": "1.64.1",
     "prettier": "^3.8.4",
     "typescript-eslint": "^8.61.0"
   },

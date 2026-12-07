@@ -1,5 +1,5 @@
 import { BoardSaveConflictError } from "@grip/core/api";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   SHAPE_SIZE,
   designOnly,
@@ -39,7 +39,7 @@ import { styleShortcut } from "./freeStyle.js";
 import { BoardShape } from "./BoardShape";
 import { BoardFreeArrows } from "./BoardFreeArrows";
 import { DrawLayer } from "./DrawLayer";
-import { DiagramReview, type DiagramTarget } from "./DiagramReview";
+import { DiagramReview, type DiagramFinding, type DiagramTarget } from "./DiagramReview";
 import { DIAGRAM_REVIEW_BRIEF_LIMIT, diagramSnapshot, reviewBriefTooLong, reviewMatches } from "./diagramSnapshot.js";
 import { useDiagramReview } from "./useDiagramReview";
 import { EvalResults } from "./EvalResults";
@@ -61,7 +61,14 @@ import { useCanvasPointer } from "./useCanvasPointer";
 import { BoardEdges } from "./BoardEdges";
 import { BoardNodeCard } from "./BoardNodeCard";
 import { useBoardDocument, type BoardDoc } from "./useBoardDocument";
-import { assessmentFor, gradeInputsKey, gradeStillApplies, gradeVerdict, topologyChanged } from "@grip/core/gradeState";
+import {
+  assessmentFor,
+  gradeInputsKey,
+  gradeStillApplies,
+  gradeVerdict,
+  topologyChanged,
+  topologyKey,
+} from "@grip/core/gradeState";
 import { checkTargets, describeProgress, evaluationDelta, nextUndescribedEdge } from "./boardFeedback.js";
 import { primaryActionKind } from "./primaryAction.js";
 import { centeringShift } from "./viewport.js";
@@ -92,11 +99,21 @@ import {
 import type { AugmentedScenario, BoardEdge, BoardNode, BoardSummary, Port, SavedBoard, SprintResult } from "./types";
 import { ROUND_MINUTES, formatClock } from "@grip/core/designTimer";
 import { ErrorText } from "../components/ErrorText";
+import { activeBoardSession } from "./activeBoard.js";
 
-export default function ArchBoard() {
+type BoardDraft = { doc: BoardDoc; saved?: SavedBoard; draftId: string | null };
+type BoardFeedback = { evaluated?: string; review?: { signature: string; findings: DiagramFinding[] } };
+
+export default function ArchBoard({ userId }: { userId: string }) {
+  const [sessionBoard] = useState(() => activeBoardSession(() => window.sessionStorage, userId));
   // A story hands over its scenario (new board) or one of its saved boards; cleared once the board mounts.
   const [handoff] = useState(readBoardHandoff);
-  useEffect(clearBoardHandoff, []);
+  const [draft] = useState<BoardDraft | null>(() => (handoff ? null : sessionBoard.draft()));
+  const [resumeBoardId] = useState(() => (handoff ? handoff.boardId : draft ? null : sessionBoard.read()));
+  useEffect(() => {
+    if (handoff) sessionBoard.remember(handoff.boardId ?? null);
+    clearBoardHandoff();
+  }, [handoff, sessionBoard]);
   // Setup can land here first (system design goal); say what this board is and where the rest went.
   const [setupNote, setSetupNote] = useState(!!handoff?.fromSetup);
   const [creatorOpen, setCreatorOpen] = useState(false);
@@ -110,7 +127,9 @@ export default function ArchBoard() {
   // Two or more selected elements move, nudge and delete together; one stays a plain styleTarget.
   const [group, setGroup] = useState<string[]>([]);
   const [inspectingEdgeId, setInspectingEdgeId] = useState<string | null>(null);
-  const [result, setResult] = useState<ReturnType<typeof evaluate> | null>(null);
+  const [feedback, setFeedback] = useState<BoardFeedback>(
+    () => (draft && sessionBoard.feedback(draft.saved?.id ?? draft.draftId)) || {},
+  );
   // The finished skeleton sprint, until the clock is reset.
   const [sprintResult, setSprintResult] = useState<SprintResult | null>(null);
   const previousEvaluation = useRef<ReturnType<typeof evaluate> | null>(null);
@@ -147,9 +166,12 @@ export default function ArchBoard() {
   const [timerVisible, timerRef] = useInView(true);
   // While a sprint runs the score and checklist stay hidden: recall, not lookup.
   const sprinting = round.sprint && round.started && !sprintResult;
-  const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
+  const [activeBoardId, setActiveBoardId] = useState<string | null>(draft?.saved?.id ?? null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const persistedBoard = useRef<{ saved?: SavedBoard; draftId: string | null }>({ draftId: null });
+  const persistedBoard = useRef<{ saved?: SavedBoard; draftId: string | null }>({
+    saved: draft?.saved,
+    draftId: draft?.draftId ?? null,
+  });
   const pendingSave = useRef<Promise<void> | null>(null);
   const failedSave = useRef<{ snapshot: BoardDoc; error: unknown } | null>(null);
   // A drop is a finished edit: it saves at once instead of waiting out the typing debounce.
@@ -160,25 +182,26 @@ export default function ArchBoard() {
 
   // A replaced document (commit, undo, redo) drops a half-drawn arrow, and the topology result only when the diagram changed.
   const board = useBoardDocument(
-    () => ({
-      scenarioId: handoff?.scenarioId ?? (SCENARIOS[0] as AugmentedScenario).id,
-      // The story this board is designed for; part of the saved snapshot like the rest.
-      storyId: handoff?.boardId ? null : (handoff?.storyId ?? null),
-      nodes: [],
-      edges: [],
-      talkSections: emptyTalkTrack(),
-      talkRating: null,
-      talkGrade: null,
-      brief: "",
-      talkAssessment: null,
-    }),
+    () =>
+      draft?.doc ?? {
+        scenarioId: handoff?.scenarioId ?? (SCENARIOS[0] as AugmentedScenario).id,
+        // The story this board is designed for; part of the saved snapshot like the rest.
+        storyId: handoff?.boardId ? null : (handoff?.storyId ?? null),
+        nodes: [],
+        edges: [],
+        talkSections: emptyTalkTrack(),
+        talkRating: null,
+        talkGrade: null,
+        brief: "",
+        talkAssessment: null,
+      },
     (prev, next) => {
       if (topologyChanged(prev, next)) {
-        setResult(null);
         setFeedbackTarget(null);
       }
       cancelConnection();
     },
+    Boolean(draft),
   );
   const { doc, commit, isDirty } = board;
   const { scenarioId, storyId, nodes, edges, talkSections, talkRating, talkGrade, brief } = doc;
@@ -246,6 +269,14 @@ export default function ArchBoard() {
   const { allScenarios, scenarioOptions, error: scenariosError, isFetching: scenariosFetching } = useScenarioCatalog();
   const scenario: AugmentedScenario =
     allScenarios.find((s) => s.id === scenarioId) ?? (SCENARIOS[0] as AugmentedScenario);
+  const committedDoc = board.committedDoc;
+  const result = useMemo(
+    () =>
+      feedback.evaluated && feedback.evaluated === topologyKey(committedDoc)
+        ? evaluate(scenario as Parameters<typeof evaluate>[0], committedDoc.nodes, committedDoc.edges)
+        : null,
+    [feedback.evaluated, committedDoc, scenario],
+  );
   const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
   // Free boxes and text are notes, so they don't move the journey forward.
   const design = designOnly(nodes, edges);
@@ -326,6 +357,7 @@ export default function ArchBoard() {
       failedSave.current = null;
       saveBoardMutation.reset();
       board.markSaved(board.committedDoc);
+      sessionBoard.remember(null);
       setActiveBoardId(null);
     }
   });
@@ -358,6 +390,7 @@ export default function ArchBoard() {
   const mayDiscard = () => !isDirty || window.confirm(t("board.discardConfirm"));
   // Replaces the whole document (load or new scenario) and clears everything derived from it.
   const startDocument = (next: BoardDoc, saved?: SavedBoard) => {
+    pendingBoardRef.current = null;
     diagramDocument.current += 1;
     persistedBoard.current = { saved, draftId: null };
     failedSave.current = null;
@@ -369,7 +402,7 @@ export default function ArchBoard() {
     setBoardLoadError(null);
     board.reset(next);
     cancelConnection();
-    setResult(null);
+    setFeedback((saved?.id && sessionBoard.feedback(saved.id)) || {});
     previousEvaluation.current = null;
     setEvaluationChange(null);
     setFeedbackTarget(null);
@@ -377,6 +410,7 @@ export default function ArchBoard() {
     setInspectingId(null);
     setStyleTargetId(null);
     setGroup([]);
+    sessionBoard.remember(saved?.id ?? null);
     setActiveBoardId(saved?.id ?? null);
   };
 
@@ -404,7 +438,7 @@ export default function ArchBoard() {
     if (fullscreenBoardsOpen) loadBoardTrigger.current?.focus();
     setFitRequest((n) => n + 1);
   };
-  const requestBoard = async (summary: BoardSummary) => {
+  const requestBoard = async (summary: Pick<BoardSummary, "id">) => {
     if (loadingBoardId || !mayDiscard()) return;
     const generation = diagramDocument.current;
     const original = liveDoc.current;
@@ -419,21 +453,19 @@ export default function ArchBoard() {
         return;
       loadBoard(saved, true);
     } catch (error) {
-      if (generation === diagramDocument.current)
+      if (generation === diagramDocument.current) {
         setBoardLoadError(t("board.loadBoardError", { message: (error as Error).message }));
+        setSavedOpen(true);
+      }
     } finally {
       setLoadingBoardId(null);
     }
   };
   // A saved board handed over from a story loads once the custom scenarios are in, since
   // loadBoard refuses a scenario it can't find. Refs keep the effect to that one trigger.
-  const pendingBoardRef = useRef(handoff?.boardId ?? null);
+  const pendingBoardRef = useRef(resumeBoardId);
   const loadHandedBoardRef = useRef<(id: string) => void>(() => {});
-  loadHandedBoardRef.current = (id) =>
-    fetchBoard(id).then(
-      (saved) => loadBoard(saved, true),
-      (error) => window.alert((error as Error).message),
-    );
+  loadHandedBoardRef.current = (id) => void requestBoard({ id });
   useEffect(() => {
     const id = pendingBoardRef.current;
     if (!id || scenariosFetching) return;
@@ -578,6 +610,7 @@ export default function ArchBoard() {
           savedId = saved.id ?? null;
           target.saved = saved;
           failedSave.current = null;
+          sessionBoard.remember(savedId);
           setActiveBoardId(savedId);
           board.markSaved(snapshot);
         },
@@ -593,8 +626,18 @@ export default function ArchBoard() {
     return savedId;
   };
 
-  const committedDoc = board.committedDoc;
   const hasUnsavedCommit = !board.isSaved(committedDoc);
+  // Checkpoint committed edits before paint, including a grade that can be visible
+  // for a full debounce interval before the server has acknowledged it.
+  useLayoutEffect(() => {
+    if (!hasUnsavedCommit) {
+      sessionBoard.saveDraft(null);
+      return;
+    }
+    const target = persistedBoard.current;
+    if (!target.saved?.id) target.draftId ??= crypto.randomUUID();
+    sessionBoard.saveDraft({ ...target, doc: committedDoc });
+  }, [committedDoc, hasUnsavedCommit, activeBoardId, sessionBoard, saveBoardMutation.data]);
   const savePending = saveBoardMutation.isPending;
   useEffect(() => {
     if (
@@ -615,12 +658,18 @@ export default function ArchBoard() {
   const saveBoard = () => {
     void saveCurrentBoard.current(true);
   };
+  const rememberFeedback = (patch: BoardFeedback) => {
+    const target = persistedBoard.current;
+    const id = target.saved?.id ?? (target.draftId ??= crypto.randomUUID());
+    sessionBoard.updateFeedback(id, patch);
+    setFeedback((current) => ({ ...current, ...patch }));
+  };
   const evaluateDesign = () => {
     const next = evaluate(scenario as Parameters<typeof evaluate>[0], nodes, edges);
     setEvaluationChange(evaluationDelta(previousEvaluation.current, next));
     previousEvaluation.current = next;
     setFeedbackTarget(null);
-    setResult(next);
+    rememberFeedback({ evaluated: topologyKey(doc) });
     if (!free) setEvaluationOpen(true);
     if (isFullscreen) {
       setTalkOpen(false);
@@ -1090,7 +1139,7 @@ export default function ArchBoard() {
   };
   fitKeyRef.current = fitDiagram;
 
-  const snapshot = diagramSnapshot(scenario.brief, nodes, edges);
+  const snapshot = diagramSnapshot(free ? brief : scenario.brief, nodes, edges);
   const submission = { document: diagramDocument.current, signature: JSON.stringify(snapshot) };
   const reviewCurrent = review.variables && reviewMatches(review.variables, submission);
   const reviewBlocked = reviewBriefTooLong(snapshot.brief)
@@ -1156,15 +1205,23 @@ export default function ArchBoard() {
       )}
       {talkGradeEnabled && snapshot.nodes.length > 0 && (
         <DiagramReview
-          findings={reviewCurrent ? review.data?.findings : undefined}
-          stale={Boolean(review.variables && !reviewCurrent)}
+          findings={feedback.review?.signature === submission.signature ? feedback.review.findings : undefined}
+          stale={Boolean(feedback.review && feedback.review.signature !== submission.signature)}
           pending={review.isPending}
           blocked={reviewBlocked}
           error={reviewError}
           onReview={() => {
             if (review.isPending || reviewBlocked) return;
             if (!result) evaluateDesign();
-            review.mutate({ ...submission, snapshot });
+            review.mutate(
+              { ...submission, snapshot },
+              {
+                onSuccess: ({ findings }) => {
+                  if (submission.document === diagramDocument.current)
+                    rememberFeedback({ review: { signature: submission.signature, findings } });
+                },
+              },
+            );
           }}
           onInspect={inspectReview}
         />

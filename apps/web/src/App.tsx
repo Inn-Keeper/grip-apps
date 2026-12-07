@@ -173,7 +173,7 @@ export default function App() {
   const pageElements: Record<string, React.ReactNode> = {
     prep: <InterviewPrep onOpenSetup={openSetup} />,
     stories: <StoryBank onOpenSetup={openSetup} />,
-    board: <ArchBoard />,
+    board: session && <ArchBoard key={session.user.id} userId={session.user.id} />,
     quest: <Quest />,
     about: <About onNavigate={selectPage} />,
     profile: (
